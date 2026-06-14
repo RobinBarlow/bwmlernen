@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forderungsbewertung - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group" data-module="m1">
+        <button class="module-toggle" data-target="m1-topics">
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-topics" id="m1-topics">
+          <li><a href="index.html">Modul 1 Übersicht</a></li>
+          <li><a href="bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="buchungen.html">Buchungen</a></li>
+          <li><a href="forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="rueckstellungen.html">Rückstellungen</a></li>
+          <li><a href="bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m2">
+        <button class="module-toggle" data-target="m2-topics"><span>Modul 2: Kostenrechnung</span></button>
+        <ul class="module-topics" id="m2-topics">
+          <li><a href="../modul2/index.html">Modul 2 Übersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engpässe</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m3">
+        <button class="module-toggle" data-target="m3-topics"><span>Modul 3: Marketing &amp; Beschaffung</span></button>
+        <ul class="module-topics" id="m3-topics">
+          <li><a href="../modul3/index.html">Modul 3 Übersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m4">
+        <button class="module-toggle" data-target="m4-topics"><span>Modul 4: Organisation &amp; Rechtsformen</span></button>
+        <ul class="module-topics" id="m4-topics">
+          <li><a href="../modul4/index.html">Modul 4 Übersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m5">
+        <button class="module-toggle" data-target="m5-topics"><span>Modul 5: Unternehmensführung</span></button>
+        <ul class="module-topics" id="m5-topics">
+          <li><a href="../modul5/index.html">Modul 5 Übersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">Führungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m6">
+        <button class="module-toggle" data-target="m6-topics"><span>Modul 6: Recht</span></button>
+        <ul class="module-topics" id="m6-topics">
+          <li><a href="../modul6/index.html">Modul 6 Übersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Menü öffnen">
+      <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m1_forderungsbewertung">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">/</span>
+      <a href="index.html">Modul 1</a>
+      <span class="sep">/</span>
+      <span class="current">Forderungsbewertung</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Forderungsbewertung</h1>
+
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Den Unterschied zwischen <strong>einwandfreien, zweifelhaften und uneinbringlichen</strong> Forderungen kennen</li>
+            <li>Die <strong>Einzelwertberichtigung (EWB)</strong> berechnen und buchen können</li>
+            <li>Die <strong>Pauschalwertberichtigung (PWB)</strong> als Risikovorsorge verstehen</li>
+            <li>Die <strong>Umsatzsteuer-Korrektur</strong> bei Forderungsausfällen durchführen</li>
+            <li>Die <strong>Direktabschreibung</strong> kleiner Forderungen anwenden</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱️</span> ca. 40 Minuten</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 10 Quiz-Fragen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Lernkarten</span>
+        </div>
+      </div>
+
+      <div class="page-progress">
+        <div class="page-progress-label">
+          <span>Seitenfortschritt</span>
+          <span id="pageProgressText">Noch nicht bearbeitet</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="theorie">Theorie</button>
+        <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+        <button class="tab-btn" data-tab="formeln">Formeln &amp; Methoden</button>
+        <button class="tab-btn" data-tab="uebungen">Übungen</button>
+        <button class="tab-btn" data-tab="quiz">Quiz</button>
+        <button class="tab-btn" data-tab="lernkarten">Lernkarten</button>
+        <button class="tab-btn" data-tab="zusammenfassung">Zusammenfassung</button>
+      </div>
+    </div>
+
+    <!-- THEORIE -->
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Bewertung von Forderungen</h2>
+
+        <p>Forderungen aus Lieferungen und Leistungen (LuL) sind ein zentraler Posten des <strong>Umlaufvermögens</strong> in der Bilanz. Sie entstehen durch den Verkauf von Waren oder Dienstleistungen auf Ziel (Rechnungslegung mit Zahlungsziel). Nicht alle Forderungen werden vom Schuldner tatsächlich beglichen. Daher schreibt das <strong>UGB</strong> vor, dass Forderungen <strong>vorsichtig zu bewerten</strong> sind (Niederstwertprinzip).</p>
+
+        <p>Man unterscheidet drei Kategorien von Forderungen:</p>
+        <ul>
+          <li><strong>Einwandfreie Forderungen:</strong> Vollständig werthaltig, der Schuldner wird voraussichtlich zahlen. Keine Korrektur erforderlich.</li>
+          <li><strong>Zweifelhafte Forderungen:</strong> Es bestehen konkrete Anzeichen, dass der Schuldner nicht den vollen Betrag zahlen wird (z. B. Zahlungsverzug, Insolvenzandrohung).</li>
+          <li><strong>Uneinbringliche Forderungen:</strong> Der Schuldner kann definitiv nicht zahlen (z. B. Insolvenzverfahren abgeschlossen, Tod des Schuldners ohne Erben).</li>
+        </ul>
+
+        <h3>Einzelwertberichtigung (EWB)</h3>
+        <p>Die <strong>Einzelwertberichtigung</strong> ist die Korrektur des Buchwerts einer einzelnen, konkret als risikobehaftet identifizierten Forderung auf den <strong>wahrscheinlich einbringlichen Betrag</strong>. Der nicht einbringliche Teil wird als Aufwand (Abschreibung auf Forderungen) verbucht.</p>
+
+        <div class="formel-box">
+          <p><strong>EWB-Berechnung:</strong></p>
+          <p>EWB = (Forderungsbetrag - voraussichtlich einbringlicher Betrag) × (1 + USt-Satz)</p>
+          <p><em>Achtung: Die EWB wird brutto (inkl. USt) berechnet!</em></p>
+        </div>
+
+        <div class="warning-box">
+          <p><strong>USt-Korrektur bei EWB:</strong> Da die USt bei Rechnungslegung bereits an das Finanzamt abgeführt wurde, muss bei einer EWB auch die USt korrigiert werden. Der Aufwand umfasst daher den Nettobetrag plus die darauf entfallende USt.</p>
+        </div>
+
+        <h3>Pauschalwertberichtigung (PWB)</h3>
+        <p>Die <strong>Pauschalwertberichtigung</strong> ist eine <strong>pauschale Risikovorsorge</strong> für den allgemeinen Forderungsausfall, der statistisch erfahrungsgemäß eintritt, auch wenn keine konkreten Ausfälle bekannt sind. Die PWB wird auf den <strong>Gesamtbestand der einwandfreien Forderungen</strong> (nach Abzug der EWB) berechnet.</p>
+
+        <div class="formel-box">
+          <p><strong>PWB-Berechnung:</strong></p>
+          <p>PWB = (Gesamte Forderungen - EWB-Forderungen) × Erfahrungssatz (meist 1-4%)</p>
+          <p>Die PWB wird <strong>netto</strong> (ohne USt) berechnet!</p>
+        </div>
+
+        <div class="merksatz-box">
+          <p><strong>Merke:</strong> Die EWB bezieht sich auf <strong>konkrete Einzelforderungen</strong> (brutto inkl. USt). Die PWB bezieht sich auf den <strong>Restbestand</strong> der Forderungen (netto ohne USt) und bildet das allgemeine Ausfallrisiko ab.</p>
+        </div>
+
+        <h3>Uneinbringliche Forderungen (Direktabschreibung)</h3>
+        <p>Wenn eine Forderung <strong>endgültig uneinbringlich</strong> ist (z. B. nach Abschluss des Insolvenzverfahrens), wird sie <strong>direkt ausgebucht</strong>. Der Buchungssatz lautet:</p>
+
+        <div class="formel-box">
+          <p><strong>Direktabschreibung:</strong></p>
+          <p>Abschreibung auf Forderungen (brutto) &nbsp;&nbsp;&nbsp;an Forderungen aus LuL (brutto)</p>
+          <p>Gleichzeitig: USt-Korrektur (Gutschrift vom Finanzamt):</p>
+          <p>Umsatzsteuer &nbsp;&nbsp;&nbsp;an Abschreibung auf Forderungen</p>
+        </div>
+
+        <p>Alternativ kann die Buchung auch über ein <strong>Konto "Uneinbringliche Forderungen"</strong> erfolgen, das dann über das Abschreibungskonto abgeschlossen wird.</p>
+
+        <h3>Umsatzsteuer-Korrektur bei Forderungsausfällen</h3>
+        <p>Gemäß § 16 UStG kann der Unternehmer die <strong>Umsatzsteuer berichtigen</strong>, wenn das Entgelt für eine steuerpflichtige Lieferung oder sonstige Leistung uneinbringlich geworden ist. Die Berichtigung erfolgt durch Gutschrift auf dem USt-Konto. <strong>Wichtig:</strong> Die Berichtigung ist nur möglich, wenn die Rechnung bereits erstellt und die USt bereits abgeführt wurde.</p>
+      </section>
+    </div>
+
+    <!-- BEISPIELE -->
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Beispiele mit der TechAustria GmbH</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 1: Einzelwertberichtigung</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH hat eine Forderung über 12.000 € brutto (10.000 € netto + 2.000 € USt) gegen die "Muster GmbH". Die Muster GmbH hat Zahlungsschwierigkeiten und kann voraussichtlich nur 60% des Betrags zahlen.</p>
+            <p><strong>Aufgabe:</strong> Berechne die EWB und erstelle den Buchungssatz.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Berechnung:</strong></p>
+              <p>Voraussichtlich uneinbringlich: 40% von 12.000 € = 4.800 €</p>
+              <p><strong>Buchungssatz:</strong></p>
+              <p>Abschreibung auf Forderungen (Ertragsminderung) &nbsp;&nbsp;4.800 €</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Einzelwertberichtigung zu Forderungen &nbsp;&nbsp;4.800 €</p>
+              <p><em>Die Forderung wird in der Bilanz mit 12.000 - 4.800 = 7.200 € ausgewiesen.</em></p>
+              <p><strong>USt-Korrektur:</strong></p>
+              <p>Umsatzsteuer &nbsp;&nbsp;800 € (= 4.000 € netto × 20%)</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Abschreibung auf Forderungen &nbsp;&nbsp;800 €</p>
+              <p>Die USt wird korrigiert, da der nicht einbringliche Teil der Forderung (netto 4.000 €) nie bezahlt wird.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 2: Pauschalwertberichtigung</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH hat per 31.12.2024 einen Gesamtforderungsbestand von 520.000 € (brutto). Es wurde bereits eine EWB von 15.000 € (brutto) für eine zweifelhafte Forderung vorgenommen. Der Erfahrungssatz für das allgemeine Ausfallrisiko beträgt 2%.</p>
+            <p><strong>Aufgabe:</strong> Berechne die notwendige PWB.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Berechnung:</strong></p>
+              <p>1. Gesamte Forderungen brutto: 520.000 €</p>
+              <p>2. Abzüglich EWB-Forderung brutto: 520.000 - 15.000 = 505.000 € (einwandfreie Forderungen brutto)</p>
+              <p>3. Netto-Betrag der einwandfreien Forderungen: 505.000 / 1,20 = 420.833,33 €</p>
+              <p>4. PWB: 420.833,33 × 2% = <strong>8.416,67 €</strong></p>
+              <p><strong>Buchungssatz:</strong></p>
+              <p>Abschreibung auf Forderungen (PWB) &nbsp;&nbsp;8.416,67 €</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Pauschalwertberichtigung zu Forderungen &nbsp;&nbsp;8.416,67 €</p>
+              <p><em>Die PWB wird netto (ohne USt) berechnet, da sie das allgemeine Risiko abdeckt und nicht auf einer konkreten Forderung basiert.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 3: Uneinbringliche Forderung (Direktabschreibung)</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH hatte eine Forderung gegen die "Insolvent AG" in Höhe von 7.200 € brutto (6.000 € netto + 1.200 € USt). Das Insolvenzverfahren wurde abgeschlossen und es ist keine Quote zu erwarten. Die Forderung ist endgültig uneinbringlich.</p>
+            <p><strong>Aufgabe:</strong> Führe die vollständige Ausbuchung inkl. USt-Korrektur durch.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Schritt 1: Ausbuchung der Forderung</strong></p>
+              <p>Abschreibung auf Forderungen &nbsp;&nbsp;7.200 €</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Forderungen aus LuL &nbsp;&nbsp;7.200 €</p>
+              <p><strong>Schritt 2: USt-Korrektur</strong></p>
+              <p>Umsatzsteuer &nbsp;&nbsp;1.200 €</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Abschreibung auf Forderungen &nbsp;&nbsp;1.200 €</p>
+              <p><strong>Nettoaufwand:</strong> 7.200 - 1.200 = <strong>6.000 €</strong> (entspricht dem Nettobetrag der uneinbringlichen Forderung)</p>
+              <p><em>Hinweis: Wurde vor der Insolvenz bereits eine EWB gebildet, ist diese aufzulösen. Der dann noch verbleibende Rest wird direkt abgeschrieben.</em></p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- FORMELN -->
+    <div class="tab-content" id="formeln">
+      <section class="content-section">
+        <h2>Formeln und Methoden</h2>
+
+        <div class="formel-box">
+          <p><strong>EWB (Einzelwertberichtigung):</strong></p>
+          <p>EWB = Forderungsbetrag (brutto) × (1 - voraussichtliche Einbringlichkeit)</p>
+          <p>Buchung: Abschreibung auf Forderungen an EWB</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>PWB (Pauschalwertberichtigung):</strong></p>
+          <p>PWB = (Gesamte Forderungen brutto - EWB-Forderungen brutto) / (1 + USt) × Erfahrungssatz</p>
+          <p>Buchung: Abschreibung auf Forderungen an PWB</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Direktabschreibung:</strong></p>
+          <p>Abschreibung auf Forderungen (brutto) an Forderungen (brutto)</p>
+          <p>Umsatzsteuer an Abschreibung auf Forderungen (USt-Korrektur)</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>USt-Korrektur bei Forderungsausfall (§ 16 UStG):</strong></p>
+          <p>Korrekturbetrag = Netto-Ausfall × USt-Satz</p>
+          <p>Buchung: USt an Abschreibung auf Forderungen</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ÜBUNGEN -->
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Was ist der Unterschied zwischen EWB und PWB?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>EWB (Einzelwertberichtigung):</strong> Betrifft eine konkret identifizierte, zweifelhafte Forderung. Wird brutto (inkl. USt) berechnet.</p>
+              <p><strong>PWB (Pauschalwertberichtigung):</strong> Betrifft den gesamten Bestand der einwandfreien Forderungen (allgemeines Ausfallrisiko). Wird netto (ohne USt) berechnet.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Eine Forderung von 3.600 € brutto ist zu 100% uneinbringlich. Wie lautet der Buchungssatz?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p>Abschreibung auf Forderungen 3.600 €</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Forderungen aus LuL 3.600 €</p>
+              <p>Umsatzsteuer 600 € (= 3.000 × 20%)</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Abschreibung auf Forderungen 600 €</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen hat Forderungen von insgesamt 240.000 € brutto. Eine Forderung über 12.000 € brutto ist zu 50% zweifelhaft. Der Erfahrungssatz für die PWB beträgt 2%.</p>
+            <p>Berechne a) die EWB und b) die PWB.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>a) EWB:</strong></p>
+              <p>Zweifelhafte Forderung: 12.000 € brutto, 50% Ausfall = 6.000 €</p>
+              <p>EWB = 6.000 € (brutto, inkl. USt-Korrektur von 1.000 €)</p>
+              <p><strong>b) PWB:</strong></p>
+              <p>Einwandfreie Forderungen brutto: 240.000 - 12.000 = 228.000 €</p>
+              <p>Netto: 228.000 / 1,20 = 190.000 €</p>
+              <p>PWB = 190.000 × 2% = <strong>3.800 €</strong></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Der Forderungsbestand der ProjektX GmbH beträgt 360.000 € brutto. Der Geschäftsführer schätzt, dass aufgrund der aktuellen Wirtschaftslage 3% der Forderungen ausfallen werden. Eine konkrete gefährdete Forderung besteht nicht.</p>
+            <p>Ist eine EWB oder eine PWB zu bilden? Berechne den Betrag.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Keine EWB, da keine konkrete gefährdete Forderung vorliegt.</strong></p>
+              <p><strong>PWB:</strong></p>
+              <p>Alle Forderungen sind einwandfrei, daher:</p>
+              <p>Netto: 360.000 / 1,20 = 300.000 €</p>
+              <p>PWB = 300.000 × 3% = <strong>9.000 €</strong></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH hat per 31.12.2024 folgende Situation:</p>
+            <ul>
+              <li>Forderungsbestand: 600.000 € brutto</li>
+              <li>Forderung A (24.000 € brutto): Kunde ist in Insolvenz, voraussichtliche Quote 25%</li>
+              <li>Forderung B (12.000 € brutto): Kunde zahlt seit 6 Monaten nicht, 60% Ausfallrisiko</li>
+              <li>Erfahrungssatz PWB: 2,5% auf den Restbestand (einwandfreie Forderungen netto)</li>
+            </ul>
+            <p><strong>Aufgabe:</strong> Ermittle die erforderlichen Wertberichtigungen (EWB für beide Einzelfälle und PWB für den Restbestand).</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>EWB Forderung A:</strong></p>
+              <p>Ausfall: 75% von 24.000 = 18.000 € (brutto)</p>
+              <p>Darin enthaltene USt: 18.000 / 1,20 × 20% = 3.000 €</p>
+              <p><strong>EWB Forderung B:</strong></p>
+              <p>Ausfall: 60% von 12.000 = 7.200 € (brutto)</p>
+              <p>Darin enthaltene USt: 7.200 / 1,20 × 20% = 1.200 €</p>
+              <p><strong>PWB:</strong></p>
+              <p>Einwandfreie Forderungen brutto: 600.000 - 24.000 - 12.000 = 564.000 €</p>
+              <p>Netto: 564.000 / 1,20 = 470.000 €</p>
+              <p>PWB = 470.000 × 2,5% = <strong>11.750 €</strong></p>
+              <p><strong>Gesamte Wertberichtigung:</strong> 18.000 + 7.200 + 11.750 = <strong>36.950 €</strong></p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="tab-content" id="quiz">
+      <section class="content-section quiz-section">
+        <h2>Quiz: Forderungsbewertung</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <!-- LERNKARTEN -->
+    <div class="tab-content" id="lernkarten">
+      <section class="content-section flashcards-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zurück</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+        </div>
+        <div class="flashcard-counter" id="flashcard-counter">1 / 8</div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+    <!-- ZUSAMMENFASSUNG -->
+    <div class="tab-content" id="zusammenfassung">
+      <section class="content-section summary-section">
+        <h2>Zusammenfassung</h2>
+        <button class="print-btn" onclick="printSummary()">🖨️ Zusammenfassung drucken</button>
+        <ul>
+          <li>Forderungen werden in <strong>einwandfrei, zweifelhaft und uneinbringlich</strong> eingeteilt.</li>
+          <li>Die <strong>Einzelwertberichtigung (EWB)</strong> korrigiert konkret gefährdete Forderungen <strong>brutto</strong> (inkl. USt).</li>
+          <li>Die <strong>Pauschalwertberichtigung (PWB)</strong> deckt das allgemeine Ausfallrisiko des Forderungsbestands ab (<strong>netto</strong>).</li>
+          <li>Bei <strong>uneinbringlichen Forderungen</strong> erfolgt die Direktabschreibung des vollen Bruttobetrags.</li>
+          <li>Die <strong>USt-Korrektur</strong> nach § 16 UStG ist bei Forderungsausfällen stets zu beachten.</li>
+          <li>Buchung EWB: Abschreibung auf Forderungen an EWB</li>
+          <li>Buchung PWB: Abschreibung auf Forderungen an PWB</li>
+          <li>Buchung Direktabschreibung: Abschreibung auf Forderungen an Forderungen (plus USt-Korrektur).</li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: 'Einzelwertberichtigung (EWB)', definition: 'Wertberichtigung für eine konkret identifizierte, zweifelhafte Forderung. Berechnung brutto (inkl. USt).', example: 'Forderung 12.000 €, 50% Ausfallrisiko → EWB 6.000 €.' },
+      { term: 'Pauschalwertberichtigung (PWB)', definition: 'Pauschale Risikovorsorge für den gesamten Bestand der einwandfreien Forderungen. Berechnung netto (ohne USt).', example: 'Einwandfreie Forderungen netto 500.000 € × 2% = PWB 10.000 €.' },
+      { term: 'Uneinbringliche Forderung', definition: 'Forderung, bei der endgültig feststeht, dass der Schuldner nicht zahlen kann (z. B. Insolvenz). Wird direkt ausgebucht.', example: 'Insolvenz AG: 7.200 € Forderung → Direktabschreibung + USt-Korrektur.' },
+      { term: 'USt-Korrektur bei Forderungsausfall', definition: 'Nach § 16 UStG kann die bereits abgeführte Umsatzsteuer bei Forderungsausfall berichtigt werden.', example: 'Nettoausfall 5.000 € × 20% = 1.000 € USt-Korrektur.' },
+      { term: 'Niederstwertprinzip', definition: 'Bewertungsgrundsatz: Vermögensgegenstände sind höchstens mit dem niedrigeren Wert (Börsen-/Marktpreis oder beizulegender Wert) anzusetzen.', example: 'Forderungen müssen auf den wahrscheinlich einbringlichen Betrag abgewertet werden.' },
+      { term: 'Zweifelhafte Forderung', definition: 'Forderung, bei der konkrete Anzeichen für einen Zahlungsausfall bestehen (z. B. Mahnungen, Insolvenzandrohung).', example: 'Ein Kunde ist 90 Tage überfällig und hat einen Insolvenzantrag gestellt.' },
+      { term: 'Einwandfreie Forderung', definition: 'Forderung, bei der keine Bedenken bezüglich der Zahlungsfähigkeit des Schuldners bestehen.', example: 'Ein Kunde mit einwandfreier Bonität und regelmäßigen Zahlungen.' },
+      { term: 'Erfahrungssatz (PWB)', definition: 'Prozentsatz, der das statistisch erwartete Forderungsausfallrisiko abbildet. Liegt meist zwischen 1% und 4%.', example: 'Ein Unternehmen mit stabilen Kunden verwendet 2% als Erfahrungssatz für die PWB.' },
+    ];
+
+    const quizData = [
+      {
+        question: 'Worauf bezieht sich die Einzelwertberichtigung (EWB)?',
+        options: ['Auf den gesamten Forderungsbestand', 'Auf eine konkret gefährdete Einzelforderung', 'Auf alle Verbindlichkeiten', 'Auf das Anlagevermögen'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Die EWB bezieht sich auf eine konkret identifizierte, zweifelhafte Einzelforderung.'
+      },
+      {
+        question: 'Die EWB wird brutto (inkl. USt) berechnet.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Ja, die EWB wird brutto berechnet, da bei einem Ausfall auch die USt betroffen ist.'
+      },
+      {
+        question: 'Auf welcher Rechtsgrundlage erfolgt die USt-Korrektur bei Forderungsausfällen?',
+        options: ['§ 11 UStG', '§ 16 UStG', '§ 212 UGB', '§ 189 UGB'],
+        answer: 1,
+        type: 'single',
+        explanation: '§ 16 UStG regelt die Berichtigung der Umsatzsteuer bei Uneinbringlichkeit des Entgelts.'
+      },
+      {
+        question: 'Die PWB wird netto (ohne USt) berechnet.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Die PWB wird netto berechnet, da sie das allgemeine Risiko abdeckt und nicht auf einer konkreten (USt-pflichtigen) Forderung basiert.'
+      },
+      {
+        question: 'Was ist der typische Erfahrungssatz für die PWB?',
+        options: ['0,1-0,5%', '1-4%', '10-15%', '20-30%'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Der Erfahrungssatz für die PWB liegt meist zwischen 1% und 4%, abhängig von der Branche und Erfahrung.'
+      },
+      {
+        question: 'Welcher Buchungssatz ist für die Bildung einer EWB korrekt?',
+        options: ['EWB an Abschreibung auf Forderungen', 'Forderungen an EWB', 'Abschreibung auf Forderungen an EWB', 'Bank an EWB'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Die EWB-Bildung: Abschreibung auf Forderungen (Aufwand) an EWB (Passivkonto).'
+      },
+      {
+        question: 'Bei einer Direktabschreibung muss auch die USt korrigiert werden.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Ja, bei endgültigem Forderungsausfall muss die bereits abgeführte USt nach § 16 UStG korrigiert werden.'
+      },
+      {
+        question: 'Wie wird die PWB berechnet?',
+        options: ['Gesamtforderungen netto × Erfahrungssatz', 'Gesamtforderungen brutto × Erfahrungssatz', 'Einwandfreie Forderungen netto × Erfahrungssatz', 'EWB-Forderungen × Erfahrungssatz'],
+        answer: 2,
+        type: 'single',
+        explanation: 'PWB = Einwandfreie Forderungen (netto) × Erfahrungssatz. Die einwandfreien Forderungen sind der Gesamtbestand abzüglich der EWB-Forderungen.'
+      },
+      {
+        question: 'Eine Forderung von 6.000 € brutto ist zu 100% uneinbringlich. Wie hoch ist die USt-Korrektur?',
+        options: ['1.200 €', '1.000 €', '600 €', '0 €'],
+        answer: 1,
+        type: 'single',
+        explanation: '6.000 / 1,20 = 5.000 € netto. USt-Korrektur = 5.000 × 20% = 1.000 €.'
+      },
+      {
+        question: 'Das UGB schreibt vor, dass Forderungen vorsichtig zu bewerten sind. Welches Prinzip liegt zugrunde?',
+        options: ['Höchstwertprinzip', 'Niederstwertprinzip', 'Realisationsprinzip', 'Stichtagsprinzip'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Das Niederstwertprinzip besagt, dass Vermögensgegenstände maximal mit dem niedrigeren beizulegenden Wert anzusetzen sind.'
+      }
+    ];
+  </script>
+</body>
+</html>

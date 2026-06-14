@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rechnungen und Belege - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group" data-module="m1">
+        <button class="module-toggle" data-target="m1-topics">
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-topics" id="m1-topics">
+          <li><a href="index.html">Modul 1 Übersicht</a></li>
+          <li><a href="bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="buchungen.html">Buchungen</a></li>
+          <li><a href="forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="rueckstellungen.html">Rückstellungen</a></li>
+          <li><a href="bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m2">
+        <button class="module-toggle" data-target="m2-topics">
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-topics" id="m2-topics">
+          <li><a href="../modul2/index.html">Modul 2 Übersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engpässe</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m3">
+        <button class="module-toggle" data-target="m3-topics">
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-topics" id="m3-topics">
+          <li><a href="../modul3/index.html">Modul 3 Übersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m4">
+        <button class="module-toggle" data-target="m4-topics">
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-topics" id="m4-topics">
+          <li><a href="../modul4/index.html">Modul 4 Übersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m5">
+        <button class="module-toggle" data-target="m5-topics">
+          <span>Modul 5: Unternehmensführung</span>
+        </button>
+        <ul class="module-topics" id="m5-topics">
+          <li><a href="../modul5/index.html">Modul 5 Übersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">Führungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m6">
+        <button class="module-toggle" data-target="m6-topics">
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-topics" id="m6-topics">
+          <li><a href="../modul6/index.html">Modul 6 Übersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Menü öffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m1_rechnungen">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">/</span>
+      <a href="index.html">Modul 1</a>
+      <span class="sep">/</span>
+      <span class="current">Rechnungen und Belege</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Rechnungen und Belege</h1>
+
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Die <strong>Rechnungslegungsvorschriften</strong> nach UGB kennen und anwenden</li>
+            <li>Verschiedene <strong>Belegarten</strong> unterscheiden und zuordnen können</li>
+            <li>Die <strong>Pflichtbestandteile</strong> einer ordnungsgemäßen Rechnung nennen</li>
+            <li>Die <strong>Aufbewahrungspflichten</strong> (7 Jahre) verstehen und erklären</li>
+            <li>Die Bedeutung von Belegen als <strong>Buchungsgrundlage</strong> erkennen</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱️</span> ca. 45 Minuten</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 10 Quiz-Fragen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Lernkarten</span>
+        </div>
+      </div>
+
+      <div class="page-progress">
+        <div class="page-progress-label">
+          <span>Seitenfortschritt</span>
+          <span id="pageProgressText">Noch nicht bearbeitet</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="theorie">Theorie</button>
+        <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+        <button class="tab-btn" data-tab="formeln">Formeln &amp; Methoden</button>
+        <button class="tab-btn" data-tab="uebungen">Übungen</button>
+        <button class="tab-btn" data-tab="quiz">Quiz</button>
+        <button class="tab-btn" data-tab="lernkarten">Lernkarten</button>
+        <button class="tab-btn" data-tab="zusammenfassung">Zusammenfassung</button>
+      </div>
+    </div>
+
+    <!-- THEORIE -->
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Grundlagen der Rechnungslegung</h2>
+
+        <p>Die <strong>Rechnungslegung</strong> ist ein zentraler Bestandteil des betrieblichen Rechnungswesens. Sie umfasst alle Vorschriften und Regelungen zur Erstellung, Prüfung und Offenlegung von <strong>Jahresabschlüssen</strong>. Rechtsgrundlage in Österreich ist das <strong>Unternehmensgesetzbuch (UGB)</strong>, das in den §§ 189-283 detaillierte Vorschriften zur Rechnungslegung enthält.</p>
+
+        <div class="merksatz-box">
+          <p>Jede <strong>Buchung</strong> in der Finanzbuchhaltung benotigt einen <strong>Beleg</strong> als Nachweis. Ohne Beleg keine Buchung! Dies ist der <strong>Grundsatz der Belegpflicht</strong>.</p>
+        </div>
+
+        <h3>Belegarten</h3>
+        <p>Man unterscheidet zwischen <strong>externen</strong> und <strong>internen Belegen</strong>:</p>
+
+        <p><strong>Externe Belege:</strong></p>
+        <ul>
+          <li><strong>Eingangsrechnungen:</strong> Vom Lieferanten erhaltene Rechnungen für Lieferungen und Leistungen.</li>
+          <li><strong>Ausgangsrechnungen:</strong> Vom Unternehmen selbst ausgestellte Rechnungen an Kunden.</li>
+          <li><strong>Bankbelege:</strong> Kontoauszüge, Überweisungsbelege, Lastschriftanzeigen.</li>
+          <li><strong>Kassenbelege:</strong> Bon, Kassazettel, Registrierkassenbelege.</li>
+          <li><strong>Vertrage und Urkunden:</strong> Dienstvertrage, Mietvertrage, Gerichtsbeschlusse.</li>
+        </ul>
+
+        <p><strong>Interne Belege:</strong></p>
+        <ul>
+          <li><strong>Eigenbelege:</strong> Vom Unternehmen selbst erstellte Belege (z. B. Reisekostenabrechnung, Privatentnahme).</li>
+          <li><strong>Lohn- und Gehaltslisten:</strong> Aufzeichnungen über die Personalaufwendungen.</li>
+          <li><strong>Buchungsanweisungen:</strong> Interne Anordnungen für bestimmte Buchungsvorgänge.</li>
+          <li><strong>Bestandsverzeichnisse:</strong> Inventurlisten, Lagerbestandsaufzeichnungen.</li>
+        </ul>
+
+        <h3>Pflichtbestandteile einer Rechnung</h3>
+        <p>Nach § 11 UStG muss eine ordnungsgemäße Rechnung folgende <strong>Pflichtbestandteile</strong> enthalten:</p>
+        <ol>
+          <li><strong>Name und Anschrift</strong> des leistenden Unternehmers (Rechnungsaussteller)</li>
+          <li><strong>Name und Anschrift</strong> des Leistungsempfängers (Rechnungsadressat)</li>
+          <li><strong>UID-Nummer</strong> (Umsatzsteuer-Identifikationsnummer) des leistenden Unternehmers</li>
+          <li><strong>Ausstellungsdatum</strong> der Rechnung</li>
+          <li><strong>Fortlaufende Rechnungsnummer</strong> (zur eindeutigen Identifikation)</li>
+          <li><strong>Menge und Art</strong> der gelieferten Gegenstände oder den Umfang der Dienstleistung</li>
+          <li><strong>Zeitpunkt der Lieferung</strong> oder Leistung (Liefer-/Leistungsdatum)</li>
+          <li><strong>Entgelt</strong> (Netto-Betrag) für jede Position sowie der Gesamtbetrag</li>
+          <li><strong>Steuersatz und Steuerbetrag</strong> (Umsatzsteuer) oder Hinweis auf Steuerbefreiung</li>
+          <li><strong>Hinweis auf Aufbewahrungspflicht</strong> (bei Kleinbetragsrechnungen nicht erforderlich)</li>
+        </ol>
+
+        <div class="warning-box">
+          <p><strong>Kleinbetragsrechnungen</strong> (bis 250 € netto) mussen nur das Ausstellungsdatum, den Namen/Auschrift des Ausstellers, die Menge/Art der Ware und das Entgelt sowie den Steuersatz enthalten.</p>
+        </div>
+
+        <h3>Aufbewahrungspflichten</h3>
+        <p>Nach § 212 UGB sind <strong>Bücher, Aufzeichnungen und Belege</strong> für die Dauer von <strong>7 Jahren</strong> aufzubewahren. Die Frist beginnt mit dem Ende des Kalenderjahres, in dem die letzte Eintragung erfolgt ist. Für bestimmte Unterlagen (z. B. <strong>Eröffnungsbilanzen, Jahresabschlüsse</strong>) beträgt die Aufbewahrungsfrist sogar <strong>22 Jahre</strong> (§ 212 Abs. 2 UGB).</p>
+
+        <p><strong>Form der Aufbewahrung:</strong></p>
+        <ul>
+          <li>Originalbelege (Papier) oder in <strong>elektronischer Form</strong> (Scan mit qualifizierter elektronischer Signatur)</li>
+          <li>Die Aufbewahrung muss <strong>geordnet, sicher und jederzeit zugänglich</strong> sein</li>
+          <li>Österreichische Aufbewahrungsorte (keine Auslagerung ins Ausland ohne Genehmigung)</li>
+        </ul>
+
+        <div class="merksatz-box">
+          <p><strong>7-Jahres-Frist:</strong> Belege des Jahres 2024 müssen bis mindestens <strong>31.12.2031</strong> aufbewahrt werden. Jahresabschlusse sogar bis <strong>31.12.2046</strong>!</p>
+        </div>
+
+        <h3>Grundsätze ordnungsmäßiger Buchführung (GoB)</h3>
+        <p>Die <strong>GoB</strong> sind ungeschriebene Grundregeln für eine ordnungsgemäße Buchführung:</p>
+        <ul>
+          <li><strong>Grundsatz der Klarheit und Übersichtlichkeit:</strong> Die Buchführung muss verständlich sein.</li>
+          <li><strong>Grundsatz der Vollständigkeit:</strong> Alle Geschäftsfälle müssen erfasst werden.</li>
+          <li><strong>Grundsatz der Richtigkeit:</strong> Die Aufzeichnungen müssen wahrheitsgemäß sein.</li>
+          <li><strong>Grundsatz der Zeitgerechtheit:</strong> Buchungen sind zeitnah vorzunehmen.</li>
+          <li><strong>Grundsatz der Belegpflicht:</strong> Jede Buchung bedarf eines Belegs.</li>
+          <li><strong>Grundsatz der Unveränderlichkeit:</strong> Nachtraglich darf nicht radiert oder überschrieben werden (Stornobuchung).</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- BEISPIELE -->
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Beispiele</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 1: Rechnung auf Vollständigkeit prüfen</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH erhält eine Eingangsrechnung von einem Büromöbelhändler mit folgenden Angaben:</p>
+            <ul>
+              <li>Firmenname und Adresse des Händlers</li>
+              <li>UID-Nummer: ATU12345678</li>
+              <li>Datum: 15.03.2024</li>
+              <li>Rechnungsnummer: 2024-0451</li>
+              <li>Position: 3 Schreibtische "Office Pro" zu je 450 € netto</li>
+              <li>Gesamt netto: 1.350,00 €</li>
+              <li>USt 20%: 270,00 €</li>
+              <li>Zahlbar bis 14.04.2024</li>
+            </ul>
+            <p><strong>FEHLT:</strong> Die Adresse der TechAustria GmbH (Leistungsempfänger) ist nicht angegeben.</p>
+            <p><strong>Frage:</strong> Ist diese Rechnung ordnungsgemäß?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Nein, die Rechnung ist nicht vollständig.</strong> Es fehlt der Name und die Anschrift des Leistungsempfängers (TechAustria GmbH). Gemäß § 11 UStG ist dies ein Pflichtbestandteil einer Rechnung. Die Rechnung muss korrigiert werden, bevor sie verbucht werden kann.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 2: Aufbewahrungsfristen bestimmen</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH hat folgende Belege aus dem Jahr 2023:</p>
+            <ul>
+              <li>Eingangsrechnung für Büromaterial (März 2023)</li>
+              <li>Jahresabschluss 2023 (erstellt Mai 2024)</li>
+              <li>Kontoauszug Dezember 2023</li>
+              <li>Dienstvertrag mit einem neuen Mitarbeiter (abgeschlossen September 2023)</li>
+            </ul>
+            <p><strong>Aufgabe:</strong> Bestimme für jeden Beleg das jeweilige Ende der Aufbewahrungsfrist.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Beleg</th><th>Frist</th><th>Ende</th></tr></thead>
+                  <tbody>
+                    <tr><td>Eingangsrechnung Büromaterial</td><td>7 Jahre</td><td>31.12.2030</td></tr>
+                    <tr><td>Jahresabschluss 2023</td><td>22 Jahre</td><td>31.12.2045</td></tr>
+                    <tr><td>Kontoauszug Dezember 2023</td><td>7 Jahre</td><td>31.12.2030</td></tr>
+                    <tr><td>Dienstvertrag</td><td>7 Jahre nach Beendigung</td><td>7 Jahre nach Austritt</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Merkregel:</strong> Die Frist beginnt mit <strong>Ende des Kalenderjahres</strong>, in dem der Beleg entstanden ist. Jahresabschlüsse haben eine verlängerte Frist von <strong>22 Jahren</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 3: Eigenbeleg erstellen</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Mitarbeiter der TechAustria GmbH hat im Oktober 2024 eine Forschungsarbeit im Ausland durchgeführt. Bei einem Geschäftsessen mit Geschäftspartnern in Berlin ist der originale Restaurantbeleg verloren gegangen. Der Mitarbeiter erinnert sich an folgende Details:</p>
+            <ul>
+              <li>Datum: 12.10.2024</li>
+              <li>Restaurant: "Berliner Stube", Musterstraße 12, 10115 Berlin</li>
+              <li>Betrag: 86,50 € (inkl. 19% deutscher MwSt)</li>
+              <li>Teilnehmer: 2 Personen (Mitarbeiter und Geschäftspartner)</li>
+            </ul>
+            <p><strong>Aufgabe:</strong> Welche Schritte sind notwendig, um diesen Betrag dennoch buchhalterisch zu erfassen?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Losung: Eigenbeleg erstellen.</strong></p>
+              <p>Da der Originalbeleg verloren ist, muss ein <strong>Eigenbeleg</strong> erstellt werden. Dieser muss enthalten:</p>
+              <ul>
+                <li>Datum und Ort der Ausgabe</li>
+                <li>Grund der Ausgabe (geschäftliches Essen mit Geschäftspartner)</li>
+                <li>Betrag (netto, Steuer, brutto)</li>
+                <li>Name des Mitarbeiters (Kostenträger)</li>
+                <li>Unterschrift des Mitarbeiters und des Vorgesetzten</li>
+                <li>Hinweis auf den Verlust des Originalbelegs</li>
+              </ul>
+              <p>Der Eigenbeleg ersetzt den verlorenen Originalbeleg und dient als Buchungsgrundlage. <strong>Achtung:</strong> Bei Betriebsprüfungen werden Eigenbelege kritisch hinterfragt. Bei Beträgen über 250 € sollte nach Möglichkeit immer ein Originalbeleg beschafft werden.</p>
+              <p><strong>Berechnung:</strong> 86,50 / 1,19 = 72,69 € netto; 13,81 € VSt</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- FORMELN -->
+    <div class="tab-content" id="formeln">
+      <section class="content-section">
+        <h2>Methoden und Formeln</h2>
+
+        <div class="formel-box">
+          <p><strong>Aufbewahrungsfrist (Regelfall):</strong></p>
+          <p>Fristende = Jahr des Belegs + 7 Jahre | zum 31.12.</p>
+          <p>Beispiel: Beleg aus 2024 → Ende 31.12.2031</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Aufbewahrungsfrist (Jahresabschluss):</strong></p>
+          <p>Fristende = Jahr des Abschlusses + 22 Jahre | zum 31.12.</p>
+          <p>Beispiel: JA 2024 → Ende 31.12.2046</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Vorsteuerabzug aus Rechnung:</strong></p>
+          <p>Vorsteuer = Bruttobetrag - (Bruttobetrag / (1 + Steuersatz))</p>
+          <p>Bei 20% USt: VSt = Brutto × 20/120 = Brutto / 6</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Prüfschema Rechnungspflichtbestandteile:</strong></p>
+          <p>1. Aussteller (Name, Adresse, UID) ✓</p>
+          <p>2. Empfänger (Name, Adresse) ✓</p>
+          <p>3. Datum (Ausstellungsdatum) ✓</p>
+          <p>4. Rechnungsnummer (fortlaufend) ✓</p>
+          <p>5. Lieferung/Leistung (Menge, Art, Zeitpunkt) ✓</p>
+          <p>6. Entgelt (Netto pro Position, Gesamt netto) ✓</p>
+          <p>7. Steuer (Steuersatz, Steuerbetrag) ✓</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ÜBUNGEN -->
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Nenne mindestens 5 der 7 Pflichtbestandteile einer ordnungsgemäßen Rechnung nach § 11 UStG.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p>Pflichtbestandteile einer Rechnung sind:</p>
+              <ol>
+                <li>Name und Anschrift des leistenden Unternehmers</li>
+                <li>Name und Anschrift des Leistungsempfängers</li>
+                <li>UID-Nummer des Ausstellers</li>
+                <li>Ausstellungsdatum</li>
+                <li>Fortlaufende Rechnungsnummer</li>
+                <li>Menge und Art der Leistung (Lieferung/Dienstleistung)</li>
+                <li>Entgelt, Steuersatz und Steuerbetrag</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ordne die folgenden Belege in "extern" oder "intern" ein:</p>
+            <p>a) Kontoauszug &nbsp; b) Eigenbeleg Reisekosten &nbsp; c) Eingangsrechnung &nbsp; d) Lohnliste &nbsp; e) Kassenbon &nbsp; f) Buchungsanweisung</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Extern:</strong> a) Kontoauszug, c) Eingangsrechnung, e) Kassenbon</p>
+              <p><strong>Intern:</strong> b) Eigenbeleg Reisekosten, d) Lohnliste, f) Buchungsanweisung</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen hat eine Eingangsrechnung vom 15. Juli 2023 für eine neue Maschine erhalten. Der Jahresabschluss 2023 wurde im März 2024 erstellt.</p>
+            <p><strong>Fragen:</strong> Bis wann müssen a) die Eingangsrechnung und b) der Jahresabschluss aufbewahrt werden?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>a) Eingangsrechnung:</strong> 7 Jahre Frist. Das Kalenderjahr der Entstehung ist 2023. Fristende = 31.12.2030.</p>
+              <p><strong>b) Jahresabschluss 2023:</strong> 22 Jahre Frist. Das Jahr der Erstellung ist 2024 (März 2024). Fristende = 31.12.2046.</p>
+              <p><em>Hinweis: Bei der Aufbewahrungsfrist kommt es auf das Kalenderjahr an, in dem der Beleg entstanden ist, nicht auf das konkrete Datum.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Eine Rechnung hat einen Bruttobetrag von 2.400 € inkl. 20% USt.</p>
+            <p><strong>Aufgabe:</strong> Berechne den Nettobetrag und die Umsatzsteuer.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Nettobetrag:</strong> 2.400 / 1,20 = <strong>2.000,00 €</strong></p>
+              <p><strong>Umsatzsteuer (20%):</strong> 2.400 - 2.000 = <strong>400,00 €</strong></p>
+              <p><strong>Probe:</strong> 2.000 × 1,20 = 2.400 € ✓</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die Buchhalterin der TechAustria GmbH findet im April 2025 eine Eingangsrechnung vom 5. März 2020 über 1.500 € netto (Büromaterial). Die Rechnung wurde nie verbucht.</p>
+            <p><strong>Aufgaben:</strong> a) Darf die Rechnung noch verbucht werden? b) Welche aufbewahrungsrechtlichen Konsequenzen hat die fehlende Verbuchung? c) Darf der Beleg jetzt vernichtet werden?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>a) Verbuchung:</strong> Grundsätzlich muss jede Rechnung zeitgerecht verbucht werden. Eine nachträgliche Verbuchung im April 2025 für eine Rechnung von März 2020 ist verspätet. Der Grundsatz der Zeitgerechtheit (GoB) wurde verletzt.</p>
+              <p><strong>b) Konsequenzen:</strong> Die fehlende Verbuchung kann bei einer Betriebsprüfung zu Beanstandungen führen. Der Vorsteuerabzug ist nach § 12 UStG nur im Jahr der Rechnung oder im Folgejahr möglich. Eine Vorsteuerkorrektur für 2020 ist nicht mehr möglich.</p>
+              <p><strong>c) Vernichtung:</strong> NEIN! Die Aufbewahrungsfrist von 7 Jahren gilt ab 2020, also bis 31.12.2027. Der Beleg muss noch bis dahin aufbewahrt werden.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="tab-content" id="quiz">
+      <section class="content-section quiz-section">
+        <h2>Quiz: Rechnungen und Belege</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <!-- LERNKARTEN -->
+    <div class="tab-content" id="lernkarten">
+      <section class="content-section flashcards-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zurück</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+        </div>
+        <div class="flashcard-counter" id="flashcard-counter">1 / 8</div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+    <!-- ZUSAMMENFASSUNG -->
+    <div class="tab-content" id="zusammenfassung">
+      <section class="content-section summary-section">
+        <h2>Zusammenfassung</h2>
+        <button class="print-btn" onclick="printSummary()">🖨️ Zusammenfassung drucken</button>
+        <ul>
+          <li>Jede Buchung benotigt einen <strong>Beleg</strong> als Nachweis (Grundsatz der Belegpflicht).</li>
+          <li>Man unterscheidet <strong>externe Belege</strong> (Eingangs-/Ausgangsrechnungen, Bankbelege) und <strong>interne Belege</strong> (Eigenbelege, Lohnlisten).</li>
+          <li>Eine ordnungsgemäße Rechnung muss die <strong>7 Pflichtbestandteile</strong> nach § 11 UStG enthalten.</li>
+          <li>Die <strong>Aufbewahrungsfrist</strong> beträgt 7 Jahre für laufende Belege, 22 Jahre für Jahresabschlüsse (§ 212 UGB).</li>
+          <li>Die <strong>GoB</strong> (Grundsätze ordnungsmäßiger Buchführung) regeln die ordnungsgemäße Buchhaltung.</li>
+          <li>Bei Verlust eines Originalbelegs kann ein <strong>Eigenbeleg</strong> als Ersatz dienen.</li>
+          <li>Die Aufbewahrung muss <strong>geordnet, sicher und jederzeit zugänglich</strong> sein.</li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: 'Belegpflicht', definition: 'Jeder Buchungsvorgang muss durch einen Beleg nachgewiesen werden. Ohne Beleg keine Buchung.', example: 'Eine Eingangsrechnung ist der Beleg für eine getätigte Bestellung.' },
+      { term: 'Externe Belege', definition: 'Belege, die von außerhalb des Unternehmens stammen, z. B. Eingangsrechnungen, Kontoauszüge, Kassenbons.', example: 'Eine Lieferantenrechnung für Büromaterial ist ein externer Beleg.' },
+      { term: 'Interne Belege', definition: 'Belege, die im Unternehmen selbst erstellt werden, z. B. Eigenbelege, Lohnlisten, Buchungsanweisungen.', example: 'Eine Reisekostenabrechnung mit Eigenbeleg für ein verlorenes Taxi-Ticket.' },
+      { term: 'Pflichtbestandteile Rechnung', definition: 'Die 7 gesetzlich vorgeschriebenen Angaben einer Rechnung nach § 11 UStG: Aussteller, Empfänger, UID, Datum, Rechnungsnummer, Leistung, Entgelt/Steuer.', example: 'Eine Rechnung ohne UID-Nummer des Ausstellers ist nicht ordnungsgemäß.' },
+      { term: 'Aufbewahrungsfrist 7 Jahre', definition: 'Bücher, Aufzeichnungen und Belege müssen 7 Jahre aufbewahrt werden. Beginn: Ende des Kalenderjahres der Entstehung.', example: 'Ein Beleg vom 15.03.2024 muss bis 31.12.2031 aufbewahrt werden.' },
+      { term: 'Aufbewahrungsfrist 22 Jahre', definition: 'Eröffnungsbilanzen und Jahresabschlüsse müssen 22 Jahre lang aufbewahrt werden.', example: 'Der Jahresabschluss 2023 muss bis 31.12.2045 aufbewahrt werden.' },
+      { term: 'Eigenbeleg', definition: 'Ein vom Unternehmen selbst erstellter Ersatzbeleg, wenn ein Originalbeleg verloren gegangen ist.', example: 'Bei Verlust einer Tankquittung kann der Fahrer einen Eigenbeleg ausstellen.' },
+      { term: 'GoB (Grundsätze ordnungsmäßiger Buchführung)', definition: 'Ungeschriebene Grundregeln für eine ordnungsgemäße Buchhaltung: Klarheit, Vollständigkeit, Richtigkeit, Zeitgerechtheit, Belegpflicht, Unveränderlichkeit.', example: 'Der Grundsatz der Zeitgerechtheit verlangt, dass Buchungen zeitnah nach dem Geschäftsvorfall erfolgen.' },
+    ];
+
+    const quizData = [
+      {
+        question: 'Wie lange beträgt die Aufbewahrungsfrist für laufende Belege nach UGB?',
+        options: ['3 Jahre', '5 Jahre', '7 Jahre', '10 Jahre'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Nach § 212 UGB beträgt die Aufbewahrungsfrist 7 Jahre für Bücher, Aufzeichnungen und Belege.'
+      },
+      {
+        question: 'Ein Kontoauszug zählt zu den internen Belegen.',
+        options: ['Wahr', 'Falsch'],
+        answer: 1,
+        type: 'truefalse',
+        explanation: 'Kontoauszüge sind externe Belege, da sie von der Bank (extern) ausgestellt werden.'
+      },
+      {
+        question: 'Welche Angabe gehört NICHT zu den Pflichtbestandteilen einer Rechnung?',
+        options: ['UID-Nummer des Ausstellers', 'Telefonnummer des Empfängers', 'Fortlaufende Rechnungsnummer', 'Ausstellungsdatum'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Die Telefonnummer des Empfängers ist kein gesetzlich vorgeschriebener Pflichtbestandteil einer Rechnung.'
+      },
+      {
+        question: 'Wie wird der Nettobetrag aus einem Bruttobetrag von 1.200 € (inkl. 20% USt) berechnet?',
+        options: ['1.200 × 1,20 = 1.440 €', '1.200 / 1,20 = 1.000 €', '1.200 × 0,20 = 240 €', '1.200 / 0,20 = 240 €'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Nettobetrag = Bruttobetrag / (1 + Steuersatz) = 1.200 / 1,20 = 1.000 €.'
+      },
+      {
+        question: 'Welcher Beleg ist ein interner Beleg?',
+        options: ['Eingangsrechnung', 'Kontoauszug', 'Lohnliste', 'Kassenbon vom Supermarkt'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Die Lohnliste wird unternehmensintern erstellt und ist daher ein interner Beleg.'
+      },
+      {
+        question: 'Die Aufbewahrungsfrist beginnt mit dem Ausstellungsdatum des Belegs.',
+        options: ['Wahr', 'Falsch'],
+        answer: 1,
+        type: 'truefalse',
+        explanation: 'Die Frist beginnt mit Ende des Kalenderjahres, in dem der Beleg entstanden ist, nicht mit dem Ausstellungsdatum.'
+      },
+      {
+        question: 'Was ist ein Eigenbeleg?',
+        options: ['Eine von einer Behörde ausgestellte Urkunde', 'Ein vom Unternehmen selbst erstellter Ersatzbeleg', 'Eine Kopie einer Originalrechnung', 'Ein elektronischer Kontoauszug'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Ein Eigenbeleg wird im Unternehmen selbst erstellt und ersetzt einen verlorenen Originalbeleg.'
+      },
+      {
+        question: 'Bis zu welchem Betrag spricht man von einer Kleinbetragsrechnung?',
+        options: ['100 € netto', '150 € netto', '250 € netto', '400 € netto'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Kleinbetragsrechnungen liegen vor bis zu 250 € netto. Sie müssen weniger Pflichtbestandteile enthalten.'
+      },
+      {
+        question: 'Für Jahresabschlüsse beträgt die Aufbewahrungsfrist 22 Jahre.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Ja, Jahresabschlüsse müssen 22 Jahre aufbewahrt werden (§ 212 Abs. 2 UGB).'
+      },
+      {
+        question: 'Welcher Grundsatz der GoB besagt, dass Buchungen zeitnah erfolgen müssen?',
+        options: ['Grundsatz der Klarheit', 'Grundsatz der Vollständigkeit', 'Grundsatz der Zeitgerechtheit', 'Grundsatz der Richtigkeit'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Der Grundsatz der Zeitgerechtheit verlangt, dass Geschäftsfälle zeitnah (ohne schuldhaftes Zögern) verbucht werden.'
+      }
+    ];
+  </script>
+</body>
+</html>

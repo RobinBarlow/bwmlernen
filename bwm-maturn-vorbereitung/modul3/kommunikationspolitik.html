@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kommunikationspolitik | BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <svg class="sidebar-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/><path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/><rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/><path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/></svg>
+      <div class="sidebar-title">BWM Maturavorbereitung</div>
+      <div class="sidebar-subtitle">HTL Donaustadt</div>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label"><span>Gesamtfortschritt</span><span class="global-progress-text">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill global-progress-fill" style="width:0%"></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="module-group" data-module="m1"><button class="module-toggle">Modul 1: Rechnungswesen</button><div class="module-topics"><a href="../modul1/index.html">Modul 1 Übersicht</a><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a><a href="../modul1/buchungen.html">Buchungen</a><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a><a href="../modul1/abschreibungen.html">Abschreibungen</a><a href="../modul1/rueckstellungen.html">Rückstellungen</a><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a><a href="../modul1/kennzahlen.html">Kennzahlen</a></div></div>
+      <div class="module-group" data-module="m2"><button class="module-toggle">Modul 2: Kostenrechnung</button><div class="module-topics"><a href="../modul2/index.html">Modul 2 Übersicht</a><a href="../modul2/kostenrechnung.html">Kostenrechnung</a><a href="../modul2/break-even.html">Break-Even-Analyse</a><a href="../modul2/make-or-buy.html">Make or Buy</a><a href="../modul2/direct-costing.html">Direct Costing</a><a href="../modul2/engpaesse.html">Engpässe</a></div></div>
+      <div class="module-group" data-module="m3"><button class="module-toggle">Modul 3: Betriebliche Funktionen</button><div class="module-topics"><a href="./index.html">Modul 3 Übersicht</a><a href="./marketing-mix.html">Marketing-Mix</a><a href="./marktforschung.html">Marktforschung</a><a href="./produktpolitik.html">Produktpolitik</a><a href="./preispolitik.html">Preispolitik</a><a href="./distributionspolitik.html">Distributionspolitik</a><a href="./kommunikationspolitik.html" class="active">Kommunikationspolitik</a><a href="./beschaffungspolitik.html">Beschaffungspolitik</a><a href="./lagerhaltung.html">Lagerhaltung</a><a href="./abc-analyse.html">ABC-Analyse</a></div></div>
+      <div class="module-group" data-module="m4"><button class="module-toggle">Modul 4: Organisation</button><div class="module-topics"><a href="../modul4/index.html">Modul 4 Übersicht</a><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a><a href="../modul4/ablauforganisation.html">Ablauforganisation</a><a href="../modul4/projektorganisation.html">Projektorganisation</a><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></div></div>
+      <div class="module-group" data-module="m5"><button class="module-toggle">Modul 5: Unternehmensführung</button><div class="module-topics"><a href="../modul5/index.html">Modul 5 Übersicht</a><a href="../modul5/managementprozess.html">Managementprozess</a><a href="../modul5/planung.html">Planung</a><a href="../modul5/bcg-matrix.html">BCG-Matrix</a><a href="../modul5/unternehmensziele.html">Unternehmensziele</a><a href="../modul5/fuehrungsstile.html">Führungsstile</a><a href="../modul5/risikomanagement.html">Risikomanagement</a><a href="../modul5/krisenmanagement.html">Krisenmanagement</a><a href="../modul5/finanzierung.html">Finanzierung</a><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a><a href="../modul5/businessplan.html">Businessplan</a></div></div>
+      <div class="module-group" data-module="m6"><button class="module-toggle">Modul 6: Recht</button><div class="module-topics"><a href="../modul6/index.html">Modul 6 Übersicht</a><a href="../modul6/recht-staat.html">Recht &amp; Staat</a><a href="../modul6/sachenrecht.html">Sachenrecht</a><a href="../modul6/schadenersatz.html">Schadenersatz</a><a href="../modul6/kaufvertrag.html">Kaufvertrag</a><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></div></div>
+    </nav>
+    <div class="sidebar-footer"><button class="dark-toggle" onclick="toggleDarkMode()">🌙 Dunkles Design</button></div>
+  </aside>
+
+  <header class="mobile-header"><button class="sidebar-toggle" id="sidebarToggle">☰</button><span class="mh-title">Kommunikationspolitik</span></header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m3_kommunikationspolitik">
+
+    <div class="breadcrumb"><a href="../index.html">Dashboard</a><span class="sep">›</span><a href="./index.html">Modul 3</a><span class="sep">›</span><span class="current">Kommunikationspolitik</span></div>
+
+    <div class="page-header">
+      <h1>Kommunikationspolitik (Promotion)</h1>
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Die Instrumente der Kommunikationspolitik unterscheiden können</li>
+            <li>Medienplanung und Zielgruppenansprache verstehen</li>
+            <li>PR von Werbung abgrenzen können</li>
+            <li>Moderne Kommunikationsformen (Social Media, Influencer) bewerten können</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 45 Min</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 5 Übungen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">❓</span> 10 Quiz</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Karteikarten</span>
+        </div>
+      </div>
+      <div class="page-progress">
+        <div class="page-progress-label"><span>Seitenfortschritt</span><span id="pageProgressText">Noch nicht bearbeitet</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="pageProgressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">📖 Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">🏢 Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">✏️ Übungen</button>
+      <button class="tab-btn" data-tab="quiz">❓ Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Karteikarten</button>
+    </nav>
+
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Grundlagen der Kommunikationspolitik</h2>
+        <p>Die Kommunikationspolitik (Promotion) ist das vierte Instrument des Marketing-Mix. Sie umfasst alle Maßnahmen, mit denen ein Unternehmen mit seinen Zielgruppen (Kunden, Lieferanten, Öffentlichkeit, Mitarbeiter) kommuniziert. Ziel ist es, die Zielgruppe über das Unternehmen und seine Produkte zu informieren, Kaufanreize zu schaffen, Vertrauen aufzubauen und ein positives Image zu etablieren.</p>
+        <p>Die Kommunikationspolitik hat sich in den letzten Jahren durch die Digitalisierung grundlegend verändert. Während früher Massenmedien (TV, Radio, Print) dominierten, sind heute Social Media, Suchmaschinenwerbung und Influencer-Marketing zentrale Kanäle. Eine erfolgreiche Kommunikationsstrategie kombiniert verschiedene Instrumente zu einem integrierten Kommunikationsmix.</p>
+
+        <div class="merksatz-box">
+          <p>Die Kommunikationspolitik umfasst alle Maßnahmen der Informationsübermittlung und Meinungsbildung gegenüber den Zielgruppen. Der Kommunikationsmix muss auf die anderen Ps des Marketing-Mix abgestimmt sein.</p>
+        </div>
+
+        <h2>Klassische Werbung (Above the Line)</h2>
+        <p>Klassische Werbung ist die bezahlte, nicht persönliche Kommunikation von Produktinformationen über Massenmedien. Sie wird auch als Above-the-Line-Kommunikation bezeichnet, da sie traditionell über klar abgrenzbare Medienkanäle läuft.</p>
+        <ul>
+          <li><strong>TV-Werbung:</strong> Hohe Reichweite, emotionale Ansprache durch Bild und Ton, aber sehr teuer. Geeignet für Konsumgüter und Markenartikel.</li>
+          <li><strong>Hörfunkwerbung:</strong> Regionale Streuung möglich, relativ günstig, aber nur akustische Ansprache.</li>
+          <li><strong>Printwerbung:</strong> Zeitungen, Magazine, Fachzeitschriften. Gezielte Ansprache möglich, lange Haltbarkeit, aber sinkende Auflagen.</li>
+          <li><strong>Plakatwerbung:</strong> Hohe Aufmerksamkeit im öffentlichen Raum, breite Streuung, aber wenig zielgruppenspezifisch.</li>
+          <li><strong>Kinowerbung:</strong> Hohe Aufmerksamkeit, junge Zielgruppe, aber begrenzte Reichweite.</li>
+        </ul>
+
+        <h2>Online-Werbung (Digital Marketing)</h2>
+        <p>Online-Werbung hat die klassische Werbung in vielen Bereichen abgelöst. Vorteile sind die genaue Zielgruppenansprache, Messbarkeit und Flexibilität:</p>
+        <ul>
+          <li><strong>Suchmaschinenwerbung (SEA):</strong> Bezahlte Anzeigen in Google, Bing etc. (Google Ads). Hohe Kaufintention der Nutzer.</li>
+          <li><strong>Display-Werbung:</strong> Banner, Video-Anzeigen auf Webseiten. Reichweitenstark, aber oft geringe Klickraten.</li>
+          <li><strong>Social-Media-Werbung:</strong> Anzeigen auf Facebook, Instagram, LinkedIn, TikTok, YouTube. Sehr genaues Targeting nach Interessen, Demografie, Verhalten.</li>
+          <li><strong>Suchmaschinenoptimierung (SEO):</strong> Optimierung der eigenen Webseite für organische Suchergebnisse. Langfristige Strategie, keine direkten Werbekosten.</li>
+          <li><strong>E-Mail-Marketing:</strong> Direkte Ansprache von Interessenten und Kunden. Personalisiert und kosteneffizient.</li>
+        </ul>
+
+        <h2>Public Relations (PR)</h2>
+        <p>Public Relations (Öffentlichkeitsarbeit) zielt auf den Aufbau und die Pflege positiver Beziehungen zur Öffentlichkeit ab. PR unterscheidet sich von Werbung durch ihre Glaubwürdigkeit: Während Werbung als bezahlte, eigennützige Kommunikation wahrgenommen wird, erscheint PR als unabhängige Berichterstattung. Instrumente der PR sind Presseaussendungen, Pressekonferenzen, Medienkooperationen, Publikationen (Geschäftsberichte, Kundenmagazine), Events und Corporate Social Responsibility (CSR)-Aktivitäten.</p>
+
+        <h3>Sponsoring</h3>
+        <p>Sponsoring ist die gezielte Förderung von Personen, Organisationen oder Veranstaltungen durch Geld-, Sach- oder Dienstleistungen, um damit eigene Kommunikationsziele zu erreichen. Formen des Sponsorings sind Sportsponsoring (z. B. Trikotwerbung), Kultursponsoring (Museen, Konzerte), Sozio-Sponsoring (soziale Projekte) und Umweltsponsoring. Sponsoring ist keine Spende – das Unternehmen erwartet eine Gegenleistung in Form von Werbeflächen, Nennungen oder Image-Transfer.</p>
+
+        <h2>Sales Promotion (Verkaufsförderung)</h2>
+        <p>Sales Promotion umfasst kurzfristige Maßnahmen zur Steigerung des Absatzes. Im Gegensatz zur Werbung zielt Sales Promotion auf eine unmittelbare Kaufhandlung ab. Typische Instrumente:</p>
+        <ul>
+          <li><strong>Preisaktionen:</strong> Sonderangebote, Rabattaktionen, Coupons.</li>
+          <li><strong>Zugaben:</strong> Gratisproben, Geschenke beim Kauf ("3+1 gratis").</li>
+          <li><strong>Gewinnspiele:</strong> Verlosungen, Preisausschreiben.</li>
+          <li><strong>Produktproben:</strong> Kostenlose Muster zur Produktprobe.</li>
+          <li><strong>Point-of-Sale (POS):</strong> Zweitplatzierung, Displays, Verkostungen im Geschäft.</li>
+        </ul>
+
+        <h2>Influencer Marketing</h2>
+        <p>Influencer Marketing ist eine vergleichsweise junge, aber äußerst bedeutende Disziplin der Kommunikationspolitik. Unternehmen kooperieren mit Personen, die in sozialen Netzwerken eine große Reichweite und hohes Vertrauen bei ihren Followern genießen. Influencer empfehlen Produkte authentisch im Rahmen ihres Content. Die Effektivität von Influencer Marketing beruht auf der persönlichen Beziehung zwischen Influencer und Follower, die als glaubwürdiger wahrgenommen wird als klassische Werbung. Wichtig ist die Kennzeichnung als Werbung (in Österreich gesetzlich vorgeschrieben).</p>
+
+        <h2>Mediaplanung</h2>
+        <p>Die Mediaplanung befasst sich mit der optimalen Auswahl und Kombination von Werbeträgern (Medien) für eine Kampagne. Zentrale Kennzahlen sind:</p>
+        <ul>
+          <li><strong>Reichweite:</strong> Anzahl der Personen, die mit einer Werbebotschaft erreicht werden.</li>
+          <li><strong>Kontaktfrequenz:</strong> Wie oft eine Person im Durchschnitt erreicht wird.</li>
+          <li><strong>Gross Rating Point (GRP):</strong> Reichweite × Kontaktfrequenz (als Produkt beider Werte).</li>
+          <li><strong>Targets Rating Point (TRP):</strong> GRP bezogen auf die Zielgruppe.</li>
+          <li><strong>Tausend-Kontakt-Preis (TKP):</strong> Kosten pro 1.000 erreichte Personen. Dient dem Medienvergleich: TKP = (Anzeigenpreis / Reichweite) × 1.000.</li>
+        </ul>
+
+        <div class="formel-box">
+          <strong>TKP (Tausend-Kontakt-Preis):</strong>
+          TKP = (Anzeigenpreis / Reichweite) × 1.000
+          <br><br>
+          Beispiel: Eine Anzeige kostet 5.000 € und erreicht 200.000 Personen. TKP = (5.000 / 200.000) × 1.000 = 25,00 €
+        </div>
+
+        <h2>Kommunikationsmix</h2>
+        <p>Der Kommunikationsmix beschreibt die Kombination der verschiedenen Kommunikationsinstrumente, die ein Unternehmen einsetzt. Ein erfolgreicher Kommunikationsmix ist integriert, das heißt, alle Maßnahmen sind aufeinander abgestimmt und vermitteln ein einheitliches Bild. Die Zusammensetzung des Mix hängt von Zielgruppe, Produkt, Budget und Kommunikationszielen ab. Ein B2B-Unternehmen setzt eher auf persönlichen Verkauf und Fachmessen, ein B2C-Konsumgüterhersteller auf TV-Werbung und Social Media.</p>
+
+        <h2>Kommunikationsziele (AIDA-Modell)</h2>
+        <p>Das AIDA-Modell beschreibt die Stufen, die ein potenzieller Kunde in der Kommunikation durchläuft:</p>
+        <ul>
+          <li><strong>A</strong>ttention (Aufmerksamkeit): Die Werbung muss wahrgenommen werden.</li>
+          <li><strong>I</strong>nterest (Interesse): Das Interesse am Produkt muss geweckt werden.</li>
+          <li><strong>D</strong>esire (Kaufwunsch): Der Kunde muss das Produkt begehren.</li>
+          <li><strong>A</strong>ction (Handlung): Der Kunde muss zum Kauf bewegt werden.</li>
+        </ul>
+        <p>Das AIDA-Modell ist ein nützliches Framework für die Gestaltung von Werbebotschaften und die Mediaplanung. In jeder Stufe sind andere Kommunikationsmaßnahmen gefragt.</p>
+
+        <div class="praxis-box">
+          <p>Moderne Kommunikation ist dialogorientiert. Während klassische Werbung oft einseitig ist (Sender → Empfänger), ermöglichen Social Media den Dialog zwischen Unternehmen und Kunden. Dieser Dialog ist eine enorme Chance für Kundennähe, aber auch ein Risiko – Kritik verbreitet sich in Sekundenschnelle.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Praxisbeispiele: Kommunikationspolitik</h2>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 1: Red Bull – Kommunikation als Teil der Markenidentität</strong></p>
+          <p>Red Bulls Kommunikation ist legendär und untrennbar mit der Markenidentität verbunden:</p>
+          <ul>
+            <li><strong>Werbung:</strong> Kultige Slogans ("Red Bull verleiht Flügel"), humorvolle TV-Spots mit Zeichentrickfiguren. Klare Positionierung: Energie, Leistung, Spaß.</li>
+            <li><strong>Sponsoring:</strong> Extrem-Sport-Events (Red Bull Rampage, Flugtag, Red Bull Racing in der Formel 1). Diese Events sind gleichzeitig Content und Werbung.</li>
+            <li><strong>Content Marketing:</strong> Red Bull Media House produziert hochwertige Videos, Magazine und Filme zu Sport und Abenteuer – redaktioneller Content, nicht direkt werblich.</li>
+            <li><strong>Social Media:</strong> Spektakuläre Videos auf YouTube, Instagram und TikTok. Millionenfach geteilt.</li>
+            <li><strong>PR:</strong> Stratosphären-Sprung von Felix Baumgartner (2012) – ein PR-Coup, der weltweit Schlagzeilen machte.</li>
+          </ul>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 2: BioBäckerei Gruber – Lokale Kommunikationsstrategie</strong></p>
+          <p>Die BioBäckerei Gruber (5 Filialen in Salzburg) setzt auf einen Kommunikationsmix für lokale Kundenbindung:</p>
+          <ul>
+            <li><strong>Lokale Printwerbung:</strong> Anzeigen in Salzburger Stadtmagazin und Bezirkszeitungen. Betonung von Bio-Qualität und Regionalität.</li>
+            <li><strong>Social Media:</strong> Tägliche Facebook- und Instagram-Posts mit Bildern aus der Backstube, Mitarbeiter-Vorstellungen und aktuellen Aktionen. Hohe Interaktionsrate durch lokale Community.</li>
+            <li><strong>PR:</strong> Kooperation mit lokalen Vereinen (Sponsoring von Sportmannschaften). Presseaussendungen zu neuen Filialeröffnungen.</li>
+            <li><strong>Sales Promotion:</strong> Treuekarte (10. Gebäck gratis nach 9 gekauften). "Probieraktionen" bei neuen Produkten. Brot-Abo für Stammkunden.</li>
+            <li><strong>Influencer:</strong> Kooperation mit Salzburger Food-Bloggern, die die Bäckerei besuchen und auf Instagram empfehlen.</li>
+          </ul>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 3: B2B-Software AG – Kommunikation im Geschäftskundenmarkt</strong></p>
+          <p>Die B2B-Software AG entwickelt ERP-Software für den produzierenden Mittelstand. Der Kommunikationsmix ist auf die Bedürfnisse von Geschäftskunden zugeschnitten:</p>
+          <ul>
+            <li><strong>Persönlicher Verkauf:</strong> Qualifizierte Außendienstmitarbeiter besuchen potenzielle Kunden vor Ort. Individuelle Beratung und Demo-Präsentationen sind das wichtigste Instrument.</li>
+            <li><strong>Fachmessen:</strong> Präsenz auf Branchenmessen (z. B. SPS, Hannover Messe) mit eigenem Messestand.</li>
+            <li><strong>Content Marketing:</strong> Whitepapers, Fachartikel, Case Studies und Webinare zu Branchenthemen – positioniert das Unternehmen als Experten.</li>
+            <li><strong>LinkedIn:</strong> Gezielte Ansprache von Entscheidern (GF, IT-Leiter) über LinkedIn Ads und organische Unternehmensseite.</li>
+            <li><strong>PR:</strong> Fachbeiträge in IT- und Branchenmagazinen, Presseaussendungen zu Produktneuheiten.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen zur Kommunikationspolitik</h2>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 1</span><span class="badge-easy">Leicht</span></div>
+          <p class="ex-text">Ordne die folgenden Kommunikationsmaßnahmen den Kategorien Werbung, PR, Sales Promotion oder Sponsoring zu: a) TV-Spot, b) Presseaussendung, c) Gewinnspiel im Supermarkt, d) Trikotwerbung für einen Fußballverein, e) Social-Media-Anzeige, f) Geschäftsbericht, g) 3+1-Aktion.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>a) TV-Spot → <strong>Werbung</strong></p>
+            <p>b) Presseaussendung → <strong>PR</strong></p>
+            <p>c) Gewinnspiel im Supermarkt → <strong>Sales Promotion</strong></p>
+            <p>d) Trikotwerbung → <strong>Sponsoring</strong></p>
+            <p>e) Social-Media-Anzeige → <strong>Werbung</strong></p>
+            <p>f) Geschäftsbericht → <strong>PR</strong></p>
+            <p>g) 3+1-Aktion → <strong>Sales Promotion</strong></p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 2</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Ein Unternehmen plant eine Werbekampagne mit einem Budget von 50.000 €. Zwei Alternativen stehen zur Wahl: a) Anzeige in einer Fachzeitschrift (Reichweite 80.000 Personen, Kosten 12.000 €) oder b) Social-Media-Kampagne (Reichweite 250.000 Personen, Kosten 15.000 €). Berechne den TKP für beide Alternativen und beurteile, welche aus TKP-Sicht günstiger ist. Welche weiteren Faktoren sollten berücksichtigt werden?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>TKP Fachzeitschrift:</strong> (12.000 € / 80.000) × 1.000 = <strong>150,00 €</strong></p>
+            <p><strong>TKP Social Media:</strong> (15.000 € / 250.000) × 1.000 = <strong>60,00 €</strong></p>
+            <p>Aus TKP-Sicht ist die Social-Media-Kampagne deutlich günstiger (60 € vs. 150 € pro 1.000 Kontakte).</p>
+            <p><strong>Weitere Faktoren:</strong> Die Zielgruppenqualität (erreicht die Fachzeitschrift genau die Entscheider im B2B-Bereich?), die Glaubwürdigkeit (eine Fachzeitschrift hat hohes Ansehen), die Kontaktqualität (Print-Anzeigen werden bewusster wahrgenommen als Social-Media-Anzeigen), und die Gesamtreichweite der Kampagne.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 3</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Eine neue Bio-Limonade soll auf den Markt gebracht werden. Die Zielgruppe sind gesundheitsbewusste 20- bis 39-Jährige. Entwickle einen Kommunikationsmix mit mindestens vier verschiedenen Instrumenten und begründe deine Wahl der Kanäle.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Kommunikationsmix für Bio-Limonade:</strong></p>
+            <p><strong>1. Social-Media-Werbung (Instagram, TikTok):</strong> Zielgruppe 20-39 Jahre ist auf diesen Plattformen aktiv. Optisch ansprechende Inhalte (Getränk in der Natur, Lifestyle). Influencer-Kooperation mit Gesundheits- und Fitness-Influencern.</p>
+            <p><strong>2. Verkostungen (Sales Promotion):</strong> In Bio-Supermärkten und Fitnessstudios. Direkte Produkterfahrung schafft Überzeugung. Gutscheine für Erstkauf.</p>
+            <p><strong>3. PR:</strong> Presseaussendung zur Markteinführung an Lifestyle- und Gesundheitsmagazine. Beiträge über den nachhaltigen Produktionsprozess.</p>
+            <p><strong>4. Content Marketing:</strong> Blog mit Rezepten (Bio-Limonade als Mixer für Cocktails), Gesundheits- und Nachhaltigkeitsthemen. SEO-Optimierung für relevante Suchbegriffe.</p>
+            <p><strong>Begründung:</strong> Die gewählten Kanäle erreichen die Zielgruppe dort, wo sie sich aufhält. Die Mischung aus bezahlter Werbung (Social Ads), persönlicher Erfahrung (Verkostung) und glaubwürdiger PR schafft Aufmerksamkeit und Vertrauen.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 4</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein Unternehmen steht in einer Kommunikationskrise: Ein Kunde hat auf TikTok ein Video mit einem Qualitätsmangel gepostet, das 500.000 Aufrufe erreicht hat. Die traditionellen Medien greifen die Geschichte auf. Entwickle einen Krisenkommunikationsplan mit konkreten Maßnahmen. Welche Rolle spielen PR und Social Media in der Krise?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Sofortmaßnahmen (erste 24 Stunden):</strong></p>
+            <ul>
+              <li>Monitoring: Alle Kanäle (Social Media, Foren, Nachrichten) systematisch beobachten</li>
+              <li>Erste Stellungnahme: Auf TikTok und Instagram zum Vorfall äußern, Verständnis zeigen, Untersuchung ankündigen. Kein Beschönigen oder Bagatellisieren.</li>
+              <li>Interne Kommunikation: Alle Mitarbeiter über die Krise informieren, Sprachregelung festlegen</li>
+            </ul>
+            <p><strong>Kurzfristige Maßnahmen (Tag 2-7):</strong></p>
+            <ul>
+              <li>Presseaussendung: Sachliche Darstellung des Sachverhalts, Einleitung von Gegenmaßnahmen</li>
+              <li>Rückruf (falls nötig): Transparente Kommunikation des Rückrufprozesses</li>
+              <li>Social Media: Regelmäßige Updates zum Fortschritt der Untersuchung. Direkte Antworten auf Kundenfragen</li>
+            </ul>
+            <p><strong>Langfristige Maßnahmen:</strong></p>
+            <ul>
+              <li>Qualitätsoffensive: Sichtbare Verbesserungen der Produktionsprozesse</li>
+              <li>PR-Kampagne: Wiederaufbau des Vertrauens durch transparente Berichterstattung</li>
+              <li>Influencer-Relations: Zusammenarbeit mit vertrauenswürdigen Stimmen zur Vertrauensrückgewinnung</li>
+            </ul>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 5</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein neues Streaming-Portal für österreichische Filme und Serien möchte ein Jahresabo (96 €/Jahr) bewerben. Das Budget beträgt 200.000 €. Entwickle eine Mediaplanung mit Aufteilung des Budgets auf mindestens drei Kanäle. Begründe die Allokation und berechne den erwarteten TKP für jeden Kanal.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Mediaplanung: Streaming-Portal "AustriaStream"</strong></p>
+            <p><strong>Budgetverteilung:</strong></p>
+            <ul>
+              <li><strong>Social Media Werbung (Facebook, Instagram):</strong> 80.000 € (40%) – Reichweite ca. 600.000, TKP = (80.000/600.000) × 1.000 = 133 €. Sehr genaues Targeting nach Interesse an österreichischen Filmen und Serien.</li>
+              <li><strong>TV-Werbung (ORF, ServusTV):</strong> 70.000 € (35%) – Reichweite ca. 350.000, TKP = (70.000/350.000) × 1.000 = 200 €. Breite Bekanntheit, hohe Glaubwürdigkeit durch TV-Auftritt.</li>
+              <li><strong>Kooperationen mit österreichischen Medien (PR):</strong> 30.000 € (15%) – Redaktionelle Beiträge in Der Standard, Kurier, Falter. Geschätzte Reichweite 400.000, TKP indirekt schwer berechenbar, da nicht bezahlt im klassischen Sinne.</li>
+              <li><strong>Influencer Marketing:</strong> 20.000 € (10%) – Kooperation mit 5 österreichischen Kultur-Influencern. Reichweite ca. 150.000, TKP = (20.000/150.000) × 1.000 = 133 €. Authentische Empfehlung.</li>
+            </ul>
+            <p><strong>Begründung:</strong> Social Media ermöglicht zielgenaue Ansprache von Film- und Serienfans. TV schafft breite Bekanntheit. PR in Qualitätsmedien verleiht kulturelle Glaubwürdigkeit. Influencer erreichen die jüngere Zielgruppe authentisch.</p>
+          </div></details>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="quiz">
+      <section class="content-section">
+        <h2>Quiz: Kommunikationspolitik</h2>
+        <p>Teste dein Wissen mit 10 Fragen zur Kommunikationspolitik.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="flashcards">
+      <section class="content-section flashcards-section">
+        <h2>Karteikarten: Kommunikationspolitik</h2>
+        <div class="flashcard-controls">
+          <button onclick="shuffleCards()">🔀 Durchmischen</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+          <button onclick="prevCard()">◀ Zurück</button>
+          <button onclick="nextCard()">Weiter ▶</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: "Welche Instrumente gehören zur Kommunikationspolitik?", definition: "Werbung (TV, Print, Online), PR (Pressearbeit, Events), Sales Promotion (Gewinnspiele, Rabatte), Sponsoring, Influencer Marketing, Persönlicher Verkauf, Messen.", example: "Red Bull kombiniert Werbung (TV-Spots), PR (Baumgartner-Sprung) und Sponsoring (Extrem-Sport-Events)." },
+      { term: "Was ist der Unterschied zwischen Werbung und PR?", definition: "Werbung: bezahlte, nicht persönliche Kommunikation, klare Absendererkennung. PR: Aufbau von Beziehungen zur Öffentlichkeit, oft redaktionell und glaubwürdiger.", example: "Eine Anzeige ist Werbung. Ein Zeitungsartikel über ein Unternehmen ist PR." },
+      { term: "Was ist der Tausend-Kontakt-Preis (TKP)?", definition: "Die Kosten pro 1.000 erreichte Personen. Formel: TKP = (Anzeigenpreis / Reichweite) × 1.000. Dient dem Vergleich der Kosteneffizienz von Werbeträgern.", example: "Anzeige 5.000 €, Reichweite 200.000 → TKP = 25 €." },
+      { term: "Welche Stufen umfasst das AIDA-Modell?", definition: "A = Attention (Aufmerksamkeit), I = Interest (Interesse), D = Desire (Kaufwunsch), A = Action (Handlung/Kauf). Beschreibt die Wirkungskette der Werbung.", example: "Eine TV-Anzeige erzeugt Attention, die Webseite weckt Interest, ein Testbericht erzeugt Desire, der Kaufbutton ermöglicht Action." },
+      { term: "Was versteht man unter Influencer Marketing?", definition: "Kooperation mit Personen, die in sozialen Netzwerken hohe Reichweite und Vertrauen genießen. Sie empfehlen Produkte authentisch an ihre Follower.", example: "Ein Fitness-Influencer empfiehlt ein Proteinpulver in seinem Instagram-Post (als Werbung gekennzeichnet)." },
+      { term: "Nenne vier Formen des Sponsorings.", definition: "1) Sportsponsoring (Trikotwerbung), 2) Kultursponsoring (Museen, Konzerte), 3) Sozio-Sponsoring (soziale Projekte), 4) Umweltsponsoring (Naturschutzprojekte).", example: "Red Bull sponsert Extremsport-Events (Sportsponsoring)." },
+      { term: "Was versteht man unter dem TKP? Wie wird er berechnet?", definition: "TKP = Tausend-Kontakt-Preis = (Anzeigenpreis / Reichweite) × 1.000. Je niedriger der TKP, desto kosteneffizienter ist ein Werbeträger.", example: "TV: 50.000 € für 2 Mio. Zuschauer → TKP = 25 €. Zeitschrift: 10.000 € für 200.000 Leser → TKP = 50 €. TV ist günstiger pro Kontakt." },
+      { term: "Was sind Instrumente der Sales Promotion?", definition: "1) Preisaktionen/Sonderangebote, 2) Gewinnspiele, 3) Produktproben, 4) Zugaben (3+1 gratis), 5) POS-Displays und Verkostungen.", example: "Degustation im Supermarkt (Sales Promotion) führt direkt zum Kauf, während ein TV-Spot (Werbung) nur Aufmerksamkeit schafft." }
+    ];
+
+    const quizData = [
+      {
+        question: "Was ist der Hauptunterschied zwischen Werbung und PR?",
+        options: ["PR ist teurer als Werbung", "Werbung ist bezahlt, PR ist redaktionell/glaubwürdiger", "Werbung gibt es nur im TV", "PR wird nur in Krisen eingesetzt"],
+        answer: [1],
+        type: "single",
+        explanation: "Werbung ist bezahlte Kommunikation mit klarem Absender. PR zielt auf redaktionelle Berichterstattung ab, die glaubwürdiger wirkt."
+      },
+      {
+        question: "Eine Anzeige kostet 8.000 € und erreicht 160.000 Personen. Berechne den TKP.",
+        options: ["20 €", "50 €", "80 €", "100 €"],
+        answer: [1],
+        type: "single",
+        explanation: "TKP = (8.000 / 160.000) × 1.000 = 50 €."
+      },
+      {
+        question: "In welcher Stufe des AIDA-Modells wird der Kauf getätigt?",
+        options: ["Attention", "Interest", "Desire", "Action"],
+        answer: [3],
+        type: "single",
+        explanation: "Die letzte Stufe Action ist die Kaufhandlung. Alle vorherigen Stufen führen zu dieser hin."
+      },
+      {
+        question: "Was ist ein Beispiel für Sales Promotion?",
+        options: ["TV-Werbung", "Presseaussendung", "Gewinnspiel im Supermarkt", "Sponsoring eines Sportvereins"],
+        answer: [2],
+        type: "single",
+        explanation: "Gewinnspiele sind ein Instrument der Sales Promotion (kurzfristige Absatzsteigerung)."
+      },
+      {
+        question: "Welche Aussage zum Influencer Marketing ist richtig?",
+        options: ["Influencer Marketing ist in Österreich verboten", "Influencer müssen Werbung als solche kennzeichnen", "Influencer Marketing ist immer kostenlos", "Influencer sind immer Schauspieler"],
+        answer: [1],
+        type: "single",
+        explanation: "In Österreich müssen Influencer bezahlte Kooperationen klar als Werbung kennzeichnen (Kennzeichnungspflicht)."
+      },
+      {
+        question: "Welche Werbeform ermöglicht das genaueste Targeting?",
+        options: ["TV-Werbung", "Plakatwerbung", "Social-Media-Werbung", "Kinowerbung"],
+        answer: [2],
+        type: "single",
+        explanation: "Social-Media-Werbung ermöglicht Targeting nach Interessen, Demografie, Verhalten und Standort – genauer als jedes Massenmedium."
+      },
+      {
+        question: "Was ist ein Beispiel für Sponsoring?",
+        options: ["Eine Anzeige in der Zeitung", "Ein Gewinnspiel im Supermarkt", "Trikotwerbung für einen Fußballverein", "Eine Presseaussendung"],
+        answer: [2],
+        type: "single",
+        explanation: "Trikotwerbung ist Sportsponsoring: Das Unternehmen zahlt für die Präsenz auf den Trikots und erwartet Image-Transfer."
+      },
+      {
+        question: "Für welche Zielgruppe ist persönlicher Verkauf am wichtigsten?",
+        options: ["Jugendliche", "B2B-Kunden (Geschäftskunden)", "Senioren", "Online-Shopper"],
+        answer: [1],
+        type: "single",
+        explanation: "Im B2B-Bereich ist der persönliche Verkauf das wichtigste Kommunikationsinstrument, da Produkte oft komplex und erklärungsbedürftig sind."
+      },
+      {
+        question: "Was ist der Unterschied zwischen Above-the-Line und Below-the-Line?",
+        options: ["Above-the-Line sind klassische Massenmedien, Below-the-Line sind direktere Formen", "Above-the-Line ist teurer", "Below-the-Line gibt es erst seit 2020", "Es gibt keinen Unterschied"],
+        answer: [0],
+        type: "single",
+        explanation: "Above-the-Line umfasst klassische Massenmedien (TV, Radio, Print). Below-the-Line umfasst direktere Formen wie Sales Promotion, Sponsoring und PR."
+      },
+      {
+        question: "Warum ist die Kennzeichnung von Influencer-Posts als Werbung wichtig?",
+        options: ["Weil es dem Unternehmen schadet", "Weil Influencer sonst verklagt werden können", "Weil sie gesetzlich vorgeschrieben ist, um Verbraucher zu schützen", "Damit der Influencer mehr Geld verdient"],
+        answer: [2],
+        type: "single",
+        explanation: "Die Kennzeichnungspflicht dient dem Verbraucherschutz: Konsumenten müssen erkennen können, wann eine Empfehlung kommerziell motiviert ist."
+      }
+    ];
+  </script>
+</body>
+</html>

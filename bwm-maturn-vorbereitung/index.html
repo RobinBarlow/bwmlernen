@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BWM Maturavorbereitung - Dashboard</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+
+      <!-- Modul 1 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="./modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="./modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="./modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="./modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="./modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="./modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="./modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="./modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="./modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 2 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="./modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="./modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="./modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="./modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="./modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="./modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 3 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="./modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="./modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="./modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="./modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="./modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="./modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="./modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="./modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="./modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="./modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 4 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="./modul4/index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="./modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="./modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="./modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="./modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="./modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 5 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="./modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="./modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="./modul5/planung.html">Planung</a></li>
+          <li><a href="./modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="./modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="./modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="./modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="./modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="./modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="./modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="./modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="./modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 6 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="./modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="./modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="./modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="./modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="./modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="./modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="./modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content" data-page-id="dashboard">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <span class="breadcrumb-item active">Dashboard</span>
+    </div>
+
+    <!-- Dashboard Hero -->
+    <section class="dashboard-hero">
+      <h1>HTL Donaustadt BWM Maturavorbereitung</h1>
+      <p class="dashboard-hero-subtitle">
+        Strukturierte Lerninhalte f&uuml;r die Betriebswirtschafts- und Management-Matura.
+        W&auml;hle ein Modul und starte deine Vorbereitung.
+      </p>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value" id="stat-quizzes">0</span>
+          <span class="stat-label">Quizzes bestanden</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            <line x1="8" y1="7" x2="16" y2="7"/>
+            <line x1="8" y1="11" x2="14" y2="11"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value" id="stat-flashcards">0</span>
+          <span class="stat-label">Lernkarten</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V10"/>
+            <path d="M18 20V4"/>
+            <path d="M6 20v-4"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value" id="stat-progress">0%</span>
+          <span class="stat-label">Gesamtfortschritt</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+      <div class="search-container">
+        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Suche nach Themen, Modulen oder Begriffen ..." autocomplete="off">
+      </div>
+    </section>
+
+    <!-- Module Grid -->
+    <section class="module-grid">
+
+      <!-- Modul 1 -->
+      <div class="module-card" data-module="1">
+        <div class="module-card-icon">
+          <svg viewBox="0 0 48 48" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="6" width="32" height="36" rx="4" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+            <path d="M8 14h32" stroke="#6C63FF" stroke-width="2"/>
+            <line x1="16" y1="22" x2="32" y2="22" stroke="#6C63FF" stroke-width="2" stroke-linecap="round"/>
+            <line x1="16" y1="28" x2="28" y2="28" stroke="#6C63FF" stroke-width="2" stroke-linecap="round"/>
+            <line x1="16" y1="34" x2="24" y2="34" stroke="#6C63FF" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="module-card-title">Modul 1: Rechnungswesen</h3>
+        <p class="module-card-desc">Grundlagen des Rechnungswesens, Bilanzierung, Buchhaltung, Abschreibungen und Kennzahlenanalyse.</p>
+        <div class="module-card-meta">
+          <span class="module-card-topics">9 Themen</span>
+        </div>
+        <div class="module-card-progress">
+          <div class="module-card-progress-bar">
+            <div class="module-card-progress-fill" id="module-progress-1" style="width:0%"></div>
+          </div>
+        </div>
+        <a href="./modul1/index.html" class="module-card-link">Zum Modul</a>
+      </div>
+
+      <!-- Modul 2 -->
+      <div class="module-card" data-module="2">
+        <div class="module-card-icon">
+          <svg viewBox="0 0 48 48" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="16" stroke="#FF6584" stroke-width="2.5" fill="none"/>
+            <path d="M24 16v8l6 4" stroke="#FF6584" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="24" r="4" fill="#FF6584" opacity="0.3"/>
+          </svg>
+        </div>
+        <h3 class="module-card-title">Modul 2: Kostenrechnung</h3>
+        <p class="module-card-desc">Kostenarten- und Kostenstellenrechnung, Break-Even-Analyse, Make or Buy und Direct Costing.</p>
+        <div class="module-card-meta">
+          <span class="module-card-topics">6 Themen</span>
+        </div>
+        <div class="module-card-progress">
+          <div class="module-card-progress-bar">
+            <div class="module-card-progress-fill" id="module-progress-2" style="width:0%"></div>
+          </div>
+        </div>
+        <a href="./modul2/index.html" class="module-card-link">Zum Modul</a>
+      </div>
+
+      <!-- Modul 3 -->
+      <div class="module-card" data-module="3">
+        <div class="module-card-icon">
+          <svg viewBox="0 0 48 48" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 38V16l14-8 14 8v22" stroke="#43B581" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+            <path d="M10 38h28" stroke="#43B581" stroke-width="2.5"/>
+            <rect x="18" y="24" width="12" height="10" rx="2" fill="#43B581" opacity="0.25"/>
+            <path d="M24 20v4" stroke="#43B581" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24" cy="30" r="1.5" fill="#43B581"/>
+          </svg>
+        </div>
+        <h3 class="module-card-title">Modul 3: Marketing &amp; Beschaffung</h3>
+        <p class="module-card-desc">Marketing-Mix, Marktforschung, Produkt-, Preis-, Distributions- und Kommunikationspolitik, Beschaffung und Lagerhaltung.</p>
+        <div class="module-card-meta">
+          <span class="module-card-topics">10 Themen</span>
+        </div>
+        <div class="module-card-progress">
+          <div class="module-card-progress-bar">
+            <div class="module-card-progress-fill" id="module-progress-3" style="width:0%"></div>
+          </div>
+        </div>
+        <a href="./modul3/index.html" class="module-card-link">Zum Modul</a>
+      </div>
+
+      <!-- Modul 4 -->
+      <div class="module-card" data-module="4">
+        <div class="module-card-icon">
+          <svg viewBox="0 0 48 48" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="14" height="12" rx="2" stroke="#FAA61A" stroke-width="2.5" fill="none"/>
+            <rect x="26" y="10" width="14" height="12" rx="2" stroke="#FAA61A" stroke-width="2.5" fill="none"/>
+            <rect x="8" y="26" width="14" height="12" rx="2" stroke="#FAA61A" stroke-width="2.5" fill="none"/>
+            <rect x="26" y="26" width="14" height="12" rx="2" stroke="#FAA61A" stroke-width="2.5" fill="none"/>
+            <line x1="22" y1="16" x2="26" y2="16" stroke="#FAA61A" stroke-width="2"/>
+            <line x1="22" y1="32" x2="26" y2="32" stroke="#FAA61A" stroke-width="2"/>
+            <line x1="15" y1="22" x2="15" y2="26" stroke="#FAA61A" stroke-width="2"/>
+            <line x1="33" y1="22" x2="33" y2="26" stroke="#FAA61A" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3 class="module-card-title">Modul 4: Organisation &amp; Rechtsformen</h3>
+        <p class="module-card-desc">Aufbau- und Ablauforganisation, Projektmanagement, Gesellschaftsformen und Produktionsfaktoren.</p>
+        <div class="module-card-meta">
+          <span class="module-card-topics">5 Themen</span>
+        </div>
+        <div class="module-card-progress">
+          <div class="module-card-progress-bar">
+            <div class="module-card-progress-fill" id="module-progress-4" style="width:0%"></div>
+          </div>
+        </div>
+        <a href="./modul4/index.html" class="module-card-link">Zum Modul</a>
+      </div>
+
+      <!-- Modul 5 -->
+      <div class="module-card" data-module="5">
+        <div class="module-card-icon">
+          <svg viewBox="0 0 48 48" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 6l4 12h13L30 26l4 12-10-7-10 7 4-12L7 18h13L24 6z" stroke="#9B59B6" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="module-card-title">Modul 5: Unternehmensf&uuml;hrung</h3>
+        <p class="module-card-desc">Managementprozess, Planung, BCG-Matrix, F&uuml;hrungsstile, Risiko- und Krisenmanagement, Finanzierung und Investition.</p>
+        <div class="module-card-meta">
+          <span class="module-card-topics">12 Themen</span>
+        </div>
+        <div class="module-card-progress">
+          <div class="module-card-progress-bar">
+            <div class="module-card-progress-fill" id="module-progress-5" style="width:0%"></div>
+          </div>
+        </div>
+        <a href="./modul5/index.html" class="module-card-link">Zum Modul</a>
+      </div>
+
+      <!-- Modul 6 -->
+      <div class="module-card" data-module="6">
+        <div class="module-card-icon">
+          <svg viewBox="0 0 48 48" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="8" width="28" height="34" rx="3" stroke="#00B4D8" stroke-width="2.5" fill="none"/>
+            <rect x="14" y="14" width="20" height="6" rx="1.5" fill="#00B4D8" opacity="0.25"/>
+            <path d="M18 26h12" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 32h12" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M24 14v-4" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="module-card-title">Modul 6: Recht</h3>
+        <p class="module-card-desc">Recht und Staat, Sachenrecht, Schadenersatz, Kaufvertrag, Gesellschaftsformen und Wirtschaftsrecht.</p>
+        <div class="module-card-meta">
+          <span class="module-card-topics">7 Themen</span>
+        </div>
+        <div class="module-card-progress">
+          <div class="module-card-progress-bar">
+            <div class="module-card-progress-fill" id="module-progress-6" style="width:0%"></div>
+          </div>
+        </div>
+        <a href="./modul6/index.html" class="module-card-link">Zum Modul</a>
+      </div>
+
+    </section>
+
+    <!-- Letzte Aktivit&auml;t -->
+    <section class="recent-activity">
+      <h2 class="section-title">Letzte Aktivit&auml;t</h2>
+      <div class="activity-list" id="activityList">
+        <p class="activity-empty">Noch keine Aktivit&auml;t. Starte ein Quiz oder lerne mit Karteikarten!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./main.js"></script>
+</body>
+</html>

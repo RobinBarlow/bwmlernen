@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buchungen - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group" data-module="m1">
+        <button class="module-toggle" data-target="m1-topics">
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-topics" id="m1-topics">
+          <li><a href="index.html">Modul 1 Übersicht</a></li>
+          <li><a href="bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="buchungen.html">Buchungen</a></li>
+          <li><a href="forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="rueckstellungen.html">Rückstellungen</a></li>
+          <li><a href="bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m2">
+        <button class="module-toggle" data-target="m2-topics">
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-topics" id="m2-topics">
+          <li><a href="../modul2/index.html">Modul 2 Übersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engpässe</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m3">
+        <button class="module-toggle" data-target="m3-topics">
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-topics" id="m3-topics">
+          <li><a href="../modul3/index.html">Modul 3 Übersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m4">
+        <button class="module-toggle" data-target="m4-topics">
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-topics" id="m4-topics">
+          <li><a href="../modul4/index.html">Modul 4 Übersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m5">
+        <button class="module-toggle" data-target="m5-topics">
+          <span>Modul 5: Unternehmensführung</span>
+        </button>
+        <ul class="module-topics" id="m5-topics">
+          <li><a href="../modul5/index.html">Modul 5 Übersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">Führungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m6">
+        <button class="module-toggle" data-target="m6-topics">
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-topics" id="m6-topics">
+          <li><a href="../modul6/index.html">Modul 6 Übersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Menü öffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m1_buchungen">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">/</span>
+      <a href="index.html">Modul 1</a>
+      <span class="sep">/</span>
+      <span class="current">Buchungen</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Buchungen</h1>
+
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Einfache und zusammengesetzte <strong>Buchungssätze</strong> erstellen können</li>
+            <li>Das System der <strong>Doppik</strong> (Soll/Haben) verstehen und anwenden</li>
+            <li>Den <strong>Kontenrahmen</strong> und die Kontenklassen kennen</li>
+            <li>Bestands- und Erfolgskonten unterscheiden und <strong>Abschlussbuchungen</strong> durchführen</li>
+            <li>Die Bedeutung der <strong>Inventur</strong> für die Buchhaltung verstehen</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱️</span> ca. 50 Minuten</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 10 Quiz-Fragen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Lernkarten</span>
+        </div>
+      </div>
+
+      <div class="page-progress">
+        <div class="page-progress-label">
+          <span>Seitenfortschritt</span>
+          <span id="pageProgressText">Noch nicht bearbeitet</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="theorie">Theorie</button>
+        <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+        <button class="tab-btn" data-tab="formeln">Formeln &amp; Methoden</button>
+        <button class="tab-btn" data-tab="uebungen">Übungen</button>
+        <button class="tab-btn" data-tab="quiz">Quiz</button>
+        <button class="tab-btn" data-tab="lernkarten">Lernkarten</button>
+        <button class="tab-btn" data-tab="zusammenfassung">Zusammenfassung</button>
+      </div>
+    </div>
+
+    <!-- THEORIE -->
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Grundlagen des Buchungsvorgangs</h2>
+
+        <p>Die <strong>doppelte Buchhaltung (Doppik)</strong> ist das Kernsystem der Finanzbuchhaltung. Jeder Geschäftsfall wird auf mindestens zwei Konten erfasst: einmal im <strong>Soll</strong> und einmal im <strong>Haben</strong>. Der Grundsatz lautet: <strong>Keine Buchung ohne Gegenbuchung</strong>.</p>
+
+        <div class="merksatz-box">
+          <p><strong>Soll an Haben</strong> — der klassische Buchungssatz. Links (Soll) wird belastet, rechts (Haben) wird erkannt. Die Summe aller Soll-Buchungen muss stets gleich der Summe aller Haben-Buchungen sein.</p>
+        </div>
+
+        <h3>Buchungssätze</h3>
+        <p>Ein <strong>Buchungssatz</strong> ist die verbale oder formelhafte Beschreibung eines Geschäftsfalls in der Buchhaltung. Er legt fest, welche Konten in welcher Höhe im Soll und im Haben zu buchen sind.</p>
+
+        <p><strong>Einfacher Buchungssatz:</strong> Ein Konto wird im Soll, ein Konto im Haben angesprochen.</p>
+        <div class="formel-box">
+          <p><strong>Soll-Konto</strong> an <strong>Haben-Konto</strong> &nbsp;|&nbsp; Betrag</p>
+          <p>Beispiel: Bank an Verkaufserlöse | 1.200 €</p>
+        </div>
+
+        <p><strong>Zusammengesetzter Buchungssatz:</strong> Mehr als zwei Konten werden angesprochen.</p>
+        <div class="formel-box">
+          <p><strong>Bank</strong> an <strong>Verkaufserlöse</strong> | 1.000 €</p>
+          <p><strong>Bank</strong> an <strong>Umsatzsteuer</strong> | 200 €</p>
+          <p>Oder: Bank 1.200 € an Verkaufserlöse 1.000 € + USt 200 €</p>
+        </div>
+
+        <h3>Kontenarten</h3>
+        <p>Man unterscheidet folgende Kontenarten in der Buchhaltung:</p>
+
+        <p><strong>Bestandskonten:</strong> Sie bilden die Aktiv- und Passivposten der Bilanz ab.</p>
+        <ul>
+          <li><strong>Aktivkonten:</strong> Anfangsbestand + Zugänge im Soll, Abgänge im Haben. Saldo = Soll-Seite - Haben-Seite (Soll-Saldo).</li>
+          <li><strong>Passivkonten:</strong> Anfangsbestand + Zugänge im Haben, Abgänge im Soll. Saldo = Haben-Seite - Soll-Seite (Haben-Saldo).</li>
+        </ul>
+
+        <p><strong>Erfolgskonten:</strong> Sie erfassen Erträge und Aufwendungen des Geschäftsjahres.</p>
+        <ul>
+          <li><strong>Aufwandskonten:</strong> Aufwendungen werden im Soll gebucht. Abschluss: Saldo (Aufwand) an GuV.</li>
+          <li><strong>Ertragskonten:</strong> Erträge werden im Haben gebucht. Abschluss: Saldo (Ertrag) an GuV.</li>
+        </ul>
+
+        <div class="merksatz-box">
+          <p><strong>Buchungsregel:</strong> Aktivkonten mehren im Soll, mindern im Haben. Passivkonten mehren im Haben, mindern im Soll. Aufwand im Soll, Ertrag im Haben.</p>
+        </div>
+
+        <h3>Der Kontenrahmen</h3>
+        <p>Der <strong>Kontenrahmen</strong> ist eine systematische Gliederung aller Konten eines Unternehmens. In Österreich ist der <strong>Einheitskontenrahmen (EKR)</strong> verbreitet, der die Konten in 10 Klassen einteilt:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Klasse</th><th>Bezeichnung</th><th>Beispiele</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>Anlagevermögen</td><td>Grundstücke, Maschinen, BGA</td></tr>
+              <tr><td>1</td><td>Umlaufvermögen</td><td>Vorrate, Forderungen, Kasse, Bank</td></tr>
+              <tr><td>2</td><td>Eigenkapital, Rückstellungen</td><td>Gezeichnetes Kapital, Rücklagen</td></tr>
+              <tr><td>3</td><td>Verbindlichkeiten, PRAP</td><td>Bankverbindlichkeiten, LuL</td></tr>
+              <tr><td>4</td><td>Betriebliche Erträge</td><td>Umsatzerlose, Bestandsveränderungen</td></tr>
+              <tr><td>5</td><td>Material- und Personalaufwand</td><td>RHB, Gehalter, Löhne</td></tr>
+              <tr><td>6</td><td>Sonstige betr. Aufwendungen, AfA</td><td>Miete, Versicherung, Abschreibung</td></tr>
+              <tr><td>7</td><td>Finanzerträge und Finanzaufwendungen</td><td>Zinsertrage, Zinsaufwendungen</td></tr>
+              <tr><td>8</td><td>Steuern, Rücklagen, Gewinnverwendung</td><td>Kost, Einstellungen in Rücklagen</td></tr>
+              <tr><td>9</td><td>Kostenrechnung (Klasse frei)</td><td>Kostenarten, Kostenstellen</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Inventur</h3>
+        <p>Die <strong>Inventur</strong> ist die mengen- und wertmäßige Bestandsaufnahme aller Vermögensgegenstände und Schulden eines Unternehmens zu einem bestimmten Stichtag. Das Ergebnis der Inventur ist das <strong>Inventar</strong>, das die Grundlage für die Bilanz bildet.</p>
+
+        <p><strong>Inventurarten:</strong></p>
+        <ul>
+          <li><strong>Stichtagsinventur:</strong> Bestandsaufnahme genau am Bilanzstichtag (z. B. 31.12.).</li>
+          <li><strong>Zeitnahe Inventur:</strong> Aufnahme innerhalb von 10 Tagen vor oder nach dem Stichtag.</li>
+          <li><strong>Permanente Inventur:</strong> Laufende Bestandsaufnahme über das ganze Jahr (für Lagerbestände mit Mengengerüst).</li>
+          <li><strong>Stichprobeninventur:</strong> Hochrechnung des Bestands auf Basis statistischer Stichproben.</li>
+        </ul>
+
+        <div class="warning-box">
+          <p><strong>Inventurdifferenzen:</strong> Wenn der Soll-Bestand laut Buchhaltung vom Ist-Bestand laut Inventur abweicht, müssen Buchungen zur Bestandsberichtigung vorgenommen werden. Fehlmengen (Inventurverlust) werden als Aufwand gebucht, Überschüsse (Inventurgewinn) als Ertrag.</p>
+        </div>
+
+        <h3>Abschlussbuchungen</h3>
+        <p>Am Ende des Geschäftsjahres werden alle Erfolgskonten über das <strong>GuV-Konto</strong> abgeschlossen. Der Saldo des GuV-Kontos (Jahresüberschuss oder -fehlbetrag) wird auf das <strong>Eigenkapitalkonto</strong> (Bilanzgewinn/Bilanzverlust) übertragen. Die Bestandskonten werden über die <strong>Schlussbilanz</strong> abgeschlossen.</p>
+
+        <div class="formel-box">
+          <p><strong>Abschlussschema:</strong></p>
+          <p>1. Aufwandskonten: Saldo an GuV</p>
+          <p>2. Ertragskonten: GuV an Saldo</p>
+          <p>3. GuV: Saldo (JÜ) an Bilanzgewinn (oder umgekehrt bei Verlust)</p>
+          <p>4. Aktivkonten: Schlussbilanz an Konto (Abschluss)</p>
+          <p>5. Passivkonten: Konto an Schlussbilanz (Abschluss)</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- BEISPIELE -->
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Beispiele</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 1: Einfache Buchungssätze</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Bilde für folgende Geschäftsfälle der TechAustria GmbH den Buchungssatz:</p>
+            <p>a) Banküberweisung einer Eingangsrechnung für Büromaterial: 600 € netto + 20% USt = 720 € brutto.</p>
+            <p>b) Barzahlung einer Portokasse-Nachfüllung: 100 €.</p>
+            <p>c) Gutschrift einer Kundenanzahlung auf dem Bankkonto: 5.000 €.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>a)</strong> Büroaufwand 600 € <br>Vorsteuer 120 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Bank 720 €</p>
+              <p><strong>b)</strong> Portokasse 100 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Kasse 100 €</p>
+              <p><strong>c)</strong> Bank 5.000 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Anzahlungen von Kunden 5.000 €</p>
+              <p><em>Bei a) handelt es sich um einen zusammengesetzten Buchungssatz (zwei Soll-Konten, ein Haben-Konto).</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 2: Bestands- und Erfolgskonten buchen</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH kauft eine neue Produktionsmaschine im Wert von 50.000 € netto + 20% USt = 60.000 € brutto auf Ziel (Rechnung).</p>
+            <p><strong>Aufgabe:</strong> Stelle den Buchungssatz auf und ordne die Konten zu (Bestands- oder Erfolgskonto).</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Buchungssatz:</strong></p>
+              <p>Maschinen (Anlagevermögen) &nbsp;&nbsp;&nbsp;50.000 € Soll</p>
+              <p>Vorsteuer &nbsp;&nbsp;&nbsp;10.000 € Soll</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Verbindlichkeiten aus LuL &nbsp;&nbsp;&nbsp;60.000 € Haben</p>
+              <p><strong>Kontenzuordnung:</strong></p>
+              <p>Maschinen → <strong>Bestandskonto</strong> (Aktivkonto)</p>
+              <p>Vorsteuer → <strong>Bestandskonto</strong> (Aktivkonto, da Forderung gegenüber FA)</p>
+              <p>Verbindlichkeiten aus LuL → <strong>Bestandskonto</strong> (Passivkonto)</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 3: Abschlussbuchungen</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH hat im Geschäftsjahr 2024 folgende Salden auf den Erfolgskonten:</p>
+            <ul>
+              <li>Umsatzerlose: 8.000.000 € (Haben-Saldo)</li>
+              <li>Materialaufwand: 3.200.000 € (Soll-Saldo)</li>
+              <li>Personalaufwand: 2.800.000 € (Soll-Saldo)</li>
+              <li>Abschreibungen: 320.000 € (Soll-Saldo)</li>
+              <li>Sonst. betr. Aufwand: 680.000 € (Soll-Saldo)</li>
+              <li>Zinserträge: 25.000 € (Haben-Saldo)</li>
+              <li>Zinsaufwand: 55.000 € (Soll-Saldo)</li>
+              <li>Steueraufwand: 180.000 € (Soll-Saldo)</li>
+            </ul>
+            <p><strong>Aufgabe:</strong> Führe die Abschlussbuchungen über das GuV-Konto durch.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Schritt 1: Ertragskonten abschließen</strong></p>
+              <p>Umsatzerlöse 8.000.000 € <br>Zinserträge 25.000 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an GuV 8.025.000 €</p>
+              <p><strong>Schritt 2: Aufwandskonten abschließen</strong></p>
+              <p>GuV 7.235.000 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Materialaufwand 3.200.000 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Personalaufwand 2.800.000 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Abschreibungen 320.000 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Sonst. betr. Aufwand 680.000 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Zinsaufwand 55.000 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Steueraufwand 180.000 €</p>
+              <p><strong>Schritt 3: GuV-Konto abschließen</strong></p>
+              <p>GuV (Saldo = 8.025.000 - 7.235.000 = 790.000 €) <br>&nbsp;&nbsp;&nbsp;&nbsp;an Bilanzgewinn 790.000 €</p>
+              <p><em>Anmerkung: Der Betrag weicht vom Beispiel in Bilanz & GuV ab, da dort andere Werte verwendet wurden. Hier geht es um die Systematik der Abschlussbuchungen.</em></p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- FORMELN -->
+    <div class="tab-content" id="formeln">
+      <section class="content-section">
+        <h2>Methoden und Formeln</h2>
+
+        <div class="formel-box">
+          <p><strong>Buchungssatz Grundform:</strong></p>
+          <p><strong>Soll-Konto</strong> an <strong>Haben-Konto</strong> | Betrag</p>
+          <p>Bei mehreren Konten: Soll 1, Soll 2 an Haben | Gesamtbetrag</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Bestandskonten (Aktiv):</strong></p>
+          <p>Anfangsbestand + Zugänge - Abgänge = Endbestand</p>
+          <p>Endbestand (Soll) an Schlussbilanz</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Bestandskonten (Passiv):</strong></p>
+          <p>Anfangsbestand + Zugänge - Abgänge = Endbestand</p>
+          <p>Schlussbilanz an Endbestand (Haben)</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Buchungsregel (Merkhilfe):</strong></p>
+          <p>Aktivkonten: + im Soll, - im Haben</p>
+          <p>Passivkonten: + im Haben, - im Soll</p>
+          <p>Aufwandskonten: + im Soll (Aufwand erhöht sich)</p>
+          <p>Ertragskonten: + im Haben (Ertrag erhöht sich)</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ÜBUNGEN -->
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen kauft Büromaterial im Wert von 400 € netto + 20% USt auf Ziel. Wie lautet der Buchungssatz?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p>Büroaufwand 400 € <br>Vorsteuer 80 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Verbindlichkeiten aus LuL 480 €</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Kunde begleicht seine offene Rechnung von 3.000 € per Banküberweisung. Wie lautet der Buchungssatz?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p>Bank 3.000 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Forderungen aus LuL 3.000 €</p>
+              <p><em>Aktivtausch: Bank erhöht sich, Forderungen vermindern sich.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen nimmt einen Bankkredit über 100.000 € auf. Der Betrag wird dem Bankkonto gutgeschrieben.</p>
+            <p>a) Wie lautet der Buchungssatz?<br>b) Handelt es sich um Aktivtausch, Passivtausch, Bilanzverlängerung oder Bilanzverkürzung?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>a) Buchungssatz:</strong></p>
+              <p>Bank 100.000 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Bankverbindlichkeiten 100.000 €</p>
+              <p><strong>b) Bilanzverlängerung</strong> — sowohl die Aktivseite (Bank) als auch die Passivseite (Verbindlichkeiten) erhöhen sich.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ordne die folgenden Konten dem Kontenrahmen (EKR-Klasse 0-8) zu:</p>
+            <p>a) Gehälter &nbsp; b) Kasse &nbsp; c) Umsatzerlöse &nbsp; d) Maschinen &nbsp; e) Verbindlichkeiten aus LuL &nbsp; f) Zinsaufwand</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p>a) Gehälter → <strong>Klasse 5</strong> (Personalaufwand)</p>
+              <p>b) Kasse → <strong>Klasse 1</strong> (Umlaufvermögen)</p>
+              <p>c) Umsatzerlöse → <strong>Klasse 4</strong> (Betriebliche Erträge)</p>
+              <p>d) Maschinen → <strong>Klasse 0</strong> (Anlagevermögen)</p>
+              <p>e) Verbindlichkeiten aus LuL → <strong>Klasse 3</strong> (Verbindlichkeiten)</p>
+              <p>f) Zinsaufwand → <strong>Klasse 7</strong> (Finanzaufwendungen)</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Bei der Inventur zum 31.12. wird festgestellt, dass der tatsächliche Lagerbestand an Rohstoffen (Buchwert 50.000 €) nur 45.000 € beträgt. Die Differenz ist auf einen Diebstahl zurückzuführen.</p>
+            <p><strong>Aufgaben:</strong> a) Wie lautet der Buchungssatz für die Bestandsberichtigung? b) Welche Auswirkung hat dies auf die GuV?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>a) Buchungssatz:</strong></p>
+              <p>Inventurdifferenz (Aufwand) 5.000 € <br>&nbsp;&nbsp;&nbsp;&nbsp;an Rohstoffe 5.000 €</p>
+              <p><strong>b) Auswirkung auf GuV:</strong></p>
+              <p>Der Aufwand von 5.000 € vermindert den Jahresüberschuss in der GuV. In der Bilanz verringern sich die Vorrate (Aktivseite) um 5.000 € und das Eigenkapital (Passivseite) um 5.000 € (Bilanzverkürzung).</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="tab-content" id="quiz">
+      <section class="content-section quiz-section">
+        <h2>Quiz: Buchungen</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <!-- LERNKARTEN -->
+    <div class="tab-content" id="lernkarten">
+      <section class="content-section flashcards-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zurück</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+        </div>
+        <div class="flashcard-counter" id="flashcard-counter">1 / 8</div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+    <!-- ZUSAMMENFASSUNG -->
+    <div class="tab-content" id="zusammenfassung">
+      <section class="content-section summary-section">
+        <h2>Zusammenfassung</h2>
+        <button class="print-btn" onclick="printSummary()">🖨️ Zusammenfassung drucken</button>
+        <ul>
+          <li>Die <strong>Doppik</strong> erfasst jeden Geschäftsfall auf mindestens zwei Konten (Soll und Haben).</li>
+          <li>Ein <strong>Buchungssatz</strong> hat die Form: Soll-Konto an Haben-Konto | Betrag.</li>
+          <li><strong>Bestandskonten</strong> bilden die Bilanz ab (Aktiv- und Passivkonten).</li>
+          <li><strong>Erfolgskonten</strong> erfassen Erträge (Haben) und Aufwendungen (Soll).</li>
+          <li>Der <strong>Einheitskontenrahmen</strong> (EKR) gliedert Konten in 10 Klassen (0-9).</li>
+          <li>Die <strong>Inventur</strong> ist die mengen- und wertmäßige Bestandsaufnahme aller Vermögensgegenstände und Schulden.</li>
+          <li><strong>Inventurdifferenzen</strong> werden als Aufwand oder Ertrag gebucht.</li>
+          <li>Am Jahresende werden Erfolgskonten über das GuV-Konto abgeschlossen, der Saldo geht ins Eigenkapital.</li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: 'Buchungssatz', definition: 'Formelhafte Beschreibung eines Geschäftsfalls: Soll-Konto an Haben-Konto | Betrag.', example: 'Bank 1.200 € an Verkaufserlöse 1.000 € + USt 200 €' },
+      { term: 'Doppik (Doppelte Buchhaltung)', definition: 'Buchhaltungssystem, bei dem jeder Geschäftsfall auf mindestens zwei Konten erfasst wird — einmal im Soll und einmal im Haben.', example: 'Der Grundsatz lautet: Keine Buchung ohne Gegenbuchung.' },
+      { term: 'Aktivkonto', definition: 'Bestandskonto, das einen Aktivposten der Bilanz abbildet. Zugänge im Soll, Abgänge im Haben.', example: 'Das Konto "Maschinen" ist ein Aktivkonto. Kauf einer Maschine: Soll.' },
+      { term: 'Passivkonto', definition: 'Bestandskonto, das einen Passivposten der Bilanz abbildet. Zugänge im Haben, Abgänge im Soll.', example: 'Das Konto "Verbindlichkeiten" ist ein Passivkonto. Kreditaufnahme: Haben.' },
+      { term: 'Erfolgskonto', definition: 'Konto zur Erfassung von Erträgen (Haben) und Aufwendungen (Soll). Wird am Jahresende über GuV abgeschlossen.', example: 'Gehaltsaufwand ist ein Aufwandskonto (Soll), Umsatzerlöse sind ein Ertragskonto (Haben).' },
+      { term: 'Einheitskontenrahmen (EKR)', definition: 'Systematische Gliederung aller Konten in 10 Klassen (0=AV, 1=UV, 2=EK, 3=VB, 4=Erträge, 5-6=Aufwand, 7=Finanzen, 8=Steuern, 9=Kostenrechnung).', example: 'Maschinen = Klasse 0, Kasse = Klasse 1, Gehälter = Klasse 5.' },
+      { term: 'Inventur', definition: 'Mengen- und wertmäßige Bestandsaufnahme aller Vermögensgegenstände und Schulden zu einem Stichtag.', example: 'Stichtagsinventur am 31.12.: Zählen aller Lagerbestände und Prüfung aller Forderungen.' },
+      { term: 'GuV-Abschluss', definition: 'Am Jahresende werden alle Erfolgskonten über das GuV-Konto abgeschlossen. Der Saldo wird auf das Eigenkapitalkonto übertragen.', example: 'Aufwandskonten: Saldo an GuV | Ertragskonten: GuV an Saldo.' },
+    ];
+
+    const quizData = [
+      {
+        question: 'Wie lautet die Grundform eines Buchungssatzes?',
+        options: ['Haben-Konto an Soll-Konto', 'Soll-Konto an Haben-Konto', 'Konto an Betrag', 'Soll an Haben ohne Konto'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Die Grundform lautet: Soll-Konto an Haben-Konto | Betrag.'
+      },
+      {
+        question: 'Auf einem Aktivkonto werden Zugänge im Haben gebucht.',
+        options: ['Wahr', 'Falsch'],
+        answer: 1,
+        type: 'truefalse',
+        explanation: 'Auf Aktivkonten werden Zugänge im Soll gebucht. Das Haben ist für Abgänge reserviert.'
+      },
+      {
+        question: 'In welcher EKR-Klasse werden Maschinen geführt?',
+        options: ['Klasse 1', 'Klasse 0', 'Klasse 4', 'Klasse 6'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Maschinen gehören zum Anlagevermögen und werden in EKR-Klasse 0 geführt.'
+      },
+      {
+        question: 'Was ist ein zusammengesetzter Buchungssatz?',
+        options: ['Eine Buchung mit zwei Konten', 'Eine Buchung mit mehr als zwei Konten', 'Eine Buchung ohne Gegenkonto', 'Eine Buchung mit identischen Beträgen'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Ein zusammengesetzter Buchungssatz spricht mehr als zwei Konten an (z. B. zwei Soll-Konten, ein Haben-Konto).'
+      },
+      {
+        question: 'Die Inventur ist die Aufnahme aller Vermögensgegenstände und Schulden zu einem Stichtag.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Die Inventur ist genau das: eine vollständige Bestandsaufnahme aller Vermögensgegenstände und Schulden.'
+      },
+      {
+        question: 'Welche Inventurart erlaubt die Aufnahme bis zu 10 Tage vor oder nach dem Stichtag?',
+        options: ['Stichtagsinventur', 'Zeitnahe Inventur', 'Permanente Inventur', 'Stichprobeninventur'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Die zeitnahe Inventur erlaubt die Bestandsaufnahme innerhalb von 10 Tagen vor oder nach dem Bilanzstichtag.'
+      },
+      {
+        question: 'Ein Ertragskonto wird am Jahresende mit welcher Buchung abgeschlossen?',
+        options: ['Saldo an GuV', 'GuV an Saldo', 'Saldo an Eigenkapital', 'Gegenbuchung nicht nötig'],
+        answer: 0,
+        type: 'single',
+        explanation: 'Ertragskonten werden über "Saldo (Ertrag) an GuV" abgeschlossen. Aufwandskonten über "GuV an Saldo (Aufwand)".'
+      },
+      {
+        question: 'Der Saldo des GuV-Kontos wird auf welches Konto übertragen?',
+        options: ['Kasse', 'Verbindlichkeiten', 'Eigenkapital (Bilanzgewinn/-verlust)', 'Anlagevermögen'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Der Saldo des GuV-Kontos (Jahresüberschuss oder -fehlbetrag) wird auf das Eigenkapitalkonto (Bilanzgewinn/-verlust) übertragen.'
+      },
+      {
+        question: 'Die Kreditaufnahme bei der Bank ist ein Beispiel für Aktivtausch.',
+        options: ['Wahr', 'Falsch'],
+        answer: 1,
+        type: 'truefalse',
+        explanation: 'Die Kreditaufnahme ist eine Bilanzverlängerung: Bank (Aktiva) erhöht sich, Verbindlichkeiten (Passiva) erhöhen sich.'
+      },
+      {
+        question: 'Welche Aussage zur Vorsteuer ist richtig?',
+        options: ['Vorsteuer ist ein Aufwandskonto', 'Vorsteuer ist ein Aktivkonto (Forderung gegenüber FA)', 'Vorsteuer ist ein Passivkonto', 'Vorsteuer ist ein Ertragskonto'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Die Vorsteuer ist ein aktivisches Bestandskonto, da sie eine Forderung gegenüber dem Finanzamt darstellt.'
+      }
+    ];
+  </script>
+</body>
+</html>

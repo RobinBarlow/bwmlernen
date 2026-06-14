@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unternehmensziele - BWM Modul 5</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .zielhierarchie { display: flex; justify-content: center; margin: 2rem 0; }
+        .zielhierarchie svg { max-width: 500px; height: auto; }
+        .ziel-konflikt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+        .ziel-konflikt-card { background: #1a1a2e; border: 1px solid #e94560; border-radius: 8px; padding: 1.2rem; text-align: center; }
+        .smart-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .smart-table th, .smart-table td { border: 1px solid #333; padding: 0.7rem; text-align: left; }
+        .smart-table th { background: #16213e; color: #e94560; }
+    </style>
+</head>
+<body>
+    
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#003E7E" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#003E7E" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#003E7E" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#003E7E"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+      <a href="../index.html" style="color:#C8D8E8;font-size:0.75rem;display:block;margin-top:4px;">&larr; Dashboard</a>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 1: Externe UR</span></button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 2: Interne UR</span></button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 3: Betriebl. Funktionen</span></button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distribution</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikation</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffung</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 4: Organisation</span></button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 5: Management</span></button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="index.html">&Uuml;bersicht</a></li>
+          <li><a href="managementprozess.html">Managementprozess</a></li>
+          <li><a href="planung.html">Planung</a></li>
+          <li><a href="bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="unternehmensziele.html" class="active">Unternehmensziele</a></li>
+          <li><a href="fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="finanzierung.html">Finanzierung</a></li>
+          <li><a href="investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="unternehmenszusammen-schluesse.html">Zusammenschl&uuml;sse</a></li>
+          <li><a href="businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 6: Recht</span></button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" onclick="toggleDarkMode()">&#9790; Dark Mode</button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content" id="mainContent" data-page-id="m5_unternehmensziele">
+        <button class="sidebar-toggle" id="mobileMenuBtn">&#9776;</button>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="theorie">Theorie</button>
+            <button class="tab-btn" data-tab="bsp">Beispiele</button>
+            <button class="tab-btn" data-tab="uebungen">Übungen</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+        </div>
+
+        <section class="tab-content active" id="theorie">
+            <h1>Unternehmensziele</h1>
+            <p class="subtitle">Zielarten, SMART-Formel, Zielkonflikte und Zielhierarchie</p>
+
+            <div class="card">
+                <h2>Was sind Unternehmensziele?</h2>
+                <p>Unternehmensziele sind angestrebte Zustände oder Ergebnisse, die ein Unternehmen durch seine Tätigkeit erreichen will. Sie geben die Richtung vor, motivieren Mitarbeiter, dienen als Entscheidungs- und Kontrollgrundlage.</p>
+                <p>Ziele können nach verschiedenen Kriterien systematisiert werden: nach Inhalt, nach Fristigkeit, nach Reichweite und nach Hierarchie.</p>
+            </div>
+
+            <div class="card">
+                <h2>Zielarten nach Inhalt</h2>
+                <table class="smart-table">
+                    <thead>
+                        <tr><th>Zielart</th><th>Beschreibung</th><th>Beispiel</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Leistungsziele</td><td>Art, Menge und Qualität der Produkte/Dienstleistungen</td><td>Markteinführung von 3 neuen Produkten</td></tr>
+                        <tr><td>Finanzziele</td><td>Gewinn, Umsatz, Rentabilität, Liquidität</td><td>Umsatzsteigerung um 15%</td></tr>
+                        <tr><td>Machtziele</td><td>Marktposition, Unabhängigkeit, Einfluss</td><td>Marktführerschaft in Nische</td></tr>
+                        <tr><td>Soziale Ziele</td><td>Mitarbeiterzufriedenheit, Arbeitsbedingungen</td><td>Reduktion der Fluktuation auf 5%</td></tr>
+                        <tr><td>Ökologische Ziele</td><td>Umweltschutz, Nachhaltigkeit</td><td>CO2-Neutralität bis 2030</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Zielhierarchie</h2>
+                <div class="zielhierarchie">
+                    <svg viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="500" height="350" fill="#0f0f23" rx="10"/>
+                        <!-- Vision -->
+                        <polygon points="250,20 450,90 50,90" fill="#e94560" opacity="0.85"/>
+                        <text x="250" y="65" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Vision</text>
+                        <text x="250" y="82" text-anchor="middle" fill="white" font-size="10">Wunschbild der Zukunft</text>
+
+                        <!-- Mission -->
+                        <rect x="120" y="105" width="260" height="55" fill="#0f3460" opacity="0.85" rx="5"/>
+                        <text x="250" y="133" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Mission / Unternehmenszweck</text>
+                        <text x="250" y="150" text-anchor="middle" fill="white" font-size="10">Daseinsberechtigung des Unternehmens</text>
+
+                        <!-- Strategische Ziele -->
+                        <rect x="80" y="175" width="340" height="55" fill="#533483" opacity="0.85" rx="5"/>
+                        <text x="250" y="203" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Strategische Ziele (3–5 Jahre)</text>
+                        <text x="250" y="220" text-anchor="middle" fill="white" font-size="10">Langfristige, grobe Zielsetzungen</text>
+
+                        <!-- Taktische Ziele -->
+                        <rect x="50" y="245" width="400" height="45" fill="#0f3460" opacity="0.7" rx="5"/>
+                        <text x="250" y="270" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Taktische Ziele (1–2 Jahre)</text>
+                        <text x="250" y="284" text-anchor="middle" fill="white" font-size="10">Mittelfristige Bereichsziele</text>
+
+                        <!-- Operative Ziele -->
+                        <rect x="20" y="300" width="460" height="40" fill="#e94560" opacity="0.5" rx="5"/>
+                        <text x="250" y="323" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Operative Ziele (Tage–Monate)</text>
+                        <text x="250" y="336" text-anchor="middle" fill="white" font-size="10">Konkrete, kurzfristige Maßnahmenziele</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Die SMART-Formel</h2>
+                <p>SMART ist ein Akronym für die Anforderungen an gut formulierte Ziele:</p>
+                <table class="smart-table">
+                    <thead>
+                        <tr><th>Buchstabe</th><th>Bedeutung</th><th>Frage</th><th>Beispiel</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>S</td><td>Spezifisch</td><td>Ist das Ziel klar und eindeutig formuliert?</td><td>"Umsatz steigern" → "Umsatz im Online-Shop um 15% steigern"</td></tr>
+                        <tr><td>M</td><td>Messbar</td><td>Kann ich den Zielerreichungsgrad überprüfen?</td><td>"15%" ist messbar, "deutlich mehr" ist nicht messbar</td></tr>
+                        <tr><td>A</td><td>Attraktiv / Akzeptiert</td><td>Ist das Ziel erstrebenswert und wird es akzeptiert?</td><td>Ziele sollten gemeinsam vereinbart werden (MbO)</td></tr>
+                        <tr><td>R</td><td>Realistisch</td><td>Ist das Ziel erreichbar?</td><td>100% Umsatzsteigerung in 1 Monat ist unrealistisch</td></tr>
+                        <tr><td>T</td><td>Terminiert</td><td>Bis wann soll das Ziel erreicht sein?</td><td>"bis 31.12.2026" statt "irgendwann"</td></tr>
+                    </tbody>
+                </table>
+                <p style="margin-top:1rem;"><strong>Beispiel SMART-Ziel:</strong> "Wir steigern den Umsatz unseres Online-Shops bis zum 31.12.2026 um 15% auf 1,15 Mio. Euro durch eine gezielte Social-Media-Kampagne."</p>
+            </div>
+
+            <div class="card">
+                <h2>Zielkonflikte</h2>
+                <p>Zielkonflikte entstehen, wenn die Verfolgung eines Ziels die Erreichung eines anderen Ziels erschwert oder unmöglich macht.</p>
+                <div class="ziel-konflikt-grid">
+                    <div class="ziel-konflikt-card">
+                        <h4>Ökonomisch vs. Ökologisch</h4>
+                        <p>Gewinnmaximierung vs. Umweltschutz (teurere Produktion)</p>
+                    </div>
+                    <div class="ziel-konflikt-card">
+                        <h4>Rentabilität vs. Liquidität</h4>
+                        <p>Hohe Rendite (riskante Investition) vs. Zahlungsfähigkeit (sichere Anlagen)</p>
+                    </div>
+                    <div class="ziel-konflikt-card">
+                        <h4>Wachstum vs. Stabilität</h4>
+                        <p>Expansion (hohes Risiko) vs. Sicherheit (bewährte Strukturen)</p>
+                    </div>
+                    <div class="ziel-konflikt-card">
+                        <h4>Mitarbeiter vs. Kosten</h4>
+                        <p>Hohe Gehälter/Sozialleistungen vs. Kosteneffizienz</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Zielbeziehungen</h2>
+                <ul>
+                    <li><strong>Komplementäre Ziele (Zielharmonie):</strong> Ziele unterstützen sich gegenseitig. Beispiel: Höhere Qualität führt zu höherer Kundenzufriedenheit.</li>
+                    <li><strong>Konkurrierende Ziele (Zielkonflikt):</strong> Ziele behindern sich gegenseitig. Beispiel: Kosten senken vs. Qualität steigern.</li>
+                    <li><strong>Indifferente Ziele:</strong> Ziele beeinflussen sich gegenseitig nicht. Beispiel: Farbe der Firmenlogo vs. Standortwahl.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Zielsystem des Unternehmens</h2>
+                <p>Die Gesamtheit aller Ziele eines Unternehmens bildet das Zielsystem. Es umfasst:</p>
+                <ul>
+                    <li><strong>Oberziele:</strong> Vision, Mission, strategische Ziele</li>
+                    <li><strong>Zwischenziele:</strong> Bereichsziele, Abteilungsziele</li>
+                    <li><strong>Unterziele:</strong> Individuelle Mitarbeiterziele</li>
+                </ul>
+                <p>Jedes Unterziel sollte aus einem übergeordneten Ziel abgeleitet sein (Zielableitung / Management by Objectives).</p>
+            </div>
+        </section>
+
+        <section class="tab-content" id="bsp">
+            <h2>Beispiele</h2>
+
+            <div class="card">
+                <h3>Bsp. 1: TechAustria – SMART-Ziele für die KI-Offensive</h3>
+                <p><strong>Situation:</strong> TechAustria startet eine KI-Offensive. Formulierte SMART-Ziele:</p>
+                <ul>
+                    <li><strong>S:</strong> Entwicklung einer KI-gestützten Buchhaltungssoftware für KMU</li>
+                    <li><strong>M:</strong> 500 zahlende Kunden bis Jahresende, Umsatz 2,5 Mio. Euro</li>
+                    <li><strong>A:</strong> Ziel wird mit dem Entwicklungsteam gemeinsam vereinbart</li>
+                    <li><strong>R:</strong> Basierend auf Marktanalyse und vorhandenen KI-Kompetenzen realistisch</li>
+                    <li><strong>T:</strong> Markteinführung am 01.10.2026, Zielerreichung bis 31.12.2026</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 2: Zielkonflikt im produzierenden Unternehmen</h3>
+                <p><strong>Situation:</strong> Ein Möbelhersteller hat folgende Ziele:</p>
+                <ul>
+                    <li><strong>Ziel A:</strong> Produktionskosten um 20% senken (Finanzziel)</li>
+                    <li><strong>Ziel B:</strong> Ausschussquote auf unter 1% reduzieren (Qualitätsziel)</li>
+                    <li><strong>Ziel C:</strong> Lieferzeit von 5 auf 3 Tage verkürzen (Kundenziel)</li>
+                </ul>
+                <p><strong>Konflikt:</strong> Kostensenkung (A) spricht gegen aufwendigere Qualitätskontrollen (B). Schnellere Lieferung (C) erfordert höhere Lagerbestände – widerspricht ebenfalls A.</p>
+                <p><strong>Lösungsansatz:</strong> Priorisierung der Ziele, Kompromisse finden (z.B. Kosten um 10% senken + Qualität verbessern + Lieferzeit auf 4 Tage).</p>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 3: Zielhierarchie bei einem Handelsunternehmen</h3>
+                <p><strong>Situation:</strong> Ein Modehändler mit Online-Shop und 10 Filialen.</p>
+                <ul>
+                    <li><strong>Vision:</strong> "Der nachhaltigste Modehändler Europas"</li>
+                    <li><strong>Mission:</strong> "Faire Mode für alle – ökologisch, sozial, bezahlbar"</li>
+                    <li><strong>Strategisches Ziel (3 J.):</strong> 50% des Sortiments aus zertifiziert nachhaltiger Produktion</li>
+                    <li><strong>Taktisches Ziel (1 J.):</strong> Aufbau einer nachhaltigen Lieferkette mit 20 zertifizierten Lieferanten</li>
+                    <li><strong>Operatives Ziel (Q1):</strong> Austausch von 5 konventionellen Lieferanten gegen zertifizierte</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tab-content" id="uebungen">
+            <h2>Übungen</h2>
+
+            <div class="card exercise" data-exercise="1">
+                <h3>Übung 1: SMART-Prüfung</h3>
+                <p>Welche SMART-Kriterien erfüllen diese Ziele? Welche fehlen?</p>
+                <ol>
+                    <li>"Wir wollen mehr Umsatz machen."</li>
+                    <li>"Steigerung des Online-Umsatzes um 20% bis 31.12.2026."</li>
+                    <li>"Bis 2030 werden wir CO2-neutral."</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol4_1')">Lösung anzeigen</button>
+                <div id="sol4_1" class="solution" style="display:none;">
+                    <p>1. Erfüllt kein Kriterien – nicht spezifisch, nicht messbar, nicht terminiert. | 2. Erfüllt S, M (20%), T – fehlt A und R. | 3. Erfüllt S, M, T (2030) – fehlt A und R (muss auf Machbarkeit geprüft werden).</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="2">
+                <h3>Übung 2: Zielarten bestimmen</h3>
+                <p>Welcher Zielart gehören diese Ziele an?</p>
+                <ol>
+                    <li>Einführung von 2 neuen Produkten im nächsten Jahr</li>
+                    <li>Eigenkapitalrentabilität von 15% erreichen</li>
+                    <li>Mitarbeiterzufriedenheit von 4,0 in der nächsten Umfrage</li>
+                    <li>Marktführerschaft in der DACH-Region</li>
+                    <li>Reduktion des Energieverbrauchs um 30%</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol4_2')">Lösung anzeigen</button>
+                <div id="sol4_2" class="solution" style="display:none;">
+                    <p>1. Leistungsziel | 2. Finanzziel | 3. Soziales Ziel | 4. Machtziel | 5. Ökologisches Ziel</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="3">
+                <h3>Übung 3: Zielkonflikte identifizieren</h3>
+                <p>Bei welchen Zielpaaren liegt ein Zielkonflikt vor?</p>
+                <ul>
+                    <li>A: Qualität steigern – Kosten senken</li>
+                    <li>B: Kundenzufriedenheit erhöhen – Umsatz steigern</li>
+                    <li>C: Marktanteil ausbauen – Cashflow maximieren</li>
+                    <li>D: Mitarbeiterzufriedenheit – Produktivität</li>
+                </ul>
+                <button class="solution-btn" onclick="toggleSolution('sol4_3')">Lösung anzeigen</button>
+                <div id="sol4_3" class="solution" style="display:none;">
+                    <p>A = Konflikt (Qualität kostet oft mehr) | B = komplementär | C = möglicher Konflikt (Marktanteil erfordert Investitionen) | D = kann komplementär sein (zufriedene MA sind produktiver) oder Konflikt (zu viel Rücksicht senkt Produktivität)</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="4">
+                <h3>Übung 4: Ziel hierarchisch ordnen</h3>
+                <p>Ordne folgende Ziele von der Vision bis zum operativen Ziel:</p>
+                <p>A) "Tägliche Produktion von 500 Einheiten" | B) "Bester Technologiekonzern Europas" | C) "Aufbau einer Fertigungslinie in Ungarn" | D) "Mithilfe von Technologie das Leben verbessern" | E) "Internationalisierung des Produktionsnetzwerks"</p>
+                <button class="solution-btn" onclick="toggleSolution('sol4_4')">Lösung anzeigen</button>
+                <div id="sol4_4" class="solution" style="display:none;">
+                    <p>Vision = B | Mission = D | Strategisch = E | Taktisch = C | Operativ = A</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="5">
+                <h3>Übung 5: Eigenes SMART-Ziel formulieren</h3>
+                <p>Formuliere ein SMARTes Ziel für:</p>
+                <p>Ein Café möchte mehr Kunden gewinnen. Formuliere aus dieser vagen Idee ein vollständiges SMART-Ziel.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol4_5')">Lösung anzeigen</button>
+                <div id="sol4_5" class="solution" style="display:none;">
+                    <p>Beispiel: "Wir steigern die Anzahl der Stammkunden im Café bis zum 30.06.2026 um 25% (von 200 auf 250) durch die Einführung einer Treuekarte und eines monatlichen Kaffee-Newsletters."</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="quiz">
+            <h2>Quiz</h2>
+            <div id="quiz-container">
+                <div class="card quiz-card" data-question="0">
+                    <p class="quiz-question">1. Wofür steht das "S" in der SMART-Formel?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Schnell</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Strategisch</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Spezifisch</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Systematisch</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="1">
+                    <p class="quiz-question">2. Welche Zielbeziehung besteht zwischen Kosten senken und Qualität steigern?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Komplementär</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Konkurrierend (Zielkonflikt)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Indifferent</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Identisch</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="2">
+                    <p class="quiz-question">3. Was ist ein Machtziel?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Umsatzsteigerung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Marktführerschaft anstreben</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Mitarbeiterzufriedenheit</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Produkteinführung</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="3">
+                    <p class="quiz-question">4. Welche Hierarchiestufe steht direkt unter den strategischen Zielen?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Vision</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Operative Ziele</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Taktische Ziele</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Mission</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="4">
+                    <p class="quiz-question">5. Was versteht man unter Management by Objectives (MbO)?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Management nach Kennzahlen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Management nach Ausnahmefällen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Führung durch Zielvereinbarung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Management durch Kontrolle</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="5">
+                    <p class="quiz-question">6. Wofür steht das "A" in SMART?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Aktuell</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Ausführlich</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Attraktiv / Akzeptiert</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Abgestimmt</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="6">
+                    <p class="quiz-question">7. Welche Zielbeziehung liegt vor, wenn sich Ziele gegenseitig unterstützen?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Komplementär (Zielharmonie)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Konkurrierend</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Indifferent</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Gegenläufig</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="7">
+                    <p class="quiz-question">8. Ist "Wir wollen Marktführer werden" ein SMART-Ziel?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Ja, ist spezifisch genug</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Nein, fehlt Messbarkeit und Termin</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Ja, ist ein strategisches Ziel</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Nein, ist unrealistisch</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="8">
+                    <p class="quiz-question">9. Welche Zielart betrifft die Umwelt und Nachhaltigkeit?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Finanzziel</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Soziales Ziel</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Ökologisches Ziel</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Leistungsziel</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="9">
+                    <p class="quiz-question">10. Wie heißen Ziele, die sich gegenseitig nicht beeinflussen?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Komplementäre Ziele</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Konkurrierende Ziele</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Indifferente Ziele</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Synergistische Ziele</button>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-result" id="quizResult"></div>
+        </section>
+
+        <section class="tab-content" id="flashcards">
+            <h2>Flashcards</h2>
+            <div class="flashcard-container" id="flashcardContainer">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wofür steht die SMART-Formel?</p></div>
+                        <div class="flashcard-back"><p>Spezifisch, Messbar, Attraktiv/Akzeptiert, Realistisch, Terminiert</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche fünf Zielarten nach Inhalt gibt es?</p></div>
+                        <div class="flashcard-back"><p>Leistungsziele, Finanzziele, Machtziele, Soziale Ziele, Ökologische Ziele</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist ein Zielkonflikt?</p></div>
+                        <div class="flashcard-back"><p>Wenn die Verfolgung eines Ziels die Erreichung eines anderen erschwert (z.B. Kosten senken vs. Qualität steigern)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wie lautet die Zielhierarchie von oben nach unten?</p></div>
+                        <div class="flashcard-back"><p>Vision → Mission → Strategische Ziele → Taktische Ziele → Operative Ziele</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was bedeutet komplementäre Zielbeziehung?</p></div>
+                        <div class="flashcard-back"><p>Ziele unterstützen sich gegenseitig (Zielharmonie)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was bedeutet indifferente Zielbeziehung?</p></div>
+                        <div class="flashcard-back"><p>Ziele beeinflussen sich gegenseitig nicht</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist Management by Objectives?</p></div>
+                        <div class="flashcard-back"><p>Führungsmethode: Gemeinsame Vereinbarung von Zielen zwischen Führungskraft und Mitarbeiter</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist der Unterschied zwischen Vision und Mission?</p></div>
+                        <div class="flashcard-back"><p>Vision = Wunschbild der Zukunft; Mission = Daseinsberechtigung / Unternehmenszweck</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-nav">
+                <button onclick="prevFlashcard()">Zurück</button>
+                <span id="flashcardCounter">1 / 8</span>
+                <button onclick="nextFlashcard()">Weiter</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../main.js"></script>
+<script>
+const quizData = [
+    {
+        question: "Wofür steht das \"S\" in der SMART-Formel?",
+        options: ["Schnell", "Strategisch", "Spezifisch", "Systematisch"],
+        correct: 2,
+        explanation: "S = Spezifisch: Das Ziel muss klar und eindeutig formuliert sein, nicht vage oder allgemein."
+    },
+    {
+        question: "Welche Zielart umfasst Gewinn, Umsatz und Rentabilität?",
+        options: ["Leistungsziele", "Finanzziele", "Machtziele", "Ökologische Ziele"],
+        correct: 1,
+        explanation: "Finanzziele beziehen sich auf monetäre Größen wie Gewinn, Umsatz, Rentabilität und Liquidität."
+    },
+    {
+        question: "Welche Zielbeziehung liegt vor, wenn sich Ziele gegenseitig unterstützen?",
+        options: ["Komplementär (Zielharmonie)", "Konkurrierend (Zielkonflikt)", "Indifferent", "Gegenläufig"],
+        correct: 0,
+        explanation: "Bei komplementären Zielen verstärken sich die Ziele gegenseitig, z. B. höhere Qualität führt zu höherer Kundenzufriedenheit."
+    },
+    {
+        question: "Was bedeutet das \"M\" in der SMART-Formel?",
+        options: ["Machtvoll", "Messbar", "Mitarbeiterorientiert", "Marktorientiert"],
+        correct: 1,
+        explanation: "M = Messbar: Der Zielerreichungsgrad muss überprüfbar sein, z. B. durch konkrete Kennzahlen."
+    },
+    {
+        question: "Welche Hierarchiestufe steht direkt über den taktischen Zielen?",
+        options: ["Vision", "Mission", "Strategische Ziele", "Operative Ziele"],
+        correct: 2,
+        explanation: "Die Zielhierarchie lautet: Vision -> Mission -> Strategische Ziele -> Taktische Ziele -> Operative Ziele."
+    },
+    {
+        question: "Was versteht man unter einem Zielkonflikt?",
+        options: [
+            "Ziele werden nicht schriftlich festgehalten",
+            "Die Verfolgung eines Ziels erschwert die Erreichung eines anderen Ziels",
+            "Ziele haben keinen Termin",
+            "Mitarbeiter verstehen die Ziele nicht"
+        ],
+        correct: 1,
+        explanation: "Ein Zielkonflikt liegt vor, wenn die Verfolgung eines Ziels die Erreichung eines anderen Ziels erschwert oder unmöglich macht."
+    },
+    {
+        question: "Wie heißen Ziele, die sich gegenseitig nicht beeinflussen?",
+        options: ["Komplementäre Ziele", "Konkurrierende Ziele", "Indifferente Ziele", "Unabhängige Ziele"],
+        correct: 2,
+        explanation: "Indifferente Ziele beeinflussen sich gegenseitig nicht, z. B. die Farbe des Firmenlogos und der Standort."
+    },
+    {
+        question: "Welches SMART-Kriterium fehlt bei: 'Wir wollen bis 2030 CO2-neutral werden'?",
+        options: ["Spezifisch (S) und Attraktiv (A)", "Messbar (M) und Realistisch (R)", "Attraktiv (A) und Realistisch (R)", "Terminiert (T) und Spezifisch (S)"],
+        correct: 2,
+        explanation: "Das Ziel ist spezifisch, messbar und terminiert (2030). Es müsste auf Attraktivität/Akzeptanz und Realismus geprüft werden."
+    },
+    {
+        question: "Wofür steht das \"T\" in der SMART-Formel?",
+        options: ["Taktisch", "Terminiert", "Tragfähig", "Transparent"],
+        correct: 1,
+        explanation: "T = Terminiert: Das Ziel muss eine klare zeitliche Frist haben (z. B. 'bis 31.12.2026')."
+    },
+    {
+        question: "Was ist ein Beispiel für ein ökologisches Unternehmensziel?",
+        options: [
+            "Eigenkapitalrentabilität von 12%",
+            "Markteinführung von 2 neuen Produkten",
+            "CO2-Neutralität bis 2030",
+            "Mitarbeiterfluktuation unter 5%"
+        ],
+        correct: 2,
+        explanation: "CO2-Neutralität ist ein ökologisches Ziel. Die anderen Beispiele sind Finanz-, Leistungs- bzw. soziale Ziele."
+    }
+];
+
+const flashcards = [
+    {
+        front: "Wofür steht die SMART-Formel?",
+        back: "Spezifisch, Messbar, Attraktiv/Akzeptiert, Realistisch, Terminiert"
+    },
+    {
+        front: "Welche fünf Zielarten nach Inhalt gibt es?",
+        back: "Leistungsziele, Finanzziele, Machtziele, Soziale Ziele, Ökologische Ziele"
+    },
+    {
+        front: "Wie lautet die Zielhierarchie von oben nach unten?",
+        back: "Vision -> Mission -> Strategische Ziele -> Taktische Ziele -> Operative Ziele"
+    },
+    {
+        front: "Was ist ein Zielkonflikt?",
+        back: "Wenn die Verfolgung eines Ziels die Erreichung eines anderen erschwert (z. B. Kosten senken vs. Qualität steigern)"
+    },
+    {
+        front: "Was bedeutet komplementäre Zielbeziehung?",
+        back: "Ziele unterstützen sich gegenseitig (Zielharmonie), z. B. höhere Qualität fuehrt zu hoeherer Kundenzufriedenheit"
+    },
+    {
+        front: "Was bedeutet indifferente Zielbeziehung?",
+        back: "Ziele beeinflussen sich gegenseitig nicht, z. B. Farbe des Firmenlogos vs. Standortwahl"
+    },
+    {
+        front: "Was ist Management by Objectives (MbO)?",
+        back: "Fuehrungsmethode: Ziele werden gemeinsam zwischen Fuehrungskraft und Mitarbeiter vereinbart"
+    },
+    {
+        front: "Was ist der Unterschied zwischen Vision und Mission?",
+        back: "Vision = Wunschbild der Zukunft; Mission = Daseinsberechtigung / Unternehmenszweck"
+    }
+];
+</script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rückstellungen - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group" data-module="m1">
+        <button class="module-toggle" data-target="m1-topics"><span>Modul 1: Rechnungswesen</span></button>
+        <ul class="module-topics" id="m1-topics">
+          <li><a href="index.html">Modul 1 Übersicht</a></li>
+          <li><a href="bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="buchungen.html">Buchungen</a></li>
+          <li><a href="forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="rueckstellungen.html">Rückstellungen</a></li>
+          <li><a href="bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m2">
+        <button class="module-toggle" data-target="m2-topics"><span>Modul 2: Kostenrechnung</span></button>
+        <ul class="module-topics" id="m2-topics">
+          <li><a href="../modul2/index.html">Modul 2 Übersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engpässe</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m3">
+        <button class="module-toggle" data-target="m3-topics"><span>Modul 3: Marketing &amp; Beschaffung</span></button>
+        <ul class="module-topics" id="m3-topics">
+          <li><a href="../modul3/index.html">Modul 3 Übersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m4">
+        <button class="module-toggle" data-target="m4-topics"><span>Modul 4: Organisation &amp; Rechtsformen</span></button>
+        <ul class="module-topics" id="m4-topics">
+          <li><a href="../modul4/index.html">Modul 4 Übersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m5">
+        <button class="module-toggle" data-target="m5-topics"><span>Modul 5: Unternehmensführung</span></button>
+        <ul class="module-topics" id="m5-topics">
+          <li><a href="../modul5/index.html">Modul 5 Übersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">Führungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m6">
+        <button class="module-toggle" data-target="m6-topics"><span>Modul 6: Recht</span></button>
+        <ul class="module-topics" id="m6-topics">
+          <li><a href="../modul6/index.html">Modul 6 Übersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Menü öffnen">
+      <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m1_rueckstellungen">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">/</span>
+      <a href="index.html">Modul 1</a>
+      <span class="sep">/</span>
+      <span class="current">Rückstellungen</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Rückstellungen</h1>
+
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Den Begriff und die <strong>Funktion von Rückstellungen</strong> erklären können</li>
+            <li>Die verschiedenen <strong>Arten von Rückstellungen</strong> unterscheiden (Pension, Steuer, Garantie, Prozess, Urlaub)</li>
+            <li>Rückstellungen von <strong>Verbindlichkeiten und Rücklagen</strong> abgrenzen können</li>
+            <li>Die <strong>Bildung, Auflösung und Dotierung</strong> von Rückstellungen buchen</li>
+            <li>Die Bedeutung von Rückstellungen für die <strong>Bilanzwahrheit</strong> verstehen</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱️</span> ca. 40 Minuten</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 10 Quiz-Fragen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Lernkarten</span>
+        </div>
+      </div>
+
+      <div class="page-progress">
+        <div class="page-progress-label">
+          <span>Seitenfortschritt</span>
+          <span id="pageProgressText">Noch nicht bearbeitet</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="theorie">Theorie</button>
+        <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+        <button class="tab-btn" data-tab="formeln">Formeln &amp; Methoden</button>
+        <button class="tab-btn" data-tab="uebungen">Übungen</button>
+        <button class="tab-btn" data-tab="quiz">Quiz</button>
+        <button class="tab-btn" data-tab="lernkarten">Lernkarten</button>
+        <button class="tab-btn" data-tab="zusammenfassung">Zusammenfassung</button>
+      </div>
+    </div>
+
+    <!-- THEORIE -->
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Definition und Grundlagen</h2>
+
+        <p><strong>Rückstellungen</strong> sind Schulden, die <strong>dem Grunde oder der Höhe nach ungewiss</strong> sind. Sie sind auf der <strong>Passivseite</strong> der Bilanz auszuweisen und dienen der <strong>Vorsorge für zukünftige Belastungen</strong>, die ihre Ursache im abgelaufenen Geschäftsjahr haben. Rückstellungen sind ein zentrales Instrument zur Verwirklichung des <strong>Vorsichtsprinzips</strong> im UGB.</p>
+
+        <div class="merksatz-box">
+          <p>Rückstellungen unterscheiden sich von <strong>Verbindlichkeiten</strong> durch ihre <strong>Ungewissheit</strong>. Während bei Verbindlichkeiten der Gläubiger, der Betrag und die Fälligkeit bekannt sind, ist bei Rückstellungen mindestens eines dieser Merkmale ungewiss.</p>
+        </div>
+
+        <h3>Arten von Rückstellungen</h3>
+
+        <p><strong>1. Pensionsrückstellungen:</strong> Diese werden für <strong>Pensionsverpflichtungen</strong> gegenüber Arbeitnehmern gebildet. In Österreich haben Unternehmen mit betrieblicher Pensionsvorsorge (Pensionskassen, direkte Pensionszusagen) Rückstellungen für diese Verpflichtungen zu bilden. Die Berechnung erfolgt nach versicherungsmathematischen Grundsätzen.</p>
+
+        <p><strong>2. Steuerrückstellungen:</strong> Sie werden für <strong>drohende Steuernachzahlungen</strong> gebildet, die zum Bilanzstichtag noch nicht endgültig feststehen. Dazu gehören insbesondere:</p>
+        <ul>
+          <li>Körperschaftsteuer (Köst) für das abgelaufene Geschäftsjahr (noch nicht veranlagt)</li>
+          <li>Drohende Nachzahlungen aus Betriebsprüfungen</li>
+          <li>Kapitalertragsteuer (KESt) auf noch nicht ausgeschüttete Gewinne</li>
+        </ul>
+
+        <p><strong>3. Garantierückstellungen:</strong> Sie sind für <strong>Garantieverpflichtungen</strong> aus Produktverkäufen zu bilden. Aufgrund gesetzlicher oder vertraglicher Garantiebestimmungen müssen Unternehmen für kostenlose Nachbesserungen oder Ersatzlieferungen innerhalb der Garantiefrist Vorsorge treffen.</p>
+
+        <div class="formel-box">
+          <p><strong>Garantierückstellungsberechnung:</strong></p>
+          <p>Rückstellung = Umsatz des Jahres × erwartete Garantiequote</p>
+          <p>Beispiel: 8.000.000 € × 1,5% = 120.000 €</p>
+        </div>
+
+        <p><strong>4. Prozessrückstellungen:</strong> Sie werden für <strong>drohende Verluste aus Rechtsstreitigkeiten</strong> gebildet. Wenn ein Unternehmen verklagt wurde und mit einer negativen Entscheidung rechnet, muss eine Rückstellung in Höhe der erwarteten Prozesskosten und Schadenersatzforderungen gebildet werden.</p>
+
+        <p><strong>5. Urlaubsrückstellungen:</strong> Sie dienen der Abdeckung von <strong>Urlaubsansprüchen der Arbeitnehmer</strong>, die zum Bilanzstichtag noch nicht verbraucht sind. Da nicht genommener Urlaub in Geld abgelöst werden kann oder ins nächste Jahr übertragen wird, stellt er eine wirtschaftliche Belastung dar.</p>
+
+        <div class="formel-box">
+          <p><strong>Urlaubsrückstellung (vereinfacht):</strong></p>
+          <p>Rückstellung = Offene Urlaubstage × Durchschnittsgehalt pro Tag × Arbeitgeberanteil SV</p>
+        </div>
+
+        <h3>Abgrenzung zu Verbindlichkeiten und Rücklagen</h3>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kriterium</th><th>Rückstellung</th><th>Verbindlichkeit</th><th>Rücklage</th></tr></thead>
+            <tbody>
+              <tr><td>Sicherheit</td><td>Ungewiss (Grund/Höhe)</td><td>Sicher (Gläubiger, Betrag, Fälligkeit)</td><td>Sicher (im Eigenkapital)</td></tr>
+              <tr><td>Bilanzposition</td><td>Passiva (zwischen EK und VB)</td><td>Passiva (nach Rückstellungen)</td><td>Passiva (im Eigenkapital)</td></tr>
+              <tr><td>Zweck</td><td>Vorsorge für ungewisse Schulden</td><td>Erfüllung bekannter Schulden</td><td>Stärkung des Eigenkapitals</td></tr>
+              <tr><td>Beispiel</td><td>Garantie-, Prozessrückstellung</td><td>Verbindlichkeit aus LuL</td><td>Gewinnrücklage</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Bildung, Auflösung und Dotierung</h3>
+        <p>Die <strong>Bildung</strong> einer Rückstellung erfolgt durch:</p>
+        <p><strong>Buchungssatz:</strong> Aufwand (Rückstellungsdotierung) an Rückstellungen</p>
+        <p>Die <strong>Auflösung</strong> erfolgt, wenn der Grund für die Rückstellung wegfällt oder die tatsächliche Zahlung erfolgt:</p>
+        <p><strong>Buchungssatz:</strong> Rückstellungen an Aufwand (bei Auflösung) oder an Kasse/Bank (bei Inanspruchnahme)</p>
+
+        <div class="warning-box">
+          <p><strong>Wichtig:</strong> Eine <strong>Überdotierung</strong> (zu hohe Rückstellung) ist unzulässig. Rückstellungen sind mit dem <strong>voraussichtlich notwendigen Betrag</strong> zu bilden (§ 211 UGB). Eine Unterdotierung verletzt die Grundsätze ordnungsmäßiger Bilanzierung.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- BEISPIELE -->
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Beispiele mit der TechAustria GmbH</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 1: Garantierückstellung</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH erzielte im Jahr 2024 einen Umsatz von 8.000.000 €. Erfahrungsgemäß fallen 1,5% des Umsatzes als Garantiekosten an.</p>
+            <p><strong>Aufgabe:</strong> Berechne die Garantierückstellung und erstelle den Buchungssatz.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Berechnung:</strong> 8.000.000 × 1,5% = <strong>120.000 €</strong></p>
+              <p><strong>Buchungssatz (Bildung):</strong></p>
+              <p>Garantieaufwand &nbsp;&nbsp;120.000 €</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Garantierückstellungen &nbsp;&nbsp;120.000 €</p>
+              <p>Wenn tatsächlich Garantiekosten von nur 110.000 € anfallen und der Restbetrag nicht mehr benötigt wird:</p>
+              <p>Garantierückstellungen &nbsp;&nbsp;10.000 €</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Garantieaufwand &nbsp;&nbsp;10.000 € (Auflösung)</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 2: Prozessrückstellung</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Gegen die TechAustria GmbH wurde im Dezember 2024 eine Klage wegen eines angeblichen Patenverstoßes eingebracht. Die Rechtsabteilung schätzt die Prozessverlustwahrscheinlichkeit auf 60% und erwartet eine Schadenersatzzahlung von 80.000 € plus Prozesskosten von 15.000 €.</p>
+            <p><strong>Aufgabe:</strong> Muss eine Rückstellung gebildet werden? Wenn ja, in welcher Höhe?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Ja, es muss eine Prozessrückstellung gebildet werden.</strong></p>
+              <p>Da die Verlustwahrscheinlichkeit über 50% liegt, ist eine Rückstellung in Höhe der voraussichtlichen Gesamtbelastung zu bilden.</p>
+              <p><strong>Rückstellung:</strong> 80.000 (Schadenersatz) + 15.000 (Prozesskosten) = <strong>95.000 €</strong></p>
+              <p><strong>Buchungssatz:</strong></p>
+              <p>Betrieblicher Aufwand (Prozesskosten) &nbsp;&nbsp;95.000 €</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Prozessrückstellungen &nbsp;&nbsp;95.000 €</p>
+              <p><em>Hinweis: Wenn der Prozess im Folgejahr gewonnen wird, wird die Rückstellung vollständig aufgelöst: Rückstellungen an Aufwand.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 3: Urlaubsrückstellung und Steuerrückstellung</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH hat 50 Mitarbeiter. Pro Mitarbeiter sind durchschnittlich 8 Urlaubstage aus 2024 nicht verbraucht. Das durchschnittliche Bruttotagesgehalt beträgt 250 €, der Arbeitgeberanteil zur SV beträgt 21%.</p>
+            <p>Außerdem wird für das Jahr 2024 mit einer Körperschaftsteuer-Nachzahlung von 180.000 € gerechnet (noch nicht veranlagt).</p>
+            <p><strong>Aufgabe:</strong> Berechne beide Rückstellungen und erstelle die Buchungssätze.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Urlaubsrückstellung:</strong></p>
+              <p>50 MA × 8 Tage × 250 € = 100.000 € Bruttogehalt</p>
+              <p>SV AG-Anteil: 100.000 × 21% = 21.000 €</p>
+              <p><strong>Gesamte Urlaubsrückstellung: 121.000 €</strong></p>
+              <p><strong>Steuerrückstellung: 180.000 €</strong></p>
+              <p><strong>Buchungssätze:</strong></p>
+              <p>Personalaufwand (Urlaubsrückstellung) &nbsp;&nbsp;121.000 €</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Urlaubsrückstellungen &nbsp;&nbsp;121.000 €</p>
+              <p>Steueraufwand &nbsp;&nbsp;180.000 €</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Steuerrückstellungen &nbsp;&nbsp;180.000 €</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- FORMELN -->
+    <div class="tab-content" id="formeln">
+      <section class="content-section">
+        <h2>Formeln und Methoden</h2>
+
+        <div class="formel-box">
+          <p><strong>Garantierückstellung:</strong></p>
+          <p>Rückstellung = Umsatz × erwartete Garantiequote (%)</p>
+          <p>Buchung: Garantieaufwand an Garantierückstellungen</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Prozessrückstellung:</strong></p>
+          <p>Rückstellung = Erwarteter Schadenersatz + Geschätzte Prozesskosten</p>
+          <p>Voraussetzung: Verlustwahrscheinlichkeit > 50%</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Urlaubsrückstellung (vereinfacht):</strong></p>
+          <p>Rückstellung = Offene Urlaubstage × Ø-Tagesgehalt × (1 + SV-AG-Satz)</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Steuerrückstellung:</strong></p>
+          <p>Rückstellung = Geschätzter Steuerbetrag für das abgelaufene Jahr (noch nicht veranlagt)</p>
+          <p>Buchung: Steueraufwand an Steuerrückstellungen</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Auflösung einer Rückstellung:</strong></p>
+          <p>Bei Wegfall des Grundes: Rückstellung an sonstigen betrieblichen Ertrag</p>
+          <p>Bei Inanspruchnahme: Rückstellung an Kasse/Bank (bzw. Aufwand bei höherer Zahlung)</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ÜBUNGEN -->
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Nenne drei Arten von Rückstellungen und jeweils ein konkretes Beispiel.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p>Mögliche Antwort:</p>
+              <ol>
+                <li><strong>Garantierückstellung:</strong> Vorsorge für kostenlose Reparaturen innerhalb der Garantiefrist</li>
+                <li><strong>Prozessrückstellung:</strong> Drohende Schadenersatzzahlung aus einem Patentrechtsstreit</li>
+                <li><strong>Steuerrückstellung:</strong> Noch nicht veranlagte Körperschaftsteuer des abgelaufenen Jahres</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Worin unterscheiden sich Rückstellungen von Verbindlichkeiten?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Rückstellungen:</strong> Dem Grunde oder der Höhe nach ungewisse Schulden (z. B. Garantieverpflichtungen).</p>
+              <p><strong>Verbindlichkeiten:</strong> Dem Grunde, der Höhe und der Fälligkeit nach bekannte Schulden (z. B. Lieferantenrechnung).</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen hat einen Jahresumsatz von 3.500.000 €. Die Erfahrung zeigt, dass 2% des Umsatzes für Garantieleistungen aufgewendet werden müssen.</p>
+            <p><strong>Aufgabe:</strong> Berechne die notwendige Garantierückstellung und erstelle den Buchungssatz.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Rückstellung:</strong> 3.500.000 × 2% = <strong>70.000 €</strong></p>
+              <p><strong>Buchungssatz:</strong></p>
+              <p>Garantieaufwand &nbsp;&nbsp;70.000 €</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an Garantierückstellungen &nbsp;&nbsp;70.000 €</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen hat 120 Mitarbeiter mit durchschnittlich 10 offenen Urlaubstagen. Das Durchschnittsgehalt beträgt 180 €/Tag. Der SV-AG-Anteil beträgt 21%.</p>
+            <p>Berechne die Urlaubsrückstellung.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Bruttogehalt:</strong> 120 × 10 × 180 = 216.000 €</p>
+              <p><strong>SV AG-Anteil:</strong> 216.000 × 21% = 45.360 €</p>
+              <p><strong>Urlaubsrückstellung:</strong> 216.000 + 45.360 = <strong>261.360 €</strong></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH hatte im Vorjahr eine Prozessrückstellung von 50.000 € gebildet. Der Prozess wurde im laufenden Jahr gewonnen. Wie ist dieser Vorgang buchhalterisch zu behandeln? Wie ändert sich das Ergebnis?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Buchungssatz (Auflosung):</strong></p>
+              <p>Prozessrückstellung &nbsp;&nbsp;50.000 €</p>
+              <p>&nbsp;&nbsp;&nbsp;&nbsp;an sonstiger betrieblicher Ertrag &nbsp;&nbsp;50.000 €</p>
+              <p><strong>Auswirkung:</strong> Die Auflösung der Rückstellung erhöht das Betriebsergebnis (EBIT) um 50.000 €, da ein Ertrag aus der Auflösung entsteht. Der Jahresüberschuss steigt entsprechend.</p>
+              <p><em>Hinweis: Der Prozesskostenaufwand aus dem Vorjahr wird durch die Auflösung kompensiert. Das wirtschaftliche Ergebnis über beide Jahre betrachtet ist null (Aufwand = Ertrag).</em></p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="tab-content" id="quiz">
+      <section class="content-section quiz-section">
+        <h2>Quiz: Rückstellungen</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <!-- LERNKARTEN -->
+    <div class="tab-content" id="lernkarten">
+      <section class="content-section flashcards-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zurück</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+        </div>
+        <div class="flashcard-counter" id="flashcard-counter">1 / 8</div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+    <!-- ZUSAMMENFASSUNG -->
+    <div class="tab-content" id="zusammenfassung">
+      <section class="content-section summary-section">
+        <h2>Zusammenfassung</h2>
+        <button class="print-btn" onclick="printSummary()">🖨️ Zusammenfassung drucken</button>
+        <ul>
+          <li><strong>Rückstellungen</strong> sind Schulden, die dem Grunde oder der Höhe nach ungewiss sind.</li>
+          <li>Sie werden auf der <strong>Passivseite</strong> zwischen Eigenkapital und Verbindlichkeiten ausgewiesen.</li>
+          <li>Wichtige Arten: <strong>Pensions-, Steuer-, Garantie-, Prozess- und Urlaubsrückstellungen</strong>.</li>
+          <li>Im Gegensatz zu <strong>Verbindlichkeiten</strong> sind bei Rückstellungen Gläubiger, Betrag oder Fälligkeit ungewiss.</li>
+          <li><strong>Rücklagen</strong> sind Eigenkapitalbestandteile (freiwillige Rücklagen), keine Schulden.</li>
+          <li>Bildung: Aufwand an Rückstellungen. Auflösung: Rückstellungen an Ertrag.</li>
+          <li>Rückstellungen sind mit dem <strong>voraussichtlich notwendigen Betrag</strong> zu dotieren (keine Überdotierung).</li>
+          <li>Sie dienen der <strong>Vorsicht</strong> und der <strong>Bilanzwahrheit</strong> nach UGB.</li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: 'Rückstellung', definition: 'Schuld, die dem Grunde oder der Höhe nach ungewiss ist. Wird auf der Passivseite der Bilanz ausgewiesen.', example: 'Garantierückstellung für erwartete Reparaturen an verkauften Produkten.' },
+      { term: 'Garantierückstellung', definition: 'Rückstellung für zu erwartende Garantieleistungen (Reparaturen, Ersatzlieferungen) aus Produktverkäufen.', example: 'Umsatz 8 Mio. € × 1,5% Garantiequote = 120.000 € Rückstellung.' },
+      { term: 'Prozessrückstellung', definition: 'Rückstellung für drohende Verluste aus Rechtsstreitigkeiten (Schadenersatz, Prozesskosten).', example: 'Klage über 80.000 € + 15.000 € Prozesskosten = 95.000 € Rückstellung.' },
+      { term: 'Steuerrückstellung', definition: 'Rückstellung für noch nicht veranlagte Steuern des abgelaufenen Geschäftsjahres.', example: 'Körperschaftsteuer für 2024, geschätzt 180.000 €, noch nicht bescheidmäßig festgesetzt.' },
+      { term: 'Urlaubsrückstellung', definition: 'Rückstellung für noch nicht verbrauchte Urlaubsansprüche der Mitarbeiter zum Bilanzstichtag.', example: '50 MA × 8 Tage × 250 € + SV AG = 121.000 € Rückstellung.' },
+      { term: 'Pensionsrückstellung', definition: 'Rückstellung für betriebliche Pensionsverpflichtungen gegenüber Arbeitnehmern (versicherungsmathematisch berechnet).', example: 'Ein Unternehmen mit Pensionskasse bildet Rückstellungen für künftige Pensionszahlungen.' },
+      { term: 'Rückstellung vs. Verbindlichkeit', definition: 'Rückstellung = ungewisse Schuld (Höhe/Grund unklar). Verbindlichkeit = bekannte Schuld mit fixem Betrag und Fälligkeit.', example: 'Garantie (Rückstellung) vs. Lieferantenrechnung (Verbindlichkeit).' },
+      { term: 'Rückstellung vs. Rücklage', definition: 'Rückstellung = Fremdkapital (Schuld). Rücklage = Eigenkapital (Gewinnrücklage, Kapitalrücklage).', example: 'Die gesetzliche Gewinnrücklage ist eine Rücklage im EK, keine Rückstellung.' },
+    ];
+
+    const quizData = [
+      {
+        question: 'Was ist das wesentliche Merkmal einer Rückstellung?',
+        options: ['Hoher Betrag', 'Ungewissheit dem Grunde oder der Höhe nach', 'Lange Laufzeit', 'Steuerliche Abzugsfähigkeit'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Das wesentliche Merkmal ist die Ungewissheit: Bei Rückstellungen sind Grund oder Höhe der Schuld noch nicht bekannt.'
+      },
+      {
+        question: 'Rückstellungen werden auf der Aktivseite der Bilanz ausgewiesen.',
+        options: ['Wahr', 'Falsch'],
+        answer: 1,
+        type: 'truefalse',
+        explanation: 'Rückstellungen werden auf der Passivseite der Bilanz ausgewiesen (zwischen EK und Verbindlichkeiten).'
+      },
+      {
+        question: 'Welche Rückstellung wird für noch nicht verbrauchte Urlaubstage gebildet?',
+        options: ['Garantierückstellung', 'Steuerrückstellung', 'Urlaubsrückstellung', 'Pensionsrückstellung'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Die Urlaubsrückstellung wird für offene Urlaubsansprüche der Mitarbeiter zum Bilanzstichtag gebildet.'
+      },
+      {
+        question: 'Eine Überdotierung von Rückstellungen ist zulässig, um still Reserven zu bilden.',
+        options: ['Wahr', 'Falsch'],
+        answer: 1,
+        type: 'truefalse',
+        explanation: 'Eine Uberdotierung ist unzulässig. Rückstellungen sind mit dem voraussichtlich notwendigen Betrag zu dotieren.'
+      },
+      {
+        question: 'Wo liegt der Unterschied zwischen Rückstellungen und Rücklagen?',
+        options: ['Rückstellungen sind EK, Rücklagen sind FK', 'Rückstellungen sind FK, Rücklagen sind EK', 'Beides ist das Gleiche', 'Rückstellungen sind aktiv, Rücklagen passiv'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Rückstellungen sind Fremdkapital (Schulden), Rücklagen sind Eigenkapitalbestandteile.'
+      },
+      {
+        question: 'Was passiert bei der Auflösung einer nicht mehr benötigten Rückstellung?',
+        options: ['Aufwand erhöht sich', 'Ertrag entsteht', 'Verbindlichkeit steigt', 'Eigenkapital sinkt'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Bei Auflösung: Rückstellung an sonstigen betrieblichen Ertrag. Das Unternehmen hat einen Ertrag.'
+      },
+      {
+        question: 'Die Prozessrückstellung wird nur gebildet, wenn die Verlustwahrscheinlichkeit über 50% liegt.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Ja, bei einer Verlustwahrscheinlichkeit über 50% ist eine Prozessrückstellung zu bilden.'
+      },
+      {
+        question: 'Was ist in der Garantierückstellung typischerweise die Berechnungsgrundlage?',
+        options: ['Mitarbeiteranzahl', 'Bilanzsumme', 'Umsatz', 'Anlagevermögen'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Die Garantierückstellung wird meist als Prozentsatz vom Umsatz berechnet (z. B. 1,5% des Jahresumsatzes).'
+      },
+      {
+        question: 'Der Buchungssatz zur Bildung einer Rückstellung lautet:',
+        options: ['Rückstellung an Aufwand', 'Aufwand an Rückstellung', 'Bank an Rückstellung', 'Rückstellung an Bank'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Bildung: Aufwand (Rückstellungsdotierung) an Rückstellungen.'
+      },
+      {
+        question: 'Welche Rückstellung erfordert eine versicherungsmathematische Berechnung?',
+        options: ['Garantierückstellung', 'Prozessrückstellung', 'Pensionsrückstellung', 'Urlaubsrückstellung'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Pensionsrückstellungen erfordern eine versicherungsmathematische Berechnung unter Berücksichtigung von Sterblichkeit, Gehaltstrends und Abzinsung.'
+      }
+    ];
+  </script>
+</body>
+</html>

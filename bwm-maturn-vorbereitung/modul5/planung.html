@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planung - BWM Modul 5</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .planung-pyramide { display: flex; justify-content: center; margin: 2rem 0; }
+        .planung-pyramide svg { max-width: 500px; height: auto; }
+        .szenario-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+        .szenario-card { background: #1a1a2e; border: 1px solid #333; border-radius: 8px; padding: 1.2rem; }
+        .szenario-card h4 { color: #e94560; }
+        .planungsprozess { counter-reset: step; list-style: none; padding: 0; }
+        .planungsprozess li { counter-increment: step; padding: 0.8rem 0 0.8rem 3rem; position: relative; border-left: 2px solid #e94560; margin-left: 1rem; }
+        .planungsprozess li::before { content: counter(step); position: absolute; left: -0.8rem; top: 0.6rem; background: #e94560; color: white; width: 2rem; height: 2rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+    </style>
+</head>
+<body>
+    
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#003E7E" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#003E7E" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#003E7E" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#003E7E"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+      <a href="../index.html" style="color:#C8D8E8;font-size:0.75rem;display:block;margin-top:4px;">&larr; Dashboard</a>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 1: Externe UR</span></button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 2: Interne UR</span></button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 3: Betriebl. Funktionen</span></button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distribution</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikation</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffung</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 4: Organisation</span></button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 5: Management</span></button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="index.html">&Uuml;bersicht</a></li>
+          <li><a href="managementprozess.html">Managementprozess</a></li>
+          <li><a href="planung.html" class="active">Planung</a></li>
+          <li><a href="bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="finanzierung.html">Finanzierung</a></li>
+          <li><a href="investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="unternehmenszusammen-schluesse.html">Zusammenschl&uuml;sse</a></li>
+          <li><a href="businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 6: Recht</span></button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" onclick="toggleDarkMode()">&#9790; Dark Mode</button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content" id="mainContent" data-page-id="m5_planung">
+        <button class="sidebar-toggle" id="mobileMenuBtn">&#9776;</button>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="theorie">Theorie</button>
+            <button class="tab-btn" data-tab="bsp">Beispiele</button>
+            <button class="tab-btn" data-tab="uebungen">Übungen</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+        </div>
+
+        <section class="tab-content active" id="theorie">
+            <h1>Planung</h1>
+            <p class="subtitle">Strategische, taktische und operative Planung im Unternehmen</p>
+
+            <div class="card">
+                <h2>Was ist Planung?</h2>
+                <p>Planung ist der systematische Prozess der Zukunftsgestaltung. Sie beinhaltet das Festlegen von Zielen, das Entwickeln von Strategien und das Bestimmen der notwendigen Ressourcen und Maßnahmen zur Zielerreichung.</p>
+                <p>Planung ist die erste Phase des Managementprozesses und bildet die Grundlage für alle weiteren Führungsaufgaben.</p>
+            </div>
+
+            <div class="card">
+                <h2>Planungspyramide</h2>
+                <div class="planung-pyramide">
+                    <svg viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="500" height="350" fill="#0f0f23" rx="10"/>
+                        <!-- Strategisch -->
+                        <polygon points="250,30 420,120 80,120" fill="#e94560" opacity="0.85"/>
+                        <text x="250" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="15">Strategische Planung</text>
+                        <text x="250" y="103" text-anchor="middle" fill="white" font-size="11">3–5 Jahre, Vision, Mission</text>
+
+                        <!-- Taktisch -->
+                        <rect x="110" y="130" width="280" height="80" fill="#0f3460" opacity="0.85" rx="5"/>
+                        <text x="250" y="168" text-anchor="middle" fill="white" font-weight="bold" font-size="15">Taktische Planung</text>
+                        <text x="250" y="188" text-anchor="middle" fill="white" font-size="11">1–2 Jahre, Ressourcen, Budget</text>
+
+                        <!-- Operativ -->
+                        <rect x="40" y="230" width="420" height="80" fill="#533483" opacity="0.85" rx="5"/>
+                        <text x="250" y="268" text-anchor="middle" fill="white" font-weight="bold" font-size="15">Operative Planung</text>
+                        <text x="250" y="288" text-anchor="middle" fill="white" font-size="11">Tage–Monate, Maßnahmen, Termine</text>
+
+                        <!-- Basis -->
+                        <rect x="40" y="320" width="420" height="6" fill="#e94560" opacity="0.5" rx="3"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Strategische Planung</h2>
+                <p>Die strategische Planung legt die langfristige Ausrichtung des Unternehmens fest. Sie beschäftigt sich mit grundsätzlichen Fragen der Unternehmensentwicklung.</p>
+                <ul>
+                    <li><strong>Zeithorizont:</strong> 3–5 Jahre (und länger)</li>
+                    <li><strong>Fragen:</strong> In welchen Märkten sind wir tätig? Was ist unser Geschäft? Wo wollen wir in 5 Jahren stehen?</li>
+                    <li><strong>Instrumente:</strong> SWOT-Analyse, Portfolio-Analyse (BCG), Szenario-Technik</li>
+                    <li><strong>Ergebnisse:</strong> Unternehmensvision, Mission, strategische Ziele, Geschäftsfeldstrategien</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Taktische Planung</h2>
+                <p>Die taktische Planung konkretisiert die strategischen Vorgaben und übersetzt sie in mittelfristige Maßnahmen. Sie wird auf Abteilungs- oder Bereichsebene durchgeführt.</p>
+                <ul>
+                    <li><strong>Zeithorizont:</strong> 1–2 Jahre</li>
+                    <li><strong>Fragen:</strong> Welche Ressourcen brauchen wir? Wie teilen wir das Budget ein? Welche Projekte starten wir?</li>
+                    <li><strong>Instrumente:</strong> Budgetplanung, Projektpläne, Personalbedarfsplanung</li>
+                    <li><strong>Ergebnisse:</strong> Bereichsbudgets, Investitionspläne, Ressourcenpläne</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Operative Planung</h2>
+                <p>Die operative Planung umfasst die kurzfristige, detaillierte Planung der täglichen Arbeitsabläufe. Sie setzt die taktischen Vorgaben in konkrete Handlungen um.</p>
+                <ul>
+                    <li><strong>Zeithorizont:</strong> Tage bis Monate</li>
+                    <li><strong>Fragen:</strong> Wer macht was bis wann? Welche Materialien werden heute benötigt?</li>
+                    <li><strong>Instrumente:</strong> Terminpläne, Produktionspläne, Schichtpläne</li>
+                    <li><strong>Ergebnisse:</strong> Arbeitsanweisungen, Lieferpläne, konkrete Terminvorgaben</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Der Planungsprozess</h2>
+                <ol class="planungsprozess">
+                    <li><strong>Zielsetzung:</strong> Was soll erreicht werden? SMART-Ziele definieren.</li>
+                    <li><strong>Umweltanalyse:</strong> Chancen und Risiken im Umfeld identifizieren (PESTEL, Marktanalyse).</li>
+                    <li><strong>Unternehmensanalyse:</strong> Stärken und Schwächen des eigenen Unternehmens (SWOT).</li>
+                    <li><strong>Strategieentwicklung:</strong> Alternativen generieren und bewerten, Strategie auswählen.</li>
+                    <li><strong>Maßnahmenplanung:</strong> Konkrete Schritte, Verantwortlichkeiten, Ressourcen, Termine.</li>
+                    <li><strong>Umsetzung:</strong> Pläne in die Tat umsetzen, Führung und Organisation.</li>
+                    <li><strong>Kontrolle:</strong> Soll-Ist-Vergleich, Abweichungsanalyse, Anpassung.</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h2>Szenario-Technik</h2>
+                <p>Die Szenario-Technik ist eine Methode der strategischen Planung, bei der mehrere plausible Zukunftsbilder entwickelt werden.</p>
+                <div class="szenario-grid">
+                    <div class="szenario-card">
+                        <h4>Best-Case-Szenario</h4>
+                        <p>Optimistische Annahmen: Markt wächst, Nachfrage steigt, alle Ziele werden übertroffen.</p>
+                    </div>
+                    <div class="szenario-card">
+                        <h4>Worst-Case-Szenario</h4>
+                        <p>Pessimistische Annahmen: Rezession, Umsatzeinbruch, Lieferengpässe.</p>
+                    </div>
+                    <div class="szenario-card">
+                        <h4>Trend-Szenario</h4>
+                        <p>Fortschreibung der aktuellen Entwicklung: moderate Veränderungen.</p>
+                    </div>
+                    <div class="szenario-card">
+                        <h4>Wunsch-Szenario</h4>
+                        <p>Das ideale Zukunftsbild: Was würde passieren, wenn alles optimal läuft?</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Planungsinstrumente im Überblick</h2>
+                <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+                    <thead>
+                        <tr><th style="background:#16213e;color:#e94560;padding:0.6rem;border:1px solid #333;text-align:left;">Instrument</th><th style="background:#16213e;color:#e94560;padding:0.6rem;border:1px solid #333;text-align:left;">Einsatz</th><th style="background:#16213e;color:#e94560;padding:0.6rem;border:1px solid #333;text-align:left;">Planungsebene</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="border:1px solid #333;padding:0.6rem;">SWOT-Analyse</td><td style="border:1px solid #333;padding:0.6rem;">Stärken/Schwächen/Chancen/Risiken</td><td style="border:1px solid #333;padding:0.6rem;">Strategisch</td></tr>
+                        <tr><td style="border:1px solid #333;padding:0.6rem;">Portfolio-Analyse</td><td style="border:1px solid #333;padding:0.6rem;">Produkt-/Marktbewertung (BCG)</td><td style="border:1px solid #333;padding:0.6rem;">Strategisch</td></tr>
+                        <tr><td style="border:1px solid #333;padding:0.6rem;">Szenario-Technik</td><td style="border:1px solid #333;padding:0.6rem;">Zukunftsbilder entwickeln</td><td style="border:1px solid #333;padding:0.6rem;">Strategisch</td></tr>
+                        <tr><td style="border:1px solid #333;padding:0.6rem;">Budgetplanung</td><td style="border:1px solid #333;padding:0.6rem;">Finanzielle Ressourcen zuweisen</td><td style="border:1px solid #333;padding:0.6rem;">Taktisch</td></tr>
+                        <tr><td style="border:1px solid #333;padding:0.6rem;">Projektplan (Gantt)</td><td style="border:1px solid #333;padding:0.6rem;">Zeitliche Ablaufplanung</td><td style="border:1px solid #333;padding:0.6rem;">Taktisch/Operativ</td></tr>
+                        <tr><td style="border:1px solid #333;padding:0.6rem;">Terminplan</td><td style="border:1px solid #333;padding:0.6rem;">Konkrete Terminvorgaben</td><td style="border:1px solid #333;padding:0.6rem;">Operativ</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="tab-content" id="bsp">
+            <h2>Beispiele</h2>
+
+            <div class="card">
+                <h3>Bsp. 1: TechAustria – Strategische Neuausrichtung</h3>
+                <p><strong>Situation:</strong> TechAustria, ein Softwareunternehmen, erkennt dass der Markt für klassische ERP-Systeme gesättigt ist.</p>
+                <ul>
+                    <li><strong>Strategische Planung:</strong> Neuausrichtung auf Cloud-basierte KI-Lösungen. Vision: "Europas führender KI-Softwareanbieter für KMU bis 2030." SWOT zeigt Stärke in der KI-Forschung, Schwäche im Vertrieb.</li>
+                    <li><strong>Taktische Planung:</strong> Aufbau einer Cloud-Infrastruktur (Budget: 2 Mio. Euro), Einstellung von 10 Cloud-Spezialisten, 2-Jahres-Plan für Produktentwicklung.</li>
+                    <li><strong>Operative Planung:</strong> Monatliche Sprints, wöchentliche Team-Ziele, konkrete Entwicklungsaufgaben mit Deadlines.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 2: Einzelhandelskette – Expansion</h3>
+                <p><strong>Situation:</strong> Eine regionale Supermarktkette mit 20 Filialen plant Expansion in benachbarte Bundesländer.</p>
+                <ul>
+                    <li><strong>Strategisch:</strong> 5-Jahres-Ziel: 50 Filialen in 3 Bundesländern. Markteintritt über Akquisition bestehender Märkte.</li>
+                    <li><strong>Taktisch:</strong> Standortanalyse, Budget von 15 Mio. Euro für Akquisitionen, Aufbau einer Logistik für neue Regionen.</li>
+                    <li><strong>Operativ:</strong> Eröffnungsplan für jede Filiale, Einstellung und Einschulung von Filialleitern, Marketing vor Ort.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 3: Produktionsbetrieb – Kostenführerschaft</h3>
+                <p><strong>Situation:</strong> Ein Automobilzulieferer will seine Kostenführerschaft im Markt verteidigen.</p>
+                <ul>
+                    <li><strong>Strategisch:</strong> Kostenführerschaftsstrategie nach Porter. Automatisierung der Produktion um 40% in 4 Jahren.</li>
+                    <li><strong>Taktisch:</strong> Investitionsplan für Roboter (5 Mio. Euro), Lieferantenbewertung und -optimierung, Schulungsprogramm.</li>
+                    <li><strong>Operativ:</strong> Wöchentliche Produktionsziele, Monitoring der Ausschussquote, Schichtpläne.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tab-content" id="uebungen">
+            <h2>Übungen</h2>
+
+            <div class="card exercise" data-exercise="1">
+                <h3>Übung 1: Planungsebene bestimmen</h3>
+                <p>Ordne jeder Aussage die richtige Planungsebene zu (strategisch / taktisch / operativ):</p>
+                <ol>
+                    <li>"Wir wollen Marktführer in Österreich werden."</li>
+                    <li>"Nächste Woche wird Schicht A die Charge 4711 produzieren."</li>
+                    <li>"Die IT-Abteilung bekommt ein Budget von 500.000 Euro."</li>
+                    <li>"Bis 2030 soll der CO2-Ausstoß um 50% reduziert werden."</li>
+                    <li>"Die heutige Produktion umfasst 200 Einheiten."</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol2_1')">Lösung anzeigen</button>
+                <div id="sol2_1" class="solution" style="display:none;">
+                    <p>1. Strategisch | 2. Operativ | 3. Taktisch | 4. Strategisch | 5. Operativ</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="2">
+                <h3>Übung 2: Planungsprozess sortieren</h3>
+                <p>Bringe die Schritte des Planungsprozesses in die richtige Reihenfolge:</p>
+                <p>A) Maßnahmenplanung | B) Kontrolle | C) Strategieentwicklung | D) Zielsetzung | E) Umweltanalyse | F) Umsetzung | G) Unternehmensanalyse</p>
+                <button class="solution-btn" onclick="toggleSolution('sol2_2')">Lösung anzeigen</button>
+                <div id="sol2_2" class="solution" style="display:none;">
+                    <p>1. Zielsetzung | 2. Umweltanalyse | 3. Unternehmensanalyse | 4. Strategieentwicklung | 5. Maßnahmenplanung | 6. Umsetzung | 7. Kontrolle</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="3">
+                <h3>Übung 3: SWOT-Fragen</h3>
+                <p>Für ein neues Café in deiner Stadt: Formuliere je zwei Aspekte für jede SWOT-Kategorie.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol2_3')">Lösung anzeigen</button>
+                <div id="sol2_3" class="solution" style="display:none;">
+                    <p>Beispiel: Stärken → besondere Kaffeeröstung, zentrale Lage; Schwächen → hohe Miete, keine Bekanntheit; Chancen → Trend zu Spezialitätenkaffee, Homeoffice-Worker; Risiken → bestehende Konkurrenz, steigende Milchpreise.</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="4">
+                <h3>Übung 4: Planungsinstrumente</h3>
+                <p>Welches Planungsinstrument verwendest du für folgende Situationen?</p>
+                <ol>
+                    <li>Du willst die Marktposition deiner Produkte analysieren.</li>
+                    <li>Du musst die finanziellen Mittel für das nächste Jahr verteilen.</li>
+                    <li>Du willst verschiedene Zukunftsentwicklungen durchspielen.</li>
+                    <li>Du planst den zeitlichen Ablauf eines Projekts.</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol2_4')">Lösung anzeigen</button>
+                <div id="sol2_4" class="solution" style="display:none;">
+                    <p>1. Portfolio-Analyse (BCG) | 2. Budgetplanung | 3. Szenario-Technik | 4. Projektplan (Gantt)</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="5">
+                <h3>Übung 5: Szenarien entwickeln</h3>
+                <p>Ein Fitnessstudio plant die Eröffnung. Entwickle ein Best-Case-, ein Worst-Case- und ein Trend-Szenario für die ersten 12 Monate.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol2_5')">Lösung anzeigen</button>
+                <div id="sol2_5" class="solution" style="display:none;">
+                    <p>Best-Case: 800 Mitglieder in 12 Monaten, Auslastung 85%, Gewinn ab Monat 4. Worst-Case: 200 Mitglieder, hohe Fluktuation, Verluste in Monaten 1-12. Trend: 450 Mitglieder, Auslastung 60%, Break-Even nach 8 Monaten.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="quiz">
+            <h2>Quiz</h2>
+            <div id="quiz-container">
+                <div class="card quiz-card" data-question="0">
+                    <p class="quiz-question">1. Welchen Zeithorizont hat die strategische Planung?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Tage bis Monate</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">1–2 Jahre</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">3–5 Jahre</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">10+ Jahre</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="1">
+                    <p class="quiz-question">2. Welche Planungsebene erstellt Bereichsbudgets?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Strategisch</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Taktisch</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Operativ</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Alle Ebenen</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="2">
+                    <p class="quiz-question">3. Was ist der erste Schritt im Planungsprozess?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Umweltanalyse</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Zielsetzung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Strategieentwicklung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kontrolle</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="3">
+                    <p class="quiz-question">4. Wofür steht das "O" in der SWOT-Analyse?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Objectives</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Operations</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Opportunities (Chancen)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Organization</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="4">
+                    <p class="quiz-question">5. Welche Methode entwickelt mehrere plausible Zukunftsbilder?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">SWOT-Analyse</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">BCG-Matrix</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Szenario-Technik</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Gantt-Diagramm</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="5">
+                    <p class="quiz-question">6. Welche Instrumente werden auf strategischer Ebene eingesetzt?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Terminpläne</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Portfolio-Analyse, SWOT, Szenarien</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Schichtpläne</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Lieferpläne</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="6">
+                    <p class="quiz-question">7. Was ist ein Merkmal der operativen Planung?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Langfristiger Horizont</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Unscharfe Ziele</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Detaillierte, kurzfristige Vorgaben</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Gesamtunternehmensperspektive</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="7">
+                    <p class="quiz-question">8. Womit befasst sich die taktische Planung?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Unternehmensvision</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Tägliche Arbeitsanweisungen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Ressourcen- und Budgetplanung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Marktanalyse</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="8">
+                    <p class="quiz-question">9. Welches Szenario beschreibt die Fortschreibung der aktuellen Entwicklung?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Best-Case</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Worst-Case</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Trend-Szenario</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Wunsch-Szenario</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="9">
+                    <p class="quiz-question">10. Was ist die Basis der Planungspyramide?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Strategische Planung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Taktische Planung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Operative Planung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Alle Ebenen gleichrangig</button>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-result" id="quizResult"></div>
+        </section>
+
+        <section class="tab-content" id="flashcards">
+            <h2>Flashcards</h2>
+            <div class="flashcard-container" id="flashcardContainer">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche drei Planungsebenen gibt es?</p></div>
+                        <div class="flashcard-back"><p>Strategische, taktische und operative Planung</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist der Zeithorizont der strategischen Planung?</p></div>
+                        <div class="flashcard-back"><p>3–5 Jahre (langfristig)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Nenne vier Instrumente der Planung.</p></div>
+                        <div class="flashcard-back"><p>SWOT-Analyse, Portfolio-Analyse, Szenario-Technik, Budgetplanung</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist der erste Schritt im Planungsprozess?</p></div>
+                        <div class="flashcard-back"><p>Zielsetzung – Was soll erreicht werden?</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche vier Szenario-Typen gibt es?</p></div>
+                        <div class="flashcard-back"><p>Best-Case, Worst-Case, Trend-Szenario, Wunsch-Szenario</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was bedeutet SWOT?</p></div>
+                        <div class="flashcard-back"><p>Strengths, Weaknesses, Opportunities, Threats (Stärken, Schwächen, Chancen, Risiken)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wofür steht die taktische Planung?</p></div>
+                        <div class="flashcard-back"><p>Mittelfristige Umsetzung (1–2 Jahre), Ressourcen- und Budgetzuweisung</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist das Ziel der operativen Planung?</p></div>
+                        <div class="flashcard-back"><p>Konkrete, kurzfristige Handlungsvorgaben für den täglichen Betrieb</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-nav">
+                <button onclick="prevFlashcard()">Zurück</button>
+                <span id="flashcardCounter">1 / 8</span>
+                <button onclick="nextFlashcard()">Weiter</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const quizData = [
+            { question: "Welchen Zeithorizont hat die strategische Planung?", options: ["Tage bis Monate", "1–2 Jahre", "3–5 Jahre", "10+ Jahre"], correct: 2 },
+            { question: "Welche Planungsebene erstellt Bereichsbudgets?", options: ["Strategisch", "Taktisch", "Operativ", "Alle Ebenen"], correct: 1 },
+            { question: "Was ist der erste Schritt im Planungsprozess?", options: ["Umweltanalyse", "Zielsetzung", "Strategieentwicklung", "Kontrolle"], correct: 1 },
+            { question: "Wofür steht das 'O' in der SWOT-Analyse?", options: ["Objectives", "Operations", "Opportunities (Chancen)", "Organization"], correct: 2 },
+            { question: "Welche Methode entwickelt mehrere plausible Zukunftsbilder?", options: ["SWOT-Analyse", "BCG-Matrix", "Szenario-Technik", "Gantt-Diagramm"], correct: 2 },
+            { question: "Welche Instrumente werden auf strategischer Ebene eingesetzt?", options: ["Terminpläne", "Portfolio-Analyse, SWOT, Szenarien", "Schichtpläne", "Lieferpläne"], correct: 1 },
+            { question: "Was ist ein Merkmal der operativen Planung?", options: ["Langfristiger Horizont", "Unscharfe Ziele", "Detaillierte, kurzfristige Vorgaben", "Gesamtunternehmensperspektive"], correct: 2 },
+            { question: "Womit befasst sich die taktische Planung?", options: ["Unternehmensvision", "Tägliche Arbeitsanweisungen", "Ressourcen- und Budgetplanung", "Marktanalyse"], correct: 2 },
+            { question: "Welches Szenario beschreibt die Fortschreibung der aktuellen Entwicklung?", options: ["Best-Case", "Worst-Case", "Trend-Szenario", "Wunsch-Szenario"], correct: 2 },
+            { question: "Was ist die Basis der Planungspyramide?", options: ["Strategische Planung", "Taktische Planung", "Operative Planung", "Alle Ebenen gleichrangig"], correct: 2 }
+        ];
+
+        const flashcards = [
+            { front: "Welche drei Planungsebenen gibt es?", back: "Strategische, taktische und operative Planung" },
+            { front: "Was ist der Zeithorizont der strategischen Planung?", back: "3–5 Jahre (langfristig)" },
+            { front: "Nenne vier Instrumente der Planung.", back: "SWOT-Analyse, Portfolio-Analyse, Szenario-Technik, Budgetplanung" },
+            { front: "Was ist der erste Schritt im Planungsprozess?", back: "Zielsetzung – Was soll erreicht werden?" },
+            { front: "Welche vier Szenario-Typen gibt es?", back: "Best-Case, Worst-Case, Trend-Szenario, Wunsch-Szenario" },
+            { front: "Was bedeutet SWOT?", back: "Strengths, Weaknesses, Opportunities, Threats (Stärken, Schwächen, Chancen, Risiken)" },
+            { front: "Wofür steht die taktische Planung?", back: "Mittelfristige Umsetzung (1–2 Jahre), Ressourcen- und Budgetzuweisung" },
+            { front: "Was ist das Ziel der operativen Planung?", back: "Konkrete, kurzfristige Handlungsvorgaben für den täglichen Betrieb" }
+        ];
+    </script>
+    <script src="../main.js"></script>
+</body>
+</html>

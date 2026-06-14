@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marktforschung | BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <svg class="sidebar-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+        <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+        <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+        <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+      </svg>
+      <div class="sidebar-title">BWM Maturavorbereitung</div>
+      <div class="sidebar-subtitle">HTL Donaustadt</div>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="module-group" data-module="m1">
+        <button class="module-toggle">Modul 1: Rechnungswesen</button>
+        <div class="module-topics">
+          <a href="../modul1/index.html">Modul 1 Übersicht</a>
+          <a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a>
+          <a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a>
+          <a href="../modul1/buchungen.html">Buchungen</a>
+          <a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a>
+          <a href="../modul1/abschreibungen.html">Abschreibungen</a>
+          <a href="../modul1/rueckstellungen.html">Rückstellungen</a>
+          <a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a>
+          <a href="../modul1/kennzahlen.html">Kennzahlen</a>
+        </div>
+      </div>
+      <div class="module-group" data-module="m2">
+        <button class="module-toggle">Modul 2: Kostenrechnung</button>
+        <div class="module-topics">
+          <a href="../modul2/index.html">Modul 2 Übersicht</a>
+          <a href="../modul2/kostenrechnung.html">Kostenrechnung</a>
+          <a href="../modul2/break-even.html">Break-Even-Analyse</a>
+          <a href="../modul2/make-or-buy.html">Make or Buy</a>
+          <a href="../modul2/direct-costing.html">Direct Costing</a>
+          <a href="../modul2/engpaesse.html">Engpässe</a>
+        </div>
+      </div>
+      <div class="module-group" data-module="m3">
+        <button class="module-toggle">Modul 3: Betriebliche Funktionen</button>
+        <div class="module-topics">
+          <a href="./index.html">Modul 3 Übersicht</a>
+          <a href="./marketing-mix.html">Marketing-Mix</a>
+          <a href="./marktforschung.html" class="active">Marktforschung</a>
+          <a href="./produktpolitik.html">Produktpolitik</a>
+          <a href="./preispolitik.html">Preispolitik</a>
+          <a href="./distributionspolitik.html">Distributionspolitik</a>
+          <a href="./kommunikationspolitik.html">Kommunikationspolitik</a>
+          <a href="./beschaffungspolitik.html">Beschaffungspolitik</a>
+          <a href="./lagerhaltung.html">Lagerhaltung</a>
+          <a href="./abc-analyse.html">ABC-Analyse</a>
+        </div>
+      </div>
+      <div class="module-group" data-module="m4">
+        <button class="module-toggle">Modul 4: Organisation</button>
+        <div class="module-topics">
+          <a href="../modul4/index.html">Modul 4 Übersicht</a>
+          <a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a>
+          <a href="../modul4/ablauforganisation.html">Ablauforganisation</a>
+          <a href="../modul4/projektorganisation.html">Projektorganisation</a>
+          <a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a>
+          <a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a>
+        </div>
+      </div>
+      <div class="module-group" data-module="m5">
+        <button class="module-toggle">Modul 5: Unternehmensführung</button>
+        <div class="module-topics">
+          <a href="../modul5/index.html">Modul 5 Übersicht</a>
+          <a href="../modul5/managementprozess.html">Managementprozess</a>
+          <a href="../modul5/planung.html">Planung</a>
+          <a href="../modul5/bcg-matrix.html">BCG-Matrix</a>
+          <a href="../modul5/unternehmensziele.html">Unternehmensziele</a>
+          <a href="../modul5/fuehrungsstile.html">Führungsstile</a>
+          <a href="../modul5/risikomanagement.html">Risikomanagement</a>
+          <a href="../modul5/krisenmanagement.html">Krisenmanagement</a>
+          <a href="../modul5/finanzierung.html">Finanzierung</a>
+          <a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a>
+          <a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a>
+          <a href="../modul5/businessplan.html">Businessplan</a>
+        </div>
+      </div>
+      <div class="module-group" data-module="m6">
+        <button class="module-toggle">Modul 6: Recht</button>
+        <div class="module-topics">
+          <a href="../modul6/index.html">Modul 6 Übersicht</a>
+          <a href="../modul6/recht-staat.html">Recht &amp; Staat</a>
+          <a href="../modul6/sachenrecht.html">Sachenrecht</a>
+          <a href="../modul6/schadenersatz.html">Schadenersatz</a>
+          <a href="../modul6/kaufvertrag.html">Kaufvertrag</a>
+          <a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a>
+          <a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" onclick="toggleDarkMode()">🌙 Dunkles Design</button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+    <span class="mh-title">Marktforschung</span>
+  </header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m3_marktforschung">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">›</span>
+      <a href="./index.html">Modul 3</a>
+      <span class="sep">›</span>
+      <span class="current">Marktforschung</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Marktforschung</h1>
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Primär- und Sekundärforschung unterscheiden können</li>
+            <li>Methoden der Marktforschung kennen und bewerten</li>
+            <li>Fragebogengestaltung und Stichproben verstehen</li>
+            <li>Ergebnisse interpretieren und für Entscheidungen nutzen</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 40 Min</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 5 Übungen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">❓</span> 10 Quiz</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Karteikarten</span>
+        </div>
+      </div>
+      <div class="page-progress">
+        <div class="page-progress-label">
+          <span>Seitenfortschritt</span>
+          <span id="pageProgressText">Noch nicht bearbeitet</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">📖 Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">🏢 Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">✏️ Übungen</button>
+      <button class="tab-btn" data-tab="quiz">❓ Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Karteikarten</button>
+    </nav>
+
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Grundlagen der Marktforschung</h2>
+        <p>Die Marktforschung ist die systematische Sammlung, Aufbereitung, Analyse und Interpretation von Informationen über Märkte und Marktteilnehmer. Sie liefert die datenbasierte Grundlage für alle Marketing-Entscheidungen und ist somit ein unverzichtbares Instrument der Unternehmensführung. Ohne fundierte Marktforschung agieren Unternehmen im Blindflug.</p>
+        <p>Die Marktforschung lässt sich in zwei Hauptkategorien unterteilen: die Primärforschung (auch Feldforschung) und die Sekundärforschung (auch Schreibtischforschung). Beide Ansätze haben ihre spezifischen Vor- und Nachteile und werden in der Praxis häufig kombiniert.</p>
+
+        <div class="merksatz-box">
+          <p>Marktforschung ist der Prozess der Informationsgewinnung über Märkte. Sie bildet die Grundlage für strategische und operative Marketing-Entscheidungen. Ohne Marktforschung können Unternehmen nicht zielgerichtet handeln.</p>
+        </div>
+
+        <h2>Primärforschung</h2>
+        <p>Bei der Primärforschung werden Daten erstmals und spezifisch für einen bestimmten Forschungszweck erhoben. Die Daten sind aktuell und genau auf die Fragestellung zugeschnitten. Nachteilig sind die hohen Kosten und der zeitliche Aufwand.</p>
+
+        <h3>Befragung</h3>
+        <p>Die Befragung ist die am häufigsten eingesetzte Methode der Primärforschung. Sie kann mündlich (persönlich, telefonisch), schriftlich (Fragebogen per Post oder online) oder computergestützt erfolgen. Man unterscheidet:</p>
+        <ul>
+          <li><strong>Standardisierte Befragung:</strong> Alle Befragten erhalten dieselben Fragen in derselben Reihenfolge. Gut vergleichbar, aber wenig flexibel.</li>
+          <li><strong>Teilstandardisierte Befragung:</strong> Mischung aus festen und offenen Fragen. Flexibler, aber aufwändiger in der Auswertung.</li>
+          <li><strong>Nicht standardisierte Befragung:</strong> Freies Interview ohne festen Fragebogen. Liefert tiefe Einblicke, aber schwer vergleichbar.</li>
+        </ul>
+        <p>Bei der Fragebogengestaltung sind folgende Grundsätze zu beachten: einfache Sprache, keine Suggestivfragen, keine doppelten Verneinungen, logische Reihenfolge, angemessene Länge (max. 15-20 Minuten).</p>
+
+        <h3>Beobachtung</h3>
+        <p>Bei der Beobachtung werden Verhaltensweisen von Marktteilnehmern systematisch erfasst, ohne dass diese direkt befragt werden. Die Beobachtung kann offen (die Probanden wissen, dass sie beobachtet werden) oder verdeckt erfolgen. Bekannte Beispiele sind die Beobachtung von Kaufverhalten im Geschäft, Eye-Tracking-Studien oder die Messung von Verweildauern auf Webseiten. Vorteil der Beobachtung ist die objektive Erfassung tatsächlichen Verhaltens. Nachteil ist, dass die Motive für das beobachtete Verhalten nicht erkennbar sind.</p>
+
+        <h3>Experiment</h3>
+        <p>Das Experiment ist eine wissenschaftliche Methode, bei der gezielt Einflussfaktoren verändert werden, um deren Wirkung zu messen. Im Marketing werden Experimente häufig zur Preisoptimierung, Werbewirkungsmessung oder Produkttests eingesetzt. Ein klassisches Beispiel ist der A/B-Test im Online-Marketing, bei dem zwei Versionen einer Webseite oder Anzeige gegeneinander getestet werden. Im stationären Handel werden oft Testmärkte genutzt, bei denen ein Produkt in einer begrenzten Region eingeführt wird, bevor der flächendeckende Rollout erfolgt.</p>
+
+        <h3>Panel</h3>
+        <p>Ein Panel ist eine Gruppe von Personen oder Unternehmen, die wiederholt zu bestimmten Themen befragt wird. Panels ermöglichen die Beobachtung von Veränderungen über die Zeit. Bekannte Beispiele sind Haushaltspanels (GfK, Nielsen), die das Einkaufsverhalten von Haushalten kontinuierlich erfassen. Vorteile von Panels sind die hohe Aktualität und die Möglichkeit, Trends zu identifizieren. Nachteile sind die Panelsterblichkeit (Teilnehmer fallen aus) und die mangelnde Repräsentativität bei langen Laufzeiten.</p>
+
+        <h2>Sekundärforschung</h2>
+        <p>Bei der Sekundärforschung werden bereits vorhandene Daten ausgewertet, die ursprünglich für andere Zwecke erhoben wurden. Diese Daten sind schneller und günstiger verfügbar als Primärdaten, aber oft nicht exakt auf die Fragestellung zugeschnitten und möglicherweise veraltet. Quellen der Sekundärforschung sind:</p>
+        <ul>
+          <li><strong>Interne Quellen:</strong> Unternehmensinterne Daten wie Umsatzstatistiken, Kundenkartendaten, Reklamationsanalysen, Vertriebsberichte.</li>
+          <li><strong>Externe Quellen:</strong> Amtliche Statistiken (Statistik Austria), Fachpublikationen, Branchenberichte, Marktstudien von Marktforschungsinstituten, Internet und soziale Medien.</li>
+        </ul>
+
+        <h2>Quantitative vs. Qualitative Forschung</h2>
+        <p>Die Marktforschung unterscheidet zudem zwischen quantitativer und qualitativer Forschung:</p>
+        <ul>
+          <li><strong>Quantitative Forschung:</strong> Arbeitet mit großen Stichproben und statistischen Verfahren. Ziel ist es, repräsentative, numerische Ergebnisse zu erhalten (z. B. Marktanteile, Bekanntheitsgrade, Zufriedenheitswerte). Methoden sind standardisierte Befragungen, Panels und Beobachtungen mit großen Stichproben.</li>
+          <li><strong>Qualitative Forschung:</strong> Arbeitet mit kleinen Stichproben und nicht standardisierten Methoden. Ziel ist es, tiefergehende Einblicke in Motive, Einstellungen und Verhaltensweisen zu gewinnen. Methoden sind Tiefeninterviews, Gruppendiskussionen (Fokusgruppen) und projektive Verfahren.</li>
+        </ul>
+        <p>In der Praxis werden beide Ansätze häufig kombiniert: Die qualitative Forschung dient der Hypothesengewinnung, die quantitative Forschung der Hypothesenüberprüfung.</p>
+
+        <div class="formel-box">
+          <strong>Stichprobengröße (vereinfacht):</strong>
+          n = (z² × p × (1-p)) / e²
+          <br><br>
+          n = Stichprobengröße | z = Sicherheitsfaktor (1,96 für 95%) | p = erwarteter Anteil | e = Fehlertoleranz
+        </div>
+
+        <h2>Der Marktforschungsprozess</h2>
+        <p>Ein strukturierter Marktforschungsprozess umfasst folgende Schritte:</p>
+        <ol>
+          <li><strong>Problemdefinition:</strong> Klärung der Fragestellung und der Forschungsziele.</li>
+          <li><strong>Forschungsdesign:</strong> Festlegung der Methode (primär/sekundär, quantitativ/qualitativ).</li>
+          <li><strong>Datenerhebung:</strong> Durchführung der Befragung, Beobachtung oder des Experiments.</li>
+          <li><strong>Datenaufbereitung und -analyse:</strong> Bereinigung, Kodierung und statistische Auswertung der Daten.</li>
+          <li><strong>Interpretation und Bericht:</strong> Aufbereitung der Ergebnisse für Entscheidungsträger.</li>
+        </ol>
+
+        <h2>Gütekriterien der Marktforschung</h2>
+        <p>Damit Marktforschungsergebnisse vertrauenswürdig sind, müssen sie drei Gütekriterien erfüllen:</p>
+        <ul>
+          <li><strong>Objektivität:</strong> Die Ergebnisse sind unabhängig vom Forscher. Gleiche Bedingungen führen zu gleichen Ergebnissen.</li>
+          <li><strong>Reliabilität (Zuverlässigkeit):</strong> Bei wiederholter Messung unter gleichen Bedingungen erhält man dieselben Ergebnisse.</li>
+          <li><strong>Validität (Gültigkeit):</strong> Es wird tatsächlich das gemessen, was gemessen werden soll.</li>
+        </ul>
+        <p>Die Einhaltung dieser Kriterien ist entscheidend für die Qualität der Marktforschung. Eine unzureichende Stichprobengröße, suggestive Fragen oder eine falsche Methodenwahl können zu verzerrten Ergebnissen führen.</p>
+
+        <h2>Bedeutung der Marktforschung für den Marketing-Mix</h2>
+        <p>Die Marktforschung liefert die Datenbasis für alle vier Instrumente des Marketing-Mix. Beispiele:</p>
+        <ul>
+          <li><strong>Product:</strong> Welche Produkteigenschaften wünschen die Kunden? Welche Produkte werden im Markt nachgefragt?</li>
+          <li><strong>Price:</strong> Welche Preise sind die Kunden bereit zu zahlen? Welche Preiselastizität liegt vor?</li>
+          <li><strong>Place:</strong> Über welche Kanäle wollen die Kunden kaufen? Welche Distribution ist am effektivsten?</li>
+          <li><strong>Promotion:</strong> Welche Medienkanäle nutzt die Zielgruppe? Welche Werbebotschaften überzeugen?</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Praxisbeispiele: Marktforschung</h2>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 1: SmartFood GmbH – Produktentwicklung auf Basis von Marktforschung</strong></p>
+          <p>Die SmartFood GmbH möchte einen neuen veganen Fleischersatz auf den Markt bringen. Sie führt umfangreiche Marktforschung durch:</p>
+          <ul>
+            <li><strong>Sekundärforschung:</strong> Analyse von Branchenberichten zu Ernährungstrends, Auswertung von Verkaufsdaten veganer Produkte, Wettbewerbsanalyse der vorhandenen Produkte.</li>
+            <li><strong>Qualitative Primärforschung:</strong> Drei Fokusgruppen mit vegan lebenden Personen und Flexitariern. Identifikation von Kaufmotiven und Produktanforderungen.</li>
+            <li><strong>Quantitative Primärforschung:</strong> Online-Befragung mit 2.000 Teilnehmern zu Geschmackspräferenzen, Preisbereitschaft und gewünschten Vertriebskanälen.</li>
+            <li><strong>Experiment:</strong> Produkttest im Rahmen eines A/B-Tests in 30 Supermärkten. Je 15 Märkte erhalten das neue Produkt bzw. ein Konkurrenzprodukt.</li>
+          </ul>
+          <p><strong>Ergebnis:</strong> Die Marktforschung zeigt, dass Kunden einen herzhaften, proteinreichen Aufschnitt aus Erbsenprotein bevorzugen und bereit sind, 3,99 € zu zahlen. Das Produkt wird erfolgreich gelauncht.</p>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 2: CityHotel AG – Gästebefragung zur Serviceoptimierung</strong></p>
+          <p>Die CityHotel AG führt regelmäßige Gästebefragungen durch, um die Servicequalität zu messen und zu verbessern:</p>
+          <ul>
+            <li><strong>Methode:</strong> Standardisierter Online-Fragebogen nach dem Hotelaufenthalt, ergänzt durch persönliche Interviews mit Stammgästen.</li>
+            <li><strong>Stichprobe:</strong> 500 Gäste pro Quartal, repräsentativ nach Aufenthaltsdauer und Zimmerkategorie.</li>
+            <li><strong>Inhalte:</strong> Zufriedenheit mit Zimmer, Frühstück, Sauberkeit, Freundlichkeit, Preis-Leistungs-Verhältnis.</li>
+            <li><strong>Ergebnis:</strong> Der Sauberkeitswert verbessert sich von 3,8 auf 4,5 von 5,0 nach Einführung eines neuen Reinigungsprotokolls. Die Gästezufriedenheit steigt um 12%.</li>
+          </ul>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 3: Modehaus Müller – Paneldaten zur Sortimentsoptimierung</strong></p>
+          <p>Das Modehaus Müller nutzt die Daten aus einem Haushaltspanel der GfK, um sein Sortiment zu optimieren:</p>
+          <ul>
+            <li><strong>Panel:</strong> 10.000 repräsentative österreichische Haushalte erfassen kontinuierlich ihr Einkaufsverhalten.</li>
+            <li><strong>Erkenntnisse:</strong> Der Anteil nachhaltiger Mode steigt um 25% pro Jahr. Die Kunden kaufen häufiger online, aber die Retourenquote bei Mode liegt bei 40%.</li>
+            <li><strong>Maßnahmen:</strong> Erweiterung des Bio-Baumwoll-Sortiments, Einführung eines virtuellen Anprobe-Tools im Online-Shop, Optimierung der Größentabellen.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen zur Marktforschung</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 1</span>
+            <span class="badge-easy">Leicht</span>
+          </div>
+          <p class="ex-text">Ordne die folgenden Forschungsmethoden der Primär- bzw. Sekundärforschung zu: a) Analyse von Statistik-Austria-Daten, b) Durchführung einer Online-Befragung, c) Auswertung von Verkaufsdaten, d) Fokusgruppen-Interview, e) Beobachtung im Supermarkt, f) Lesen von Branchenberichten.</p>
+          <details class="solution">
+            <summary>Lösung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Primärforschung:</strong> b) Online-Befragung, d) Fokusgruppen-Interview, e) Beobachtung im Supermarkt</p>
+              <p><strong>Sekundärforschung:</strong> a) Statistik Austria, c) Verkaufsdaten, f) Branchenberichte</p>
+              <p>Primärforschung erhebt neue Daten für einen spezifischen Zweck. Sekundärforschung wertet bereits vorhandene Daten aus.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 2</span>
+            <span class="badge-medium">Mittel</span>
+          </div>
+          <p class="ex-text">Ein Handyhersteller möchte die Zufriedenheit mit seinem neuen Smartphone-Modell messen. Entwickle eine Marktforschungsstrategie, die sowohl qualitative als auch quantitative Elemente enthält. Welche Methode wählst du für welche Fragestellung?</p>
+          <details class="solution">
+            <summary>Lösung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Qualitative Phase:</strong></p>
+              <ul>
+                <li>3 Fokusgruppen mit je 8 Nutzern zur Exploration von Nutzungserfahrungen und Problemen</li>
+                <li>10 Tiefeninterviews mit Early Adopters</li>
+              </ul>
+              <p><strong>Quantitative Phase:</strong></p>
+              <ul>
+                <li>Online-Befragung mit 1.000 Käufern (standardisierter Fragebogen, Likert-Skalen)</li>
+                <li>Net Promoter Score (NPS) als Kennzahl</li>
+                <li>Statistische Auswertung: Mittelwerte, Kreuztabellen, Korrelationen</li>
+              </ul>
+              <p><strong>Begründung:</strong> Die qualitative Phase dient der Hypothesengewinnung (welche Probleme treten auf?). Die quantitative Phase prüft die Hypothesen repräsentativ (wie viele Nutzer sind betroffen?).</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 3</span>
+            <span class="badge-medium">Mittel</span>
+          </div>
+          <p class="ex-text">Eine Firma möchte eine neue Bio-Eistee-Linie auf den Markt bringen. Erstelle einen Fragebogen mit 5 Fragen für eine Online-Befragung. Achte auf die Grundsätze guter Fragebogengestaltung (keine Suggestivfragen, einfache Sprache, Mischung aus geschlossenen und offenen Fragen).</p>
+          <details class="solution">
+            <summary>Lösung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Fragebogen: Bio-Eistee-Präferenzen</strong></p>
+              <p>1. Wie oft trinken Sie Eistee? (a) Täglich, (b) Mehrmals pro Woche, (c) Einmal pro Woche, (d) Seltener, (e) Nie)</p>
+              <p>2. Welche Geschmacksrichtung bevorzugen Sie bei Eistee? (a) Zitrone, (b) Pfirsich, (c) Holunder, (d) Mango, (e) Andere: ______</p>
+              <p>3. Wie wichtig ist Ihnen das Bio-Siegel bei Getränken? (Skala 1 = unwichtig bis 5 = sehr wichtig)</p>
+              <p>4. Was ist der höchste Preis, den Sie für eine 0,5-Liter-Flasche Bio-Eistee zahlen würden? (a) unter 1 €, (b) 1-1,50 €, (c) 1,50-2 €, (d) über 2 €</p>
+              <p>5. Welche Eigenschaften sind Ihnen bei einem Bio-Eistee besonders wichtig? (Offene Frage)</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 4</span>
+            <span class="badge-hard">Schwer</span>
+          </div>
+          <p class="ex-text">Ein Unternehmen führt eine Marktforschungsstudie durch und möchte 95% Sicherheit und eine Fehlertoleranz von 5%. Der erwartete Anteilswert liegt bei 50%. Berechne die benötigte Stichprobengröße mit der Formel n = (z² × p × (1-p)) / e² (z = 1,96 für 95%). Interpretiere das Ergebnis.</p>
+          <details class="solution">
+            <summary>Lösung anzeigen</summary>
+            <div class="solution-content">
+              <p>n = (1,96² × 0,5 × 0,5) / 0,05²</p>
+              <p>n = (3,8416 × 0,25) / 0,0025</p>
+              <p>n = 0,9604 / 0,0025</p>
+              <p>n = 384,16 ≈ <strong>385 Personen</strong></p>
+              <p><strong>Interpretation:</strong> Das Unternehmen benötigt mindestens 385 Befragte, um mit 95%iger Sicherheit Aussagen treffen zu können, die maximal um ±5% vom wahren Wert abweichen. Bei einer kleineren Stichprobe wären die Ergebnisse nicht ausreichend zuverlässig.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 5</span>
+            <span class="badge-hard">Schwer</span>
+          </div>
+          <p class="ex-text">Ein Getränkehersteller testet zwei Preisvarianten für einen neuen Energy-Drink: 1,99 € in 50 Filialen und 2,49 € in 50 anderen Filialen. Nach 4 Wochen: Bei 1,99 € wurden 12.000 Dosen verkauft, bei 2,49 € 8.500 Dosen. a) Um welche Forschungsmethode handelt es sich? b) Berechne die Preiselastizität zwischen den beiden Preispunkten. c) Welche Preisstrategie würdest du empfehlen?</p>
+          <details class="solution">
+            <summary>Lösung anzeigen</summary>
+            <div class="solution-content">
+              <p>a) Es handelt sich um ein <strong>Feldexperiment</strong>. Der Preis wird systematisch variiert und die Absatzmenge gemessen. Andere Einflussfaktoren werden durch die zufällige Verteilung der Filialen kontrolliert.</p>
+              <p>b) Preiselastizität:</p>
+              <p>P₁ = 1,99, Q₁ = 12.000 | P₂ = 2,49, Q₂ = 8.500</p>
+              <p>ΔP = 2,49 - 1,99 = 0,50 | Durchschnittspreis = (1,99 + 2,49)/2 = 2,24</p>
+              <p>ΔQ = 8.500 - 12.000 = -3.500 | Durchschnittsmenge = (12.000 + 8.500)/2 = 10.250</p>
+              <p>e = (-3.500/10.250) / (0,50/2,24) = -0,3415 / 0,2232 = -1,53</p>
+              <p>c) |e| = 1,53 > 1 → elastische Nachfrage. Der Umsatz bei 1,99 € beträgt 23.880 €, bei 2,49 € 21.165 €. Der niedrigere Preis erzielt mehr Umsatz. Empfehlung: 1,99 € als Einstiegspreis (Penetrationsstrategie).</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="quiz">
+      <section class="content-section">
+        <h2>Quiz: Marktforschung</h2>
+        <p>Teste dein Wissen mit 10 Fragen zur Marktforschung.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="flashcards">
+      <section class="content-section flashcards-section">
+        <h2>Karteikarten: Marktforschung</h2>
+        <div class="flashcard-controls">
+          <button onclick="shuffleCards()">🔀 Durchmischen</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+          <button onclick="prevCard()">◀ Zurück</button>
+          <button onclick="nextCard()">Weiter ▶</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: "Was ist der Unterschied zwischen Primär- und Sekundärforschung?", definition: "Primärforschung erhebt neue Daten spezifisch für einen Forschungszweck (teurer, aktueller). Sekundärforschung wertet bereits vorhandene Daten aus (günstiger, schneller, aber oft weniger genau).", example: "Primär: eigene Online-Befragung. Sekundär: Auswertung von Statistik Austria Daten." },
+      { term: "Nenne vier Methoden der Primärforschung.", definition: "1) Befragung (mündlich, schriftlich, online), 2) Beobachtung (offen/verdeckt), 3) Experiment (A/B-Test, Testmarkt), 4) Panel (wiederholte Befragung derselben Gruppe).", example: "A/B-Test im Online-Marketing ist ein Experiment." },
+      { term: "Was sind die drei Gütekriterien der Marktforschung?", definition: "1) Objektivität (ergebnisunabhängig vom Forscher), 2) Reliabilität (Zuverlässigkeit bei Wiederholung), 3) Validität (es wird gemessen, was gemessen werden soll).", example: "Ein Thermometer ist reliabel (gleiche Anzeige bei gleicher Temperatur), aber wenn es falsch kalibriert ist, nicht valide." },
+      { term: "Was versteht man unter quantitativer Forschung?", definition: "Sie arbeitet mit großen Stichproben, standardisierten Methoden und statistischen Verfahren. Ziel sind repräsentative, numerische Ergebnisse.", example: "Online-Befragung mit 1.000 Teilnehmern, Auswertung mit Mittelwerten und Kreuztabellen." },
+      { term: "Nenne die fünf Schritte des Marktforschungsprozesses.", definition: "1) Problemdefinition, 2) Forschungsdesign, 3) Datenerhebung, 4) Datenaufbereitung und -analyse, 5) Interpretation und Bericht.", example: "Am Anfang steht immer die klare Definition der Forschungsfrage." },
+      { term: "Was sind Suggestivfragen und warum sind sie problematisch?", definition: "Suggestivfragen lenken die Antwort des Befragten in eine bestimmte Richtung. Sie verfälschen die Ergebnisse und verletzen das Gebot der Objektivität.", example: "Statt 'Finden Sie nicht auch, dass dieses Produkt hervorragend ist?' besser: 'Wie bewerten Sie dieses Produkt?'" },
+      { term: "Was ist ein Panel in der Marktforschung?", definition: "Eine Gruppe von Personen oder Unternehmen, die wiederholt zu bestimmten Themen befragt wird. Panels ermöglichen die Beobachtung von Veränderungen über Zeit.", example: "GfK-Haushaltspanel: 10.000 Haushalte erfassen kontinuierlich ihr Einkaufsverhalten." },
+      { term: "Wie unterscheiden sich standardisierte und nicht standardisierte Befragungen?", definition: "Standardisiert: gleiche Fragen, gleiche Reihenfolge → gut vergleichbar. Nicht standardisiert: freies Interview → tiefe Einblicke, schwer vergleichbar.", example: "Standardisiert: Online-Fragebogen mit Multiple-Choice. Nicht standardisiert: Tiefeninterview mit offenen Fragen." }
+    ];
+
+    const quizData = [
+      {
+        question: "Was ist der Hauptunterschied zwischen Primär- und Sekundärforschung?",
+        options: ["Primärforschung ist günstiger als Sekundärforschung", "Sekundärforschung erhebt neue Daten, Primärforschung wertet alte aus", "Primärforschung erhebt neue Daten, Sekundärforschung wertet vorhandene aus", "Es gibt keinen Unterschied"],
+        answer: [2],
+        type: "single",
+        explanation: "Primärforschung erhebt erstmals Daten für einen spezifischen Zweck. Sekundärforschung greift auf bereits vorhandene Daten zurück."
+      },
+      {
+        question: "Welche Methode gehört zur qualitativen Marktforschung?",
+        options: ["Online-Befragung mit 2.000 Teilnehmern", "Standardisierte Telefonbefragung", "Fokusgruppen-Interview", "Panel-Erhebung"],
+        answer: [2],
+        type: "single",
+        explanation: "Fokusgruppen sind eine qualitative Methode, die tiefgehende Einblicke in Motive und Einstellungen ermöglicht."
+      },
+      {
+        question: "Welches Gütekriterium ist verletzt, wenn ein Fragebogen nicht das misst, was er messen soll?",
+        options: ["Objektivität", "Reliabilität", "Validität", "Repräsentativität"],
+        answer: [2],
+        type: "single",
+        explanation: "Validität bedeutet, dass tatsächlich das gemessen wird, was gemessen werden soll."
+      },
+      {
+        question: "Was ist ein A/B-Test?",
+        options: ["Eine Befragung von zwei Personengruppen", "Ein Experiment, bei dem zwei Versionen verglichen werden", "Eine Methode der Sekundärforschung", "Ein Panel mit zwei Gruppen"],
+        answer: [1],
+        type: "single",
+        explanation: "Ein A/B-Test ist ein Experiment, bei dem zwei Varianten (z. B. zwei Webseiten-Designs) gegenübergestellt werden."
+      },
+      {
+        question: "Welche Aussage zu Panels ist richtig?",
+        options: ["Panels sind immer repräsentativ", "Dieselben Personen werden wiederholt befragt", "Panels werden nur einmal durchgeführt", "Panels sind keine Primärforschung"],
+        answer: [1],
+        type: "single",
+        explanation: "Ein Panel zeichnet sich durch wiederholte Befragung derselben Gruppe aus, um Veränderungen zu messen."
+      },
+      {
+        question: "Wie groß sollte die Stichprobe mindestens sein bei z=1,96, p=0,5 und e=0,05?",
+        options: ["100", "200", "385", "1000"],
+        answer: [2],
+        type: "single",
+        explanation: "n = (1,96² × 0,5 × 0,5) / 0,05² = 384,16 ≈ 385 Personen."
+      },
+      {
+        question: "Was ist ein Nachteil der Sekundärforschung?",
+        options: ["Sie ist sehr teuer", "Die Daten sind möglicherweise veraltet oder nicht passgenau", "Sie dauert sehr lange", "Sie erfordert immer eine Genehmigung"],
+        answer: [1],
+        type: "single",
+        explanation: "Sekundärdaten wurden oft für andere Zwecke erhoben und sind daher manchmal nicht aktuell oder nicht exakt auf die Fragestellung zugeschnitten."
+      },
+      {
+        question: "Was bedeutet offene Beobachtung?",
+        options: ["Die Probanden werden heimlich beobachtet", "Die Probanden wissen, dass sie beobachtet werden", "Die Beobachtung findet im Freien statt", "Die Beobachtung wird per Video aufgezeichnet"],
+        answer: [1],
+        type: "single",
+        explanation: "Bei der offenen Beobachtung sind die Probanden darüber informiert, dass sie beobachtet werden."
+      },
+      {
+        question: "Welche Forschungsart eignet sich am besten zur Hypothesengewinnung?",
+        options: ["Quantitative Forschung", "Qualitative Forschung", "Sekundärforschung", "Panel-Forschung"],
+        answer: [1],
+        type: "single",
+        explanation: "Qualitative Forschung dient der Hypothesengewinnung durch tiefgehende Einblicke. Quantitative Forschung prüft diese Hypothesen dann statistisch."
+      },
+      {
+        question: "Was ist ein Beispiel für eine Suggestivfrage?",
+        options: ["Wie zufrieden sind Sie mit unserem Service?", "Seit wann nutzen Sie unser Produkt?", "Finden Sie nicht auch, dass unser Service hervorragend ist?", "Welche Funktionen nutzen Sie am häufigsten?"],
+        answer: [2],
+        type: "single",
+        explanation: "Die Frage 'Finden Sie nicht auch, dass unser Service hervorragend ist?' lenkt die Antwort in eine positive Richtung – das ist eine Suggestivfrage."
+      }
+    ];
+  </script>
+</body>
+</html>

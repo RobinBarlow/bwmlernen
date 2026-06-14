@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aufbauorganisation - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+
+      <!-- Modul 1 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 2 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 3 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 4 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="aufbauorganisation.html" class="active">Aufbauorganisation</a></li>
+          <li><a href="ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 5 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 6 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content" data-page-id="m4_aufbauorganisation">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">&#9654;</span>
+      <a href="index.html">Modul 4</a>
+      <span class="sep">&#9654;</span>
+      <span class="current">Aufbauorganisation</span>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1>Aufbauorganisation</h1>
+      <p style="color:var(--text-secondary);">Grundlagen der Organisationsstruktur: Leitungssysteme, Stellenbildung und organisatorische Einheiten.</p>
+    </div>
+
+    <!-- Meta Info -->
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Den Organisationsbegriff und die Elemente der Aufbauorganisation erkl&auml;ren</li>
+          <li>Die f&uuml;nf Leitungssysteme mit ihren Vor- und Nachteilen beschreiben</li>
+          <li>Das Prinzip der Stellenbildung und Abteilungsbildung anwenden</li>
+          <li>Organigramme lesen, interpretieren und selbst erstellen</li>
+          <li>Sparten- und Matrixorganisation in der Praxis unterscheiden</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#9200;</span>
+          ca. 55 Min.
+        </span>
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128218;</span>
+          5 Leitungssysteme
+        </span>
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128196;</span>
+          Themenpool 4
+        </span>
+      </div>
+    </div>
+
+    <!-- Page Progress -->
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <nav class="tab-nav">
+      <button class="tab-btn" data-tab="theorie">&#128214; Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">&#127775; Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">&#9997;&#65039; &Uuml;bungen</button>
+      <button class="tab-btn" data-tab="quiz">&#128220; Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">&#128161; Flashcards</button>
+    </nav>
+
+    <!-- ======================== THEORIE ======================== -->
+    <div class="tab-content" id="theorie">
+
+      <h2>1. Organisationsbegriff</h2>
+      <p>Die Organisation ist ein zentrales Instrument der Unternehmensf&uuml;hrung. Sie schafft die strukturellen Voraussetzungen, um die strategischen und operativen Ziele eines Unternehmens zu erreichen. Man unterscheidet zwischen der <strong>Aufbauorganisation</strong> (Strukturorganisation) und der <strong>Ablauforganisation</strong> (Prozessorganisation).</p>
+
+      <div class="def-box">
+        <strong>Definition:</strong> Die Aufbauorganisation umfasst die dauerhafte Struktur eines Unternehmens. Sie legt fest, welche Stellen und Abteilungen es gibt, welche Aufgaben diese wahrnehmen, welche Weisungsbefugnisse bestehen und wie die Kommunikationswege verlaufen.
+      </div>
+
+      <p>Die Aufbauorganisation beantwortet die Frage: <em>"Wer macht was im Unternehmen?"</em> Sie ist das statische Ger&uuml;st, das die Rahmenbedingungen f&uuml;r die Arbeitsabl&auml;ufe vorgibt. Die Darstellung erfolgt typischerweise in Form eines <strong>Organigramms</strong>.</p>
+
+      <h2>2. Elemente der Aufbauorganisation</h2>
+
+      <h3>2.1 Stelle</h3>
+      <p>Die <strong>Stelle</strong> ist die kleinste organisatorische Einheit. Sie wird durch die &Uuml;bertragung von Aufgaben auf eine Person gebildet. Jede Stelle hat:</p>
+      <ul>
+        <li><strong>Aufgaben</strong> (das B&uuml;ndel an T&auml;tigkeiten, die zu erledigen sind)</li>
+        <li><strong>Kompetenzen</strong> (das Recht, Entscheidungen zu treffen und Anweisungen zu geben)</li>
+        <li><strong>Verantwortung</strong> (die Pflicht, f&uuml;r die Aufgabenerf&uuml;llung einzustehen)</li>
+      </ul>
+      <p>Man unterscheidet verschiedene Stellenarten: <strong>Linienstellen</strong> (mit Weisungsbefugnis), <strong>Stabsstellen</strong> (beratend, ohne Weisungsbefugnis) und <strong>Ausf&uuml;hrungsstellen</strong> (operativ t&auml;tig).</p>
+
+      <div class="merksatz-box">
+        <p><strong>Stelle = Aufgaben + Kompetenzen + Verantwortung</strong> (Das sogenannte AKV-Prinzip). In der Praxis gilt: Aufgaben, Kompetenzen und Verantwortung m&uuml;ssen in einem ausgewogenen Verh&auml;ltnis stehen. Wer Verantwortung tr&auml;gt, muss auch die entsprechenden Kompetenzen haben.</p>
+      </div>
+
+      <h3>2.2 Abteilung</h3>
+      <p>Mehrere Stellen, die zusammengefasst werden und einer gemeinsamen F&uuml;hrungskraft unterstehen, bilden eine <strong>Abteilung</strong>. Die Zusammenfassung kann nach verschiedenen Kriterien erfolgen:</p>
+      <ul>
+        <li><strong>Funktionsorientierung:</strong> Zusammenfassung nach gleichen Funktionen (Einkauf, Produktion, Vertrieb)</li>
+        <li><strong>Objektorientierung:</strong> Zusammenfassung nach Produkten, Kundengruppen oder Regionen</li>
+        <li><strong>Prozessorientierung:</strong> Zusammenfassung entlang von Gesch&auml;ftsprozessen</li>
+      </ul>
+
+      <h3>2.3 Leitungsspanne (Span of Control)</h3>
+      <p>Die Leitungsspanne bezeichnet die Anzahl der Mitarbeiter, die einer F&uuml;hrungskraft direkt unterstellt sind. Eine <strong>weite Leitungsspanne</strong> (viele Unterstellte) f&uuml;hrt zu flachen Hierarchien, w&auml;hrend eine <strong>enge Leitungsspanne</strong> (wenige Unterstellte) zu steilen Hierarchien f&uuml;hrt. Die optimale Leitungsspanne h&auml;ngt von der Komplexit&auml;t der Aufgaben, der Qualifikation der Mitarbeiter und der F&uuml;hrungskraft ab.</p>
+
+      <h3>2.4 Hierarchieebenen</h3>
+      <p>Gro&szlig;e Unternehmen haben typischerweise mehrere Hierarchieebenen: die <strong>oberste F&uuml;hrungsebene</strong> (Vorstand/Gesch&auml;ftsf&uuml;hrung), die <strong>mittlere F&uuml;hrungsebene</strong> (Bereichsleiter, Abteilungsleiter) und die <strong>untere F&uuml;hrungsebene</strong> (Gruppenleiter, Teamleiter). Die Anzahl der Ebenen bestimmt die <strong>Organisationstiefe</strong>.</p>
+
+      <h2>3. Leitungssysteme (Organisationsformen)</h2>
+      <p>Die f&uuml;nf wichtigsten Leitungssysteme werden im Folgenden detailliert dargestellt. Sie unterscheiden sich hinsichtlich der Weisungsbefugnisse, der Kommunikationswege und der Entscheidungsstrukturen.</p>
+
+      <!-- 3.1 Einliniensystem -->
+      <h3>3.1 Einliniensystem</h3>
+      <p>Beim Einliniensystem hat jeder Mitarbeiter genau <strong>einen Vorgesetzten</strong>. Die Weisungsbefugnis verl&auml;uft in einer geraden Linie von oben nach unten (deshalb auch "Linienorganisation"). Dieses System ist die &auml;lteste und einfachste Form der Aufbauorganisation.</p>
+
+      <div class="svg-diagram">
+        <svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg">
+          <rect x="220" y="10" width="160" height="45" rx="6" fill="#003E7E" stroke="#002855" stroke-width="2"/>
+          <text x="300" y="37" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">Gesch&auml;ftsf&uuml;hrung</text>
+          <line x1="300" y1="55" x2="300" y2="80" stroke="#003E7E" stroke-width="2"/>
+          <line x1="100" y1="80" x2="500" y2="80" stroke="#003E7E" stroke-width="2"/>
+          <line x1="100" y1="80" x2="100" y2="105" stroke="#003E7E" stroke-width="2"/>
+          <line x1="200" y1="80" x2="200" y2="105" stroke="#003E7E" stroke-width="2"/>
+          <line x1="300" y1="80" x2="300" y2="105" stroke="#003E7E" stroke-width="2"/>
+          <line x1="400" y1="80" x2="400" y2="105" stroke="#003E7E" stroke-width="2"/>
+          <line x1="500" y1="80" x2="500" y2="105" stroke="#003E7E" stroke-width="2"/>
+          <rect x="30" y="105" width="140" height="40" rx="6" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="100" y="130" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="12">Produktion</text>
+          <rect x="150" y="105" width="100" height="40" rx="6" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="200" y="130" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="12">Einkauf</text>
+          <rect x="250" y="105" width="100" height="40" rx="6" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="300" y="130" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="12">Vertrieb</text>
+          <rect x="350" y="105" width="100" height="40" rx="6" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="400" y="130" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="12">Personal</text>
+          <rect x="460" y="105" width="110" height="40" rx="6" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="515" y="130" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="12">Finanzen</text>
+          <line x1="100" y1="145" x2="100" y2="170" stroke="#003E7E" stroke-width="2"/>
+          <line x1="30" y1="170" x2="170" y2="170" stroke="#003E7E" stroke-width="2"/>
+          <line x1="30" y1="170" x2="30" y2="195" stroke="#003E7E" stroke-width="2"/>
+          <line x1="100" y1="170" x2="100" y2="195" stroke="#003E7E" stroke-width="2"/>
+          <line x1="170" y1="170" x2="170" y2="195" stroke="#003E7E" stroke-width="2"/>
+          <rect x="5" y="195" width="50" height="35" rx="4" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="30" y="217" text-anchor="middle" fill="#003E7E" font-size="10">MA 1</text>
+          <rect x="75" y="195" width="50" height="35" rx="4" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="100" y="217" text-anchor="middle" fill="#003E7E" font-size="10">MA 2</text>
+          <rect x="145" y="195" width="50" height="35" rx="4" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="170" y="217" text-anchor="middle" fill="#003E7E" font-size="10">MA 3</text>
+          <line x1="300" y1="145" x2="300" y2="170" stroke="#003E7E" stroke-width="2"/>
+          <line x1="250" y1="170" x2="350" y2="170" stroke="#003E7E" stroke-width="2"/>
+          <line x1="250" y1="170" x2="250" y2="195" stroke="#003E7E" stroke-width="2"/>
+          <line x1="300" y1="170" x2="300" y2="195" stroke="#003E7E" stroke-width="2"/>
+          <line x1="350" y1="170" x2="350" y2="195" stroke="#003E7E" stroke-width="2"/>
+          <rect x="235" y="195" width="30" height="35" rx="4" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="250" y="217" text-anchor="middle" fill="#003E7E" font-size="9">M1</text>
+          <rect x="285" y="195" width="30" height="35" rx="4" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="300" y="217" text-anchor="middle" fill="#003E7E" font-size="9">M2</text>
+          <rect x="335" y="195" width="30" height="35" rx="4" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="350" y="217" text-anchor="middle" fill="#003E7E" font-size="9">M3</text>
+        </svg>
+        <div class="svg-caption">Abbildung 1: Einliniensystem — Jeder Mitarbeiter hat genau einen Vorgesetzten. Klare hierarchische Struktur.</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vorteile</th><th>Nachteile</th></tr></thead>
+          <tbody>
+            <tr><td>Klare Weisungsbefugnisse, keine Kompetenz&uuml;berschneidungen</td><td>Lange Entscheidungswege (Dienstweg)</td></tr>
+            <tr><td>Einfache und &uuml;berschaubare Struktur</td><td>Hohe Belastung der F&uuml;hrungskr&auml;fte</td></tr>
+            <tr><td>Disziplin und klare Verantwortungsbereiche</td><td>Geringe Flexibilit&auml;t bei Ver&auml;nderungen</td></tr>
+            <tr><td>Geeignet f&uuml;r kleine bis mittlere Unternehmen</td><td>Schwierige Abstimmung zwischen Abteilungen</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3.2 Mehrliniensystem -->
+      <h3>3.2 Mehrliniensystem</h3>
+      <p>Beim Mehrliniensystem (auch "Funktionsorganisation" genannt) kann ein Mitarbeiter <strong>mehrere Vorgesetzte</strong> haben. Jeder Vorgesetzte ist f&uuml;r bestimmte Funktionen zust&auml;ndig und erteilt Weisungen nur in seinem Fachbereich. Dieses System geht auf Frederick W. Taylor zur&uuml;ck (Funktionsmeistersystem).</p>
+
+      <div class="svg-diagram">
+        <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+          <rect x="270" y="10" width="160" height="45" rx="6" fill="#003E7E" stroke="#002855" stroke-width="2"/>
+          <text x="350" y="37" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">Gesch&auml;ftsf&uuml;hrung</text>
+          <line x1="350" y1="55" x2="350" y2="80" stroke="#003E7E" stroke-width="2"/>
+          <line x1="70" y1="80" x2="630" y2="80" stroke="#003E7E" stroke-width="2"/>
+          <line x1="70" y1="80" x2="70" y2="105" stroke="#003E7E" stroke-width="2"/>
+          <line x1="210" y1="80" x2="210" y2="105" stroke="#003E7E" stroke-width="2"/>
+          <line x1="350" y1="80" x2="350" y2="105" stroke="#003E7E" stroke-width="2"/>
+          <line x1="490" y1="80" x2="490" y2="105" stroke="#003E7E" stroke-width="2"/>
+          <line x1="630" y1="80" x2="630" y2="105" stroke="#003E7E" stroke-width="2"/>
+          <rect x="10" y="105" width="120" height="40" rx="6" fill="#E8F0FE" stroke="#D4A017" stroke-width="1.5"/>
+          <text x="70" y="130" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Arbeitsvorbereitung</text>
+          <rect x="145" y="105" width="130" height="40" rx="6" fill="#E8F0FE" stroke="#D4A017" stroke-width="1.5"/>
+          <text x="210" y="130" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Produktionsleitung</text>
+          <rect x="280" y="105" width="140" height="40" rx="6" fill="#E8F0FE" stroke="#D4A017" stroke-width="1.5"/>
+          <text x="350" y="130" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Qualit&auml;tssicherung</text>
+          <rect x="425" y="105" width="130" height="40" rx="6" fill="#E8F0FE" stroke="#D4A017" stroke-width="1.5"/>
+          <text x="490" y="130" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Instandhaltung</text>
+          <rect x="560" y="105" width="130" height="40" rx="6" fill="#E8F0FE" stroke="#D4A017" stroke-width="1.5"/>
+          <text x="625" y="130" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Lohnverrechnung</text>
+          <line x1="70" y1="145" x2="70" y2="200" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <line x1="210" y1="145" x2="210" y2="200" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <line x1="350" y1="145" x2="350" y2="200" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <line x1="490" y1="145" x2="490" y2="200" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <line x1="625" y1="145" x2="625" y2="200" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <rect x="285" y="210" width="130" height="45" rx="6" fill="#fff" stroke="#003E7E" stroke-width="2"/>
+          <text x="350" y="237" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="12">Mitarbeiter</text>
+          <line x1="70" y1="200" x2="350" y2="210" stroke="#003E7E" stroke-width="1" stroke-dasharray="2,2"/>
+          <line x1="210" y1="200" x2="350" y2="210" stroke="#003E7E" stroke-width="1" stroke-dasharray="2,2"/>
+          <line x1="350" y1="200" x2="350" y2="210" stroke="#003E7E" stroke-width="2"/>
+          <line x1="490" y1="200" x2="350" y2="210" stroke="#003E7E" stroke-width="1" stroke-dasharray="2,2"/>
+          <line x1="625" y1="200" x2="350" y2="210" stroke="#003E7E" stroke-width="1" stroke-dasharray="2,2"/>
+        </svg>
+        <div class="svg-caption">Abbildung 2: Mehrliniensystem — Der Mitarbeiter hat mehrere funktionale Vorgesetzte (gestrichelte Linien = Weisungsbefugnisse).</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vorteile</th><th>Nachteile</th></tr></thead>
+          <tbody>
+            <tr><td>Fachliche Spezialisierung der Vorgesetzten</td><td>Kompetenzkonflikte zwischen Vorgesetzten</td></tr>
+            <tr><td>Kein langer Dienstweg (direkte Kommunikation)</td><td>Mitarbeiter erhalten Weisungen von mehreren Seiten</td></tr>
+            <tr><td>Flexiblere Anpassung an Aufgaben</td><td>H&ouml;heres Konfliktpotenzial</td></tr>
+            <tr><td>Entlastung der F&uuml;hrungsspitze</td><td>Schwierige Koordination erforderlich</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3.3 Stabliniensystem -->
+      <h3>3.3 Stabliniensystem</h3>
+      <p>Das Stabliniensystem kombiniert das Einliniensystem mit <strong>Stabsstellen</strong>. Die Linienorganisation bleibt erhalten, wird aber durch St&auml;be erg&auml;nzt, die die F&uuml;hrungskr&auml;fte beraten, entlasten und mit Spezialwissen unterst&uuml;tzen. Stabsstellen haben <strong>keine Weisungsbefugnis</strong> gegen&uuml;ber der Linie.</p>
+
+      <div class="svg-diagram">
+        <svg viewBox="0 0 700 350" xmlns="http://www.w3.org/2000/svg">
+          <rect x="260" y="10" width="180" height="45" rx="6" fill="#003E7E" stroke="#002855" stroke-width="2"/>
+          <text x="350" y="37" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">Gesch&auml;ftsf&uuml;hrung</text>
+          <rect x="480" y="10" width="130" height="40" rx="6" fill="#E8F0FE" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <text x="545" y="33" text-anchor="middle" fill="#003E7E" font-size="11">Stab: Strategie</text>
+          <rect x="480" y="55" width="130" height="40" rx="6" fill="#E8F0FE" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <text x="545" y="78" text-anchor="middle" fill="#003E7E" font-size="11">Stab: Recht</text>
+          <line x1="440" y1="32" x2="480" y2="30" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <line x1="440" y1="32" x2="480" y2="75" stroke="#D4A017" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <line x1="350" y1="55" x2="350" y2="85" stroke="#003E7E" stroke-width="2"/>
+          <line x1="70" y1="85" x2="570" y2="85" stroke="#003E7E" stroke-width="2"/>
+          <line x1="70" y1="85" x2="70" y2="115" stroke="#003E7E" stroke-width="2"/>
+          <line x1="210" y1="85" x2="210" y2="115" stroke="#003E7E" stroke-width="2"/>
+          <line x1="350" y1="85" x2="350" y2="115" stroke="#003E7E" stroke-width="2"/>
+          <line x1="490" y1="85" x2="490" y2="115" stroke="#003E7E" stroke-width="2"/>
+          <rect x="10" y="115" width="120" height="45" rx="6" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="70" y="142" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Produktion</text>
+          <rect x="150" y="115" width="120" height="45" rx="6" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="210" y="142" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Marketing</text>
+          <rect x="290" y="115" width="120" height="45" rx="6" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="350" y="142" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Vertrieb</text>
+          <rect x="430" y="115" width="120" height="45" rx="6" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="490" y="142" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Personal</text>
+          <line x1="70" y1="160" x2="70" y2="200" stroke="#003E7E" stroke-width="2"/>
+          <line x1="210" y1="160" x2="210" y2="200" stroke="#003E7E" stroke-width="2"/>
+          <line x1="350" y1="160" x2="350" y2="200" stroke="#003E7E" stroke-width="2"/>
+          <line x1="490" y1="160" x2="490" y2="200" stroke="#003E7E" stroke-width="2"/>
+          <line x1="50" y1="200" x2="510" y2="200" stroke="#003E7E" stroke-width="2"/>
+          <line x1="50" y1="200" x2="50" y2="230" stroke="#003E7E" stroke-width="2"/>
+          <line x1="150" y1="200" x2="150" y2="230" stroke="#003E7E" stroke-width="2"/>
+          <line x1="250" y1="200" x2="250" y2="230" stroke="#003E7E" stroke-width="2"/>
+          <line x1="350" y1="200" x2="350" y2="230" stroke="#003E7E" stroke-width="2"/>
+          <line x1="450" y1="200" x2="450" y2="230" stroke="#003E7E" stroke-width="2"/>
+          <rect x="25" y="230" width="50" height="35" rx="4" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="50" y="251" text-anchor="middle" fill="#003E7E" font-size="9">MA</text>
+          <rect x="125" y="230" width="50" height="35" rx="4" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="150" y="251" text-anchor="middle" fill="#003E7E" font-size="9">MA</text>
+          <rect x="225" y="230" width="50" height="35" rx="4" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="250" y="251" text-anchor="middle" fill="#003E7E" font-size="9">MA</text>
+          <rect x="325" y="230" width="50" height="35" rx="4" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="350" y="251" text-anchor="middle" fill="#003E7E" font-size="9">MA</text>
+          <rect x="425" y="230" width="50" height="35" rx="4" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="450" y="251" text-anchor="middle" fill="#003E7E" font-size="9">MA</text>
+        </svg>
+        <div class="svg-caption">Abbildung 3: Stabliniensystem — Die Stabsstellen (gestrichelt) beraten die Gesch&auml;ftsf&uuml;hrung, haben aber keine Weisungsbefugnis gegen&uuml;ber den Linienabteilungen.</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vorteile</th><th>Nachteile</th></tr></thead>
+          <tbody>
+            <tr><td>Entlastung der F&uuml;hrungsspitze durch Spezialisten</td><td>St&auml;be k&ouml;nnen "Expertendominanz" entwickeln</td></tr>
+            <tr><td>Fundierte Entscheidungsvorbereitung</td><td>St&auml;be sind von der Linie abh&auml;ngig (keine Durchsetzungsmacht)</td></tr>
+            <tr><td>Einliniensystem bleibt klar erhalten</td><td>Risiko von "Stab-Linien-Konflikten"</td></tr>
+            <tr><td>Geeignet f&uuml;r wachsende Unternehmen</td><td>Kostensteigerung durch zus&auml;tzliche Personalstellen</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3.4 Matrixorganisation -->
+      <h3>3.4 Matrixorganisation</h3>
+      <p>Die Matrixorganisation kombiniert <strong>zwei Gliederungsdimensionen</strong> (meist Funktionen und Produkte/Projekte). Jeder Mitarbeiter hat <strong>zwei Vorgesetzte</strong>: einen funktionalen (z. B. Produktionsleiter) und einen objektspezifischen (z. B. Produktmanager). Die Entscheidungen m&uuml;ssen im Konsens getroffen werden.</p>
+
+      <div class="svg-diagram">
+        <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+          <rect x="240" y="10" width="200" height="45" rx="6" fill="#003E7E" stroke="#002855" stroke-width="2"/>
+          <text x="340" y="37" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">Gesch&auml;ftsf&uuml;hrung</text>
+          <line x1="340" y1="55" x2="340" y2="80" stroke="#003E7E" stroke-width="2"/>
+          <line x1="100" y1="80" x2="580" y2="80" stroke="#003E7E" stroke-width="2"/>
+          <line x1="100" y1="80" x2="100" y2="120" stroke="#003E7E" stroke-width="2"/>
+          <line x1="220" y1="80" x2="220" y2="120" stroke="#003E7E" stroke-width="2"/>
+          <line x1="340" y1="80" x2="340" y2="120" stroke="#003E7E" stroke-width="2"/>
+          <line x1="460" y1="80" x2="460" y2="120" stroke="#003E7E" stroke-width="2"/>
+          <line x1="580" y1="80" x2="580" y2="120" stroke="#003E7E" stroke-width="2"/>
+          <rect x="30" y="120" width="140" height="40" rx="4" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="100" y="145" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Funktion: Produktion</text>
+          <rect x="150" y="120" width="140" height="40" rx="4" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="220" y="145" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Funktion: Marketing</text>
+          <rect x="270" y="120" width="140" height="40" rx="4" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="340" y="145" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Funktion: Vertrieb</text>
+          <rect x="390" y="120" width="140" height="40" rx="4" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="460" y="145" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Funktion: F&amp;E</text>
+          <rect x="520" y="120" width="140" height="40" rx="4" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="590" y="145" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="11">Funktion: Personal</text>
+
+          <line x1="100" y1="160" x2="100" y2="290" stroke="#1D9E75" stroke-width="2"/>
+          <line x1="220" y1="160" x2="220" y2="290" stroke="#1D9E75" stroke-width="2"/>
+          <line x1="340" y1="160" x2="340" y2="290" stroke="#1D9E75" stroke-width="2"/>
+          <line x1="460" y1="160" x2="460" y2="290" stroke="#1D9E75" stroke-width="2"/>
+          <line x1="590" y1="160" x2="590" y2="290" stroke="#1D9E75" stroke-width="2"/>
+
+          <line x1="80" y1="200" x2="620" y2="200" stroke="#D4A017" stroke-width="2"/>
+          <line x1="80" y1="250" x2="620" y2="250" stroke="#D4A017" stroke-width="2"/>
+
+          <rect x="70" y="170" width="60" height="30" rx="4" fill="#D4A017" opacity="0.15" stroke="#D4A017" stroke-width="1"/>
+          <text x="100" y="190" text-anchor="middle" fill="#D4A017" font-size="10" font-weight="bold">PM A</text>
+          <rect x="80" y="220" width="60" height="30" rx="4" fill="#1D9E75" opacity="0.15" stroke="#1D9E75" stroke-width="1"/>
+          <text x="110" y="240" text-anchor="middle" fill="#1D9E75" font-size="10" font-weight="bold">PM B</text>
+          <rect x="90" y="270" width="60" height="30" rx="4" fill="#D85A30" opacity="0.15" stroke="#D85A30" stroke-width="1"/>
+          <text x="120" y="290" text-anchor="middle" fill="#D85A30" font-size="10" font-weight="bold">PM C</text>
+
+          <rect x="190" y="170" width="60" height="30" rx="4" fill="#D4A017" opacity="0.15" stroke="#D4A017" stroke-width="1"/>
+          <text x="220" y="190" text-anchor="middle" fill="#D4A017" font-size="10" font-weight="bold">PM A</text>
+          <rect x="200" y="220" width="60" height="30" rx="4" fill="#1D9E75" opacity="0.15" stroke="#1D9E75" stroke-width="1"/>
+          <text x="230" y="240" text-anchor="middle" fill="#1D9E75" font-size="10" font-weight="bold">PM B</text>
+          <rect x="210" y="270" width="60" height="30" rx="4" fill="#D85A30" opacity="0.15" stroke="#D85A30" stroke-width="1"/>
+          <text x="240" y="290" text-anchor="middle" fill="#D85A30" font-size="10" font-weight="bold">PM C</text>
+
+          <rect x="310" y="170" width="60" height="30" rx="4" fill="#D4A017" opacity="0.15" stroke="#D4A017" stroke-width="1"/>
+          <text x="340" y="190" text-anchor="middle" fill="#D4A017" font-size="10" font-weight="bold">PM A</text>
+          <rect x="320" y="220" width="60" height="30" rx="4" fill="#1D9E75" opacity="0.15" stroke="#1D9E75" stroke-width="1"/>
+          <text x="350" y="240" text-anchor="middle" fill="#1D9E75" font-size="10" font-weight="bold">PM B</text>
+          <rect x="330" y="270" width="60" height="30" rx="4" fill="#D85A30" opacity="0.15" stroke="#D85A30" stroke-width="1"/>
+          <text x="360" y="290" text-anchor="middle" fill="#D85A30" font-size="10" font-weight="bold">PM C</text>
+
+          <rect x="430" y="170" width="60" height="30" rx="4" fill="#D4A017" opacity="0.15" stroke="#D4A017" stroke-width="1"/>
+          <text x="460" y="190" text-anchor="middle" fill="#D4A017" font-size="10" font-weight="bold">PM A</text>
+          <rect x="440" y="220" width="60" height="30" rx="4" fill="#1D9E75" opacity="0.15" stroke="#1D9E75" stroke-width="1"/>
+          <text x="470" y="240" text-anchor="middle" fill="#1D9E75" font-size="10" font-weight="bold">PM B</text>
+          <rect x="450" y="270" width="60" height="30" rx="4" fill="#D85A30" opacity="0.15" stroke="#D85A30" stroke-width="1"/>
+          <text x="480" y="290" text-anchor="middle" fill="#D85A30" font-size="10" font-weight="bold">PM C</text>
+
+          <rect x="560" y="170" width="60" height="30" rx="4" fill="#D4A017" opacity="0.15" stroke="#D4A017" stroke-width="1"/>
+          <text x="590" y="190" text-anchor="middle" fill="#D4A017" font-size="10" font-weight="bold">PM A</text>
+          <rect x="570" y="220" width="60" height="30" rx="4" fill="#1D9E75" opacity="0.15" stroke="#1D9E75" stroke-width="1"/>
+          <text x="600" y="240" text-anchor="middle" fill="#1D9E75" font-size="10" font-weight="bold">PM B</text>
+          <rect x="580" y="270" width="60" height="30" rx="4" fill="#D85A30" opacity="0.15" stroke="#D85A30" stroke-width="1"/>
+          <text x="610" y="290" text-anchor="middle" fill="#D85A30" font-size="10" font-weight="bold">PM C</text>
+
+          <text x="50" y="200" text-anchor="end" fill="#D4A017" font-weight="bold" font-size="11">Produkt A</text>
+          <text x="50" y="250" text-anchor="end" fill="#1D9E75" font-weight="bold" font-size="11">Produkt B</text>
+          <text x="50" y="300" text-anchor="end" fill="#D85A30" font-weight="bold" font-size="11">Produkt C</text>
+
+          <line x1="55" y1="196" x2="70" y2="185" stroke="#D4A017" stroke-width="1.5"/>
+          <line x1="55" y1="246" x2="70" y2="235" stroke="#1D9E75" stroke-width="1.5"/>
+          <line x1="55" y1="296" x2="70" y2="285" stroke="#D85A30" stroke-width="1.5"/>
+
+          <rect x="160" y="320" width="360" height="60" rx="6" fill="#E8F0FE" stroke="#003E7E" stroke-width="1.5"/>
+          <text x="340" y="345" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="12">Matrix: Doppelte Unterstellung</text>
+          <text x="340" y="365" text-anchor="middle" fill="#003E7E" font-size="11">Jede Zelle = Mitarbeiter mit funktionalem UND produktbezogenem Vorgesetzten</text>
+        </svg>
+        <div class="svg-caption">Abbildung 4: Matrixorganisation — Jeder Mitarbeiter ist einer Funktion (vertikal) und einem Produkt/Projekt (horizontal) zugeordnet.</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vorteile</th><th>Nachteile</th></tr></thead>
+          <tbody>
+            <tr><td>Kurze Kommunikationswege zwischen Bereichen</td><td>Doppelunterstellung kann zu Konflikten f&uuml;hren</td></tr>
+            <tr><td>Flexible Ressourcennutzung &uuml;ber Projekte hinweg</td><td>Hoher Koordinations- und Abstimmungsaufwand</td></tr>
+            <tr><td>Sowohl Fach- als auch F&uuml;hrungskompetenz vereint</td><td>Machtk&auml;mpfe zwischen den Dimensionen m&ouml;glich</td></tr>
+            <tr><td>F&ouml;rdert ganzheitliches Denken und Zusammenarbeit</td><td>Mitarbeiter k&ouml;nnen zwischen den Fronten stehen</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3.5 Spartenorganisation -->
+      <h3>3.5 Spartenorganisation</h3>
+      <p>Bei der Spartenorganisation (auch "divisional Organisation") wird das Unternehmen nach <strong>Produkten, Kundengruppen oder Regionen</strong> in weitgehend eigenst&auml;ndige Sparten (Divisionen) aufgeteilt. Jede Sparte verf&uuml;gt &uuml;ber alle notwendigen Funktionen (z. B. eigener Einkauf, eigene Produktion, eigener Vertrieb) und wird wie ein eigenes Unternehmen gef&uuml;hrt.</p>
+
+      <div class="svg-diagram">
+        <svg viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg">
+          <rect x="240" y="10" width="200" height="45" rx="6" fill="#003E7E" stroke="#002855" stroke-width="2"/>
+          <text x="340" y="37" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">Konzernleitung</text>
+          <line x1="340" y1="55" x2="340" y2="85" stroke="#003E7E" stroke-width="2"/>
+          <line x1="60" y1="85" x2="620" y2="85" stroke="#003E7E" stroke-width="2"/>
+          <line x1="60" y1="85" x2="60" y2="115" stroke="#003E7E" stroke-width="2"/>
+          <line x1="200" y1="85" x2="200" y2="115" stroke="#003E7E" stroke-width="2"/>
+          <line x1="340" y1="85" x2="340" y2="115" stroke="#003E7E" stroke-width="2"/>
+          <line x1="480" y1="85" x2="480" y2="115" stroke="#003E7E" stroke-width="2"/>
+          <line x1="620" y1="85" x2="620" y2="115" stroke="#003E7E" stroke-width="2"/>
+
+          <rect x="10" y="115" width="100" height="40" rx="6" fill="#D4A017" opacity="0.15" stroke="#D4A017" stroke-width="2"/>
+          <text x="60" y="140" text-anchor="middle" fill="#D4A017" font-weight="bold" font-size="12">Sparte A</text>
+          <rect x="150" y="115" width="100" height="40" rx="6" fill="#1D9E75" opacity="0.15" stroke="#1D9E75" stroke-width="2"/>
+          <text x="200" y="140" text-anchor="middle" fill="#1D9E75" font-weight="bold" font-size="12">Sparte B</text>
+          <rect x="290" y="115" width="100" height="40" rx="6" fill="#003E7E" opacity="0.15" stroke="#003E7E" stroke-width="2"/>
+          <text x="340" y="140" text-anchor="middle" fill="#003E7E" font-weight="bold" font-size="12">Sparte C</text>
+          <rect x="430" y="115" width="100" height="40" rx="6" fill="#D85A30" opacity="0.15" stroke="#D85A30" stroke-width="2"/>
+          <text x="480" y="140" text-anchor="middle" fill="#D85A30" font-weight="bold" font-size="12">Sparte D</text>
+          <rect x="570" y="115" width="100" height="40" rx="6" fill="#4A90D9" opacity="0.15" stroke="#4A90D9" stroke-width="2"/>
+          <text x="620" y="140" text-anchor="middle" fill="#4A90D9" font-weight="bold" font-size="12">Sparte E</text>
+
+          <line x1="60" y1="155" x2="60" y2="185" stroke="#D4A017" stroke-width="2"/>
+          <line x1="200" y1="155" x2="200" y2="185" stroke="#1D9E75" stroke-width="2"/>
+          <line x1="340" y1="155" x2="340" y2="185" stroke="#003E7E" stroke-width="2"/>
+          <line x1="480" y1="155" x2="480" y2="185" stroke="#D85A30" stroke-width="2"/>
+          <line x1="620" y1="155" x2="620" y2="185" stroke="#4A90D9" stroke-width="2"/>
+
+          <rect x="10" y="185" width="45" height="30" rx="3" fill="#fff" stroke="#D4A017" stroke-width="1"/>
+          <text x="33" y="204" text-anchor="middle" fill="#003E7E" font-size="8">EK</text>
+          <rect x="55" y="185" width="45" height="30" rx="3" fill="#fff" stroke="#D4A017" stroke-width="1"/>
+          <text x="78" y="204" text-anchor="middle" fill="#003E7E" font-size="8">Prod</text>
+          <rect x="10" y="215" width="45" height="30" rx="3" fill="#fff" stroke="#D4A017" stroke-width="1"/>
+          <text x="33" y="234" text-anchor="middle" fill="#003E7E" font-size="8">Vert</text>
+          <rect x="55" y="215" width="45" height="30" rx="3" fill="#fff" stroke="#D4A017" stroke-width="1"/>
+          <text x="78" y="234" text-anchor="middle" fill="#003E7E" font-size="8">MA</text>
+
+          <rect x="155" y="185" width="45" height="30" rx="3" fill="#fff" stroke="#1D9E75" stroke-width="1"/>
+          <text x="178" y="204" text-anchor="middle" fill="#003E7E" font-size="8">EK</text>
+          <rect x="200" y="185" width="45" height="30" rx="3" fill="#fff" stroke="#1D9E75" stroke-width="1"/>
+          <text x="223" y="204" text-anchor="middle" fill="#003E7E" font-size="8">Prod</text>
+          <rect x="155" y="215" width="45" height="30" rx="3" fill="#fff" stroke="#1D9E75" stroke-width="1"/>
+          <text x="178" y="234" text-anchor="middle" fill="#003E7E" font-size="8">Vert</text>
+          <rect x="200" y="215" width="45" height="30" rx="3" fill="#fff" stroke="#1D9E75" stroke-width="1"/>
+          <text x="223" y="234" text-anchor="middle" fill="#003E7E" font-size="8">MA</text>
+
+          <rect x="295" y="185" width="45" height="30" rx="3" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="318" y="204" text-anchor="middle" fill="#003E7E" font-size="8">EK</text>
+          <rect x="340" y="185" width="45" height="30" rx="3" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="363" y="204" text-anchor="middle" fill="#003E7E" font-size="8">Prod</text>
+          <rect x="295" y="215" width="45" height="30" rx="3" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="318" y="234" text-anchor="middle" fill="#003E7E" font-size="8">Vert</text>
+          <rect x="340" y="215" width="45" height="30" rx="3" fill="#fff" stroke="#003E7E" stroke-width="1"/>
+          <text x="363" y="234" text-anchor="middle" fill="#003E7E" font-size="8">MA</text>
+
+          <rect x="435" y="185" width="45" height="30" rx="3" fill="#fff" stroke="#D85A30" stroke-width="1"/>
+          <text x="458" y="204" text-anchor="middle" fill="#003E7E" font-size="8">EK</text>
+          <rect x="480" y="185" width="45" height="30" rx="3" fill="#fff" stroke="#D85A30" stroke-width="1"/>
+          <text x="503" y="204" text-anchor="middle" fill="#003E7E" font-size="8">Prod</text>
+          <rect x="435" y="215" width="45" height="30" rx="3" fill="#fff" stroke="#D85A30" stroke-width="1"/>
+          <text x="458" y="234" text-anchor="middle" fill="#003E7E" font-size="8">Vert</text>
+          <rect x="480" y="215" width="45" height="30" rx="3" fill="#fff" stroke="#D85A30" stroke-width="1"/>
+          <text x="503" y="234" text-anchor="middle" fill="#003E7E" font-size="8">MA</text>
+
+          <rect x="575" y="185" width="45" height="30" rx="3" fill="#fff" stroke="#4A90D9" stroke-width="1"/>
+          <text x="598" y="204" text-anchor="middle" fill="#003E7E" font-size="8">EK</text>
+          <rect x="620" y="185" width="45" height="30" rx="3" fill="#fff" stroke="#4A90D9" stroke-width="1"/>
+          <text x="643" y="204" text-anchor="middle" fill="#003E7E" font-size="8">Prod</text>
+          <rect x="575" y="215" width="45" height="30" rx="3" fill="#fff" stroke="#4A90D9" stroke-width="1"/>
+          <text x="598" y="234" text-anchor="middle" fill="#003E7E" font-size="8">Vert</text>
+          <rect x="620" y="215" width="45" height="30" rx="3" fill="#fff" stroke="#4A90D9" stroke-width="1"/>
+          <text x="643" y="234" text-anchor="middle" fill="#003E7E" font-size="8">MA</text>
+
+          <text x="340" y="280" text-anchor="middle" fill="#003E7E" font-size="11" font-weight="bold">Legende:</text>
+          <text x="340" y="296" text-anchor="middle" fill="#003E7E" font-size="10">EK = Einkauf | Prod = Produktion | Vert = Vertrieb | MA = Marketing</text>
+          <text x="340" y="315" text-anchor="middle" fill="#003E7E" font-size="10">Jede Sparte verf&uuml;gt &uuml;ber alle eigenen Funktionsbereiche.</text>
+        </svg>
+        <div class="svg-caption">Abbildung 5: Spartenorganisation — Jede Sparte ist wie ein eigenst&auml;ndiges Unternehmen mit allen Funktionen aufgebaut.</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vorteile</th><th>Nachteile</th></tr></thead>
+          <tbody>
+            <tr><td>Marktn&auml;he und Kundenorientierung in jeder Sparte</td><td>Ressourcenverdoppelung (jede Sparte hat eigene Abteilungen)</td></tr>
+            <tr><td>Schnelle Entscheidungen durch dezentrale F&uuml;hrung</td><td>H&ouml;here Gesamtkosten durch Parallelstrukturen</td></tr>
+            <tr><td>Klares Ergebnisverantwortung pro Sparte</td><td>Rivalit&auml;t zwischen Sparten m&ouml;glich</td></tr>
+            <tr><td>Ideale Vorbereitung auf F&uuml;hrungsaufgaben im Konzern</td><td>Synergieverluste zwischen den Sparten</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Vergleichstabelle der f&uuml;nf Leitungssysteme</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kriterium</th>
+              <th>Einliniensystem</th>
+              <th>Mehrliniensystem</th>
+              <th>Stabliniensystem</th>
+              <th>Matrixorganisation</th>
+              <th>Spartenorganisation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Weisungsbefugnis</td><td>1 Vorgesetzter</td><td>Mehrere Vorgesetzte</td><td>1 Vorgesetzter + Stab</td><td>2 Vorgesetzte</td><td>1 Spartenleiter</td></tr>
+            <tr><td>Hierarchie</td><td>Stark ausgepr&auml;gt</td><td>Flach</td><td>Ausgepr&auml;gt mit Stab</td><td>Zweidimensional</td><td>Zweistufig (Konzern + Sparte)</td></tr>
+            <tr><td>Entscheidungswege</td><td>Langsam (Dienstweg)</td><td>Schnell (direkt)</td><td>Mittel (mit Vorbereitung)</td><td>Erfordert Konsens</td><td>Schnell in der Sparte</td></tr>
+            <tr><td>Flexibilit&auml;t</td><td>Gering</td><td>Hoch</td><td>Mittel</td><td>Hoch</td><td>Sehr hoch</td></tr>
+            <tr><td>Spezialisierung</td><td>Gering</td><td>Hoch (funktional)</td><td>Durch Stabsstellen</td><td>Funktional + objektbezogen</td><td>Objektbezogen</td></tr>
+            <tr><td>Konfliktpotenzial</td><td>Gering</td><td>Hoch</td><td>Mittel (Stab-Linie)</td><td>Sehr hoch</td><td>Mittel (zwischen Sparten)</td></tr>
+            <tr><td>Koordinationsaufwand</td><td>Gering</td><td>Hoch</td><td>Mittel</td><td>Sehr hoch</td><td>Hoch (Konzernsteuerung)</td></tr>
+            <tr><td>Geeignet f&uuml;r</td><td>Kleine Unternehmen</td><td>Mittlere Unternehmen</td><td>Wachsende Unternehmen</td><td>Gro&szlig;e, dynamische Firmen</td><td>Konzerne, international</td></tr>
+            <tr><td>Kostenstruktur</td><td>Niedrig</td><td>Mittel</td><td>H&ouml;her (Stabsstellen)</td><td>Hoch (Koordination)</td><td>Sehr hoch (Redundanzen)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>5. Stellenbildung</h2>
+      <p>Die Stellenbildung erfolgt in mehreren Schritten:</p>
+      <ol>
+        <li><strong>Aufgabenanalyse:</strong> Zerlegung der Gesamtaufgabe in Teilaufgaben</li>
+        <li><strong>Aufgabensynthese:</strong> Zusammenfassung sinnvoller Aufgabenb&uuml;ndel zu Stellen</li>
+        <li><strong>Stellenbeschreibung:</strong> Schriftliche Fixierung der Aufgaben, Kompetenzen und Verantwortung</li>
+        <li><strong>Zuordnung:</strong> Besetzung der Stelle mit einer geeigneten Person</li>
+      </ol>
+
+      <div class="merksatz-box">
+        <p><strong>AKV-Prinzip:</strong> Aufgaben, Kompetenzen und Verantwortung m&uuml;ssen in jeder Stelle im Gleichgewicht sein. Wer eine Aufgabe &uuml;bertr&auml;gt, muss auch die n&ouml;tigen Kompetenzen einr&auml;umen und die entsprechende Verantwortung &uuml;bertragen.</p>
+      </div>
+
+      <h2>6. Gliederungsprinzipien</h2>
+      <p>Bei der Gestaltung der Aufbauorganisation k&ouml;nnen Unternehmen zwischen verschiedenen Gliederungsprinzipien w&auml;hlen:</p>
+      <ul>
+        <li><strong>Funktionsorientierung:</strong> Gliederung nach betrieblichen Funktionen (Einkauf, Produktion, Vertrieb, Verwaltung) - klassisch und bew&auml;hrt.</li>
+        <li><strong>Objektorientierung:</strong> Gliederung nach Produkten, Kundengruppen oder Regionen - marktn&auml;her und flexibler.</li>
+        <li><strong>Prozessorientierung:</strong> Gliederung entlang der Gesch&auml;ftsprozesse - f&ouml;rdert ganzheitliches Denken.</li>
+      </ul>
+      <p>In der Praxis kommen h&auml;ufig <strong>Mischformen</strong> vor, bei denen auf einer Ebene funktional und auf der n&auml;chsten objektorientiert gegliedert wird (z. B. funktionale Gliederung auf Vorstandsebene, Sparten auf der zweiten Ebene).</p>
+
+    </div>
+
+    <!-- ======================== BEISPIELE ======================== -->
+    <div class="tab-content" id="beispiele">
+
+      <h2>Praxisbeispiele: Aufbauorganisation bei TechAustria</h2>
+      <p>Im Folgenden wird die fiktive Firma <strong>TechAustria GmbH</strong> (ein mittelst&auml;ndisches Technologieunternehmen mit 350 Mitarbeitern) verwendet, um die verschiedenen Organisationsformen zu veranschaulichen.</p>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 1: TechAustria als Einliniensystem</span>
+          <span class="ex-difficulty"><span class="badge-easy">Einfach</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Die TechAustria GmbH startet mit 25 Mitarbeitern. Die Gesch&auml;ftsf&uuml;hrung ordnet alle Mitarbeiter in einer klassischen Linienstruktur an. Es gibt drei Abteilungen: <strong>Produktion</strong> (12 MA), <strong>Vertrieb</strong> (8 MA) und <strong>Verwaltung</strong> (5 MA). Jede Abteilung hat einen Abteilungsleiter, der direkt der Gesch&auml;ftsf&uuml;hrung untersteht. Die Mitarbeiter haben jeweils genau einen Vorgesetzten. Die Kommunikation verl&auml;uft streng &uuml;ber den Dienstweg: Ein Mitarbeiter der Produktion spricht zun&auml;chst seinen Abteilungsleiter an, der bei Bedarf die Gesch&auml;ftsf&uuml;hrung informiert.</p>
+          <p><strong>Ergebnis:</strong> Die &uuml;berschaubare Struktur erm&ouml;glicht klare Verantwortlichkeiten. Die Gesch&auml;ftsf&uuml;hrung ist jedoch stark gefordert, da s&auml;mtliche Entscheidungen &uuml;ber ihren Tisch gehen m&uuml;ssen.</p>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 2: TechAustria im Stabliniensystem</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>TechAustria w&auml;chst auf 120 Mitarbeiter. Die Gesch&auml;ftsf&uuml;hrung richtet zwei <strong>Stabsstellen</strong> ein: einen Qualit&auml;tsmanager und einen IT-Spezialisten. Diese beraten die Gesch&auml;ftsf&uuml;hrung in ihren Fachgebieten, haben aber keine Weisungsbefugnis gegen&uuml;ber den Abteilungen. Die Abteilungsleiter (Produktion, Vertrieb, Verwaltung) berichten weiterhin direkt an die Gesch&auml;ftsf&uuml;hrung. Der Qualit&auml;tsmanager erarbeitet Vorschl&auml;ge f&uuml;r ein QM-System, die Gesch&auml;ftsf&uuml;hrung entscheidet &uuml;ber die Umsetzung.</p>
+          <p><strong>Ergebnis:</strong> Die Gesch&auml;ftsf&uuml;hrung wird fachlich entlastet. Allerdings f&uuml;hlen sich die Abteilungsleiter manchmal von den "Stabs-Experten" bevormundet, obwohl diese keine Weisungen erteilen d&uuml;rfen.</p>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 3: TechAustria als Matrixorganisation</span>
+          <span class="ex-difficulty"><span class="badge-hard">Fortgeschritten</span></span>
+        </div>
+        <div class="ex-text">
+          <p>TechAustria hat nun 350 Mitarbeiter und drei Produktlinien (SmartHome, Industrial IoT, MedTech). Die Unternehmensleitung f&uuml;hrt eine <strong>Matrixorganisation</strong> ein: Die Mitarbeiter sind einerseits ihren funktionalen Abteilungen (Entwicklung, Produktion, Vertrieb) zugeordnet, andererseits den drei Produktlinien. Ein Entwickler arbeitet z. B. an SmartHome-Produkten, untersteht aber fachlich dem Entwicklungsleiter. Gleichzeitig gibt der SmartHome-Produktmanager strategische Vorgaben.</p>
+          <p><strong>Ergebnis:</strong> Der Informationsfluss zwischen den Bereichen verbessert sich deutlich. Allerdings entstehen h&auml;ufig Konflikte zwischen dem Entwicklungsleiter ("Wir brauchen die Ressourcen f&uuml;r ein anderes Projekt") und dem Produktmanager ("Das Projekt hat Priorit&auml;t"). Die Gesch&auml;ftsf&uuml;hrung muss immer wieder als Schiedsrichter eingreifen.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================== ÜBUNGEN ======================== -->
+    <div class="tab-content" id="uebungen">
+
+      <h2>&Uuml;bungen zur Aufbauorganisation</h2>
+      <p>Bearbeite die folgenden Aufgaben, um dein Wissen zu vertiefen.</p>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 1</span>
+          <span class="ex-difficulty"><span class="badge-easy">Einfach</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmen mit 15 Mitarbeitern m&ouml;chte seine Aufbauorganisation gestalten. Der Gesch&auml;ftsf&uuml;hrer m&ouml;chte alle Entscheidungen selbst treffen und direkten Kontakt zu allen Mitarbeitern halten.</p>
+          <p><strong>Frage:</strong> Welches Leitungssystem w&uuml;rdest du empfehlen? Begr&uuml;nde deine Wahl und nenne einen Nachteil dieser Struktur.</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Empfehlung:</strong> Einliniensystem.</p>
+            <p><strong>Begr&uuml;ndung:</strong> Das Einliniensystem ist ideal f&uuml;r kleine Unternehmen mit 15 Mitarbeitern. Es erm&ouml;glicht klare Weisungsbefugnisse und die Gesch&auml;ftsf&uuml;hrung beh&auml;lt den direkten &Uuml;berblick. Die Leitungsspanne von 15 Mitarbeitern ist noch gut handhabbar.</p>
+            <p><strong>Nachteil:</strong> Bei weiterem Wachstum wird die Leitungsspanne zu gro&szlig;, und es m&uuml;ssen Zwischenebenen eingerichtet werden.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 2</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein mittelgro&szlig;es Unternehmen (200 MA) stellt fest, dass die Abstimmung zwischen den Abteilungen Einkauf, Produktion und Vertrieb sehr lange dauert und der Gesch&auml;ftsf&uuml;hrer bei fast allen Entscheidungen eingebunden werden muss, obwohl zwei Stabsstellen ihn beraten.</p>
+          <p><strong>Frage:</strong> Welches Leitungssystem wird hier vermutlich verwendet? Welche Alternative w&auml;re besser geeignet? Nenne zwei Vorteile der Alternative.</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Aktuelles System:</strong> Stabliniensystem (Einliniensystem mit Stabsstellen).</p>
+            <p><strong>Alternative:</strong> Matrixorganisation oder Mehrliniensystem.</p>
+            <p><strong>Vorteile:</strong></p>
+            <ul>
+              <li>K&uuml;rzere Entscheidungswege durch direkte Kommunikation zwischen den Abteilungen</li>
+              <li>Entlastung der Gesch&auml;ftsf&uuml;hrung durch dezentrale Entscheidungen</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 3</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Gro&szlig;konzern mit 5.000 Mitarbeitern ist in drei Sparten gegliedert: Automotive, Luftfahrt und Medizintechnik. Jede Sparte hat eigene Abteilungen f&uuml;r Einkauf, Produktion, Vertrieb und Personal. Die Konzernzentrale stellt fest, dass die Kosten stark steigen.</p>
+          <p><strong>Frage:</strong> Was ist die wahrscheinlichste Ursache f&uuml;r die Kostensteigerung? Welche Ma&szlig;nahme w&uuml;rdest du vorschlagen?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Ursache:</strong> Ressourcenverdoppelung durch Parallelstrukturen (jede Sparte hat eigene Abteilungen, obwohl z. B. das Personalwesen zentral effizienter w&auml;re).</p>
+            <p><strong>Ma&szlig;nahme:</strong> Einf&uuml;hrung einer Matrixorganisation, bei der bestimmte Zentralfunktionen (Personal, IT, Recht) zentral f&uuml;r alle Sparten arbeiten, w&auml;hrend die Sparten eigenst&auml;ndig bleiben. Alternativ: Schaffung eines Shared Service Centers.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 4</span>
+          <span class="ex-difficulty"><span class="badge-hard">Schwierig</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Softwareunternehmen (80 MA) hat folgende Probleme: Die Entwickler arbeiten an mehreren Projekten gleichzeitig und erhalten Anweisungen vom Projektmanager, vom technischen Leiter und vom Produktmanager. H&auml;ufig kollidieren die Anweisungen, und die Entwickler sind frustriert.</p>
+          <p><strong>Frage:</strong> Welches Leitungssystem liegt hier vor? Welche drei konkreten Ma&szlig;nahmen w&uuml;rdest du ergreifen, um die Situation zu verbessern?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Vorliegendes System:</strong> Mehrliniensystem (de facto, da mehrere Personen Weisungen erteilen).</p>
+            <p><strong>Ma&szlig;nahmen:</strong></p>
+            <ol>
+              <li>Einf&uuml;hrung eines Projektportfolios mit klaren Priorit&auml;ten (welches Projekt hat Vorrang?)</li>
+              <li>Klare Rollendefinition: Jeder Entwickler hat genau einen disziplinarischen Vorgesetzten und wechselt bei Bedarf in die funktionale Rolle f&uuml;r Projektarbeit</li>
+              <li>Regelm&auml;&szlig;ige Abstimmungsmeetings zwischen den F&uuml;hrungskr&auml;ften, um wider spr&uuml;chliche Anweisungen zu vermeiden</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 5</span>
+          <span class="ex-difficulty"><span class="badge-hard">Schwierig</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein &ouml;sterreichisches Industrieunternehmen expandiert nach Deutschland, Italien und Polen. Bisher war es funktional organisiert (Einkauf, Produktion, Vertrieb). Die Gesch&auml;ftsf&uuml;hrung &uuml;berlegt, auf eine Spartenorganisation nach L&auml;ndern umzustellen.</p>
+          <p><strong>Frage:</strong> Bewerte diese Entscheidung. Welche drei Kriterien solltest du bei der Wahl zwischen funktionaler und spartenorientierter Gliederung ber&uuml;cksichtigen?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Bewertung:</strong> Die Umstellung auf Spartenorganisation nach L&auml;ndern ist bei Internationalisierung sinnvoll, da jedes Land unterschiedliche Marktgegebenheiten, rechtliche Rahmenbedingungen und Kundenpr&auml;ferenzen aufweist.</p>
+            <p><strong>Kriterien:</strong></p>
+            <ol>
+              <li><strong>Marktunterschiede:</strong> Sind die M&auml;rkte so unterschiedlich, dass eine l&auml;nderspezifische Anpassung n&ouml;tig ist? (Bei stark unterschiedlichen M&auml;rkten ist Spartenorganisation besser)</li>
+              <li><strong>Synergiepotenziale:</strong> Fallen Synergien zwischen den L&auml;ndern weg, wenn jede Sparte eigene Abteilungen bekommt? (H&ouml;here Kosten durch Parallelstrukturen)</li>
+              <li><strong>Skaleneffekte:</strong> Lassen sich durch eine zentrale Produktion oder einen zentralen Einkauf Skalenvorteile nutzen, die bei Spartenorganisation verloren gehen?</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+    </div>
+
+    <!-- ======================== QUIZ ======================== -->
+    <div class="tab-content" id="quiz">
+      <div class="quiz-section">
+        <h2>Quiz: Aufbauorganisation</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </div>
+    </div>
+
+    <!-- ======================== FLASHCARDS ======================== -->
+    <div class="tab-content" id="flashcards">
+      <div class="flashcards-section">
+        <h2>Flashcards: Aufbauorganisation</h2>
+        <p>Wiederhole die wichtigsten Begriffe mit Karteikarten.</p>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zur&uuml;ck</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 10</span>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    // ============================================
+    // QUIZ DATA
+    // ============================================
+    const quizData = [
+      {
+        question: "Was versteht man unter dem Begriff 'Aufbauorganisation'?",
+        options: [
+          "Die zeitliche Abfolge von Arbeitsprozessen",
+          "Die dauerhafte Struktur eines Unternehmens mit Stellen, Abteilungen und Hierarchien",
+          "Die Planung und Steuerung von Projekten",
+          "Die Analyse der Marktposition"
+        ],
+        answer: 1,
+        explanation: "Die Aufbauorganisation ist das statische Gerüst eines Unternehmens. Sie legt fest, wer welche Aufgaben wahrnimmt und wer wem unterstellt ist."
+      },
+      {
+        question: "Wie viele Vorgesetzte hat ein Mitarbeiter im Einliniensystem?",
+        options: ["Keine", "Genau einen", "Zwei", "Mehrere"],
+        answer: 1,
+        explanation: "Im Einliniensystem hat jeder Mitarbeiter genau einen Vorgesetzten. Die Weisungsbefugnis verläuft in einer geraden Linie von oben nach unten."
+      },
+      {
+        question: "Was zeichnet eine Stabsstelle aus?",
+        options: [
+          "Sie hat umfassende Weisungsbefugnis gegenüber allen Abteilungen",
+          "Sie berät die Führungskräfte, hat aber keine Weisungsbefugnis",
+          "Sie ist für die operative Produktion zuständig",
+          "Sie leitet eine eigene Sparte"
+        ],
+        answer: 1,
+        explanation: "Stabsstellen unterstützen die Führung mit Spezialwissen und entlasten sie. Sie haben jedoch keine Weisungsbefugnis gegenüber den Linienabteilungen."
+      },
+      {
+        question: "Welches Leitungssystem kombiniert zwei Gliederungsdimensionen (z.B. Funktionen und Produkte)?",
+        options: ["Einliniensystem", "Stabliniensystem", "Matrixorganisation", "Spartenorganisation"],
+        answer: 2,
+        explanation: "In der Matrixorganisation werden zwei Dimensionen kombiniert, z.B. Funktion und Produkt. Mitarbeiter haben in der Regel zwei Vorgesetzte."
+      },
+      {
+        question: "Welcher der folgenden Punkte ist ein Nachteil der Spartenorganisation?",
+        options: [
+          "Langsame Entscheidungswege",
+          "Ressourcenverdoppelung durch Parallelstrukturen",
+          "Geringe Marktnähe",
+          "Fehlende Spezialisierung"
+        ],
+        answer: 1,
+        explanation: "In der Spartenorganisation hat jede Sparte eigene Abteilungen (Einkauf, Produktion, Vertrieb), was zu Ressourcenverdoppelung und höheren Kosten führt."
+      },
+      {
+        question: "Das AKV-Prinzip steht für...",
+        options: [
+          "Angebot, Kosten, Vermögen",
+          "Aufgaben, Kompetenzen, Verantwortung",
+          "Arbeit, Kapital, Verwaltung",
+          "Anweisung, Kontrolle, Verteilung"
+        ],
+        answer: 1,
+        explanation: "Das AKV-Prinzip besagt, dass Aufgaben, Kompetenzen und Verantwortung in jeder Stelle im Gleichgewicht sein müssen."
+      },
+      {
+        question: "Welches Leitungssystem geht auf Frederick W. Taylor zurück (Funktionsmeistersystem)?",
+        options: ["Einliniensystem", "Mehrliniensystem", "Stabliniensystem", "Spartenorganisation"],
+        answer: 1,
+        explanation: "Das Mehrliniensystem (auch Funktionsorganisation genannt) geht auf Taylor zurück. Mitarbeiter haben mehrere funktionale Vorgesetzte."
+      },
+      {
+        question: "Was ist die kleinste organisatorische Einheit in einem Unternehmen?",
+        options: ["Die Abteilung", "Die Stelle", "Die Sparte", "Der Bereich"],
+        answer: 1,
+        explanation: "Die Stelle ist die kleinste organisatorische Einheit. Sie entsteht durch die Übertragung von Aufgaben auf eine Person."
+      },
+      {
+        question: "Welches Leitungssystem ist am besten für ein kleines Unternehmen mit 10-15 Mitarbeitern geeignet?",
+        options: ["Matrixorganisation", "Spartenorganisation", "Einliniensystem", "Mehrliniensystem"],
+        answer: 2,
+        explanation: "Das Einliniensystem mit seiner klaren, einfachen Struktur ist ideal für kleine Unternehmen. Bei Wachstum müssen später ggf. Stabsstellen oder eine Matrix eingeführt werden."
+      },
+      {
+        question: "Die Spartenorganisation wird auch als...",
+        options: [
+          "Funktionsorganisation",
+          "Divisionalorganisation",
+          "Prozessorganisation",
+          "Stab-Linien-Organisation"
+        ],
+        answer: 1,
+        explanation: "Die Spartenorganisation wird auch als divisionale Organisation bezeichnet, da das Unternehmen in eigenständige Divisionen (Sparten) aufgeteilt wird."
+      }
+    ];
+
+    // ============================================
+    // FLASHCARD DATA
+    // ============================================
+    const flashcards = [
+      {
+        term: "Aufbauorganisation",
+        definition: "Die dauerhafte Struktur eines Unternehmens: legt Stellen, Abteilungen, Hierarchien, Weisungsbefugnisse und Kommunikationswege fest.",
+        example: "Das Organigramm eines Unternehmens zeigt die Aufbauorganisation."
+      },
+      {
+        term: "Stelle",
+        definition: "Kleinste organisatorische Einheit, gebildet durch die Übertragung von Aufgaben, Kompetenzen und Verantwortung auf eine Person.",
+        example: "Die Stelle 'Sachbearbeiter Einkauf' umfasst bestimmte Aufgaben, Befugnisse und Verantwortlichkeiten."
+      },
+      {
+        term: "AKV-Prinzip",
+        definition: "Grundsatz der Aufbauorganisation: Aufgaben, Kompetenzen und Verantwortung müssen in jeder Stelle im Gleichgewicht sein.",
+        example: "Wer Verantwortung trägt, muss auch die entsprechenden Kompetenzen haben."
+      },
+      {
+        term: "Einliniensystem",
+        definition: "Leitungssystem, bei dem jeder Mitarbeiter genau einen Vorgesetzten hat. Die Weisungsbefugnis verläuft in einer geraden Linie von oben nach unten.",
+        example: "Ein kleines Unternehmen mit Geschäftsführer, Abteilungsleitern und Mitarbeitern."
+      },
+      {
+        term: "Mehrliniensystem",
+        definition: "Leitungssystem, bei dem Mitarbeiter mehrere funktionale Vorgesetzte haben (Funktionsmeistersystem nach Taylor).",
+        example: "Ein Mitarbeiter erhält Anweisungen vom Produktionsleiter und vom Qualitätsmanager."
+      },
+      {
+        term: "Stabliniensystem",
+        definition: "Kombination aus Einliniensystem und Stabsstellen: Stäbe beraten die Führung, haben aber keine Weisungsbefugnis.",
+        example: "Der Qualitätsmanager berät die Geschäftsführung, kann aber keine Anweisungen an die Produktion geben."
+      },
+      {
+        term: "Matrixorganisation",
+        definition: "Zweidimensionales Leitungssystem, das zwei Gliederungsdimensionen (z.B. Funktionen und Produkte) kombiniert; Mitarbeiter haben zwei Vorgesetzte.",
+        example: "Ein Entwickler untersteht fachlich dem Entwicklungsleiter und strategisch dem Produktmanager."
+      },
+      {
+        term: "Spartenorganisation",
+        definition: "Gliederung des Unternehmens in weitgehend eigenständige Sparten (Divisionen) nach Produkten, Kundengruppen oder Regionen.",
+        example: "Ein Konzern mit den Sparten Automotive, Luftfahrt und Medizintechnik."
+      },
+      {
+        term: "Leitungsspanne (Span of Control)",
+        definition: "Anzahl der Mitarbeiter, die einer Führungskraft direkt unterstellt sind.",
+        example: "Eine weite Leitungsspanne bedeutet flache Hierarchien, eine enge Leitungsspanne bedeutet steile Hierarchien."
+      },
+      {
+        term: "Organigramm",
+        definition: "Grafische Darstellung der Aufbauorganisation eines Unternehmens. Zeigt Stellen, Abteilungen und Hierarchiebeziehungen.",
+        example: "Das Organigramm wird meist von oben (Führungsspitze) nach unten (operative Ebenen) dargestellt."
+      }
+    ];
+
+    // Re-trigger quiz and flashcard init after DOM ready
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof initQuiz !== 'undefined' && document.getElementById('quiz-container')) {
+        initQuiz(quizData);
+      }
+      if (typeof initFlashcards !== 'undefined' && document.getElementById('flashcard-container')) {
+        initFlashcards(flashcards);
+      }
+    });
+  </script>
+</body>
+</html>

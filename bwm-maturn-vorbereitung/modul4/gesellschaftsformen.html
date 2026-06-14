@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gesellschaftsformen - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="gesellschaftsformen.html" class="active">Gesellschaftsformen</a></li>
+          <li><a href="produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m4_gesellschaftsformen">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">&#9654;</span>
+      <a href="index.html">Modul 4</a>
+      <span class="sep">&#9654;</span>
+      <span class="current">Gesellschaftsformen</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Gesellschaftsformen &amp; Produktionsfaktoren</h1>
+      <p style="color:var(--text-secondary);">Rechtliche Formen von Unternehmen und die volks- und betriebswirtschaftlichen Produktionsfaktoren.</p>
+    </div>
+
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Die vier Produktionsfaktoren nach Volkswirtschaftslehre erkl&auml;ren</li>
+          <li>Volkswirtschaftliche und betriebswirtschaftliche Produktionsfaktoren unterscheiden</li>
+          <li>Die Kombination der Faktoren im Unternehmen beschreiben</li>
+          <li>Die Bedeutung von Boden, Kapital und Arbeit als klassische Faktoren verstehen</li>
+          <li>Die Rolle des dispositiven Faktors im Produktionsprozess erkl&auml;ren</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat"><span class="meta-stat-icon">&#9200;</span>ca. 40 Min.</span>
+        <span class="meta-stat"><span class="meta-stat-icon">&#127970;</span>Gesellschaftsformen</span>
+        <span class="meta-stat"><span class="meta-stat-icon">&#128196;</span>Themenpool 4</span>
+      </div>
+    </div>
+
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn" data-tab="theorie">&#128214; Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">&#127775; Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">&#9997;&#65039; &Uuml;bungen</button>
+      <button class="tab-btn" data-tab="quiz">&#128220; Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">&#128161; Flashcards</button>
+    </nav>
+
+    <!-- ======================== THEORIE ======================== -->
+    <div class="tab-content" id="theorie">
+
+      <h2>1. Produktionsfaktoren in der Volkswirtschaftslehre</h2>
+      <p>Produktionsfaktoren sind die Einsatzg&uuml;ter, die in der Produktion von G&uuml;tern und Dienstleistungen kombiniert werden. Die Volkswirtschaftslehre unterscheidet klassische und erweiterte Produktionsfaktoren.</p>
+
+      <h3>1.1 Die klassischen Produktionsfaktoren</h3>
+      <p>Bereits die Klassiker der National&ouml;konomie (Adam Smith, David Ricardo) identifizierten drei grundlegende Produktionsfaktoren:</p>
+
+      <h4>Boden (Natur)</h4>
+      <p>Der Produktionsfaktor Boden umfasst alle nat&uuml;rlichen Ressourcen, die f&uuml;r die Produktion genutzt werden:</p>
+      <ul>
+        <li><strong>Landfl&auml;che:</strong> Standort f&uuml;r Betriebsst&auml;tten, landwirtschaftliche Nutzung</li>
+        <li><strong>Rohstoffe:</strong> Erd&ouml;l, Kohle, Erze, Mineralien, Holz</li>
+        <li><strong>Umweltg&uuml;ter:</strong> Wasser, Luft, Klima, Sonneneinstrahlung</li>
+        <li><strong>Standortqualit&auml;ten:</strong> Lage, Verkehrsanbindung, Infrastruktur</li>
+      </ul>
+      <div class="merksatz-box">
+        <p><strong>Besonderheit:</strong> Der Boden ist nicht vermehrbar (begrenztes Angebot), aber durch technischen Fortschritt substituierbar (z. B. h&ouml;here Ertr&auml;ge durch D&uuml;ngemittel). Die Bodenqualit&auml;t variiert stark nach Standort.</p>
+      </div>
+
+      <h4>Kapital</h4>
+      <p>Der Produktionsfaktor Kapital umfasst alle produzierten Produktionsmittel:</p>
+      <ul>
+        <li><strong>Sachkapital (Real-/Produktionskapital):</strong> Maschinen, Geb&auml;ude, Anlagen, Werkzeuge, Fahrzeuge</li>
+        <li><strong>Finanzkapital:</strong> Geldmittel, die f&uuml;r Investitionen zur Verf&uuml;gung stehen (erm&ouml;glicht den Erwerb von Sachkapital)</li>
+        <li><strong>Humankapital:</strong> In Ausbildung und Qualifikation investierte Mittel</li>
+      </ul>
+      <div class="warning-box">
+        <p><strong>Achtung:</strong> In der Volkswirtschaftslehre bezeichnet Kapital <strong>nicht</strong> Geld, sondern die produzierten Produktionsmittel (Maschinen, Anlagen, Geb&auml;ude). Geld ist lediglich Finanzierungskapital, das in Sachkapital umgewandelt wird.</p>
+      </div>
+
+      <h4>Arbeit</h4>
+      <p>Der Faktor Arbeit umfasst alle menschlichen T&auml;tigkeiten, die in der Produktion eingesetzt werden:</p>
+      <ul>
+        <li><strong>K&ouml;rperliche Arbeit:</strong> Manuelle T&auml;tigkeiten in Produktion, Handwerk, Landwirtschaft</li>
+        <li><strong>Geistige Arbeit:</strong> Planung, Forschung, Entwicklung, Management, Beratung</li>
+        <li><strong>Qualifikationsstufen:</strong> Ungelernte, angelernte und Facharbeit sowie akademische Berufe</li>
+      </ul>
+      <p>Die <strong>Arbeitsproduktivit&auml;t</strong> gibt an, wie viel Output pro Arbeitseinheit erzielt wird. Sie kann durch technischen Fortschritt, bessere Organisation und h&ouml;here Qualifikation gesteigert werden.</p>
+
+      <h3>1.2 Der dispositive Faktor</h3>
+      <p>Der dispositive Faktor (auch "Unternehmerfunktion" oder "F&uuml;hrungsfunktion") wurde von Erich Gutenberg als vierter Produktionsfaktor eingef&uuml;hrt. Er umfasst:</p>
+      <ul>
+        <li><strong>Planung:</strong> Festlegung von Zielen und Strategien</li>
+        <li><strong>Organisation:</strong> Gestaltung der Aufbau- und Ablauforganisation</li>
+        <li><strong>F&uuml;hrung:</strong> Mitarbeiterf&uuml;hrung, Motivation und Kommunikation</li>
+        <li><strong>&Uuml;berwachung:</strong> Kontrolle der Zielerreichung und Einleitung von Korrekturma&szlig;nahmen</li>
+      </ul>
+      <p>Der dispositive Faktor ist der <strong>eigentlich produktive Faktor</strong>, da er die Kombination der Elementarfaktoren (Arbeit, Betriebsmittel, Werkstoffe) steuert und optimiert.</p>
+
+      <h2>2. Volkswirtschaftliche vs. betriebswirtschaftliche Produktionsfaktoren</h2>
+
+      <h3>2.1 Volkswirtschaftliche Sicht</h3>
+      <p>In der Volkswirtschaftslehre (Makro&ouml;konomie) werden die Produktionsfaktoren auf gesamtwirtschaftlicher Ebene betrachtet:</p>
+      <ul>
+        <li><strong>Boden:</strong> Gesamte nat&uuml;rliche Ressourcen einer Volkswirtschaft</li>
+        <li><strong>Kapital:</strong> Gesamter Kapitalstock einer Volkswirtschaft (alle Maschinen, Anlagen, Infrastruktur)</li>
+        <li><strong>Arbeit:</strong> Erwerbst&auml;tige Bevölkerung, Arbeitsstunden, Humankapital</li>
+        <li><strong>Technischer Fortschritt:</strong> &Auml;ndert die Produktionsfunktion, erm&ouml;glicht h&ouml;heren Output bei gleichem Input</li>
+      </ul>
+      <p>Die volkswirtschaftliche Produktionsfunktion (z. B. Cobb-Douglas-Funktion) beschreibt den Zusammenhang zwischen Input (Produktionsfaktoren) und Output (Sozialprodukt).</p>
+
+      <h3>2.2 Betriebswirtschaftliche Sicht</h3>
+      <p>In der Betriebswirtschaftslehre (Mikro&ouml;konomie) werden die Produktionsfaktoren aus der Sicht des einzelnen Unternehmens betrachtet. Nach Erich Gutenberg unterscheidet man:</p>
+      <ul>
+        <li><strong>Elementarfaktoren:</strong>
+          <ul>
+            <li>Menschliche Arbeitsleistung (ausf&uuml;hrende Arbeit)</li>
+            <li>Betriebsmittel (Maschinen, Anlagen, Geb&auml;ude)</li>
+            <li>Werkstoffe (Rohstoffe, Hilfsstoffe, Betriebsstoffe)</li>
+          </ul>
+        </li>
+        <li><strong>Dispositive Faktoren:</strong> Unternehmensf&uuml;hrung, Planung, Organisation, Kontrolle</li>
+      </ul>
+
+      <h3>2.3 Vergleich der Perspektiven</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kriterium</th><th>Volkswirtschaftliche Sicht</th><th>Betriebswirtschaftliche Sicht</th></tr></thead>
+          <tbody>
+            <tr><td>Betrachtungsebene</td><td>Gesamte Volkswirtschaft</td><td>Einzelnes Unternehmen</td></tr>
+            <tr><td>Faktoren (klassisch)</td><td>Boden, Kapital, Arbeit</td><td>Elementarfaktoren + dispositiver Faktor</td></tr>
+            <tr><td>Fokus</td><td>Wachstum, Produktivit&auml;t, Einkommensverteilung</td><td>Kosten, Wirtschaftlichkeit, Gewinnmaximierung</td></tr>
+            <tr><td>Produktionsfunktion</td><td>Y = f(A, K, B) [gesamtwirtschaftlich]</td><td>x = f(Arbeit, Betriebsmittel, Werkstoffe) [betrieblich]</td></tr>
+            <tr><td>Ziel</td><td>Wohlstandssteigerung der Gesellschaft</td><td>Gewinnmaximierung des Unternehmens</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Die Kombination der Produktionsfaktoren</h2>
+      <p>Das Zusammenspiel der Produktionsfaktoren l&auml;sst sich als <strong>Kombinationsprozess</strong> beschreiben:</p>
+
+      <h3>3.1 Die betriebliche Leistungserstellung</h3>
+      <p>Im Unternehmen werden die Produktionsfaktoren kombiniert, um G&uuml;ter und Dienstleistungen herzustellen:</p>
+      <ol>
+        <li>Die <strong>F&uuml;hrung (dispositiver Faktor)</strong> plant den Produktionsprozess</li>
+        <li>Der dispositive Faktor setzt die <strong>Elementarfaktoren</strong> ein:
+          <ul>
+            <li><strong>Arbeit</strong> bedient die Maschinen</li>
+            <li><strong>Betriebsmittel</strong> (Maschinen) bearbeiten die Werkstoffe</li>
+            <li><strong>Werkstoffe</strong> werden in Produkte umgewandelt</li>
+          </ul>
+        </li>
+        <li>Das Ergebnis ist das <strong>Produkt</strong> (Output)</li>
+      </ol>
+
+      <h3>3.2 Substitution der Produktionsfaktoren</h3>
+      <p>Produktionsfaktoren k&ouml;nnen einander teilweise ersetzen (substituieren):</p>
+      <ul>
+        <li><strong>Arbeit durch Kapital:</strong> Automatisierung ersetzt menschliche Arbeit (z. B. Roboter in der Produktion)</li>
+        <li><strong>Kapital durch Arbeit:</strong> Handarbeit statt Maschineneinsatz (z. B. in der handwerklichen Fertigung)</li>
+        <li><strong>Boden durch Kapital:</strong> Gew&auml;chsh&auml;user und Bew&auml;sserungssysteme ersetzen nat&uuml;rliche Standortvorteile</li>
+      </ul>
+
+      <div class="merksatz-box">
+        <p><strong>Faktorsubstitution:</strong> Unternehmen streben nach der <strong>kosteng&uuml;nstigsten Faktorkombination</strong> (Minimalkostenkombination). Der optimale Einsatz der Produktionsfaktoren h&auml;ngt von den Faktorpreisen (L&ouml;hne, Zinsen, Rohstoffpreise) und der verf&uuml;gbaren Technologie ab.</p>
+      </div>
+
+      <h2>4. Gesellschaftsformen (Rechtliche Rahmenbedingungen)</h2>
+      <p>Die Wahl der Rechtsform ist eine der wichtigsten unternehmerischen Entscheidungen. Sie bestimmt die Haftung, die Kapitalaufbringung, die Besteuerung und die Entscheidungsstrukturen.</p>
+
+      <h3>4.1 Einzelunternehmen</h3>
+      <p>Ein Einzelunternehmen wird von einer nat&uuml;rlichen Person allein gef&uuml;hrt.</p>
+      <ul>
+        <li><strong>Haftung:</strong> Unbeschr&auml;nkt mit dem gesamten Privatverm&ouml;gen</li>
+        <li><strong>Kapitalaufbringung:</strong> Kein Mindestkapital erforderlich</li>
+        <li><strong>Gesch&auml;ftsf&uuml;hrung:</strong> Allein durch den Inhaber</li>
+        <li><strong>Vorteile:</strong> Geringe Gr&uuml;ndungskosten, volle Entscheidungsfreiheit</li>
+        <li><strong>Nachteile:</strong> Volle pers&ouml;nliche Haftung, beschr&auml;nkte Kapitalbeschaffung</li>
+      </ul>
+
+      <h3>4.2 Offene Gesellschaft (OG)</h3>
+      <p>Eine OG ist eine Personengesellschaft, bei der sich zwei oder mehr Personen zur F&uuml;hrung eines Unternehmens zusammenschlie&szlig;en.</p>
+      <ul>
+        <li><strong>Haftung:</strong> Unbeschr&auml;nkt und solidarisch mit dem Privatverm&ouml;gen aller Gesellschafter</li>
+        <li><strong>Gesch&auml;ftsf&uuml;hrung:</strong> Jeder Gesellschafter ist vertretungsbefugt</li>
+        <li><strong>Vorteile:</strong> Kein Mindestkapital, flexible Struktur</li>
+        <li><strong>Nachteile:</strong> Pers&ouml;nliche Haftung, aufwendige Gr&uuml;ndung durch Gesellschaftsvertrag</li>
+      </ul>
+
+      <h3>4.3 Kommanditgesellschaft (KG)</h3>
+      <p>Die KG ist eine Personengesellschaft mit zwei Gesellschaftertypen: Komplement&auml;r (unbeschr&auml;nkt haftend) und Kommanditist (beschr&auml;nkt haftend).</p>
+      <ul>
+        <li><strong>Komplement&auml;r:</strong> Unbeschr&auml;nkte Haftung, Gesch&auml;ftsf&uuml;hrung</li>
+        <li><strong>Kommanditist:</strong> Haftung beschr&auml;nkt auf Einlage, keine Gesch&auml;ftsf&uuml;hrung</li>
+        <li><strong>Vorteile:</strong> Kapitalbeteiligung ohne volle Haftung m&ouml;glich</li>
+        <li><strong>Nachteile:</strong> Pers&ouml;nliche Haftung des Komplement&auml;rs</li>
+      </ul>
+
+      <h3>4.4 GmbH (Gesellschaft mit beschr&auml;nkter Haftung)</h3>
+      <p>Die GmbH ist eine Kapitalgesellschaft, bei der die Gesellschafter nur mit ihrer Einlage haften.</p>
+      <ul>
+        <li><strong>Haftung:</strong> Beschr&auml;nkt auf das Gesellschaftsverm&ouml;gen</li>
+        <li><strong>Mindestkapital:</strong> 35.000 EUR (10.000 EUR bar, 25.000 EUR Sachenlagen)</li>
+        <li><strong>Gesch&auml;ftsf&uuml;hrung:</strong> Durch bestellte Gesch&auml;ftsf&uuml;hrer</li>
+        <li><strong>Vorteile:</strong> Haftungsbeschr&auml;nkung, leichte Anteils&uuml;bertragung</li>
+        <li><strong>Nachteile:</strong> Mindestkapital erforderlich, strengere Publizit&auml;tspflichten</li>
+      </ul>
+
+      <h3>4.5 AG (Aktiengesellschaft)</h3>
+      <p>Die AG ist eine Kapitalgesellschaft mit Aktien als Anteilsscheinen, die an der B&ouml;rsen gehandelt werden k&ouml;nnen.</p>
+      <ul>
+        <li><strong>Haftung:</strong> Beschr&auml;nkt auf das Gesellschaftsverm&ouml;gen</li>
+        <li><strong>Mindestkapital:</strong> 70.000 EUR</li>
+        <li><strong>Organe:</strong> Vorstand (Leitung), Aufsichtsrat (&Uuml;berwachung), Hauptversammlung (Aktion&auml;re)</li>
+        <li><strong>Vorteile:</strong> Breite Kapitalbeschaffung an der B&ouml;rse, Aktien als Anlageform</li>
+        <li><strong>Nachteile:</strong> Hohe Gr&uuml;ndungskosten, strenge gesetzliche Vorschriften</li>
+      </ul>
+
+      <h3>4.6 Genossenschaft</h3>
+      <p>Eine Genossenschaft ist ein Zusammenschluss von Personen zur F&ouml;rderung ihrer Mitglieder durch gemeinschaftlichen Gesch&auml;ftsbetrieb.</p>
+      <ul>
+        <li><strong>Ziel:</strong> F&ouml;rderung der Mitglieder (nicht Gewinnmaximierung)</li>
+        <li><strong>Haftung:</strong> Beschr&auml;nkt auf das Genossenschaftsverm&ouml;gen (bei eingetragenen Genossenschaften)</li>
+        <li><strong>Vorteile:</strong> G&uuml;nstige Konditionen f&uuml;r Mitglieder, demokratische Struktur</li>
+      </ul>
+
+      <h3>4.7 Vergleich der Rechtsformen</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Merkmal</th><th>Einzelunternehmen</th><th>OG</th><th>KG</th><th>GmbH</th><th>AG</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Haftung</td><td>Unbeschr&auml;nkt</td><td>Unbeschr&auml;nkt</td><td>Kompl.: unbeschr. / Kdit.: beschr.</td><td>Beschr&auml;nkt</td><td>Beschr&auml;nkt</td></tr>
+            <tr><td>Mindestkapital</td><td>Keines</td><td>Keines</td><td>Keines</td><td>35.000 EUR</td><td>70.000 EUR</td></tr>
+            <tr><td>Gesch&auml;ftsf&uuml;hrung</td><td>Inhaber</td><td>Alle Gesellschafter</td><td>Komplement&auml;r(e)</td><td>Gesch&auml;ftsf&uuml;hrer</td><td>Vorstand</td></tr>
+            <tr><td>Kapitalbeschaffung</td><td>Schwierig</td><td>Mittel</td><td>Mittel</td><td>Gut</td><td>Sehr gut (B&ouml;rse)</td></tr>
+            <tr><td>Gr&uuml;ndungskosten</td><td>Niedrig</td><td>Niedrig</td><td>Niedrig</td><td>Mittel</td><td>Hoch</td></tr>
+            <tr><td>Publizit&auml;t</td><td>Gering</td><td>Gering</td><td>Gering</td><td>Mittel</td><td>Umfassend</td></tr>
+            <tr><td>F&uuml;r wen geeignet</td><td>Einzelk&auml;mpfer</td><td>Partner, Familien</td><td>Investor sucht Beteiligung</td><td>KMU, mittelst&auml;ndisch</td><td>Gro&szlig;unternehmen</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- ======================== BEISPIELE ======================== -->
+    <div class="tab-content" id="beispiele">
+
+      <h2>Praxisbeispiele</h2>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 1: Faktorsubstitution in der Landwirtschaft</span>
+          <span class="ex-difficulty"><span class="badge-easy">Einfach</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein landwirtschaftlicher Betrieb bewirtschaftet 50 Hektar Ackerland (Produktionsfaktor Boden). Fr&uuml;her wurden 20 Arbeitskr&auml;fte f&uuml;r die Ernte ben&ouml;tigt. Heute erntet ein einziger M&auml;hdr&auml;scher (Produktionsfaktor Kapital) die gleiche Fl&auml;che in halber Zeit. Die Arbeitsproduktivit&auml;t ist enorm gestiegen, aber der Kapitaleinsatz f&uuml;r den M&auml;hdr&auml;scher ist hoch (ca. 300.000 EUR).</p>
+          <p><strong>Analyse:</strong> Hier wurde der Faktor Arbeit durch Kapital substituiert. Die Minimalkostenkombination h&auml;ngt von den Faktorpreisen ab: Sind die Lohnkosten f&uuml;r 20 Saisonarbeiter h&ouml;her als die Maschinenkosten (Abschreibung + Zinsen + Betriebskosten), lohnt sich die Investition.</p>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 2: GmbH-Gr&uuml;ndung in der IT-Branche</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Drei Softwareentwickler gr&uuml;nden ein Unternehmen, um eine neue App zu vermarkten. Sie w&auml;hlen die GmbH als Rechtsform, um ihre pers&ouml;nliche Haftung zu beschr&auml;nken. Jeder bringt 10.000 EUR Eigenkapital ein (insgesamt 30.000 EUR Stammkapital). Zus&auml;tzlich ben&ouml;tigen sie 50.000 EUR f&uuml;r die Entwicklung. Die Bank gew&auml;hrt einen Kredit (Kapitalbeschaffung gegen&uuml;ber GmbH einfacher als bei Einzelunternehmen).</p>
+          <p><strong>Analyse:</strong> Die GmbH bietet Haftungsbeschr&auml;nkung und erleichtert die Kapitalbeschaffung. Allerdings m&uuml;ssen die Gr&uuml;nder ein Mindestkapital von 35.000 EUR aufbringen (30.000 EUR durch Bareinlagen + geplante Sachenlagen). Die Entscheidung f&uuml;r eine GmbH ist hier sinnvoll, da das Gesch&auml;ftsmodell mit &uuml;berschaubarem Risiko betrieben wird.</p>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 3: Kombination der Produktionsfaktoren in einer Brauerei</span>
+          <span class="ex-difficulty"><span class="badge-hard">Fortgeschritten</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Eine Brauerei kombiniert alle Produktionsfaktoren: <strong>Boden</strong> (Standort mit gutem Brauwasser, Gerstenanbaugebiet), <strong>Kapital</strong> (Brauanlagen, Abf&uuml;llanlage, G&auml;rtanks, K&uuml;hlh&auml;user), <strong>Arbeit</strong> (Braumeister, Abf&uuml;llpersonal, Vertriebsmitarbeiter, Verwaltung) und <strong>dispositiver Faktor</strong> (Gesch&auml;ftsf&uuml;hrung plant Produktion, Marketing, Vertriebsstrategie). Die Elementarfaktoren (Arbeit, Betriebsmittel, Werkstoffe) werden in der Produktion kombiniert: Die Brauanlagen verarbeiten die Rohstoffe (Wasser, Hopfen, Malz) zu Bier, gesteuert und &uuml;berwacht durch die Arbeitskraft des Braumeisters.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================== ÜBUNGEN ======================== -->
+    <div class="tab-content" id="uebungen">
+
+      <h2>&Uuml;bungen</h2>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 1</span>
+          <span class="ex-difficulty"><span class="badge-easy">Einfach</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ordne die folgenden Begriffe den Produktionsfaktoren Boden, Kapital, Arbeit oder dispositiver Faktor zu: <strong>a)</strong> Erd&ouml;l, <strong>b)</strong> Werkzeugmaschine, <strong>c)</strong> Softwareentwickler, <strong>d)</strong> Gesch&auml;ftsf&uuml;hrer, <strong>e)</strong> Solaranlage, <strong>f)</strong> Wald.</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <ul>
+              <li>a) Erd&ouml;l &rarr; <strong>Boden</strong> (nat&uuml;rliche Ressource)</li>
+              <li>b) Werkzeugmaschine &rarr; <strong>Kapital</strong> (produziertes Produktionsmittel)</li>
+              <li>c) Softwareentwickler &rarr; <strong>Arbeit</strong> (menschliche Arbeitsleistung)</li>
+              <li>d) Gesch&auml;ftsf&uuml;hrer &rarr; <strong>dispositiver Faktor</strong> (F&uuml;hrungs- und Planungsfunktion)</li>
+              <li>e) Solaranlage &rarr; <strong>Kapital</strong> (produziertes Produktionsmittel)</li>
+              <li>f) Wald &rarr; <strong>Boden</strong> (nat&uuml;rliche Ressource)</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 2</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmen stellt &Uuml;berlegungen an, einen Teil der Produktion zu automatisieren. Aktuell sind 10 Mitarbeiter mit einem Jahreslohn von je 45.000 EUR besch&auml;ftigt. Ein Industrieroboter kostet 300.000 EUR, hat eine Nutzungsdauer von 10 Jahren und verursacht j&auml;hrliche Betriebskosten von 12.000 EUR.</p>
+          <p><strong>Frage:</strong> Berechne, ob die Automatisierung wirtschaftlich ist (vereinfachte Rechnung ohne Zinsen). Welcher Substitutionsvorgang liegt vor?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Jahreskosten Roboter:</strong> Abschreibung (300.000/10 = 30.000 EUR) + Betriebskosten (12.000 EUR) = 42.000 EUR</p>
+            <p><strong>Eingesparte Lohnkosten:</strong> 10 x 45.000 = 450.000 EUR (wenn der Roboter alle 10 Mitarbeiter ersetzt)</p>
+            <p><strong>Ergebnis:</strong> Die Automatisierung ist extrem wirtschaftlich (42.000 EUR &lt; 450.000 EUR). Realistisch wird der Roboter wohl 3-4 Mitarbeiter ersetzen.</p>
+            <p><strong>Substitution:</strong> Arbeit wird durch Kapital ersetzt (Automatisierung).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 3</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Landwirt hat 100 Hektar Ackerland. Durch den Einsatz von D&uuml;ngemitteln kann er den Ertrag pro Hektar von 3 Tonnen auf 5 Tonnen Getreide steigern.</p>
+          <p><strong>Frage:</strong> Welcher Produktionsfaktor wird hier substituiert? Handelt es sich um eine betriebswirtschaftliche oder volkswirtschaftliche Betrachtung? Begr&uuml;nde.</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Substitution:</strong> Kapital (D&uuml;ngemittel) substituiert Boden. Mit D&uuml;nger wird die nat&uuml;rliche Bodenfruchtbarkeit k&uuml;nstlich erh&ouml;ht, sodass auf gleicher Fl&auml;che mehr Ertrag erzielt wird.</p>
+            <p><strong>Betrachtungsebene:</strong> Beides &mdash; betriebswirtschaftlich (der Landwirt optimiert seinen Betrieb) und volkswirtschaftlich (gesamtwirtschaftliche Steigerung der Agrarproduktion).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 4</span>
+          <span class="ex-difficulty"><span class="badge-hard">Schwierig</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmer m&ouml;chte einen B&auml;ckereibetrieb gr&uuml;nden. Er hat 20.000 EUR Eigenkapital. Die ben&ouml;tigten Maschinen kosten 80.000 EUR, die Ladenmodernisierung 30.000 EUR. Er rechnet mit einem j&auml;hrlichen Umsatz von 250.000 EUR. Der Unternehmer m&ouml;chte sein Risiko begrenzen.</p>
+          <p><strong>Frage:</strong> Welche Rechtsform w&uuml;rdest du empfehlen? Mit welcher Alternative k&ouml;nnte er sein Eigenkapital aufstocken? Welche Rolle spielt der dispositive Faktor in diesem Beispiel?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Empfohlene Rechtsform:</strong> GmbH. Das Mindestkapital von 35.000 EUR ist mit 20.000 EUR Eigenkapital und zus&auml;tzlich 15.000 EUR (z. B. von einem Partner als Kommanditist) erreichbar.</p>
+            <p><strong>Alternative:</strong> KG als Kommanditist (ein stiller Gesellschafter bringt 15.000 EUR ein, haftet nur mit dieser Einlage).</p>
+            <p><strong>Dispositiver Faktor:</strong> Der Unternehmer &uuml;bernimmt die Planung (Sortiment, Zielgruppe, Standort), Organisation (Einkauf, Produktion, Verkauf), F&uuml;hrung (Mitarbeiter) und &Uuml;berwachung (Kostenkontrolle).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 5</span>
+          <span class="ex-difficulty"><span class="badge-hard">Schwierig</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein mittelst&auml;ndisches Unternehmen (GmbH) hat 100 Mitarbeiter und erwirtschaftet 12 Mio. EUR Umsatz. Die Eigent&uuml;mer &uuml;berlegen, die Rechtsform in eine AG umzuwandeln, um &uuml;ber die B&ouml;rse Kapital f&uuml;r eine Expansion zu beschaffen.</p>
+          <p><strong>Frage:</strong> Welche Vor- und Nachteile hat der Wechsel von der GmbH zur AG? Nenne je drei und begr&uuml;nde, ob der Wechsel aus betriebswirtschaftlicher Sicht sinnvoll ist.</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Vorteile AG:</strong></p>
+            <ol>
+              <li>Einfachere Kapitalbeschaffung durch Aktienemission an der B&ouml;rse</li>
+              <li>Bessere &Ouml;ffentlichkeitswirkung und Bekanntheitsgrad</li>
+              <li>Aktien als Mitarbeiterbeteiligung nutzbar</li>
+            </ol>
+            <p><strong>Nachteile AG:</strong></p>
+            <ol>
+              <li>Deutlich h&ouml;here Kosten (Gr&uuml;ndung, B&ouml;rsengang, j&auml;hrliche Berichtspflichten)</li>
+              <li>Strenge Publizit&auml;tspflichten (Jahresabschluss muss offengelegt werden)</li>
+              <li>Risiko der &Uuml;bernahme durch Dritte &uuml;ber Aktienkauf</li>
+            </ol>
+            <p><strong>Bewertung:</strong> F&uuml;r ein Unternehmen mit 12 Mio. EUR Umsatz ist der B&ouml;rsengang in der Regel noch zu fr&uuml;h (Kosten/Nutzen-Verh&auml;ltnis). Eine GmbH ist f&uuml;r diese Gr&ouml;&szlig;e ausreichend. Erst ab etwa 50-100 Mio. EUR Umsatz macht ein B&ouml;rsengang wirtschaftlich Sinn.</p>
+          </div>
+        </details>
+      </div>
+
+    </div>
+
+    <!-- ======================== QUIZ ======================== -->
+    <div class="tab-content" id="quiz">
+      <div class="quiz-section">
+        <h2>Quiz: Gesellschaftsformen &amp; Produktionsfaktoren</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </div>
+    </div>
+
+    <!-- ======================== FLASHCARDS ======================== -->
+    <div class="tab-content" id="flashcards">
+      <div class="flashcards-section">
+        <h2>Flashcards: Gesellschaftsformen</h2>
+        <p>Wiederhole die wichtigsten Begriffe mit Karteikarten.</p>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zur&uuml;ck</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const quizData = [
+      {
+        question: "Welche drei klassischen Produktionsfaktoren unterscheidet die Volkswirtschaftslehre?",
+        options: ["Boden, Kapital, Arbeit", "Kapital, Arbeit, Technologie", "Boden, Arbeit, Wissen", "Kapital, Wissen, Rohstoffe"],
+        answer: 0,
+        explanation: "Die klassischen Produktionsfaktoren sind Boden (Natur), Kapital (produzierte Produktionsmittel) und Arbeit (menschliche Arbeitsleistung)."
+      },
+      {
+        question: "Was versteht man unter dem dispositiven Faktor?",
+        options: [
+          "Die ausführende Arbeit der Mitarbeiter",
+          "Die Maschinen und Anlagen im Unternehmen",
+          "Die Führungs-, Planungs- und Organisationsfunktion im Unternehmen",
+          "Die Rohstoffe und Werkstoffe"
+        ],
+        answer: 2,
+        explanation: "Der dispositive Faktor (nach Gutenberg) umfasst die Führungs- und Planungsfunktion: Planung, Organisation, Führung und Überwachung."
+      },
+      {
+        question: "Welche Rechtsform hat eine unbeschränkte Haftung des Gesellschafters?",
+        options: ["GmbH", "AG", "OG (Offene Gesellschaft)", "Genossenschaft"],
+        answer: 2,
+        explanation: "Bei der OG haften alle Gesellschafter unbeschränkt und solidarisch mit ihrem Privatvermögen."
+      },
+      {
+        question: "Welches Mindestkapital ist für die Gründung einer GmbH erforderlich?",
+        options: ["Keines", "10.000 EUR", "35.000 EUR", "70.000 EUR"],
+        answer: 2,
+        explanation: "Das Mindestkapital für eine GmbH beträgt 35.000 EUR (10.000 EUR bare Einlage, 25.000 EUR Sachenlagen möglich)."
+      },
+      {
+        question: "Was ist ein Beispiel für die Substitution von Arbeit durch Kapital?",
+        options: [
+          "Ein Unternehmen stellt mehr Mitarbeiter ein",
+          "Ein Roboter ersetzt einen Fließbandarbeiter",
+          "Ein Bauer kauft mehr Land",
+          "Ein Geschäftsführer plant die Strategie"
+        ],
+        answer: 1,
+        explanation: "Wenn ein Roboter (Kapital) einen Arbeiter (Arbeit) ersetzt, wird Arbeit durch Kapital substituiert."
+      },
+      {
+        question: "Wer haftet bei einer KG unbeschränkt?",
+        options: ["Der Kommanditist", "Der Komplementär", "Beide Gesellschafter", "Keiner (nur mit Einlage)"],
+        answer: 1,
+        explanation: "Der Komplementär haftet unbeschränkt, der Kommanditist nur mit seiner Einlage."
+      },
+      {
+        question: "Welches Organ leitet eine AG?",
+        options: ["Aufsichtsrat", "Hauptversammlung", "Vorstand", "Geschäftsführer"],
+        answer: 2,
+        explanation: "Der Vorstand leitet die AG. Der Aufsichtsrat überwacht den Vorstand, die Hauptversammlung ist das oberste Organ der Aktionäre."
+      },
+      {
+        question: "Der Produktionsfaktor Kapital umfasst in der VWL...",
+        options: [
+          "Nur Geld und Wertpapiere",
+          "Die produzierten Produktionsmittel wie Maschinen, Anlagen und Gebäude",
+          "Nur das Eigenkapital des Unternehmens",
+          "Die Börsenkurse"
+        ],
+        answer: 1,
+        explanation: "In der VWL bezeichnet Kapital die produzierten Produktionsmittel (Sachkapital), nicht Geld oder Finanzkapital."
+      },
+      {
+        question: "Welche Gesellschaftsform eignet sich am besten für ein kleines Einzelunternehmen mit geringem Risiko?",
+        options: ["AG", "GmbH", "Einzelunternehmen", "Genossenschaft"],
+        answer: 2,
+        explanation: "Das Einzelunternehmen erfordert kein Mindestkapital, hat geringe Gründungskosten und ist ideal für Einzelpersonen mit überschaubarem Risiko."
+      },
+      {
+        question: "Was sind die drei Elementarfaktoren nach Gutenberg?",
+        options: ["Boden, Kapital, Arbeit", "Arbeit, Betriebsmittel, Werkstoffe", "Planung, Organisation, Führung", "Finanzen, Personal, Vertrieb"],
+        answer: 1,
+        explanation: "Die drei Elementarfaktoren nach Gutenberg sind: ausführende Arbeit, Betriebsmittel und Werkstoffe."
+      }
+    ];
+
+    const flashcards = [
+      {
+        term: "Boden (Produktionsfaktor)",
+        definition: "Natürliche Ressourcen: Landfläche, Rohstoffe, Umweltgüter, Standortqualitäten. Nicht vermehrbar, begrenzt verfügbar.",
+        example: "Ackerland, Erdölvorkommen, Wasser, Wald, Standortlage."
+      },
+      {
+        term: "Kapital (Produktionsfaktor)",
+        definition: "Produzierte Produktionsmittel: Maschinen, Anlagen, Gebäude, Fahrzeuge, Werkzeuge. Ermöglicht effizientere Produktion.",
+        example: "Industrieroboter, LKW, Computer, Produktionshalle."
+      },
+      {
+        term: "Arbeit (Produktionsfaktor)",
+        definition: "Menschliche Arbeitsleistung: körperliche und geistige Tätigkeit, die in der Produktion eingesetzt wird.",
+        example: "Fließbandarbeit, Softwareentwicklung, Beratung, Handwerk."
+      },
+      {
+        term: "Dispositiver Faktor",
+        definition: "Führungs- und Planungsfunktion (nach Gutenberg): Planung, Organisation, Führung und Überwachung.",
+        example: "Geschäftsführer plant Strategie, organisiert Prozesse, führt Mitarbeiter."
+      },
+      {
+        term: "Gesellschaft mit beschränkter Haftung (GmbH)",
+        definition: "Kapitalgesellschaft mit Haftungsbeschränkung auf das Gesellschaftsvermögen. Mindestkapital: 35.000 EUR.",
+        example: "Typische Rechtsform für mittelständische Unternehmen in Österreich."
+      },
+      {
+        term: "Offene Gesellschaft (OG)",
+        definition: "Personengesellschaft mit unbeschränkter Haftung aller Gesellschafter. Kein Mindestkapital erforderlich.",
+        example: "Zwei Freunde gründen gemeinsam ein Handelsunternehmen."
+      },
+      {
+        term: "Kommanditgesellschaft (KG)",
+        definition: "Personengesellschaft mit zwei Gesellschaftertypen: Komplementär (unbeschränkte Haftung) und Kommanditist (beschränkte Haftung auf Einlage).",
+        example: "Ein Unternehmer sucht einen Investor, der nur mit seiner Einlage haftet."
+      },
+      {
+        term: "Aktiengesellschaft (AG)",
+        definition: "Kapitalgesellschaft mit Aktien als Anteilsscheinen. Mindestkapital: 70.000 EUR. Organe: Vorstand, Aufsichtsrat, Hauptversammlung.",
+        example: "Großunternehmen wie Siemens, VW, OMV sind als AG organisiert."
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof initQuiz !== 'undefined' && document.getElementById('quiz-container')) {
+        initQuiz(quizData);
+      }
+      if (typeof initFlashcards !== 'undefined' && document.getElementById('flashcard-container')) {
+        initFlashcards(flashcards);
+      }
+    });
+  </script>
+</body>
+</html>

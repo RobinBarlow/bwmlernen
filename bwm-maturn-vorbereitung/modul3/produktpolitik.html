@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produktpolitik | BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <svg class="sidebar-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+        <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+        <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+        <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+      </svg>
+      <div class="sidebar-title">BWM Maturavorbereitung</div>
+      <div class="sidebar-subtitle">HTL Donaustadt</div>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label"><span>Gesamtfortschritt</span><span class="global-progress-text">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill global-progress-fill" style="width:0%"></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="module-group" data-module="m1"><button class="module-toggle">Modul 1: Rechnungswesen</button><div class="module-topics"><a href="../modul1/index.html">Modul 1 Übersicht</a><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a><a href="../modul1/buchungen.html">Buchungen</a><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a><a href="../modul1/abschreibungen.html">Abschreibungen</a><a href="../modul1/rueckstellungen.html">Rückstellungen</a><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a><a href="../modul1/kennzahlen.html">Kennzahlen</a></div></div>
+      <div class="module-group" data-module="m2"><button class="module-toggle">Modul 2: Kostenrechnung</button><div class="module-topics"><a href="../modul2/index.html">Modul 2 Übersicht</a><a href="../modul2/kostenrechnung.html">Kostenrechnung</a><a href="../modul2/break-even.html">Break-Even-Analyse</a><a href="../modul2/make-or-buy.html">Make or Buy</a><a href="../modul2/direct-costing.html">Direct Costing</a><a href="../modul2/engpaesse.html">Engpässe</a></div></div>
+      <div class="module-group" data-module="m3"><button class="module-toggle">Modul 3: Betriebliche Funktionen</button><div class="module-topics"><a href="./index.html">Modul 3 Übersicht</a><a href="./marketing-mix.html">Marketing-Mix</a><a href="./marktforschung.html">Marktforschung</a><a href="./produktpolitik.html" class="active">Produktpolitik</a><a href="./preispolitik.html">Preispolitik</a><a href="./distributionspolitik.html">Distributionspolitik</a><a href="./kommunikationspolitik.html">Kommunikationspolitik</a><a href="./beschaffungspolitik.html">Beschaffungspolitik</a><a href="./lagerhaltung.html">Lagerhaltung</a><a href="./abc-analyse.html">ABC-Analyse</a></div></div>
+      <div class="module-group" data-module="m4"><button class="module-toggle">Modul 4: Organisation</button><div class="module-topics"><a href="../modul4/index.html">Modul 4 Übersicht</a><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a><a href="../modul4/ablauforganisation.html">Ablauforganisation</a><a href="../modul4/projektorganisation.html">Projektorganisation</a><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></div></div>
+      <div class="module-group" data-module="m5"><button class="module-toggle">Modul 5: Unternehmensführung</button><div class="module-topics"><a href="../modul5/index.html">Modul 5 Übersicht</a><a href="../modul5/managementprozess.html">Managementprozess</a><a href="../modul5/planung.html">Planung</a><a href="../modul5/bcg-matrix.html">BCG-Matrix</a><a href="../modul5/unternehmensziele.html">Unternehmensziele</a><a href="../modul5/fuehrungsstile.html">Führungsstile</a><a href="../modul5/risikomanagement.html">Risikomanagement</a><a href="../modul5/krisenmanagement.html">Krisenmanagement</a><a href="../modul5/finanzierung.html">Finanzierung</a><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a><a href="../modul5/businessplan.html">Businessplan</a></div></div>
+      <div class="module-group" data-module="m6"><button class="module-toggle">Modul 6: Recht</button><div class="module-topics"><a href="../modul6/index.html">Modul 6 Übersicht</a><a href="../modul6/recht-staat.html">Recht &amp; Staat</a><a href="../modul6/sachenrecht.html">Sachenrecht</a><a href="../modul6/schadenersatz.html">Schadenersatz</a><a href="../modul6/kaufvertrag.html">Kaufvertrag</a><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></div></div>
+    </nav>
+    <div class="sidebar-footer"><button class="dark-toggle" onclick="toggleDarkMode()">🌙 Dunkles Design</button></div>
+  </aside>
+
+  <header class="mobile-header"><button class="sidebar-toggle" id="sidebarToggle">☰</button><span class="mh-title">Produktpolitik</span></header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m3_produktpolitik">
+
+    <div class="breadcrumb"><a href="../index.html">Dashboard</a><span class="sep">›</span><a href="./index.html">Modul 3</a><span class="sep">›</span><span class="current">Produktpolitik</span></div>
+
+    <div class="page-header">
+      <h1>Produktpolitik</h1>
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Die Bedeutung der Produktpolitik im Marketing-Mix verstehen</li>
+            <li>Produktdimensionen und Produktlebenszyklus erklären können</li>
+            <li>Markenstrategien unterscheiden und bewerten können</li>
+            <li>Sortiments- und Verpackungsentscheidungen begründen können</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 45 Min</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 5 Übungen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">❓</span> 10 Quiz</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Karteikarten</span>
+        </div>
+      </div>
+      <div class="page-progress">
+        <div class="page-progress-label"><span>Seitenfortschritt</span><span id="pageProgressText">Noch nicht bearbeitet</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="pageProgressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">📖 Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">🏢 Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">✏️ Übungen</button>
+      <button class="tab-btn" data-tab="quiz">❓ Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Karteikarten</button>
+    </nav>
+
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Grundlagen der Produktpolitik</h2>
+        <p>Die Produktpolitik ist das erste Instrument des Marketing-Mix und bildet den Kern jeder Marketing-Strategie. Sie umfasst alle Entscheidungen, die mit der Gestaltung, Entwicklung und Vermarktung von Produkten und Dienstleistungen zusammenhängen. Ohne ein überzeugendes Produkt können auch die besten Preis-, Distributions- und Kommunikationsstrategien nicht wirken. Die Produktpolitik legt den Grundstein für den Markterfolg.</p>
+
+        <div class="merksatz-box">
+          <p>Die Produktpolitik ist das Herz des Marketing-Mix. Sie befasst sich mit der Frage: Welches Produkt bieten wir welcher Zielgruppe an? Alle anderen Marketinginstrumente leiten sich von dieser Entscheidung ab.</p>
+        </div>
+
+        <h2>Produktgestaltung</h2>
+        <p>Die Produktgestaltung umfasst alle Merkmale, die ein Produkt für den Kunden wahrnehmbar machen. Dazu gehören:</p>
+        <ul>
+          <li><strong>Qualität:</strong> Die Gesamtheit der Eigenschaften eines Produkts, die sich auf seine Eignung zur Erfüllung der Kundenerwartungen beziehen. Hohe Qualität ist ein entscheidender Wettbewerbsvorteil.</li>
+          <li><strong>Design:</strong> Form, Farbe, Material und ästhetische Gestaltung. Gutes Design kann die Nutzerfreundlichkeit verbessern und emotionale Bindung schaffen.</li>
+          <li><strong>Funktionen:</strong> Die technischen Eigenschaften und Leistungsmerkmale eines Produkts.</li>
+          <li><strong>Ausstattung:</strong> Zusätzliche Komponenten, die das Produkt ergänzen (z. B. Zubehör, Garantien).</li>
+        </ul>
+
+        <h2>Die drei Produktdimensionen</h2>
+        <p>Jedes Produkt kann in drei Dimensionen betrachtet werden, die zusammen den gesamten Nutzen für den Kunden ausmachen:</p>
+        <ul>
+          <li><strong>Kernprodukt:</strong> Der grundlegende Nutzen, den der Kunde tatsächlich sucht. Es ist die Antwort auf die Frage: Was wird wirklich gekauft? Bei einer Uhr ist der Kernnutzen die Zeitangabe, nicht das Gehäuse oder das Zifferblatt.</li>
+          <li><strong>Formales Produkt:</strong> Die konkret fassbare Ausgestaltung des Produkts – Qualität, Design, Marke, Verpackung, Ausstattung. Das formale Produkt macht das Kernprodukt für den Kunden erfahrbar.</li>
+          <li><strong>Erweitertes Produkt:</strong> Zusätzliche Dienstleistungen, die den Produktnutzen ergänzen: Kundendienst, Garantie, Installation, Finanzierung, Hotline, Schulungen.</li>
+        </ul>
+
+        <h2>Markenpolitik</h2>
+        <p>Eine Marke ist ein Name, Begriff, Zeichen, Symbol oder eine Kombination davon, das die Produkte eines Anbieters von denen der Konkurrenz unterscheidet. Marken erfüllen wichtige Funktionen:</p>
+        <ul>
+          <li><strong>Orientierungsfunktion:</strong> Marken helfen Kunden, sich im Angebotsdschungel zurechtzufinden.</li>
+          <li><strong>Vertrauensfunktion:</strong> Marken stehen für gleichbleibende Qualität und reduzieren das Kaufrisiko.</li>
+          <li><strong>Imagefunktion:</strong> Marken vermitteln ein bestimmtes Image, das der Kunde mit dem Kauf auf sich selbst überträgt (z. B. Status, Modernität, Nachhaltigkeit).</li>
+          <li><strong>Preissetzungsfunktion:</strong> Starke Marken ermöglichen höhere Preise (Markenprämie).</li>
+        </ul>
+        <h3>Markenstrategien</h3>
+        <ul>
+          <li><strong>Einzelmarke:</strong> Jedes Produkt hat eine eigene Marke (z. B. Procter & Gamble mit Ariel, Pampers, Gillette). Vorteil: Risikostreuung, gezielte Positionierung. Nachteil: Hohe Kosten für Markenaufbau je Produkt.</li>
+          <li><strong>Dachmarke:</strong> Alle Produkte werden unter einer Marke geführt (z. B. Nivea, Philips). Vorteil: Synergien, geringere Markenaufbaukosten. Nachteil: Imageprobleme bei einem Produkt strahlen auf alle aus.</li>
+          <li><strong>Familienmarke:</strong> Mehrere verwandte Produkte teilen sich eine Marke (z. B. Mercedes mit A-Klasse, C-Klasse, S-Klasse).</li>
+        </ul>
+
+        <h2>Verpackung (Packaging)</h2>
+        <p>Die Verpackung erfüllt mehrere Funktionen: Schutz des Produkts, Transportfähigkeit, Information (Inhaltsstoffe, Verwendung), Werbung (Regalwirkung) und Differenzierung vom Wettbewerb. In vielen Branchen ist die Verpackung ein entscheidendes Kaufkriterium geworden – man spricht vom Packaging als fünftem P des Marketing-Mix. Nachhaltige Verpackungen werden zunehmend wichtiger.</p>
+
+        <h2>Service und Kundendienst</h2>
+        <p>Der Service ist ein wesentlicher Bestandteil des erweiterten Produkts. Dazu gehören: Beratung vor dem Kauf, Installation, Wartung, Reparatur, Hotline, Garantieleistungen und Schulungen. Ein guter Service kann ein entscheidendes Differenzierungsmerkmal sein, insbesondere bei technisch komplexen Produkten.</p>
+
+        <h2>Produktlebenszyklus</h2>
+        <p>Der Produktlebenszyklus beschreibt die Phasen, die ein Produkt von seiner Markteinführung bis zum Rückzug vom Markt durchläuft. Jede Phase hat charakteristische Merkmale und erfordert angepasste Marketingstrategien:</p>
+        <ul>
+          <li><strong>Einführungsphase:</strong> Geringer Umsatz, hohe Kosten (F&E, Marketing), meist Verluste. Ziel: Bekanntheit schaffen. Strategie: Information und Produktqualität betonen.</li>
+          <li><strong>Wachstumsphase:</strong> Stark steigender Umsatz, erster Gewinn. Wettbewerber treten in den Markt ein. Ziel: Marktanteil ausbauen. Strategie: Markenaufbau, Produktverbesserung.</li>
+          <li><strong>Reifephase:</strong> Umsatzwachstum verlangsamt sich, hoher Gewinn. Starker Wettbewerb. Ziel: Marktposition halten. Strategie: Differenzierung, Preiswettbewerb, Produktvariation.</li>
+          <li><strong>Sättigungsphase:</strong> Umsatz stagniert, Gewinn sinkt. Markt ist gesättigt. Ziel: Produkt modifizieren oder neue Märkte erschließen.</li>
+          <li><strong>Degenerationsphase:</strong> Umsatz und Gewinn fallen. Ziel: Kosten senken oder Produkt eliminieren. Strategie: Produktelimination oder Relaunch.</li>
+        </ul>
+
+        <h2>Sortimentspolitik</h2>
+        <p>Das Sortiment umfasst die Gesamtheit aller Produkte eines Unternehmens. Zwei Entscheidungsdimensionen:</p>
+        <ul>
+          <li><strong>Sortimentsbreite:</strong> Anzahl der Produktlinien (z. B. ein Elektronikhändler führt Computer, Smartphones, Fernseher, Audio).</li>
+          <li><strong>Sortimentstiefe:</strong> Anzahl der Varianten pro Produktlinie (z. B. 20 verschiedene Smartphone-Modelle).</li>
+        </ul>
+        <p>Ein breites Sortiment spricht viele verschiedene Zielgruppen an, ein tiefes Sortiment bietet einer spezifischen Zielgruppe viele Wahlmöglichkeiten. Unternehmen müssen die optimale Balance zwischen Breite und Tiefe finden.</p>
+
+        <h2>Produktinnovation und -variation</h2>
+        <p>Unternehmen können ihre Produktpolitik auf verschiedene Weise gestalten:</p>
+        <ul>
+          <li><strong>Produktinnovation:</strong> Entwicklung völlig neuer Produkte. Hohes Risiko, aber auch hohes Gewinnpotenzial.</li>
+          <li><strong>Produktvariation:</strong> Veränderung bestehender Produkte (Qualitätsverbesserung, Designänderung, neue Funktionen). Geringeres Risiko, aber auch geringeres Potenzial.</li>
+          <li><strong>Produktdifferenzierung:</strong> Ein bestehendes Produkt wird in Varianten für unterschiedliche Zielgruppen angeboten.</li>
+          <li><strong>Produktelimination:</strong> Rückzug eines Produkts aus dem Markt, wenn es nicht mehr rentabel ist.</li>
+        </ul>
+
+        <div class="praxis-box">
+          <p>Die Produktpolitik ist ein dynamischer Prozess. Unternehmen müssen ihre Produkte ständig überprüfen und an veränderte Marktbedingungen anpassen. Erfolgreiche Unternehmen investieren kontinuierlich in Produktinnovation und -verbesserung.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Praxisbeispiele: Produktpolitik</h2>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 1: Apple iPhone – Produktdimensionen</strong></p>
+          <p><strong>Kernprodukt:</strong> Mobile Kommunikation, Internetzugang, Unterhaltung. Der Kunde kauft nicht nur ein Telefon, sondern eine nahtlose Verbindung zur digitalen Welt.</p>
+          <p><strong>Formales Produkt:</strong> Hochwertiges Design aus Glas und Aluminium, das Apple-Logo als Markenzeichen, das iOS-Betriebssystem, die charakteristische Verpackung mit dem leichten Öffnungsmechanismus.</p>
+          <p><strong>Erweitertes Produkt:</strong> Apple Care (Garantieverlängerung), iCloud-Dienst, Apple Store Genius Bar (persönliche Beratung und Reparatur), kostenlose Einrichtung im Store.</p>
+          <p><strong>Markenstrategie:</strong> Apple verwendet eine Dachmarkenstrategie (Dachmarke Apple) mit Produktfamilien (iPhone, iPad, Mac). Die Marke Apple steht für Innovation, Design und Benutzerfreundlichkeit.</p>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 2: Red Bull – Markenpolitik und Produktlebenszyklus</strong></p>
+          <p><strong>Marke:</strong> Red Bull ist eine starke Einzelmarke mit dem bekannten Slogan "Red Bull verleiht Flügel". Die Marke steht für Energie, Extremsport, Abenteuer und Jugendlichkeit.</p>
+          <p><strong>Produktlebenszyklus:</strong> Red Bull wurde 1987 in Österreich eingeführt (Einführungsphase). In den 1990ern erlebte der Energy-Drink-Markt starkes Wachstum (Wachstumsphase). Heute befindet sich Red Bull in der Reife- bis Sättigungsphase – der Markt ist stark umkämpft, Red Bull hält aber eine dominante Position.</p>
+          <p><strong>Produktvariation:</strong> Red Bull hat sein Sortiment um zuckerfreie Varianten (Red Bull Sugarfree, Zero Calories) und verschiedene Geschmacksrichtungen erweitert, um den Lebenszyklus zu verlängern.</p>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 3: IKEA – Sortimentspolitik</strong></p>
+          <p><strong>Sortimentsbreite:</strong> IKEA führt ein sehr breites Sortiment mit Produkten für das gesamte Zuhause: Möbel (für Wohnzimmer, Schlafzimmer, Küche, Badezimmer), Dekoration, Beleuchtung, Textilien, Geschirr, Küchengeräte, Pflanzen. </p>
+          <p><strong>Sortimentstiefe:</strong> In jeder Kategorie gibt es viele Varianten. Allein bei den Bücherregalen gibt es das bekannte KALLAX-Regal in verschiedenen Größen, Farben und Ausführungen, dazu MALM, BILLY, IVAR und viele weitere Serien.</p>
+          <p><strong>Verpackung:</strong> IKEA ist bekannt für seine flache Verpackung (Flatpack-Design). Diese reduziert Transportkosten, Lagervolumen und Umweltbelastung. Der Kunde übernimmt die Montage selbst, was den Preis niedrig hält.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen zur Produktpolitik</h2>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 1</span><span class="badge-easy">Leicht</span></div>
+          <p class="ex-text">Ordne die folgenden Produkte den Markenstrategien (Einzelmarke, Dachmarke, Familienmarke) zu: a) Mercedes C-Klasse, b) Nivea Creme und Nivea Sonnenschutz, c) Ariel Waschmittel (von Procter & Gamble), d) Philips Zahnbürste und Philips Rasierer, e) BMW 3er und BMW 5er.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>a) Mercedes C-Klasse → <strong>Familienmarke</strong> (mehrere Modelle teilen sich die Marke Mercedes)</p>
+            <p>b) Nivea Creme und Nivea Sonnenschutz → <strong>Dachmarke</strong> (alle Produkte unter einer Marke)</p>
+            <p>c) Ariel Waschmittel → <strong>Einzelmarke</strong> (eigenständige Marke, getrennt von anderen P&G-Marken)</p>
+            <p>d) Philips Zahnbürste und Philips Rasierer → <strong>Dachmarke</strong> (alle Produkte unter Philips)</p>
+            <p>e) BMW 3er und BMW 5er → <strong>Familienmarke</strong> (verschiedene Modellreihen unter BMW)</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 2</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Ein Hersteller von Küchenmessern bringt ein neues Premium-Messer auf den Markt. Beschreibe das Kernprodukt, das formale Produkt und das erweiterte Produkt. Welche Verpackungsfunktionen sind besonders wichtig?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Kernprodukt:</strong> Schneiden und Zerkleinern von Lebensmitteln. Präzision und Freude beim Kochen.</p>
+            <p><strong>Formales Produkt:</strong> Hochwertiger Damaststahl, ergonomischer Griff aus Olivenholz, Klingenhärte 60 HRC, elegantes Design. Marke als Qualitätssiegel. Die Verpackung: hochwertige Geschenkbox mit Magnetschließe.</p>
+            <p><strong>Erweitertes Produkt:</strong> 25 Jahre Garantie, kostenloser Schleifservice, kostenloses Online-Kochbuch, Messerblock zur Aufbewahrung.</p>
+            <p><strong>Verpackungsfunktionen:</strong> Die Verpackung muss das Messer schützen (Sicherheit beim Transport), informieren (Klingenhärte, Pflegehinweise) und als Premium-Verpackung einen hochwertigen Eindruck vermitteln (Werbe- und Differenzierungsfunktion).</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 3</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Die FreshBite GmbH produziert Kaugummis und erweitert ihr Sortiment. Bisher gibt es nur "FreshBite Classic". Das Unternehmen plant drei neue Varianten: zuckerfrei, mit Vitaminen angereichert, und als Koffein-Kaugummi für Konzentration. Analysiere, ob es sich um Produktinnovation, -variation oder -differenzierung handelt.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>FreshBite Zuckerfrei → Produktvariation:</strong> Das bestehende Produkt wird in einer veränderten Rezeptur angeboten. Die Grundidee (Kaugummi) bleibt gleich.</p>
+            <p><strong>FreshBite mit Vitaminen → Produktdifferenzierung:</strong> Das Basisprodukt wird um eine Variante mit Zusatznutzen (Vitamine) ergänzt. Zielgruppe sind gesundheitsbewusste Personen.</p>
+            <p><strong>FreshBite Koffein → Produktinnovation:</strong> Ein neues Produkt mit einem völlig neuen Nutzen (Konzentrationssteigerung durch Koffein). Es könnte einen neuen Markt erschließen (Functional Chewing Gum).</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 4</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein bekannter Hersteller von traditionellen Weihnachtskeksen (Saisonprodukt, nur von Oktober bis Dezember erhältlich) möchte seinen Produktlebenszyklus verlängern. Entwickle drei konkrete Strategien zur Lebenszyklusverlängerung und beurteile ihr Potenzial.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Strategie 1 – Produktvariation:</strong> Einführung von "Osterkeksen" und "Sommerkeksen" mit saisonalen Motiven und Geschmacksrichtungen. Der Produktkern (Kekse in traditioneller Qualität) bleibt erhalten, aber das Sortiment wird zeitlich ausgeweitet. <strong>Potenzial:</strong> Mittel. Erschließt neue Anlässe, aber der starke Markenkern liegt in der Weihnachtstradition.</p>
+            <p><strong>Strategie 2 – Markterweiterung:</strong> Export in Länder mit anderen Feiertagskalendern (z. B. Weihnachtskekse für Südamerika im Juni/Juli). Oder Erschließung des Business-to-Business-Markts (Großgebinde für Hotels, Restaurants, Büros). <strong>Potenzial:</strong> Hoch. Neue Zielgruppen ohne Produktänderung.</p>
+            <p><strong>Strategie 3 – Neue Verwendungszwecke:</strong> Bewerbung der Kekse als "Gourmet-Kekse" für den ganzjährigen Genuss, als Dessert-Begleitung zu Kaffee und Eis, als Geschenk (auch ohne Weihnachtsbezug). <strong>Potenzial:</strong> Mittel bis hoch. Erfordert Marketing-Investition, um die starke saisonale Prägung zu überwinden.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 5</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein Unternehmen plant die Einführung eines neuen Produkts mit einem Marketing-Budget von 200.000 €. Der Produktlebenszyklus wird auf 5 Jahre geschätzt. Skizziere einen Produktpolitik-Plan für die ersten drei Phasen des Lebenszyklus mit konkreten Maßnahmen zur Produktgestaltung, Markenbildung und Sortimentsentscheidung.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Einführungsphase (Jahr 1):</strong></p>
+            <ul>
+              <li>Produktgestaltung: Basisversion mit Kernfunktionen, hohe Qualitätsstandards, ansprechendes Design</li>
+              <li>Marke: Aufbau einer neuen Einzelmarke mit klarer Positionierung</li>
+              <li>Sortiment: Nur eine Variante, um die Produktion zu optimieren</li>
+              <li>Service: Kostenlose Hotline und erweiterte Garantie als Kaufanreiz</li>
+            </ul>
+            <p><strong>Wachstumsphase (Jahr 2-3):</strong></p>
+            <ul>
+              <li>Produktvariation: Einführung von zwei zusätzlichen Ausstattungsvarianten (Premium, Budget)</li>
+              <li>Marke: Markenbekanntheit durch Werbung steigern</li>
+              <li>Sortiment: Verbreiterung auf drei Modelle</li>
+              <li>Verpackung: Optimierung für den Einzelhandel (Regalwirkung verbessern)</li>
+            </ul>
+            <p><strong>Reifephase (Jahr 4-5):</strong></p>
+            <ul>
+              <li>Produktdifferenzierung: Sondereditionen, Kooperationen</li>
+              <li>Service: Treueprogramm, Garantieverlängerung als Differenzierung</li>
+              <li>Produktverbesserung: Technisches Upgrade auf Basis von Kundenfeedback</li>
+              <li>Prüfung: Produktelimination von schwachen Varianten</li>
+            </ul>
+          </div></details>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="quiz">
+      <section class="content-section">
+        <h2>Quiz: Produktpolitik</h2>
+        <p>Teste dein Wissen mit 10 Fragen zur Produktpolitik.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="flashcards">
+      <section class="content-section flashcards-section">
+        <h2>Karteikarten: Produktpolitik</h2>
+        <div class="flashcard-controls">
+          <button onclick="shuffleCards()">🔀 Durchmischen</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+          <button onclick="prevCard()">◀ Zurück</button>
+          <button onclick="nextCard()">Weiter ▶</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: "Welche drei Produktdimensionen gibt es?", definition: "1) Kernprodukt (grundlegender Nutzen), 2) Formales Produkt (Qualität, Design, Marke, Verpackung), 3) Erweitertes Produkt (Garantie, Service, Kundendienst).", example: "Hotelzimmer: Kern = Übernachten, Formal = Zimmerausstattung, Erweitert = Frühstück, Fitnessbereich." },
+      { term: "Nenne die fünf Phasen des Produktlebenszyklus.", definition: "1) Einführung, 2) Wachstum, 3) Reife, 4) Sättigung, 5) Degeneration. In jeder Phase sind unterschiedliche Marketingstrategien erforderlich.", example: "Der Tesla Roadster (2008) war in der Einführungsphase. Das Model 3 (heute) ist in der Wachstums-/Reifephase." },
+      { term: "Was ist der Unterschied zwischen Einzelmarke und Dachmarke?", definition: "Einzelmarke: Jedes Produkt hat eine eigene Marke (Risikostreuung, hohe Kosten). Dachmarke: Alle Produkte unter einer Marke (Synergien, aber Ansteckungsrisiko bei Problemen).", example: "Einzelmarke: P&G (Ariel, Pampers, Gillette). Dachmarke: Nivea, Philips." },
+      { term: "Welche Funktionen erfüllt eine Verpackung?", definition: "1) Schutz des Produkts, 2) Transportfähigkeit, 3) Information (Inhaltsstoffe, Verwendung), 4) Werbung (Regalwirkung), 5) Differenzierung vom Wettbewerb.", example: "Die weiße iPad-Verpackung mit dem aufgedruckten Produktbild ist ein Beispiel für gelungenes Packaging." },
+      { term: "Was bedeutet Sortimentsbreite und Sortimentstiefe?", definition: "Breite = Anzahl der Produktlinien. Tiefe = Anzahl der Varianten pro Produktlinie.", example: "IKEA hat ein sehr breites Sortiment (Möbel, Deko, Küche) und eine große Tiefe (viele Regalserien: KALLAX, BILLY, MALM)." },
+      { term: "Was ist eine Produktinnovation?", definition: "Ein völlig neues Produkt, das vorher nicht am Markt war. Hohes Risiko, aber auch hohes Gewinnpotenzial.", example: "Das erste iPhone (2007), der erste MP3-Player, der erste E-Scooter." },
+      { term: "Was versteht man unter dem Kernprodukt?", definition: "Der grundlegende Nutzen, den der Kunde tatsächlich sucht. Es beantwortet die Frage: Was wird wirklich gekauft?", example: "Bei einer Bohrmaschine kauft der Kunde nicht die Maschine, sondern das Loch in der Wand (Kernnutzen)." },
+      { term: "Welche Funktionen haben Marken?", definition: "1) Orientierung (Unterscheidung im Angebot), 2) Vertrauen (gleichbleibende Qualität), 3) Image (Selbstdarstellung des Käufers), 4) Preissetzung (Markenprämie möglich).", example: "Apple-Kunden zahlen mehr für das Apple-Logo – das ist die Markenprämie." }
+    ];
+
+    const quizData = [
+      {
+        question: "Was ist das Kernprodukt eines Fitnessstudios?",
+        options: ["Die Geräte und Trainingsfläche", "Der Markenname", "Die Möglichkeit, sich fit zu halten und Gesundheit zu verbessern", "Der Getränkeautomat"],
+        answer: [2],
+        type: "single",
+        explanation: "Das Kernprodukt ist der grundlegende Nutzen: Fitness und Gesundheit. Die Geräte sind das formale Produkt."
+      },
+      {
+        question: "Welche Markenstrategie verfolgt Nivea?",
+        options: ["Einzelmarke", "Dachmarke", "Familienmarke", "No-Name-Marke"],
+        answer: [1],
+        type: "single",
+        explanation: "Nivea ist eine Dachmarke: Alle Produkte (Creme, Sonnenschutz, Duschgel) werden unter der Marke Nivea geführt."
+      },
+      {
+        question: "In welcher Phase des Produktlebenszyklus ist der Gewinn am höchsten?",
+        options: ["Einführungsphase", "Wachstumsphase", "Reifephase", "Degenerationsphase"],
+        answer: [2],
+        type: "single",
+        explanation: "In der Reifephase sind die Umsätze hoch und die Kosten relativ gering, was zu maximalen Gewinnen führt."
+      },
+      {
+        question: "Was bedeutet Produktvariation?",
+        options: ["Ein völlig neues Produkt entwickeln", "Ein bestehendes Produkt verändern", "Ein Produkt vom Markt nehmen", "Die Verpackung eines Produkts ändern"],
+        answer: [1],
+        type: "single",
+        explanation: "Produktvariation bedeutet die Veränderung eines bestehenden Produkts (Qualität, Design, Funktionen)."
+      },
+      {
+        question: "Welche Funktion einer Marke ermöglicht höhere Preise?",
+        options: ["Orientierungsfunktion", "Vertrauensfunktion", "Imagefunktion", "Preissetzungsfunktion"],
+        answer: [3],
+        type: "single",
+        explanation: "Die Preissetzungsfunktion (auch Markenprämie genannt) ermöglicht höhere Preise, weil Kunden bereit sind, für die Marke mehr zu zahlen."
+      },
+      {
+        question: "Ein Elektronikhändler führt 5 Produktlinien mit je 20 Varianten. Was ist richtig?",
+        options: ["Große Breite, große Tiefe", "Große Breite, geringe Tiefe", "Geringe Breite, große Tiefe", "Geringe Breite, geringe Tiefe"],
+        answer: [0],
+        type: "single",
+        explanation: "5 Produktlinien bedeuten große Breite, 20 Varianten pro Linie bedeuten große Tiefe."
+      },
+      {
+        question: "Was ist ein Nachteil der Dachmarkenstrategie?",
+        options: ["Hohe Markenaufbaukosten pro Produkt", "Imageprobleme bei einem Produkt schaden allen", "Keine Risikostreuung möglich", "Schlechte Orientierung für Kunden"],
+        answer: [1],
+        type: "single",
+        explanation: "Bei der Dachmarke sind alle Produkte mit derselben Marke verbunden. Ein negatives Ereignis bei einem Produkt kann das Image aller Produkte schädigen."
+      },
+      {
+        question: "Was gehört zum erweiterten Produkt?",
+        options: ["Die Grundfunktion des Produkts", "Das Design des Produkts", "Der Kundendienst und die Garantie", "Der Markenname"],
+        answer: [2],
+        type: "single",
+        explanation: "Das erweiterte Produkt umfasst Zusatzleistungen wie Kundendienst, Garantie, Installation und Schulungen."
+      },
+      {
+        question: "In welcher Phase lohnt sich eine Produktelimination?",
+        options: ["Einführungsphase", "Wachstumsphase", "Reifephase", "Degenerationsphase"],
+        answer: [3],
+        type: "single",
+        explanation: "In der Degenerationsphase fallen Umsatz und Gewinn. Wenn keine Aussicht auf Besserung besteht, sollte das Produkt eliminiert werden."
+      },
+      {
+        question: "Welche Aussage zur Verpackung ist richtig?",
+        options: ["Verpackung schützt nur das Produkt", "Verpackung wird oft als fünftes P bezeichnet", "Verpackung ist nicht wichtig für den Verkauf", "Nachhaltige Verpackungen sind gesetzlich verboten"],
+        answer: [1],
+        type: "single",
+        explanation: "Das Packaging (Verpackung) wird aufgrund seiner Bedeutung für die Kaufentscheidung oft als fünftes P bezeichnet."
+      }
+    ];
+  </script>
+</body>
+</html>

@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilanz und Gewinn- und Verlustrechnung - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+
+      <!-- Modul 1 -->
+      <div class="module-group" data-module="m1">
+        <button class="module-toggle" data-target="m1-topics">
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-topics" id="m1-topics">
+          <li><a href="index.html">Modul 1 Übersicht</a></li>
+          <li><a href="bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="buchungen.html">Buchungen</a></li>
+          <li><a href="forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="rueckstellungen.html">Rückstellungen</a></li>
+          <li><a href="bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 2 -->
+      <div class="module-group" data-module="m2">
+        <button class="module-toggle" data-target="m2-topics">
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-topics" id="m2-topics">
+          <li><a href="../modul2/index.html">Modul 2 Übersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engpässe</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 3 -->
+      <div class="module-group" data-module="m3">
+        <button class="module-toggle" data-target="m3-topics">
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-topics" id="m3-topics">
+          <li><a href="../modul3/index.html">Modul 3 Übersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 4 -->
+      <div class="module-group" data-module="m4">
+        <button class="module-toggle" data-target="m4-topics">
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-topics" id="m4-topics">
+          <li><a href="../modul4/index.html">Modul 4 Übersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 5 -->
+      <div class="module-group" data-module="m5">
+        <button class="module-toggle" data-target="m5-topics">
+          <span>Modul 5: Unternehmensführung</span>
+        </button>
+        <ul class="module-topics" id="m5-topics">
+          <li><a href="../modul5/index.html">Modul 5 Übersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">Führungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 6 -->
+      <div class="module-group" data-module="m6">
+        <button class="module-toggle" data-target="m6-topics">
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-topics" id="m6-topics">
+          <li><a href="../modul6/index.html">Modul 6 Übersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Menü öffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content" data-page-id="m1_bilanz_guv">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">/</span>
+      <a href="index.html">Modul 1</a>
+      <span class="sep">/</span>
+      <span class="current">Bilanz und Gewinn- und Verlustrechnung</span>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1>Bilanz und Gewinn- und Verlustrechnung</h1>
+
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Den <strong>Bilanzaufbau</strong> nach UGB mit Aktiva und Passiva gliedern können</li>
+            <li>Die <strong>Bilanzgleichung</strong> (Aktiva = Passiva) anwenden und erklären</li>
+            <li>Die <strong>Gewinn- und Verlustrechnung</strong> nach dem Gesamtkostenverfahren aufstellen</li>
+            <li>Den <strong>Zusammenhang zwischen Bilanz und GuV</strong> verstehen und darstellen</li>
+            <li>Einen <strong>Jahresabschluss</strong> erstellen und interpretieren</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat">
+            <span class="meta-stat-icon">⏱️</span>
+            ca. 60 Minuten
+          </span>
+          <span class="meta-stat">
+            <span class="meta-stat-icon">📝</span>
+            10 Quiz-Fragen
+          </span>
+          <span class="meta-stat">
+            <span class="meta-stat-icon">🃏</span>
+            8 Lernkarten
+          </span>
+        </div>
+      </div>
+
+      <div class="page-progress">
+        <div class="page-progress-label">
+          <span>Seitenfortschritt</span>
+          <span id="pageProgressText">Noch nicht bearbeitet</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="theorie">Theorie</button>
+        <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+        <button class="tab-btn" data-tab="formeln">Formeln &amp; Methoden</button>
+        <button class="tab-btn" data-tab="uebungen">Übungen</button>
+        <button class="tab-btn" data-tab="quiz">Quiz</button>
+        <button class="tab-btn" data-tab="lernkarten">Lernkarten</button>
+        <button class="tab-btn" data-tab="zusammenfassung">Zusammenfassung</button>
+      </div>
+    </div>
+
+    <!-- ============ THEORIE ============ -->
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Die Bilanz</h2>
+
+        <p>Die <strong>Bilanz</strong> ist eine <strong>Gegenüberstellung von Vermögen und Schulden</strong> eines Unternehmens zu einem bestimmten Stichtag. Sie ist neben der Gewinn- und Verlustrechnung (GuV) ein Kernbestandteil des Jahresabschlusses nach dem <strong>Unternehmensgesetzbuch (UGB)</strong>. Die Bilanz gibt Auskunft über die <strong>Vermögenslage</strong> (Aktiva) und die <strong>Kapitalstruktur</strong> (Passiva) eines Unternehmens.</p>
+
+        <div class="merksatz-box">
+          <p>Die Bilanz ist eine <strong>Stichtagsrechnung</strong> – sie zeigt den Zustand eines Unternehmens <strong>exakt zum Bilanzstichtag</strong> (meist der 31.12.). Morgen kann die Bilanz schon anders aussehen!</p>
+        </div>
+
+        <h3>Aufbau der Bilanz nach UGB</h3>
+        <p>Die Bilanz gliedert sich in zwei Seiten: die <strong>Aktiva</strong> (linke Seite, Mittelverwendung) und die <strong>Passiva</strong> (rechte Seite, Mittelherkunft). Die <strong>Bilanzgleichung</strong> lautet:</p>
+
+        <div class="formel-box">
+          <p><strong>Aktiva = Passiva</strong></p>
+          <p>Vermögen = Eigenkapital + Fremdkapital</p>
+        </div>
+
+        <h4>Aktiva (Vermögensseite)</h4>
+        <p>Die Aktivseite zeigt, <strong>wofür</strong> das Unternehmen seine finanziellen Mittel eingesetzt hat. Die Gliederung erfolgt nach <strong>abnehmender Liquidität</strong> – also vom langfristig gebundenen zum kurzfristig verfügbaren Vermögen.</p>
+
+        <p><strong>1. Anlagevermögen:</strong> Langfristig genutzte Vermögensgegenstände, die dem Geschäftsbetrieb dauerhaft dienen.</p>
+        <ul>
+          <li><strong>Immaterielles Anlagevermögen:</strong> Nicht körperliche Wirtschaftsgüter wie Konzessionen, Lizenzen, Patente, Markenrechte und der Geschäfts- oder Firmenwert (GoF).</li>
+          <li><strong>Materielles Anlagevermögen:</strong> Körperliche Wirtschaftsgüter wie Grundstücke, Gebäude, Maschinen, Betriebs- und Geschäftsausstattung (BGA), Fuhrpark und Werkzeuge.</li>
+          <li><strong>Finanzanlagevermögen:</strong> Langfristige Finanzanlagen wie Anteile an verbundenen Unternehmen, Beteiligungen, Wertpapiere des Anlagevermögens und Ausleihungen.</li>
+        </ul>
+
+        <p><strong>2. Umlaufvermögen:</strong> Kurzfristig genutzte Vermögensgegenstände, die dem Geschäftsbetrieb nur vorübergehend dienen.</p>
+        <ul>
+          <li><strong>Vorrate:</strong> Roh-, Hilfs- und Betriebsstoffe (RHB), unfertige Erzeugnisse, fertige Erzeugnisse, Waren.</li>
+          <li><strong>Forderungen und sonstige Vermögensgegenstände:</strong> Forderungen aus Lieferungen und Leistungen (LuL), sonstige Forderungen.</li>
+          <li><strong>Wertpapiere des Umlaufvermögens:</strong> Kurzfristige Finanzanlagen.</li>
+          <li><strong>Kassenbestand, Guthaben bei Kreditinstituten:</strong> Liquide Mittel (Kasse, Bank).</li>
+        </ul>
+
+        <p><strong>3. Rechnungsabgrenzungsposten (ARAP):</strong> Aktive Rechnungsabgrenzungsposten erfassen Ausgaben, die bereits im laufenden Jahr getätigt wurden, aber wirtschaftlich erst dem folgenden Jahr zuzurechnen sind (z. B. im Voraus bezahlte Versicherungsprämien oder Mieten).</p>
+
+        <h4>Passiva (Kapitalseite)</h4>
+        <p>Die Passivseite zeigt, <strong>woher</strong> das Geld kommt – also die Finanzierungsquellen des Unternehmens. Die Gliederung erfolgt nach <strong>abnehmender Dringlichkeit</strong> der Rückzahlung.</p>
+
+        <p><strong>1. Eigenkapital:</strong> Die finanziellen Mittel, die von den Eigentümern zur Verfügung gestellt werden.</p>
+        <ul>
+          <li><strong>Gezeichnetes Kapital / Grundkapital:</strong> Das von den Gesellschaftern oder Aktionären eingezahlte Kapital (Stammkapital bei der GmbH, Grundkapital bei der AG).</li>
+          <li><strong>Kapitalrücklagen:</strong> Betrage, die von den Eigentümern über das gezeichnete Kapital hinaus eingezahlt werden (Agio/Aufgeld).</li>
+          <li><strong>Gewinnrücklagen:</strong> Aus dem Jahresüberschuss gebildete Rücklagen, die nicht an die Eigentumer ausgeschuttet werden.</li>
+          <li><strong>Bilanzgewinn / Bilanzverlust:</strong> Der nach der Gewinnverwendung verbleibende Betrag (Gewinnvortrag / Verlustvortrag).</li>
+        </ul>
+
+        <p><strong>2. Rückstellungen:</strong> Verbindlichkeiten, die dem Grunde oder der Hohe nach ungewiss sind. Man unterscheidet:</p>
+        <ul>
+          <li>Pensionsrückstellungen</li>
+          <li>Steuerrückstellungen</li>
+          <li>Sonstige Rückstellungen (Garantie-, Prozess-, Urlaubsrückstellungen)</li>
+        </ul>
+
+        <p><strong>3. Verbindlichkeiten:</strong> Sicher feststehende Schulden gegenüber Dritten.</p>
+        <ul>
+          <li>Anleihen, Verbindlichkeiten gegenuber Kreditinstituten</li>
+          <li>Verbindlichkeiten aus Lieferungen und Leistungen</li>
+          <li>Verbindlichkeiten gegenuber verbundenen Unternehmen</li>
+          <li>Sonstige Verbindlichkeiten (Steuer-, Sozialversicherungsverbindlichkeiten)</li>
+        </ul>
+
+        <p><strong>4. Rechnungsabgrenzungsposten (PRAP):</strong> Passive Rechnungsabgrenzungsposten erfassen Einnahmen, die bereits im laufenden Jahr zugeflossen sind, aber wirtschaftlich erst dem folgenden Jahr zuzurechnen sind (z. B. im Voraus vereinnahmte Mieten).</p>
+
+        <h3>SVG: T-Konto Bilanz</h3>
+        <div class="svg-diagram">
+          <svg viewBox="0 0 700 480" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:Arial,sans-serif;">
+            <!-- Left side: Aktiva -->
+            <rect x="10" y="10" width="330" height="460" rx="6" fill="#E8F0FE" stroke="#003E7E" stroke-width="2.5"/>
+            <rect x="10" y="10" width="330" height="40" rx="6" fill="#003E7E"/>
+            <rect x="10" y="36" width="330" height="14" fill="#003E7E"/>
+            <text x="175" y="36" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">AKTIVA</text>
+            <text x="175" y="468" text-anchor="middle" fill="#003E7E" font-size="12" font-style="italic">Mittelverwendung / Vermögen</text>
+
+            <!-- AV -->
+            <text x="25" y="68" font-weight="bold" font-size="12" fill="#003E7E">Anlagevermögen</text>
+            <text x="25" y="88" font-size="10" fill="#4A4A6A">Immaterielle Vermögensgegenstände</text>
+            <text x="25" y="106" font-size="10" fill="#4A4A6A">Materielles AV (Grundstücke, Maschinen, BGA)</text>
+            <text x="25" y="124" font-size="10" fill="#4A4A6A">Finanzanlagen (Beteiligungen, Wertpapiere)</text>
+
+            <!-- UV -->
+            <text x="25" y="155" font-weight="bold" font-size="12" fill="#003E7E">Umlaufvermögen</text>
+            <text x="25" y="175" font-size="10" fill="#4A4A6A">Vorrate (RHB, unfertige/fertige Erzeugnisse)</text>
+            <text x="25" y="193" font-size="10" fill="#4A4A6A">Forderungen aus LuL</text>
+            <text x="25" y="211" font-size="10" fill="#4A4A6A">Wertpapiere des UV</text>
+            <text x="25" y="229" font-size="10" fill="#4A4A6A">Kasse, Bankguthaben</text>
+
+            <!-- ARAP -->
+            <text x="25" y="260" font-weight="bold" font-size="12" fill="#003E7E">Rechnungsabgrenzungsposten (ARAP)</text>
+            <text x="25" y="280" font-size="10" fill="#4A4A6A">Ausgaben vor dem Stichtag,</text>
+            <text x="25" y="296" font-size="10" fill="#4A4A6A">Aufwand erst im Folgejahr</text>
+
+            <!-- Summe Aktiva -->
+            <line x1="20" y1="350" x2="330" y2="350" stroke="#003E7E" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <rect x="210" y="355" width="110" height="28" rx="4" fill="#003E7E" opacity="0.9"/>
+            <text x="265" y="373" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">Summe Aktiva</text>
+
+            <!-- Right side: Passiva -->
+            <rect x="360" y="10" width="330" height="460" rx="6" fill="#E8F8F3" stroke="#1D9E75" stroke-width="2.5"/>
+            <rect x="360" y="10" width="330" height="40" rx="6" fill="#1D9E75"/>
+            <rect x="360" y="36" width="330" height="14" fill="#1D9E75"/>
+            <text x="525" y="36" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">PASSIVA</text>
+            <text x="525" y="468" text-anchor="middle" fill="#1D9E75" font-size="12" font-style="italic">Mittelherkunft / Kapital</text>
+
+            <!-- EK -->
+            <text x="375" y="68" font-weight="bold" font-size="12" fill="#1D9E75">Eigenkapital</text>
+            <text x="375" y="88" font-size="10" fill="#4A4A6A">Gezeichnetes Kapital (Stamm-/Grundkapital)</text>
+            <text x="375" y="106" font-size="10" fill="#4A4A6A">Kapitalrücklagen / Gewinnrücklagen</text>
+            <text x="375" y="124" font-size="10" fill="#4A4A6A">Bilanzgewinn / -verlust (Gewinnvortrag)</text>
+
+            <!-- Rückstellungen -->
+            <text x="375" y="155" font-weight="bold" font-size="12" fill="#1D9E75">Rückstellungen</text>
+            <text x="375" y="175" font-size="10" fill="#4A4A6A">Pensions-, Steuer- und Garantierückstellungen</text>
+            <text x="375" y="193" font-size="10" fill="#4A4A6A">Sonstige Rückstellungen (Prozess, Urlaub)</text>
+
+            <!-- Verbindlichkeiten -->
+            <text x="375" y="224" font-weight="bold" font-size="12" fill="#1D9E75">Verbindlichkeiten</text>
+            <text x="375" y="244" font-size="10" fill="#4A4A6A">Anleihen, Verbindlichkeiten ggü. Kreditinstituten</text>
+            <text x="375" y="262" font-size="10" fill="#4A4A6A">Verbindlichkeiten aus Lieferungen und Leistungen</text>
+            <text x="375" y="280" font-size="10" fill="#4A4A6A">Sonstige Verbindlichkeiten (Steuern, SV)</text>
+
+            <!-- PRAP -->
+            <text x="375" y="311" font-weight="bold" font-size="12" fill="#1D9E75">Passive Rechnungsabgrenzung (PRAP)</text>
+            <text x="375" y="331" font-size="10" fill="#4A4A6A">Einnahmen vor dem Stichtag,</text>
+            <text x="375" y="347" font-size="10" fill="#4A4A6A">Ertrag erst im Folgejahr</text>
+
+            <!-- Summe Passiva -->
+            <line x1="370" y1="350" x2="680" y2="350" stroke="#1D9E75" stroke-width="1.5" stroke-dasharray="4,2"/>
+            <rect x="560" y="355" width="110" height="28" rx="4" fill="#1D9E75" opacity="0.9"/>
+            <text x="615" y="373" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">Summe Passiva</text>
+          </svg>
+          <div class="svg-caption">Abbildung: T-Konto der Bilanz — Aktiva (links) und Passiva (rechts) mussen stets gleich sein.</div>
+        </div>
+
+        <h2>Die Gewinn- und Verlustrechnung (GuV)</h2>
+
+        <p>Die <strong>Gewinn- und Verlustrechnung</strong> (GuV) ist neben der Bilanz der zweite wesentliche Bestandteil des Jahresabschlusses. Wahrend die Bilanz den <strong>Bestand</strong> an Vermogen und Kapital zeigt, stellt die GuV die <strong>Stromgrose</strong> dar: Sie erfasst alle <strong>Erträge und Aufwendungen</strong> eines Geschäftsjahres und ermittelt daraus den <strong>Jahresüberschuss</strong> (Gewinn) oder den <strong>Jahresfehlbetrag</strong> (Verlust).</p>
+
+        <p>Nach dem <strong>Gesamtkostenverfahren</strong> (GKV) wird die GuV wie folgt aufgebaut:</p>
+
+        <ol>
+          <li><strong>Umsatzerlose</strong> — Erlose aus dem Verkauf von Produkten/Dienstleistungen (netto, ohne USt)</li>
+          <li><strong>+ Bestandsveranderungen</strong> — Erhohung oder Verminderung des Lagerbestands an unfertigen/fertigen Erzeugnissen (+ bei Erhohung, - bei Senkung)</li>
+          <li><strong>= Betriebsleistung</strong> — Wert der im Unternehmen erbrachten Leistung</li>
+          <li><strong>- Materialaufwand</strong> — Aufwendungen fur Roh-, Hilfs- und Betriebsstoffe sowie bezogene Waren und Dienstleistungen</li>
+          <li><strong>- Personalaufwand</strong> — Gehalter, Lohne, Sozialabgaben, freiwillige Sozialleistungen</li>
+          <li><strong>- Abschreibungen (AfA)</strong> — Planmaige Wertminderung des Anlagevermogens</li>
+          <li><strong>- Sonstige betriebliche Aufwendungen</strong> — Miete, Versicherungen, Beratungskosten, Reisekosten, Werbung</li>
+          <li><strong>= Betriebsergebnis (EBIT)</strong> — Ergebnis vor Zinsen und Steuern</li>
+          <li><strong>+ Finanzerträge</strong> — Zinsertrage, Dividenden, Erträge aus Beteiligungen</li>
+          <li><strong>- Finanzaufwendungen</strong> — Fremdkapitalzinsen, Kreditkosten</li>
+          <li><strong>= Finanzergebnis</strong> — Saldo aus Finanzertragen und Finanzaufwendungen</li>
+          <li><strong>= Ergebnis der gewohnlichen Geschäftstätigkeit (EBT)</strong> — Ergebnis vor Steuern</li>
+          <li><strong>- Steuern vom Einkommen und vom Ertrag</strong> — Korperschaftsteuer (Kost) bzw. Einkommensteuer</li>
+          <li><strong>= Jahresüberschuss / Jahresfehlbetrag</strong> — Endgültiges Periodenergebnis</li>
+        </ol>
+
+        <div class="merksatz-box">
+          <p><strong>EBIT</strong> = Earnings Before Interest and Taxes (Ergebnis vor Zinsen und Steuern)<br>
+          <strong>EBT</strong> = Earnings Before Taxes (Ergebnis vor Steuern)<br>
+          Der Jahresüberschuss erhöht das Eigenkapital in der Bilanz (Gewinnvortrag bzw. Einstellung in Rücklagen).</p>
+        </div>
+
+        <h3>Zusammenhang zwischen Bilanz und GuV</h3>
+        <p>Bilanz und GuV sind <strong>eng miteinander verbunden</strong>. Der in der GuV ermittelte <strong>Jahresüberschuss</strong> (oder Jahresfehlbetrag) wird in der Bilanz auf der Passivseite im Eigenkapital erfasst. Ein Gewinn <strong>erhöht</strong> das Eigenkapital, ein Verlust <strong>verringert</strong> es. Man sagt: Der Gewinn ist der <strong>Motor der Eigenkapitalbildung</strong>.</p>
+
+        <div class="formel-box">
+          <p><strong>Bilanz: Aktiva = Passiva</strong></p>
+          <p><strong>GuV: Ertrage - Aufwendungen = Jahresüberschuss / -fehlbetrag</strong></p>
+          <p><strong>Verbindung: Jahresüberschuss → Erhöhung Eigenkapital (Passiva)</strong></p>
+        </div>
+
+        <p>Ein weiterer Zusammenhang besteht über die <strong>Bestandsveranderungen</strong>: Wenn wir mehr produzieren als verkaufen, steigen die Lagerbestande (unfertige/fertige Erzeugnisse). Dies erhöht auf der Aktivseite der Bilanz das Umlaufvermögen (Vorate) und in der GuV die Betriebsleistung.</p>
+      </section>
+    </div>
+
+    <!-- ============ BEISPIELE ============ -->
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Beispiele mit der TechAustria GmbH</h2>
+        <p><strong>TechAustria GmbH</strong> — Jahresumsatz 8 Mio. €, 50 Mitarbeiter, Sitz in Wien, Wirtschaftsjahr = Kalenderjahr.</p>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 1: Bilanz der TechAustria GmbH erstellen</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Folgende Werte liegen per 31.12.2024 vor (alle Angaben in €):</p>
+            <div class="table-wrap">
+              <table>
+                <tr><td>Grundstücke und Gebäude</td><td>900.000</td></tr>
+                <tr><td>Maschinen</td><td>350.000</td></tr>
+                <tr><td>Betriebs- und Geschäftsausstattung</td><td>120.000</td></tr>
+                <tr><td>Patente und Lizenzen</td><td>80.000</td></tr>
+                <tr><td>Beteiligungen</td><td>150.000</td></tr>
+                <tr><td>Vorate (RHB + fertige Erzeugnisse)</td><td>400.000</td></tr>
+                <tr><td>Forderungen aus LuL</td><td>520.000</td></tr>
+                <tr><td>Kasse und Bank</td><td>280.000</td></tr>
+                <tr><td>Gezeichnetes Kapital</td><td>500.000</td></tr>
+                <tr><td>Gewinnrücklagen</td><td>300.000</td></tr>
+                <tr><td>Rückstellungen</td><td>250.000</td></tr>
+                <tr><td>Verbindlichkeiten gegen Kreditinstitute</td><td>900.000</td></tr>
+                <tr><td>Verbindlichkeiten aus LuL</td><td>480.000</td></tr>
+                <tr><td>Sonstige Verbindlichkeiten</td><td>120.000</td></tr>
+              </table>
+            </div>
+            <p><strong>Aufgabe:</strong> Stelle die Bilanz der TechAustria GmbH zum 31.12.2024 auf.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Bilanz TechAustria GmbH zum 31.12.2024</strong></p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>AKTIVA</th><th>€</th><th>PASSIVA</th><th>€</th></tr></thead>
+                  <tbody>
+                    <tr><td colspan="4" style="font-weight:bold;background:var(--secondary);">Anlagevermögen</td></tr>
+                    <tr><td>Immaterielle VG (Patente)</td><td>80.000</td><td rowspan="3" style="vertical-align:middle;font-weight:bold;">Eigenkapital</td><td></td></tr>
+                    <tr><td>Materielles AV (Grund&Gebaude, Maschinen, BGA)</td><td>1.370.000</td><td>Gezeichnetes Kapital</td><td>500.000</td></tr>
+                    <tr><td>Finanzanlagen (Beteiligungen)</td><td>150.000</td><td>Gewinnrücklagen</td><td>300.000</td></tr>
+                    <tr><td colspan="4" style="font-weight:bold;background:var(--secondary);">Umlaufvermögen</td></tr>
+                    <tr><td>Vorate</td><td>400.000</td><td>Rückstellungen</td><td>250.000</td></tr>
+                    <tr><td>Forderungen</td><td>520.000</td><td colspan="2" style="font-weight:bold;">Verbindlichkeiten</td></tr>
+                    <tr><td>Kasse & Bank</td><td>280.000</td><td>ggü. Kreditinstituten</td><td>900.000</td></tr>
+                    <tr><td></td><td></td><td>aus LuL</td><td>480.000</td></tr>
+                    <tr><td></td><td></td><td>Sonstige</td><td>120.000</td></tr>
+                    <tr style="font-weight:bold;background:var(--secondary);">
+                      <td>Summe Aktiva</td><td>2.800.000</td><td>Summe Passiva</td><td>2.800.000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Bilanzsumme:</strong> 2.800.000 € <em>(Aktiva = Passiva ✓)</em></p>
+              <p><strong>Eigenkapitalquote:</strong> 800.000 / 2.800.000 = <strong>28,6%</strong></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 2: GuV der TechAustria GmbH</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>TechAustria erwirtschaftete im GJ 2024 folgende Werte (€):</p>
+            <div class="table-wrap">
+              <table>
+                <tr><td>Umsatzerlose</td><td>8.000.000</td></tr>
+                <tr><td>Bestandsmehrung fertige Erzeugnisse</td><td>120.000</td></tr>
+                <tr><td>Materialaufwand</td><td>3.200.000</td></tr>
+                <tr><td>Personalaufwand</td><td>2.800.000</td></tr>
+                <tr><td>Abschreibungen (AfA)</td><td>320.000</td></tr>
+                <tr><td>Sonstige betriebliche Aufwendungen</td><td>680.000</td></tr>
+                <tr><td>Finanzerträge</td><td>25.000</td></tr>
+                <tr><td>Finanzaufwendungen (Zinsen)</td><td>55.000</td></tr>
+                <tr><td>Steuern vom Ertrag</td><td>180.000</td></tr>
+              </table>
+            </div>
+            <p><strong>Aufgabe:</strong> Berechne den Jahresüberschuss nach dem Gesamtkostenverfahren.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Position</th><th>€</th></tr></thead>
+                  <tbody>
+                    <tr><td>Umsatzerlose</td><td>8.000.000</td></tr>
+                    <tr><td>+ Bestandsmehrung</td><td>+ 120.000</td></tr>
+                    <tr style="font-weight:bold;"><td>= Betriebsleistung</td><td>8.120.000</td></tr>
+                    <tr><td>- Materialaufwand</td><td>- 3.200.000</td></tr>
+                    <tr><td>- Personalaufwand</td><td>- 2.800.000</td></tr>
+                    <tr><td>- Abschreibungen (AfA)</td><td>- 320.000</td></tr>
+                    <tr><td>- Sonstige betriebliche Aufwendungen</td><td>- 680.000</td></tr>
+                    <tr style="font-weight:bold;"><td>= EBIT (Betriebsergebnis)</td><td>1.120.000</td></tr>
+                    <tr><td>+ Finanzerträge</td><td>+ 25.000</td></tr>
+                    <tr><td>- Finanzaufwendungen</td><td>- 55.000</td></tr>
+                    <tr style="font-weight:bold;"><td>= EBT (Ergebnis vor Steuern)</td><td>1.090.000</td></tr>
+                    <tr><td>- Steuern vom Ertrag</td><td>- 180.000</td></tr>
+                    <tr style="font-weight:bold;color:var(--success);"><td>= <strong>Jahresüberschuss</strong></td><td><strong>910.000 €</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Der Jahresüberschuss 2024 betragt <strong>910.000 €</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 3: Zusammenhang Bilanz ↔ GuV</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH hatte zu Beginn des Geschäftsjahres 2024 ein Eigenkapital von 800.000 € (vor Berücksichtigung des Jahresüberschusses). Der Jahresüberschuss 2024 beträgt laut GuV 910.000 €. Die Geschäftsfuhrung beschließt, 300.000 € des Gewinns in die Gewinnrücklagen einzustellen, 200.000 € als Dividende auszuschütten und den Rest (410.000 €) als Gewinnvortrag auszuweisen.</p>
+            <p><strong>Aufgabe:</strong> Zeige, wie sich dieser Vorgang in der Bilanz abbildet.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Auswirkungen auf die Bilanz (Passivseite):</strong></p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Position</th><th>Vor Gewinnverwendung</th><th>Nach Gewinnverwendung</th></tr></thead>
+                  <tbody>
+                    <tr><td>Gezeichnetes Kapital</td><td>500.000 €</td><td>500.000 €</td></tr>
+                    <tr><td>Gewinnrücklagen</td><td>300.000 €</td><td>600.000 € (+300.000)</td></tr>
+                    <tr><td>Bilanzgewinn (Gewinnvortrag)</td><td>0 €</td><td>410.000 €</td></tr>
+                    <tr><td>Rückstellungen (Dividendenverbindlichkeit)</td><td>250.000 €</td><td>250.000 €</td></tr>
+                    <tr><td>Verbindlichkeiten</td><td>1.500.000 €</td><td>1.700.000 € (+200.000 Ausschuttung)</td></tr>
+                    <tr style="font-weight:bold;"><td>Summe Passiva</td><td>2.800.000 €</td><td>3.010.000 €</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="merksatz-box">
+                <p><strong>Merke:</strong> Der Jahresüberschuss (910.000 €) erhöht das Eigenkapital. Bei Teilausschuttung (= Dividende) fließt dieser Teil jedoch wieder ab und erhöht die Verbindlichkeiten (bzw. mindert die liquiden Mittel bei tatsächlicher Auszahlung).</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ FORMELN ============ -->
+    <div class="tab-content" id="formeln">
+      <section class="content-section">
+        <h2>Formeln und Methoden</h2>
+
+        <div class="formel-box">
+          <p><strong>Bilanzgleichung:</strong></p>
+          <p>Aktiva = Passiva</p>
+          <p>Vermögen = Eigenkapital + Fremdkapital</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Eigenkapitalermittlung:</strong></p>
+          <p>Eigenkapital = Gezeichnetes Kapital + Rucklagen + Gewinnvortrag - Verlustvortrag</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>GuV (Gesamtkostenverfahren):</strong></p>
+          <p>Jahresüberschuss = Betriebsleistung - Materialaufwand - Personalaufwand - AfA - Sonst. Aufw. +/- Finanzergebnis - Steuern</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Betriebsleistung:</strong></p>
+          <p>Betriebsleistung = Umsatzerlose +/- Bestandsveranderungen</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>EBIT:</strong></p>
+          <p>EBIT = Betriebsleistung - Betriebliche Aufwendungen</p>
+          <p>= Ergebnis der gewohnlichen Geschäftstätigkeit + Finanzerträge - Finanzaufwendungen</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>EBT (Ergebnis vor Steuern):</strong></p>
+          <p>EBT = EBIT + Finanzerträge - Finanzaufwendungen</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Eigenkapitalquote:</strong></p>
+          <p>EK-Quote = Eigenkapital / Gesamtkapital × 100</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Bilanzverlängerung / -verkürzung:</strong></p>
+          <p>Aktivtausch: Ein Aktivposten steigt, ein anderer sinkt (Bilanzsumme gleich)</p>
+          <p>Passivtausch: Ein Passivposten steigt, ein anderer sinkt (Bilanzsumme gleich)</p>
+          <p>Bilanzverlängerung: Aktiv- und Passivposten steigen (z. B. Kreditaufnahme)</p>
+          <p>Bilanzverkürzung: Aktiv- und Passivposten sinken (z. B. Schuldentilgung)</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ UBUNGEN ============ -->
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen</h2>
+
+        <!-- Easy 1 -->
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Welche der folgenden Posten gehören zum Anlagevermögen? (Mehrere Antworten möglich)</p>
+            <p>a) Maschinen &nbsp; b) Kassenbestand &nbsp; c) Patente &nbsp; d) Vorrate &nbsp; e) Beteiligungen &nbsp; f) Forderungen</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p>Zum <strong>Anlagevermögen</strong> gehören: <strong>a) Maschinen</strong> (materielles AV), <strong>c) Patente</strong> (immaterielles AV), <strong>e) Beteiligungen</strong> (Finanzanlagen).</p>
+              <p>Kassenbestand, Vorrate und Forderungen gehören zum <strong>Umlaufvermögen</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Easy 2 -->
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen hat eine Bilanzsumme von 1.500.000 €. Das Eigenkapital beträgt 450.000 €, die Rückstellungen 150.000 €. Wie hoch sind die Verbindlichkeiten?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Bilanzgleichung:</strong> Aktiva = Passiva = 1.500.000 €</p>
+              <p>Passiva = EK + Ruckstellungen + Verbindlichkeiten</p>
+              <p>1.500.000 = 450.000 + 150.000 + Verbindlichkeiten</p>
+              <p>Verbindlichkeiten = 1.500.000 - 600.000 = <strong>900.000 €</strong></p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Medium 3 -->
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen hat folgende Werte (€): Umsatzerlose 3.200.000, Bestandsminderung 80.000, Materialaufwand 1.100.000, Personalaufwand 950.000, AfA 140.000, sonst. Aufwendungen 310.000, Zinserträge 15.000, Zinsaufwendungen 45.000, Steuern 95.000.</p>
+            <p>Berechne die Betriebsleistung, das EBIT, das EBT und den Jahresüberschuss.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Betriebsleistung:</strong> 3.200.000 - 80.000 = <strong>3.120.000 €</strong></p>
+              <p><strong>EBIT:</strong> 3.120.000 - 1.100.000 - 950.000 - 140.000 - 310.000 = <strong>620.000 €</strong></p>
+              <p><strong>Finanzergebnis:</strong> 15.000 - 45.000 = -30.000 €</p>
+              <p><strong>EBT:</strong> 620.000 - 30.000 = <strong>590.000 €</strong></p>
+              <p><strong>Jahresüberschuss:</strong> 590.000 - 95.000 = <strong>495.000 €</strong></p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Medium 4 -->
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die Bilanz der ProjektX GmbH weist folgende Werte auf: AV 1.200.000 €, UV 800.000 €, EK 700.000 €, Ruckstellungen 300.000 €, Verbindlichkeiten 1.000.000 €.</p>
+            <p>a) Wie hoch ist die Bilanzsumme?<br>b) Berechne die Eigenkapitalquote.<br>c) Der Jahresüberschuss beträgt 180.000 € und wird vollständig dem Eigenkapital zugeführt. Wie verandern sich die Kennzahlen?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>a) Bilanzsumme:</strong> AV + UV = 1.200.000 + 800.000 = <strong>2.000.000 €</strong></p>
+              <p><strong>b) EK-Quote:</strong> 700.000 / 2.000.000 × 100 = <strong>35%</strong></p>
+              <p><strong>c) Nach Gewinnzuführung:</strong></p>
+              <p>Neues EK = 700.000 + 180.000 = 880.000 €</p>
+              <p>Neue Bilanzsumme = 2.000.000 + 180.000 = 2.180.000 € (Bilanzverlängerung)</p>
+              <p>Neue EK-Quote = 880.000 / 2.180.000 × 100 = <strong>40,4%</strong></p>
+              <p>Die EK-Quote verbessert sich von 35% auf 40,4%.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Hard 5 -->
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die Bilanz der ServiceAG zeigt folgende Werte (€): AV 4.500.000, UV 3.200.000, gezeichnetes Kapital 2.000.000, Kapitalrücklagen 500.000, Gewinnrücklagen 800.000, Ruckstellungen 900.000, Verbindlichkeiten 3.500.000.</p>
+            <p>Die GuV weist einen Jahresüberschuss von 750.000 € aus. Davon werden 200.000 € in die Gewinnrücklagen eingestellt, 300.000 € als Dividende ausgeschuttet.</p>
+            <p>a) Stelle die ursprüngliche Bilanz auf.<br>b) Zeige die Bilanz nach der Gewinnverwendung.<br>c) Wie verändert sich die EK-Quote?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>a) Ursprüngliche Bilanz:</strong></p>
+              <div class="table-wrap">
+                <table>
+                  <tr><th>Aktiva</th><th>€</th><th>Passiva</th><th>€</th></tr>
+                  <tr><td>AV</td><td>4.500.000</td><td>Gezeichnetes Kapital</td><td>2.000.000</td></tr>
+                  <tr><td>UV</td><td>3.200.000</td><td>Kapitalrücklagen</td><td>500.000</td></tr>
+                  <tr><td></td><td></td><td>Gewinnrücklagen</td><td>800.000</td></tr>
+                  <tr><td></td><td></td><td>Rückstellungen</td><td>900.000</td></tr>
+                  <tr><td></td><td></td><td>Verbindlichkeiten</td><td>3.500.000</td></tr>
+                  <tr style="font-weight:bold;"><td>Summe</td><td>7.700.000</td><td>Summe</td><td>7.700.000</td></tr>
+                </table>
+              </div>
+              <p><strong>b) Nach Gewinnverwendung:</strong> EK erhöht sich um 200.000 (Rücklagen) + 250.000 (Gewinnvortrag, da 750.000 - 200.000 - 300.000 = 250.000). Verbindlichkeiten steigen um 300.000 (Dividendenverbindlichkeit).</p>
+              <div class="table-wrap">
+                <table>
+                  <tr><th>Aktiva</th><th>€</th><th>Passiva</th><th>€</th></tr>
+                  <tr><td>AV</td><td>4.500.000</td><td>Gezeichnetes Kapital</td><td>2.000.000</td></tr>
+                  <tr><td>UV</td><td>3.500.000</td><td>Kapitalrücklagen</td><td>500.000</td></tr>
+                  <tr><td></td><td></td><td>Gewinnrücklagen</td><td>1.000.000</td></tr>
+                  <tr><td></td><td></td><td>Gewinnvortrag</td><td>250.000</td></tr>
+                  <tr><td></td><td></td><td>Rückstellungen</td><td>900.000</td></tr>
+                  <tr><td></td><td></td><td>Verbindlichkeiten</td><td>3.800.000</td></tr>
+                  <tr style="font-weight:bold;"><td>Summe</td><td>8.000.000</td><td>Summe</td><td>8.000.000</td></tr>
+                </table>
+              </div>
+              <p><strong>c) EK-Quote:</strong></p>
+              <p>Vorher: EK = 2.000.000 + 500.000 + 800.000 = 3.300.000 → 3.300.000/7.700.000 = <strong>42,9%</strong></p>
+              <p>Nachher: EK = 3.300.000 + 200.000 + 250.000 = 3.750.000 → 3.750.000/8.000.000 = <strong>46,9%</strong></p>
+              <p>Verbesserung um 4 Prozentpunkte.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ QUIZ ============ -->
+    <div class="tab-content" id="quiz">
+      <section class="content-section quiz-section">
+        <h2>Quiz: Bilanz und Gewinn- und Verlustrechnung</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <!-- ============ LERNKARTEN ============ -->
+    <div class="tab-content" id="lernkarten">
+      <section class="content-section flashcards-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zurück</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+        </div>
+        <div class="flashcard-counter" id="flashcard-counter">1 / 8</div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+    <!-- ============ ZUSAMMENFASSUNG ============ -->
+    <div class="tab-content" id="zusammenfassung">
+      <section class="content-section summary-section">
+        <h2>Zusammenfassung</h2>
+        <button class="print-btn" onclick="printSummary()">🖨️ Zusammenfassung drucken</button>
+        <ul>
+          <li>Die <strong>Bilanz</strong> ist eine Stichtagsrechnung und gliedert sich in <strong>Aktiva</strong> (Mittelverwendung) und <strong>Passiva</strong> (Mittelherkunft).</li>
+          <li>Die <strong>Bilanzgleichung</strong> lautet: <strong>Aktiva = Passiva</strong>. Beide Seiten müssen stets gleich sein.</li>
+          <li>Auf der <strong>Aktivseite</strong> findet man: Anlagevermögen (immateriell, materiell, finanziell), Umlaufvermögen (Vorrate, Forderungen, Kasse) und ARAP.</li>
+          <li>Auf der <strong>Passivseite</strong> findet man: Eigenkapital (gezeichnetes Kapital, Rücklagen, Gewinnvortrag), Rückstellungen, Verbindlichkeiten und PRAP.</li>
+          <li>Die <strong>GuV</strong> nach Gesamtkostenverfahren zeigt die Entstehung des Jahresüberschusses: Umsatzerlose +/- Bestandsveränderungen = Betriebsleistung, abzüglich Material, Personal, AfA und sonstiger Aufwendungen = EBIT, +/- Finanzergebnis = EBT, abzüglich Steuern = Jahresüberschuss.</li>
+          <li>Der <strong>Jahresüberschuss</strong> aus der GuV erhöht das <strong>Eigenkapital</strong> in der Bilanz (Gewinnvortrag oder Einstellung in Rücklagen).</li>
+          <li><strong>EBIT</strong> = Ergebnis vor Zinsen und Steuern, <strong>EBT</strong> = Ergebnis vor Steuern.</li>
+          <li>Bilanzveränderungen: Aktivtausch, Passivtausch, Bilanzverlängerung (beide Seiten steigen), Bilanzverkürzung (beide Seiten sinken).</li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    // ===== FLASHCARD DATA =====
+    const flashcards = [
+      { term: 'Bilanz', definition: 'Gegenüberstellung von Vermögen (Aktiva) und Kapital (Passiva) eines Unternehmens zu einem bestimmten Stichtag.', example: 'Zeigt, was ein Unternehmen besitzt (Aktiva) und wie es finanziert ist (Passiva).' },
+      { term: 'Aktiva', definition: 'Die linke Seite der Bilanz. Zeigt die Mittelverwendung (Vermögen) des Unternehmens.', example: 'Gegliedert nach abnehmender Liquidität: AV, UV, ARAP.' },
+      { term: 'Passiva', definition: 'Die rechte Seite der Bilanz. Zeigt die Mittelherkunft (Kapital) des Unternehmens.', example: 'Gegliedert nach abnehmender Dringlichkeit: EK, Rückstellungen, Verbindlichkeiten, PRAP.' },
+      { term: 'Bilanzgleichung', definition: 'Aktiva = Passiva. Das Gesamtvermögen (Aktiva) entspricht stets dem Gesamtkapital (Passiva).', example: 'Wenn ein Unternehmen 2 Mio. € Vermögen hat, muss auch die Kapitalseite 2 Mio. € betragen.' },
+      { term: 'Gewinn- und Verlustrechnung (GuV)', definition: 'Gegenüberstellung aller Erträge und Aufwendungen eines Geschäftsjahres zur Ermittlung des Jahresüberschusses oder -fehlbetrags.', example: 'Wird nach dem Gesamtkostenverfahren oder Umsatzkostenverfahren aufgestellt.' },
+      { term: 'EBIT', definition: 'Earnings Before Interest and Taxes — das Betriebsergebnis vor Abzug von Zinsen und Steuern.', example: 'Wichtigster Indikator für die operative Ertragskraft eines Unternehmens.' },
+      { term: 'Jahresüberschuss', definition: 'Der Gewinn eines Geschäftsjahres. Ergibt sich aus: Erträge - Aufwendungen. Erhöht das Eigenkapital.', example: 'Ein Unternehmen erwirtschaftet 500.000 € Jahresüberschuss → Eigenkapital steigt um 500.000 €.' },
+      { term: 'Gesamtkostenverfahren', definition: 'Methode der GuV-Gliederung, bei der die Gesamtkosten (Material, Personal, AfA) den Umsatzerlösen gegenübergestellt werden.', example: 'Umsatzerlöse +/- Bestandsveränderungen = Betriebsleistung - Aufwandsarten = Betriebsergebnis.' },
+    ];
+
+    // ===== QUIZ DATA =====
+    const quizData = [
+      {
+        question: 'Wie lautet die Bilanzgleichung?',
+        options: ['Aktiva > Passiva', 'Aktiva = Passiva', 'Aktiva < Passiva', 'Aktiva + Passiva = 0'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Die Bilanzgleichung lautet: Aktiva = Passiva. Beide Seiten müssen stets ausgeglichen sein.'
+      },
+      {
+        question: 'Welche Posten gehören zum Anlagevermögen?',
+        options: ['Maschinen, Patente, Beteiligungen', 'Vorräte, Forderungen, Kasse', 'Verbindlichkeiten, Rückstellungen', 'Eigenkapital, Gewinnrücklagen'],
+        answer: 0,
+        type: 'single',
+        explanation: 'Maschinen (materiell), Patente (immateriell) und Beteiligungen (Finanzanlagen) gehören zum Anlagevermögen.'
+      },
+      {
+        question: 'Was bedeutet EBIT?',
+        options: ['Ergebnis vor Steuern', 'Ergebnis vor Zinsen und Steuern', 'Ergebnis nach Steuern', 'Ergebnis vor Abschreibungen'],
+        answer: 1,
+        type: 'single',
+        explanation: 'EBIT = Earnings Before Interest and Taxes = Ergebnis vor Zinsen und Steuern (Betriebsergebnis).'
+      },
+      {
+        question: 'Die Passivseite der Bilanz zeigt die Mittelverwendung.',
+        options: ['Wahr', 'Falsch'],
+        answer: 1,
+        type: 'truefalse',
+        explanation: 'Die Passivseite zeigt die Mittelherkunft (Finanzierung). Die Aktivseite zeigt die Mittelverwendung (Vermögen).'
+      },
+      {
+        question: 'Welche Position gehört zu den aktiven Rechnungsabgrenzungsposten (ARAP)?',
+        options: ['Im Voraus bezahlte Versicherungsprämie', 'Erhaltene Anzahlungen', 'Rückstellungen für Steuern', 'Gewinnvortrag'],
+        answer: 0,
+        type: 'single',
+        explanation: 'Im Voraus bezahlte Aufwendungen (z. B. Versicherung) werden als ARAP aktiviert, da sie wirtschaftlich das Folgejahr betreffen.'
+      },
+      {
+        question: 'Was versteht man unter dem Gesamtkostenverfahren?',
+        options: ['Eine Methode der GuV, bei der nur variable Kosten erfasst werden', 'Eine Methode der GuV, bei der die Gesamtkosten den Umsätzen gegenübergestellt werden', 'Eine Bilanzierungsmethode für Konzerne', 'Ein Verfahren zur Berechnung der Abschreibung'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Beim Gesamtkostenverfahren werden alle Aufwandsarten (Material, Personal, AfA) in einer Staffelform den Umsätzen gegenübergestellt.'
+      },
+      {
+        question: 'Ein Jahresfehlbetrag vermindert das Eigenkapital.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Ein Verlust (Jahresfehlbetrag) verringert das Eigenkapital, da er vom Gewinnvortrag abgezogen oder mit Rücklagen verrechnet wird.'
+      },
+      {
+        question: 'Welche Reihenfolge der Aktivseite ist richtig (nach abnehmender Liquidität)?',
+        options: ['Umlaufvermögen → Anlagevermögen → ARAP', 'Anlagevermögen → Umlaufvermögen → ARAP', 'ARAP → Anlagevermögen → Umlaufvermögen', 'Anlagevermögen → ARAP → Umlaufvermögen'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Die Aktivseite wird nach abnehmender Liquidität gegliedert: Zuerst das langfristige AV, dann das kurzfristigere UV, dann ARAP.'
+      },
+      {
+        question: 'Wie wird der Jahresüberschuss in der Bilanz erfasst?',
+        options: ['Aktivseite als ARAP', 'Passivseite als Eigenkapital (Gewinnvortrag/Rücklagen)', 'Passivseite als Verbindlichkeit', 'Aktivseite als Forderung'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Der Jahresüberschuss wird auf der Passivseite im Eigenkapital erfasst — entweder als Gewinnvortrag oder durch Einstellung in Rücklagen.'
+      },
+      {
+        question: 'Was passiert bei einer Bilanzverlängerung?',
+        options: ['Ein Aktivposten steigt, ein Passivposten sinkt', 'Ein Aktivposten steigt, ein anderer sinkt', 'Ein Aktiv- und ein Passivposten steigen', 'Ein Aktiv- und ein Passivposten sinken'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Bei einer Bilanzverlängerung steigen sowohl ein Aktiv- als auch ein Passivposten, z. B. bei einer Kreditaufnahme (Bankguthaben steigt, Verbindlichkeiten steigen).'
+      }
+    ];
+  </script>
+</body>
+</html>

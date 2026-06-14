@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCG-Matrix - BWM Modul 5</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .bcg-svg { display: flex; justify-content: center; margin: 2rem 0; }
+        .bcg-svg svg { max-width: 550px; height: auto; }
+        .product-placer { background: #1a1a2e; border: 1px solid #e94560; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; text-align: center; }
+        .product-placer .matrix-area { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; width: 400px; height: 400px; margin: 1rem auto; border: 2px solid #e94560; position: relative; }
+        .product-placer .quadrant { padding: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.85rem; }
+        .product-placer .q-stars { background: rgba(233,69,96,0.15); }
+        .product-placer .q-questions { background: rgba(83,52,131,0.15); }
+        .product-placer .q-cows { background: rgba(15,52,96,0.15); }
+        .product-placer .q-dogs { background: rgba(100,100,100,0.15); }
+        .product-placer .axis-label { position: absolute; font-weight: bold; color: #e94560; }
+        .strategy-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .strategy-table th, .strategy-table td { border: 1px solid #333; padding: 0.7rem; text-align: left; }
+        .strategy-table th { background: #16213e; color: #e94560; }
+        .strategy-table tr:nth-child(even) { background: #1a1a2e; }
+    </style>
+</head>
+<body>
+    
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#003E7E" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#003E7E" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#003E7E" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#003E7E"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+      <a href="../index.html" style="color:#C8D8E8;font-size:0.75rem;display:block;margin-top:4px;">&larr; Dashboard</a>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 1: Externe UR</span></button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 2: Interne UR</span></button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 3: Betriebl. Funktionen</span></button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distribution</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikation</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffung</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 4: Organisation</span></button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 5: Management</span></button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="index.html">&Uuml;bersicht</a></li>
+          <li><a href="managementprozess.html">Managementprozess</a></li>
+          <li><a href="planung.html">Planung</a></li>
+          <li><a href="bcg-matrix.html" class="active">BCG-Matrix</a></li>
+          <li><a href="unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="finanzierung.html">Finanzierung</a></li>
+          <li><a href="investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="unternehmenszusammen-schluesse.html">Zusammenschl&uuml;sse</a></li>
+          <li><a href="businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 6: Recht</span></button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" onclick="toggleDarkMode()">&#9790; Dark Mode</button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content" id="mainContent" data-page-id="m5_bcg_matrix">
+        <button class="sidebar-toggle" id="mobileMenuBtn">&#9776;</button>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="theorie">Theorie</button>
+            <button class="tab-btn" data-tab="bsp">Beispiele</button>
+            <button class="tab-btn" data-tab="uebungen">Übungen</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+        </div>
+
+        <section class="tab-content active" id="theorie">
+            <h1>BCG-Matrix</h1>
+            <p class="subtitle">Portfolio-Analyse nach der Boston Consulting Group</p>
+
+            <div class="card">
+                <h2>Was ist die BCG-Matrix?</h2>
+                <p>Die BCG-Matrix (auch Portfolio-Analyse oder 4-Felder-Matrix) ist ein strategisches Planungsinstrument der Boston Consulting Group. Sie bewertet die strategische Position von strategischen Geschäftseinheiten (SGE) oder Produkten anhand von zwei Dimensionen:</p>
+                <ul>
+                    <li><strong>Relativer Marktanteil:</strong> Eigenes Marktvolumen geteilt durch das des größten Konkurrenten (→ horizontale Achse, links = hoch)</li>
+                    <li><strong>Marktwachstum:</strong> Jährliches Wachstum des relevanten Marktes (→ vertikale Achse, oben = hoch)</li>
+                </ul>
+                <p>Die Matrix wird in vier Felder unterteilt, denen jeweils eine Normstrategie zugeordnet ist.</p>
+            </div>
+
+            <div class="card">
+                <h2>Die BCG-Matrix</h2>
+                <div class="bcg-svg">
+                    <svg viewBox="0 0 550 500" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="550" height="500" fill="#0f0f23" rx="10"/>
+
+                        <!-- Matrix Hintergrund -->
+                        <rect x="75" y="60" width="400" height="400" fill="none" stroke="#e94560" stroke-width="3"/>
+                        <line x1="275" y1="60" x2="275" y2="460" stroke="#e94560" stroke-width="2" stroke-dasharray="6,4"/>
+                        <line x1="75" y1="260" x2="475" y2="260" stroke="#e94560" stroke-width="2" stroke-dasharray="6,4"/>
+
+                        <!-- Question Marks -->
+                        <rect x="275" y="60" width="200" height="200" fill="#533483" opacity="0.2"/>
+                        <text x="375" y="120" text-anchor="middle" fill="#e94560" font-weight="bold" font-size="14">QUESTION MARKS</text>
+                        <text x="375" y="140" text-anchor="middle" fill="#aaa" font-size="10">Fragezeichen</text>
+                        <text x="375" y="200" text-anchor="middle" fill="#aaa" font-size="10">Hohes Wachstum</text>
+                        <text x="375" y="215" text-anchor="middle" fill="#aaa" font-size="10">Niedriger Marktanteil</text>
+
+                        <!-- Stars -->
+                        <rect x="75" y="60" width="200" height="200" fill="#e94560" opacity="0.2"/>
+                        <text x="175" y="120" text-anchor="middle" fill="#e94560" font-weight="bold" font-size="14">STARS</text>
+                        <text x="175" y="140" text-anchor="middle" fill="#aaa" font-size="10">Stars</text>
+                        <text x="175" y="200" text-anchor="middle" fill="#aaa" font-size="10">Hohes Wachstum</text>
+                        <text x="175" y="215" text-anchor="middle" fill="#aaa" font-size="10">Hoher Marktanteil</text>
+
+                        <!-- Cash Cows -->
+                        <rect x="75" y="260" width="200" height="200" fill="#0f3460" opacity="0.3"/>
+                        <text x="175" y="320" text-anchor="middle" fill="#e94560" font-weight="bold" font-size="14">CASH COWS</text>
+                        <text x="175" y="340" text-anchor="middle" fill="#aaa" font-size="10">Milchkühe</text>
+                        <text x="175" y="400" text-anchor="middle" fill="#aaa" font-size="10">Niedriges Wachstum</text>
+                        <text x="175" y="415" text-anchor="middle" fill="#aaa" font-size="10">Hoher Marktanteil</text>
+
+                        <!-- Dogs -->
+                        <rect x="275" y="260" width="200" height="200" fill="#666" opacity="0.15"/>
+                        <text x="375" y="320" text-anchor="middle" fill="#e94560" font-weight="bold" font-size="14">DOGS</text>
+                        <text x="375" y="340" text-anchor="middle" fill="#aaa" font-size="10">Arme Hunde</text>
+                        <text x="375" y="400" text-anchor="middle" fill="#aaa" font-size="10">Niedriges Wachstum</text>
+                        <text x="375" y="415" text-anchor="middle" fill="#aaa" font-size="10">Niedriger Marktanteil</text>
+
+                        <!-- Achsenbeschriftungen -->
+                        <text x="275" y="485" text-anchor="middle" fill="white" font-weight="bold" font-size="13">← hoch / Relativer Marktanteil / niedrig →</text>
+                        <text x="15" y="260" text-anchor="middle" fill="white" font-weight="bold" font-size="13" transform="rotate(-90,15,260)">Marktwachstum →</text>
+                        <text x="510" y="260" text-anchor="middle" fill="white" font-weight="bold" font-size="13" transform="rotate(90,510,260)">Wachstum hoch →</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Die vier Felder im Detail</h2>
+
+                <h3>Stars (Stars)</h3>
+                <p>Produkte mit hohem Marktanteil in einem wachsenden Markt. Sie generieren hohe Umsätze, benötigen aber auch hohe Investitionen, um das Wachstum zu finanzieren.</p>
+                <ul>
+                    <li><strong>Kennzeichen:</strong> Hohes Wachstum, hoher Marktanteil</li>
+                    <li><strong>Cashflow:</strong> Neutral bis negativ (hohe Investitionen)</li>
+                    <li><strong>Strategie:</strong> Investieren, Wachstum fördern, Marktposition verteidigen</li>
+                    <li><strong>Ziel:</strong> Entwicklung zur Cash Cow</li>
+                </ul>
+
+                <h3>Cash Cows (Milchkühe)</h3>
+                <p>Produkte mit hohem Marktanteil in einem stagnierenden oder schrumpfenden Markt. Sie generieren mehr Cash als sie benötigen.</p>
+                <ul>
+                    <li><strong>Kennzeichen:</strong> Niedriges Wachstum, hoher Marktanteil</li>
+                    <li><strong>Cashflow:</strong> Stark positiv</li>
+                    <li><strong>Strategie:</strong> Abschöpfen ("Harvesting"), Gewinne realisieren, geringe Investitionen</li>
+                    <li><strong>Ziel:</strong> Finanzierung von Stars und Question Marks</li>
+                </ul>
+
+                <h3>Question Marks (Fragezeichen)</h3>
+                <p>Produkte mit niedrigem Marktanteil in einem wachsenden Markt. Sie haben Potenzial, sind aber riskant.</p>
+                <ul>
+                    <li><strong>Kennzeichen:</strong> Hohes Wachstum, niedriger Marktanteil</li>
+                    <li><strong>Cashflow:</strong> Stark negativ</li>
+                    <li><strong>Strategie:</strong> Investieren und Marktanteil aufbauen ODER desinvestieren</li>
+                    <li><strong>Ziel:</strong> Entwicklung zum Star oder Rückzug</li>
+                </ul>
+
+                <h3>Dogs (Arme Hunde)</h3>
+                <p>Produkte mit niedrigem Marktanteil in einem stagnierenden oder schrumpfenden Markt.</p>
+                <ul>
+                    <li><strong>Kennzeichen:</strong> Niedriges Wachstum, niedriger Marktanteil</li>
+                    <li><strong>Cashflow:</strong> Neutral bis negativ</li>
+                    <li><strong>Strategie:</strong> Desinvestieren, Rückzug, Eliminierung</li>
+                    <li><strong>Ziel:</strong> Ressourcen freisetzen für vielversprechendere Produkte</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Normstrategien</h2>
+                <table class="strategy-table">
+                    <thead>
+                        <tr>
+                            <th>Feld</th>
+                            <th>Strategie</th>
+                            <th>Maßnahmen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Stars</td>
+                            <td>Investitionsstrategie</td>
+                            <td>Kapazitäten ausbauen, Marketing verstärken, Marktanteil halten/ausbauen</td>
+                        </tr>
+                        <tr>
+                            <td>Cash Cows</td>
+                            <td>Abschöpfungsstrategie</td>
+                            <td>Preise stabil halten, Kosten senken, Investitionen minimieren, Gewinne abschöpfen</td>
+                        </tr>
+                        <tr>
+                            <td>Question Marks</td>
+                            <td>Selektionsstrategie</td>
+                            <td>Entscheiden: Investition (→ Star) oder Desinvestition (→ Dog)</td>
+                        </tr>
+                        <tr>
+                            <td>Dogs</td>
+                            <td>Desinvestitionsstrategie</td>
+                            <td>Auslaufen lassen, verkaufen oder vom Markt nehmen</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Kritik an der BCG-Matrix</h2>
+                <ul>
+                    <li>Reduktion auf nur zwei Dimensionen</li>
+                    <li>Marktwachstum als einziger Erfolgsfaktor</li>
+                    <li>Relativer Marktanteil schwer zu ermitteln</li>
+                    <li>Keine Berücksichtigung von Synergien zwischen Produkten</li>
+                    <li>Vereinfachte Normstrategien können in der Praxis zu kurz greifen</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Produktplatzierer (Interaktiv)</h2>
+                <div class="product-placer">
+                    <p>Klicke in die Matrix, um ein Produkt zu platzieren. Analysiere die Position.</p>
+                    <div id="interactiveMatrix" class="matrix-area" style="width:400px;height:400px;margin:1rem auto;border:2px solid #e94560;position:relative;cursor:crosshair;background:#0f0f23;">
+                        <div style="position:absolute;top:0;left:0;width:50%;height:50%;background:rgba(233,69,96,0.08);pointer-events:none;display:flex;align-items:center;justify-content:center;color:#e94560;font-size:0.75rem;font-weight:bold;">STARS</div>
+                        <div style="position:absolute;top:0;right:0;width:50%;height:50%;background:rgba(83,52,131,0.08);pointer-events:none;display:flex;align-items:center;justify-content:center;color:#e94560;font-size:0.75rem;font-weight:bold;">QUESTION MARKS</div>
+                        <div style="position:absolute;bottom:0;left:0;width:50%;height:50%;background:rgba(15,52,96,0.08);pointer-events:none;display:flex;align-items:center;justify-content:center;color:#e94560;font-size:0.75rem;font-weight:bold;">CASH COWS</div>
+                        <div style="position:absolute;bottom:0;right:0;width:50%;height:50%;background:rgba(100,100,100,0.1);pointer-events:none;display:flex;align-items:center;justify-content:center;color:#e94560;font-size:0.75rem;font-weight:bold;">DOGS</div>
+                        <div id="placedProducts" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></div>
+                        <div id="productCount" style="position:absolute;bottom:-2rem;left:0;width:100%;text-align:center;color:#aaa;font-size:0.8rem;pointer-events:none;">Produkte: 0 | Klicke in die Matrix</div>
+                    </div>
+                    <p style="margin-top:0.5rem;"><small>X-Achse: Relativer Marktanteil (links = hoch) | Y-Achse: Marktwachstum (oben = hoch)</small></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Normstrategie-Pfade</h2>
+                <p>Erfolgreiche Produkte durchlaufen idealtypisch den Pfad: Question Mark → Star → Cash Cow. Dogs sollten vermieden oder eliminiert werden.</p>
+                <p>Wenn ein Question Mark scheitert, wird es direkt zum Dog – ohne je ein Star gewesen zu sein.</p>
+            </div>
+        </section>
+
+        <section class="tab-content" id="bsp">
+            <h2>Beispiele</h2>
+
+            <div class="card">
+                <h3>Bsp. 1: TechAustria GmbH – Produktportfolio</h3>
+                <p><strong>Situation:</strong> TechAustria hat vier Hauptprodukte. Analysiere ihre Position in der BCG-Matrix.</p>
+                <table class="strategy-table">
+                    <thead>
+                        <tr><th>Produkt</th><th>Marktanteil</th><th>Marktwachstum</th><th>BCG-Feld</th><th>Strategie</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>CloudERP Pro</td><td>35% (hoch)</td><td>22% (hoch)</td><td><strong>Star</strong></td><td>Investieren, Marktposition ausbauen</td></tr>
+                        <tr><td>KI-Buchhaltung</td><td>8% (niedrig)</td><td>45% (hoch)</td><td><strong>Question Mark</strong></td><td>Prüfen: Investition oder Rückzug?</td></tr>
+                        <tr><td>Legacy CRM</td><td>50% (hoch)</td><td>3% (niedrig)</td><td><strong>Cash Cow</strong></td><td>Abschöpfen, Gewinne realisieren</td></tr>
+                        <tr><td>Desktop-Tool 1.0</td><td>5% (niedrig)</td><td>-2% (niedrig)</td><td><strong>Dog</strong></td><td>Vom Markt nehmen</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 2: Automobilkonzern</h3>
+                <p><strong>Situation:</strong> Ein großer Automobilhersteller analysiert sein Modellportfolio.</p>
+                <ul>
+                    <li><strong>E-SUV Modell X:</strong> Wachsender Markt für Elektro-SUVs (Wachstum 30%), eigener Marktanteil 20% → Question Mark. Strategie: Hohe Investitionen in Marketing und Produktion.</li>
+                    <li><strong>Kompaktwagen Modell Y:</strong> Stagnierender Markt (-1%), Marktanteil 40% → Cash Cow. Strategie: Minimale Investitionen, Gewinne abschöpfen.</li>
+                    <li><strong>Sportwagen Modell Z:</strong> Wachstum 5% (Nischenmarkt), Marktanteil 60% → Star. Strategie: Position halten, Premium-Image pflegen.</li>
+                    <li><strong>Kleinwagen Modell A:</strong> Schrumpfender Markt (-5%), Marktanteil 3% → Dog. Strategie: Produktion einstellen.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 3: Lebensmittelhersteller</h3>
+                <p><strong>Situation:</strong> Ein mittelständischer Lebensmittelhersteller mit 50 Produkten führt eine BCG-Analyse durch.</p>
+                <ul>
+                    <li><strong>Vegane Burger:</strong> Question Mark – stark wachsender Markt (+40%), aber erst 5% Marktanteil. Entscheidung: Investition in Produktion und Werbung.</li>
+                    <li><strong>Klassische Wurst:</strong> Cash Cow – stagnierender Markt, 45% Marktanteil. Strategie: Kosten optimieren, Gewinne abschöpfen.</li>
+                    <li><strong>Bioprodukt-Linie:</strong> Star – wachsender Markt (+15%), 25% Marktanteil. Investition in Markenaufbau.</li>
+                    <li><strong>Discounter-Marke "Günstig":</strong> Dog – schrumpfender Markt, 2% Marktanteil. Strategie: Auslistung beim Handel.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tab-content" id="uebungen">
+            <h2>Übungen</h2>
+
+            <div class="card exercise" data-exercise="1">
+                <h3>Übung 1: Felder zuordnen</h3>
+                <p>Ordne die Beschreibungen den vier BCG-Feldern zu:</p>
+                <ol>
+                    <li>Hoher Marktanteil, hohes Marktwachstum → ?</li>
+                    <li>Niedriger Marktanteil, niedriges Marktwachstum → ?</li>
+                    <li>Hoher Marktanteil, niedriges Marktwachstum → ?</li>
+                    <li>Niedriger Marktanteil, hohes Marktwachstum → ?</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol3_1')">Lösung anzeigen</button>
+                <div id="sol3_1" class="solution" style="display:none;">
+                    <p>1. Star | 2. Dog | 3. Cash Cow | 4. Question Mark</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="2">
+                <h3>Übung 2: Normstrategien</h3>
+                <p>Welche Normstrategie empfiehlst du für jedes Feld?</p>
+                <ol>
+                    <li>Star → ?</li>
+                    <li>Cash Cow → ?</li>
+                    <li>Question Mark → ?</li>
+                    <li>Dog → ?</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol3_2')">Lösung anzeigen</button>
+                <div id="sol3_2" class="solution" style="display:none;">
+                    <p>1. Investitionsstrategie | 2. Abschöpfungsstrategie | 3. Selektionsstrategie | 4. Desinvestitionsstrategie</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="3">
+                <h3>Übung 3: Cashflow-Bewertung</h3>
+                <p>Wie ist der typische Cashflow in jedem Feld? (positiv / negativ / neutral)</p>
+                <ol>
+                    <li>Star</li>
+                    <li>Cash Cow</li>
+                    <li>Question Mark</li>
+                    <li>Dog</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol3_3')">Lösung anzeigen</button>
+                <div id="sol3_3" class="solution" style="display:none;">
+                    <p>1. Neutral bis negativ | 2. Stark positiv | 3. Stark negativ | 4. Neutral bis negativ</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="4">
+                <h3>Übung 4: Fallstudie Smartphone-Hersteller</h3>
+                <p>Ein Smartphone-Hersteller hat: (A) Premium-Flaggschiff mit 30% Marktanteil in einem stagnierenden Markt (0%), (B) Neue AR-Brille in einem Markt mit 80% Wachstum und 2% Marktanteil, (C) Mittelklasse-Smartphone mit 25% Marktanteil in einem Markt mit 10% Wachstum, (D) Altes Feature-Phone mit 1% Marktanteil in einem schrumpfenden Markt. Ordne zu und nenne Strategien.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol3_4')">Lösung anzeigen</button>
+                <div id="sol3_4" class="solution" style="display:none;">
+                    <p>A = Cash Cow (Abschöpfen) | B = Question Mark (Investition prüfen) | C = Star (Investieren) | D = Dog (Desinvestieren)</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="5">
+                <h3>Übung 5: Kritik der BCG-Matrix</h3>
+                <p>Nenne drei Kritikpunkte an der BCG-Matrix. Welche Alternativen oder Ergänzungen gibt es?</p>
+                <button class="solution-btn" onclick="toggleSolution('sol3_5')">Lösung anzeigen</button>
+                <div id="sol3_5" class="solution" style="display:none;">
+                    <p>Kritik: 1. Nur zwei Dimensionen | 2. Marktwachstum als einziger Erfolgsfaktor | 3. Vereinfachte Normstrategien. Alternativen: McKinsey-Matrix (9-Felder), Lebenszyklus-Analyse, Wettbewerbsvorteils-Matrix.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="quiz">
+            <h2>Quiz</h2>
+            <div id="quiz-container">
+                <div class="card quiz-card" data-question="0">
+                    <p class="quiz-question">1. Welche zwei Dimensionen verwendet die BCG-Matrix?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Umsatz und Gewinn</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Preis und Qualität</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Relativer Marktanteil und Marktwachstum</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kundenzufriedenheit und Kosten</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="1">
+                    <p class="quiz-question">2. Welches BCG-Feld hat einen hohen Marktanteil bei niedrigem Marktwachstum?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Star</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Cash Cow</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Question Mark</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Dog</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="2">
+                    <p class="quiz-question">3. Welche Strategie wird für Dogs empfohlen?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Investieren</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Abschöpfen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Selektieren</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Desinvestieren</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="3">
+                    <p class="quiz-question">4. Welches Feld hat typischerweise den stärksten positiven Cashflow?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Star</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Cash Cow</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Question Mark</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Dog</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="4">
+                    <p class="quiz-question">5. Wohin entwickelt sich ein erfolgreicher Question Mark idealtypisch?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Direkt zur Cash Cow</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Zum Star</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Zum Dog</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Bleibt Question Mark</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="5">
+                    <p class="quiz-question">6. Wofür steht die Abkürzung BCG?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Business Consulting Group</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Boston Consulting Group</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Berlin Consulting Group</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">British Consulting Group</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="6">
+                    <p class="quiz-question">7. Welcher Cashflow ist typisch für Question Marks?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Stark positiv</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Neutral</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Stark negativ</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Wechselnd</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="7">
+                    <p class="quiz-question">8. Was ist eine typische Normstrategie für Stars?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Investitionsstrategie</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Abschöpfungsstrategie</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Desinvestitionsstrategie</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Rückzugsstrategie</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="8">
+                    <p class="quiz-question">9. Welches Unternehmen entwickelte die BCG-Matrix?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">McKinsey</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Accenture</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Boston Consulting Group</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Deloitte</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="9">
+                    <p class="quiz-question">10. Was ist ein Kritikpunkt an der BCG-Matrix?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Zu viele Dimensionen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Zu komplex für die Praxis</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Reduktion auf nur zwei Dimensionen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Berücksichtigt keine Kosten</button>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-result" id="quizResult"></div>
+        </section>
+
+        <section class="tab-content" id="flashcards">
+            <h2>Flashcards</h2>
+            <div class="flashcard-container" id="flashcardContainer">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche vier Felder hat die BCG-Matrix?</p></div>
+                        <div class="flashcard-back"><p>Stars, Cash Cows, Question Marks, Dogs</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche Dimensionen hat die BCG-Matrix?</p></div>
+                        <div class="flashcard-back"><p>Relativer Marktanteil (horizontal) und Marktwachstum (vertikal)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche Normstrategie gilt für Cash Cows?</p></div>
+                        <div class="flashcard-back"><p>Abschöpfungsstrategie (Harvesting) – Gewinne realisieren, wenig investieren</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche Strategie gilt für Question Marks?</p></div>
+                        <div class="flashcard-back"><p>Selektionsstrategie – entweder investieren (Richtung Star) oder desinvestieren</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welches Feld hat den stärksten positiven Cashflow?</p></div>
+                        <div class="flashcard-back"><p>Cash Cows – sie generieren mehr Cash als sie benötigen</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Idealer Produktpfad in der BCG-Matrix?</p></div>
+                        <div class="flashcard-back"><p>Question Mark → Star → Cash Cow</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wohin entwickelt sich ein gescheitertes Question Mark?</p></div>
+                        <div class="flashcard-back"><p>Zum Dog – niedriger Marktanteil bei niedrigem Wachstum</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist eine typische Dog-Strategie?</p></div>
+                        <div class="flashcard-back"><p>Desinvestition – Produkt vom Markt nehmen oder verkaufen</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-nav">
+                <button onclick="prevFlashcard()">Zurück</button>
+                <span id="flashcardCounter">1 / 8</span>
+                <button onclick="nextFlashcard()">Weiter</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../main.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var matrix = document.getElementById('interactiveMatrix');
+        if (!matrix) return;
+        var placedDiv = document.getElementById('placedProducts');
+        var countDiv = document.getElementById('productCount');
+        var products = [];
+        var colors = ['#e94560', '#0f3460', '#533483', '#f0a500', '#00b4d8', '#e76f51', '#2a9d8f'];
+
+        matrix.addEventListener('click', function(e) {
+            var rect = matrix.getBoundingClientRect();
+            var x = e.clientX - rect.left;
+            var y = e.clientY - rect.top;
+            var pctX = (x / rect.width * 100).toFixed(1);
+            var pctY = (y / rect.height * 100).toFixed(1);
+            var quadrant = '';
+            if (pctX < 50 && pctY < 50) quadrant = 'Star';
+            else if (pctX >= 50 && pctY < 50) quadrant = 'Question Mark';
+            else if (pctX < 50 && pctY >= 50) quadrant = 'Cash Cow';
+            else quadrant = 'Dog';
+
+            var color = colors[products.length % colors.length];
+            var dot = document.createElement('div');
+            dot.style.cssText = 'position:absolute;width:16px;height:16px;background:'+color+';border:2px solid white;border-radius:50%;left:'+pctX+'%;top:'+pctY+'%;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;';
+            dot.title = 'Produkt '+(products.length+1)+': '+quadrant+' ('+pctX+'%, '+pctY+'%)';
+            dot.addEventListener('click', function(ev) {
+                ev.stopPropagation();
+                this.remove();
+                var idx = products.indexOf(parseInt(this.dataset.idx));
+                if (idx > -1) products.splice(idx, 1);
+                updateCount();
+            });
+            dot.dataset.idx = products.length;
+            placedDiv.appendChild(dot);
+            products.push({x: pctX, y: pctY, q: quadrant});
+            updateCount();
+        });
+
+        function updateCount() {
+            if (countDiv) countDiv.textContent = 'Produkte: '+products.length + ' | Klicke in die Matrix';
+        }
+    });
+    </script>
+<script>
+const quizData = [
+  { question: "Welche zwei Dimensionen verwendet die BCG-Matrix zur Positionierung von Produkten?", options: ["Umsatz und Gewinn", "Relativer Marktanteil und Marktwachstum", "Preis und Qualität", "Kosten und Kundenzufriedenheit"], answer: 1, explanation: "Die BCG-Matrix positioniert Produkte anhand des relativen Marktanteils (horizontal) und des Marktwachstums (vertikal).", type: "single" },
+  { question: "Fragezeichen (Question Marks) haben einen hohen Marktanteil in einem wachsenden Markt.", options: ["Wahr", "Falsch", "", ""], answer: 1, explanation: "Question Marks haben einen niedrigen Marktanteil bei hohem Marktwachstum. Sie sind riskant, da sie hohe Investitionen benötigen, aber noch keine starke Marktposition haben.", type: "truefalse" },
+  { question: "Welches BCG-Feld hat einen hohen Marktanteil bei niedrigem Marktwachstum?", options: ["Star", "Cash Cow", "Question Mark", "Dog"], answer: 1, explanation: "Cash Cows (Milchkühe) haben einen hohen Marktanteil in einem stagnierenden oder schrumpfenden Markt. Sie generieren mehr Cash als sie benötigen.", type: "single" },
+  { question: "Welche Normstrategie wird für Dogs (Arme Hunde) empfohlen?", options: ["Investitionsstrategie", "Abschöpfungsstrategie", "Selektionsstrategie", "Desinvestitionsstrategie"], answer: 3, explanation: "Für Dogs wird die Desinvestitionsstrategie empfohlen: Produkte auslaufen lassen, verkaufen oder vom Markt nehmen, um Ressourcen freizusetzen.", type: "single" },
+  { question: "Cash Cows generieren mehr Cash als sie benötigen.", options: ["Wahr", "Falsch", "", ""], answer: 0, explanation: "Cash Cows haben einen stark positiven Cashflow. Sie benötigen kaum Investitionen, da der Markt stagniert, und schöpfen Gewinne ab.", type: "truefalse" },
+  { question: "Wohin entwickelt sich ein erfolgreicher Question Mark idealtypisch?", options: ["Direkt zur Cash Cow", "Zum Star", "Zum Dog", "Bleibt ein Question Mark"], answer: 1, explanation: "Der ideale Pfad ist: Question Mark wird durch Investitionen zum Star (hoher Marktanteil, hohes Wachstum) und später zur Cash Cow.", type: "single" },
+  { question: "Welcher Cashflow ist typisch für Question Marks?", options: ["Stark positiv", "Neutral", "Stark negativ", "Wechselnd"], answer: 2, explanation: "Question Marks haben einen stark negativen Cashflow, da sie hohe Investitionen benötigen, um Marktanteile in einem wachsenden Markt aufzubauen.", type: "single" },
+  { question: "Welche der folgenden Aussagen zur BCG-Matrix sind korrekt?", options: ["Stars haben einen hohen Marktanteil bei hohem Marktwachstum", "Cash Cows haben einen niedrigen Marktanteil bei niedrigem Wachstum", "Dogs sollten mit Investitionsstrategie gefördert werden", "Question Marks haben einen niedrigen Marktanteil bei hohem Wachstum"], answer: [0, 3], explanation: "Stars (hoch/hoch) und Question Marks (niedrig/hoch) sind korrekt. Cash Cows haben hohen Marktanteil bei niedrigem Wachstum, Dogs sollten desinvestiert werden.", type: "multiple" },
+  { question: "Welches Unternehmen entwickelte die BCG-Matrix?", options: ["McKinsey & Company", "Boston Consulting Group", "Accenture", "Deloitte"], answer: 1, explanation: "Die BCG-Matrix wurde von der Boston Consulting Group (daher BCG) in den 1970er-Jahren entwickelt.", type: "single" },
+  { question: "Was beschreibt der relative Marktanteil in der BCG-Matrix?", options: ["Eigenes Marktvolumen geteilt durch das des größten Konkurrenten", "Der absolute Umsatz des Produkts", "Der Marktanteil im Vergleich zum Vorjahr", "Die Anzahl der Kunden im Markt"], answer: 0, explanation: "Der relative Marktanteil ist das eigene Marktvolumen geteilt durch das des größten Konkurrenten. Er ist die horizontale Achse der Matrix (links = hoch).", type: "single" }
+];
+const flashcards = [
+  { term: "BCG-Matrix", definition: "Strategisches Planungsinstrument der Boston Consulting Group zur Bewertung von Produkten anhand von Marktanteil und Marktwachstum.", example: "Ein Unternehmen ordnet seine vier Produkte in die 4-Felder-Matrix ein, um Normstrategien abzuleiten." },
+  { term: "Star", definition: "Produkt mit hohem Marktanteil in einem stark wachsenden Markt. Erfordert hohe Investitionen, um die Position zu halten.", example: "Das Premium-Flaggschiff eines Smartphone-Herstellers mit 30% Marktanteil in einem Markt mit 15% Wachstum." },
+  { term: "Cash Cow", definition: "Produkt mit hohem Marktanteil in einem stagnierenden oder schrumpfenden Markt. Generiert mehr Cash als es benötigt.", example: "Ein etabliertes CRM-System mit 50% Marktanteil in einem Markt mit nur 2% Wachstum." },
+  { term: "Question Mark", definition: "Produkt mit niedrigem Marktanteil in einem stark wachsenden Markt. Hohes Potenzial, aber auch hohes Risiko.", example: "Eine neue AR-Brille mit 2% Marktanteil in einem Markt mit 80% Wachstum." },
+  { term: "Dog", definition: "Produkt mit niedrigem Marktanteil in einem stagnierenden oder schrumpfenden Markt. Empfohlene Strategie: Desinvestition.", example: "Ein veraltetes Desktop-Tool mit 3% Marktanteil in einem schrumpfenden Markt von -5%." },
+  { term: "Marktanteil", definition: "Relativer Anteil eines Unternehmens am Gesamtmarkt, gemessen am Umsatz oder der Absatzmenge.", example: "Ein Unternehmen mit 25% Marktanteil bedeutet, dass jeder vierte Euro im Markt bei diesem Unternehmen ausgegeben wird." },
+  { term: "Marktwachstum", definition: "Jährliche prozentuale Veränderung des relevanten Marktvolumens. Eine der beiden Dimensionen der BCG-Matrix.", example: "Ein Markt mit 20% Wachstum gilt als hoch (z. B. Elektromobilität), ein Markt mit 2% als niedrig (z. B. klassische Verbrenner)." },
+  { term: "Normstrategie", definition: "Standardisierte Handlungsempfehlung für ein bestimmtes BCG-Feld: Investieren, Abschöpfen, Selektieren oder Desinvestieren.", example: "Für einen Star lautet die Normstrategie: Investitionsstrategie — Kapazitäten ausbauen und Marktanteil verteidigen." },
+  { term: "Produktlebenszyklus", definition: "Modell, das die Phasen eines Produkts von der Einführung über Wachstum und Reife bis zum Rückgang beschreibt.", example: "Ein Produkt durchläuft: Einführung (Question Mark) → Wachstum (Star) → Reife (Cash Cow) → Rückgang (Dog)." },
+  { term: "Portfolio-Analyse", definition: "Methode zur strategischen Bewertung des gesamten Produkt- oder Geschäftsfeldportfolios eines Unternehmens.", example: "Die BCG-Matrix ist eine Portfolio-Analyse, die alle strategischen Geschäftseinheiten in vier Quadranten einordnet." }
+];
+</script>
+</body>
+</html>

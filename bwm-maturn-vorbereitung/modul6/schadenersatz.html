@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schadenersatz – BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m6_schadenersatz">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">&#8250;</span>
+      <a href="../modul6/index.html">Modul 6: Recht</a>
+      <span class="sep">&#8250;</span>
+      <span class="current">Schadenersatz</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Schadenersatz</h1>
+    </div>
+
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Die vier Voraussetzungen der Schadenersatzhaftung pr&uuml;fen</li>
+          <li>Verschuldensarten (Vorsatz, Fahrl&auml;ssigkeit) unterscheiden</li>
+          <li>Den Haftungsumfang nach Verschuldensgrad bestimmen</li>
+          <li>Haftungsbefreiungsgr&uuml;nde kennen</li>
+          <li>Die Produkthaftung nach dem PHG erkl&auml;ren</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128218;</span>
+          Theorie
+        </span>
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128337;</span>
+          ca. 50 Min
+        </span>
+      </div>
+    </div>
+
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span>Lernfortschritt</span>
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">&Uuml;bungen</button>
+      <button class="tab-btn" data-tab="quiz">Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">Lernkarten</button>
+    </div>
+
+    <!-- ==================== THEORIE ==================== -->
+    <div class="tab-content active" id="theorie">
+
+      <section class="content-section">
+        <h2>Grundlagen des Schadenersatzrechts</h2>
+        <p>Das Schadenersatzrecht ist im ABGB (&sect;&sect; 1293&ndash;1341) geregelt. Die zentrale Norm ist &sect; 1295 ABGB: <em>"Jeder ist berechtigt, von dem Besch&auml;diger den Ersatz des Schadens zu fordern, den dieser ihm durch ein Verschulden zugef&uuml;gt hat."</em> Grundlage ist das Prinzip der <strong>Verschuldenshaftung</strong>: Nur wer schuldhaft handelt, haftet. Daneben gibt es die <strong>Gef&auml;hrdungshaftung</strong> (z. B. EKHG f&uuml;r Kfz, PHG f&uuml;r Produkte).</p>
+
+        <h3>Die vier Voraussetzungen der Schadenersatzhaftung</h3>
+        <p>Damit ein Schadenersatzanspruch besteht, m&uuml;ssen vier Voraussetzungen (kumulativ) vorliegen:</p>
+
+        <div class="svg-diagram">
+          <svg viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:Arial,sans-serif;">
+            <!-- Titel -->
+            <text x="350" y="30" text-anchor="middle" font-weight="bold" font-size="16" fill="#003E7E">Pr&uuml;fschema Schadenersatz (&sect; 1295 ABGB)</text>
+
+            <!-- Schritt 1 -->
+            <rect x="80" y="55" width="540" height="55" rx="8" fill="#E8F0FE" stroke="#003E7E" stroke-width="2"/>
+            <circle cx="100" cy="82" r="14" fill="#003E7E"/>
+            <text x="100" y="87" text-anchor="middle" font-weight="bold" font-size="13" fill="#fff">1</text>
+            <text x="125" y="78" font-weight="bold" font-size="13" fill="#003E7E">Schaden</text>
+            <text x="125" y="96" font-size="11" fill="#333">Verm&ouml;gensschaden oder ideeller Schaden (&sect; 1293 ABGB)</text>
+
+            <!-- Pfeil -->
+            <line x1="350" y1="110" x2="350" y2="130" stroke="#003E7E" stroke-width="2" marker-end="url(#arrowS)"/>
+
+            <!-- Schritt 2 -->
+            <rect x="80" y="130" width="540" height="55" rx="8" fill="#E8F0FE" stroke="#003E7E" stroke-width="2"/>
+            <circle cx="100" cy="157" r="14" fill="#003E7E"/>
+            <text x="100" y="162" text-anchor="middle" font-weight="bold" font-size="13" fill="#fff">2</text>
+            <text x="125" y="153" font-weight="bold" font-size="13" fill="#003E7E">Kausalit&auml;t</text>
+            <text x="125" y="171" font-size="11" fill="#333">Ursachenzusammenhang zwischen Handlung und Schaden (&auml;quivalenz-/Ad&auml;quanztheorie)</text>
+
+            <!-- Pfeil -->
+            <line x1="350" y1="185" x2="350" y2="205" stroke="#003E7E" stroke-width="2" marker-end="url(#arrowS)"/>
+
+            <!-- Schritt 3 -->
+            <rect x="80" y="205" width="540" height="55" rx="8" fill="#E8F0FE" stroke="#003E7E" stroke-width="2"/>
+            <circle cx="100" cy="232" r="14" fill="#003E7E"/>
+            <text x="100" y="237" text-anchor="middle" font-weight="bold" font-size="13" fill="#fff">3</text>
+            <text x="125" y="228" font-weight="bold" font-size="13" fill="#003E7E">Rechtswidrigkeit</text>
+            <text x="125" y="246" font-size="11" fill="#333">Versto&szlig; gegen Rechtsnormen (Verbot, Gebot) oder gute Sitten</text>
+
+            <!-- Pfeil -->
+            <line x1="350" y1="260" x2="350" y2="280" stroke="#003E7E" stroke-width="2" marker-end="url(#arrowS)"/>
+
+            <!-- Schritt 4 -->
+            <rect x="80" y="280" width="540" height="55" rx="8" fill="#FEF5E7" stroke="#D4A017" stroke-width="2"/>
+            <circle cx="100" cy="307" r="14" fill="#D4A017"/>
+            <text x="100" y="312" text-anchor="middle" font-weight="bold" font-size="13" fill="#fff">4</text>
+            <text x="125" y="303" font-weight="bold" font-size="13" fill="#D4A017">Verschulden</text>
+            <text x="125" y="321" font-size="11" fill="#333">Vorsatz, grobe Fahrl&auml;ssigkeit oder leichte Fahrl&auml;ssigkeit (&sect; 1294 ABGB)</text>
+
+            <defs>
+              <marker id="arrowS" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#003E7E"/>
+              </marker>
+            </defs>
+          </svg>
+          <div class="svg-caption">Abbildung: Pr&uuml;fschema Schadenersatz &ndash; alle vier Voraussetzungen m&uuml;ssen erf&uuml;llt sein</div>
+        </div>
+
+        <h4>1. Schaden (&sect; 1293 ABGB)</h4>
+        <p>Ein Schaden ist jeder Nachteil, den jemand an Verm&ouml;gen, Rechten oder seiner Person erleidet. Man unterscheidet:</p>
+        <ul>
+          <li><strong>Verm&ouml;gensschaden</strong> &ndash; Geld oder geldwerte G&uuml;ter (z. B. Reparaturkosten, entgangener Gewinn)</li>
+          <li><strong>Ideeller Schaden</strong> &ndash; Nichtverm&ouml;gensschaden (z. B. Schmerzensgeld nach K&ouml;rperverletzung)</li>
+          <li><strong>Positiver Schaden</strong> &ndash; tats&auml;chliche Verm&ouml;gensminderung</li>
+          <li><strong>Entgangener Gewinn</strong> &ndash; entgangene Vermehrung des Verm&ouml;gens (&sect; 1293 ABGB)</li>
+        </ul>
+
+        <h4>2. Kausalit&auml;t</h4>
+        <p>Zwischen der sch&auml;digenden Handlung und dem eingetretenen Schaden muss ein Ursachenzusammenhang bestehen. Die Rechtsprechung verwendet die <strong>&Auml;quivalenztheorie</strong> (conditio sine qua non: "Wenn nicht &ndash; dann nicht") und die <strong>Ad&auml;quanztheorie</strong> (der Schaden muss nach allgemeiner Lebenserfahrung vorhersehbar gewesen sein).</p>
+
+        <h4>3. Rechtswidrigkeit</h4>
+        <p>Die Handlung muss objektiv rechtswidrig sein, d. h. gegen eine Rechtsnorm versto&szlig;en oder in subjektive Rechte des Gesch&auml;digten eingreifen. Rechtswidrigkeit kann durch <strong>Rechtfertigungsgr&uuml;nde</strong> ausgeschlossen sein (z. B. Notwehr, Einwilligung, beh&ouml;rdliche Genehmigung).</p>
+
+        <h4>4. Verschulden (&sect; 1294 ABGB)</h4>
+        <p>Das Verschulden ist die subjektive Vorwerfbarkeit der rechtswidrigen Handlung. Man unterscheidet:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Verschuldensart</th><th>Definition</th><th>Beispiel</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Vorsatz (dolus)</strong></td>
+                <td>Wissen und Wollen des rechtswidrigen Erfolgs (direkter Vorsatz) bzw. Inkaufnehmen (Eventualvorsatz)</td>
+                <td>A schl&auml;gt B mit der Faust ins Gesicht, weil er ihn beleidigt hat</td>
+              </tr>
+              <tr>
+                <td><strong>Grobe Fahrl&auml;ssigkeit (culpa lata)</strong></td>
+                <td>Aussergew&ouml;hnliche Sorglosigkeit, bei der die gebotene Sorgfalt in besonders schwerem Ma&szlig;e verletzt wird</td>
+                <td>Mit 80 km/h durch eine 30er-Zone in dichtem Nebel fahren</td>
+              </tr>
+              <tr>
+                <td><strong>Leichte Fahrl&auml;ssigkeit (culpa levis)</strong></td>
+                <td>Die im Verkehr erforderliche Sorgfalt wird ausser Acht gelassen (&sect; 1294 ABGB)</td>
+                <td>Beim Ausparken &uuml;bersieht man ein kleines Hindernis</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Haftungsumfang nach Verschuldensgrad</h3>
+        <p>Der Umfang der Ersatzpflicht h&auml;ngt vom Grad des Verschuldens ab. Bei Vorsatz und grober Fahrl&auml;ssigkeit haftet der Sch&auml;diger in der Regel f&uuml;r den vollen Schaden. Bei leichter Fahrl&auml;ssigkeit kann die Haftung eingeschr&auml;nkt sein (insbesondere bei Gef&auml;lligkeitsverh&auml;ltnissen oder durch AGB).</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Verschuldensgrad</th><th>Haftungsumfang</th><th>Typische Rechtsfolge</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Vorsatz</td><td>Voller Schaden (positiver Schaden + entgangener Gewinn)</td><td>Ersatz aller ad&auml;quat verursachten Sch&auml;den; Haftung kann nicht im Voraus durch AGB ausgeschlossen werden</td></tr>
+              <tr><td>Grobe Fahrl&auml;ssigkeit</td><td>Voller Schaden</td><td>Haftung f&uuml;r alle ad&auml;quaten Folgen; Haftungsausschluss in AGB meist unwirksam</td></tr>
+              <tr><td>Leichte Fahrl&auml;ssigkeit</td><td>Voller Schaden (Grundsatz), aber Einschr&auml;nkungen m&ouml;glich</td><td>Haftungsminderung bei Gef&auml;lligkeit; Haftungsbegrenzung in AGB zul&auml;ssig</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Haftungsbefreiungsgr&uuml;nde</h3>
+        <p>Es gibt Umst&auml;nde, die die Haftung ausschlie&szlig;en oder mindern:</p>
+        <ul>
+          <li><strong>Mitverschulden</strong> (&sect; 1304 ABGB) &ndash; der Gesch&auml;digte hat den Schaden mitverursacht (z. B. Nichtanlegen des Sicherheitsgurts)</li>
+          <li><strong>Rechtfertigungsgr&uuml;nde</strong> &ndash; Notwehr (&sect; 19 ABGB), Notstand, beh&ouml;rdliche Genehmigung</li>
+          <li><strong>Verj&auml;hrung</strong> &ndash; Schadenersatzanspr&uuml;che verj&auml;hren in 3 Jahren ab Kenntnis (&sect; 1489 ABGB); H&ouml;chstfrist 30 Jahre</li>
+          <li><strong>Haftungsverzicht</strong> &ndash; durch Vereinbarung (aber nicht bei Vorsatz)</li>
+        </ul>
+
+        <h3>Produkthaftung (PHG)</h3>
+        <p>Das <strong>Produkthaftungsgesetz (PHG)</strong> regelt die Haftung f&uuml;r fehlerhafte Produkte. Es handelt sich um eine <strong>Verschuldensunabh&auml;ngige Haftung (Gef&auml;hrdungshaftung)</strong>: Der Hersteller haftet, wenn ein Produkt fehlerhaft ist und dadurch jemand an K&ouml;rper oder Gesundheit gesch&auml;digt wird oder eine Sache besch&auml;digt wird (ausgenommen die fehlerhafte Sache selbst).</p>
+
+        <div class="merksatz-box">
+          <p><strong>Wichtig:</strong> Bei der Produkthaftung muss der Gesch&auml;digte nur den Fehler, den Schaden und den Kausalzusammenhang beweisen. Anders als bei der Verschuldenshaftung nach &sect; 1295 ABGB muss er kein Verschulden des Herstellers nachweisen.</p>
+        </div>
+
+      </section>
+
+      <section class="summary-section">
+        <h2>Zusammenfassung</h2>
+        <ul>
+          <li>Vier Voraussetzungen: 1) Schaden, 2) Kausalit&auml;t, 3) Rechtswidrigkeit, 4) Verschulden</li>
+          <li>Verschuldensarten: Vorsatz (direkt/Eventual), grobe Fahrl&auml;ssigkeit, leichte Fahrl&auml;ssigkeit</li>
+          <li>Der Haftungsumfang steigt mit dem Verschuldensgrad</li>
+          <li>Haftungsbefreiung durch Mitverschulden, Rechtfertigungsgr&uuml;nde, Verj&auml;hrung oder Haftungsverzicht</li>
+          <li>Produkthaftung (PHG) = Gef&auml;hrdungshaftung ohne Verschuldensnachweis</li>
+        </ul>
+        <button class="print-btn" onclick="printSummary()">&#128424; Zusammenfassung drucken</button>
+      </section>
+
+    </div>
+
+    <!-- ==================== BEISPIELE ==================== -->
+    <div class="tab-content" id="beispiele">
+
+      <section class="content-section">
+        <h2>Praxisbeispiele</h2>
+
+        <div class="praxis-box">
+          <h4>Beispiel 1: Glatteisunfall &ndash; Mitverschulden</h4>
+          <p>Ein Fu&szlig;g&auml;nger rutscht auf einem nicht gestreuten Gehweg vor einem Gesch&auml;ft aus und bricht sich den Arm. Der Gesch&auml;ftsinhaber hatte seine Streupflicht verletzt. Allerdings trug der Fu&szlig;g&auml;nger ungeeignetes Schuhwerk und ging sehr schnell. <strong>L&ouml;sung:</strong> Der Gesch&auml;ftsinhaber haftet grunds&auml;tzlich wegen Verletzung der Verkehrssicherungspflicht. Da der Fu&szlig;g&auml;nger jedoch durch ungeeignetes Schuhwerk und zu schnelles Gehen den Schaden mitverursacht hat, liegt ein Mitverschulden nach &sect; 1304 ABGB vor. Die Haftung wird geteilt, z. B. 60 % Gesch&auml;ftsinhaber, 40 % Fu&szlig;g&auml;nger.</p>
+        </div>
+
+        <div class="praxis-box">
+          <h4>Beispiel 2: Produkthaftung &ndash; TechAustria AG</h4>
+          <p>Die TechAustria AG verkauft ein Smartphone-Netzteil. Ein Kunde erleidet einen Stromschlag, weil das Netzteil einen Konstruktionsfehler aufweist. Das Netzteil ist nicht &uuml;berpr&uuml;fbar, der Fehler war f&uuml;r TechAustria nicht erkennbar. <strong>L&ouml;sung:</strong> Nach dem PHG haftet TechAustria als Herstellerin, ohne dass der Kunde ein Verschulden nachweisen m&uuml;sste (Gef&auml;hrdungshaftung). Der Konstruktionsfehler macht das Produkt fehlerhaft (&sect; 4 PHG). TechAustria kann sich nicht auf den "Entwicklungsrisikoeinwand" (&sect; 8 PHG) berufen, wenn der Fehler nach dem Stand von Wissenschaft und Technik erkennbar war. Der Kunde hat Anspruch auf Schmerzensgeld und Ersatz des Heilungskosten.</p>
+        </div>
+
+        <div class="praxis-box">
+          <h4>Beispiel 3: Arbeitsunfall &ndash; Kausalit&auml;t und Haftung</h4>
+          <p>Ein Arbeitnehmer rutscht auf einem nassen Fabrikboden aus, der nicht als rutschig gekennzeichnet war, und verletzt sich am R&uuml;cken. Der Arbeitgeber hatte es vers&auml;umt, Warnschilder aufzustellen und rutschfeste Bel&auml;ge zu verlegen. <strong>L&ouml;sung:</strong> Der Arbeitgeber hat seine F&uuml;rsorgepflicht verletzt (Schutznormen des ArbeitnehmerInnenschutzgesetzes). Der Kausalzusammenhang ist gegeben &ndash; der nasse Boden ohne Kennzeichnung war ad&auml;quat geeignet, einen Unfall zu verursachen. Der Arbeitgeber handelt zumindest fahrl&auml;ssig. Der Arbeitnehmer hat Anspruch auf Schadenersatz (Schmerzensgeld, Heilungskosten). Allerdings ist die Haftung des Arbeitgebers gegen&uuml;ber Arbeitnehmern nach dem ASVG begrenzt.</p>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- ==================== ÜBUNGEN ==================== -->
+    <div class="tab-content" id="uebungen">
+
+      <section class="content-section">
+        <h2>&Uuml;bungen</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <p class="ex-text">Nennen Sie die vier Voraussetzungen f&uuml;r einen Schadenersatzanspruch nach &sect; 1295 ABGB in der richtigen Reihenfolge.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>1. <strong>Schaden</strong> &ndash; Nachteil an Verm&ouml;gen, Rechten oder Person<br>2. <strong>Kausalit&auml;t</strong> &ndash; Ursachenzusammenhang zwischen Handlung und Schaden<br>3. <strong>Rechtswidrigkeit</strong> &ndash; Versto&szlig; gegen Rechtsnormen<br>4. <strong>Verschulden</strong> &ndash; subjektive Vorwerfbarkeit (Vorsatz oder Fahrl&auml;ssigkeit)</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <p class="ex-text">Ordnen Sie die folgenden Sachverhalte der richtigen Verschuldensart zu (Vorsatz, grobe Fahrl&auml;ssigkeit, leichte Fahrl&auml;ssigkeit):<br>a) A f&auml;hrt absichtlich gegen den Zaun von B<br>b) A &uuml;bersieht beim R&uuml;ckw&auml;rtsfahren ein kleines Verkehrsschild<br>c) A f&auml;hrt mit 100 km/h durch eine stark frequentierte Fu&szlig;g&auml;ngerzone</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>a) <strong>Vorsatz</strong> &ndash; A handelt absichtlich, will den Schaden herbeif&uuml;hren<br>b) <strong>Leichte Fahrl&auml;ssigkeit</strong> &ndash; ein kurzer unachtsamer Moment, der jedem passieren kann<br>c) <strong>Grobe Fahrl&auml;ssigkeit</strong> &ndash; extremes Abweichen von der gebotenen Sorgfalt, hohes Gef&auml;hrdungspotenzial</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <p class="ex-text">Pr&uuml;fen Sie den Schadenersatzanspruch: Ein Bauunternehmen besch&auml;digt bei Bauarbeiten versehentlich die Wasserleitung eines Nachbargrundst&uuml;cks. Es entsteht ein Wasserschaden in H&ouml;he von 15.000 EUR. Der Vorarbeiter hatte die Pl&auml;ne falsch gelesen.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>1. Schaden:</strong> 15.000 EUR Wasserschaden (Verm&ouml;gensschaden) + ideeller Schaden? &ndash; gegeben<br><strong>2. Kausalit&auml;t:</strong> Die Bauarbeiten sind ad&auml;quat geeignet, eine Wasserleitung zu besch&auml;digen &ndash; gegeben<br><strong>3. Rechtswidrigkeit:</strong> Besch&auml;digung fremden Eigentums objektiv rechtswidrig &ndash; gegeben<br><strong>4. Verschulden:</strong> Der Vorarbeiter hat die Pl&auml;ne falsch gelesen &ndash; zumindest leichte Fahrl&auml;ssigkeit.<br><strong>Ergebnis:</strong> Das Bauunternehmen haftet nach &sect; 1295 ABGB f&uuml;r den vollen Schaden von 15.000 EUR. Zus&auml;tzlich k&ouml;nnte eine Haftung nach dem Nachbarrecht (&sect; 364 ABGB) bestehen.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <p class="ex-text">Ein Kunde kauft ein Elektroger&auml;t, das aufgrund eines Fabrikationsfehlers Feuer f&auml;ngt und die K&uuml;che besch&auml;digt. Wer haftet wof&uuml;r? Pr&uuml;fen Sie den Anspruch nach PHG.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>PHG-Pr&uuml;fung:</strong><br><strong>1. Produktfehler:</strong> Fabrikationsfehler am Elektroger&auml;t &ndash; gegeben (&sect; 4 PHG)<br><strong>2. Schaden:</strong> K&uuml;chenschaden (Sachschaden an anderer Sache) + allf&auml;llige Personensch&auml;den &ndash; Ersatz nach PHG<br><strong>3. Haftung des Herstellers:</strong> Gef&auml;hrdungshaftung, kein Verschulden n&ouml;tig.<br><strong>4. Ausnahme:</strong> Der Schaden am Ger&auml;t selbst wird nicht ersetzt (&sect; 1 PHG: "andere Sachen" als das fehlerhafte Produkt).<br><strong>Ergebnis:</strong> Der Hersteller haftet f&uuml;r den K&uuml;chenschaden und allf&auml;llige Personensch&auml;den. Der Kunde muss den Schaden am Ger&auml;t selbst &uuml;ber die Gew&auml;hrleistung oder Garantie geltend machen.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <p class="ex-text">Ein Autofahrer (A) f&auml;hrt mit &uuml;berh&ouml;hter Geschwindigkeit in eine Kreuzung, obwohl die Ampel f&uuml;r ihn rot zeigt. Ein entgegenkommender Fahrer (B) hat Gr&uuml;n, kann aber nicht mehr bremsen, weil er selbst leicht &uuml;ber der Geschwindigkeit ist. Es kommt zum Unfall. Pr&uuml;fen Sie den Schadenersatzanspruch von B gegen A nach den vier Voraussetzungen.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>1. Schaden:</strong> B erleidet einen Sachschaden am Auto + K&ouml;rperverletzung (ideeller Schaden) &ndash; gegeben<br><strong>2. Kausalit&auml;t:</strong> A h&auml;tte bei Rot halten m&uuml;ssen. W&auml;re A bei Rot rechtzeitig stehengeblieben, w&auml;re der Unfall nicht passiert. Die &uuml;berh&ouml;hte Geschwindigkeit von B &auml;ndert nichts an der Kausalit&auml;t des Rotversto&szlig;es von A.<br><strong>3. Rechtswidrigkeit:</strong> Missachtung der Stra&szlig;enverkehrsordnung (&sect; 38 StVO) &ndash; rechtswidrig<br><strong>4. Verschulden:</strong> A hat bewusst Rot ignoriert &ndash; Eventualvorsatz oder zumindest grobe Fahrl&auml;ssigkeit.<br><strong>Mitverschulden:</strong> B war ebenfalls leicht zu schnell. Nach &sect; 1304 ABGB wird der Schaden quotenm&auml;&szlig;ig geteilt (z. B. 80 % A, 20 % B).</p>
+            </div>
+          </details>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- ==================== QUIZ ==================== -->
+    <div class="tab-content" id="quiz">
+
+      <section class="content-section">
+        <h2>Quiz: Schadenersatz</h2>
+        <div id="quiz-container"></div>
+      </section>
+
+    </div>
+
+    <!-- ==================== FLASHCARDS ==================== -->
+    <div class="tab-content" id="flashcards">
+
+      <section class="content-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcards-section">
+          <div class="flashcard-controls">
+            <button onclick="prevCard()">&#9664; Zur&uuml;ck</button>
+            <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+            <button onclick="nextCard()">Weiter &#9654;</button>
+            <button onclick="shuffleCards()">&#128256; Mischen</button>
+          </div>
+          <div class="flashcard-container" id="flashcard-container"></div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+    const quizData = [
+      {
+        question: 'Welche vier Voraussetzungen m&uuml;ssen f&uuml;r einen Schadenersatzanspruch nach &sect; 1295 ABGB vorliegen?',
+        options: ['Schaden, Kausalit&auml;t, Rechtswidrigkeit, Verschulden', 'Schaden, Vorsatz, Handlung, Erfolg', 'Kausalit&auml;t, Schaden, Vertrag, Urteil', 'Handlung, Erfolg, Kausalit&auml;t, Schaden'],
+        answer: 0,
+        explanation: 'Die vier Voraussetzungen sind: 1) Schaden, 2) Kausalit&auml;t, 3) Rechtswidrigkeit, 4) Verschulden.'
+      },
+      {
+        question: 'Was versteht man unter "Vorsatz" im Schadenersatzrecht?',
+        options: ['Unachtsames Handeln', 'Wissen und Wollen des rechtswidrigen Erfolgs', 'Handeln ohne jede Sorgfalt', 'Versehentliches Handeln'],
+        answer: 1,
+        explanation: 'Vorsatz bedeutet, dass der Sch&auml;diger den rechtswidrigen Erfolg wissentlich und willentlich herbeif&uuml;hrt.'
+      },
+      {
+        question: 'Die Produkthaftung nach dem PHG ist ...',
+        options: ['eine Verschuldenshaftung', 'eine Gef&auml;hrdungshaftung', 'eine Vertragshaftung', 'eine reine Willenshaftung'],
+        answer: 1,
+        explanation: 'Das PHG ist eine Gef&auml;hrdungshaftung &ndash; der Gesch&auml;digte muss kein Verschulden des Herstellers nachweisen.'
+      },
+      {
+        question: 'Was bedeutet "grobe Fahrl&auml;ssigkeit"?',
+        options: ['Leichte Unachtsamkeit', 'Aussergew&ouml;hnliche Sorglosigkeit in besonders schwerem Ma&szlig;', 'Vors&auml;tzliches Handeln', 'Handeln mit Eventualvorsatz'],
+        answer: 1,
+        explanation: 'Grobe Fahrl&auml;ssigkeit ist eine besonders schwere Vernachl&auml;ssigung der gebotenen Sorgfalt.'
+      },
+      {
+        question: 'Das Mitverschulden des Gesch&auml;digten f&uuml;hrt zu ...',
+        options: ['vollst&auml;ndigem Haftungsausschluss', 'einer Quotenteilung des Schadens (&sect; 1304 ABGB)', 'keiner &Auml;nderung der Haftung', 'einer Verdoppelung des Schadenersatzes'],
+        answer: 1,
+        explanation: 'Bei Mitverschulden wird der Schaden nach dem Verursachungsanteil quotenm&auml;&szlig;ig geteilt (&sect; 1304 ABGB).'
+      },
+      {
+        question: 'Schadenersatzanspr&uuml;che verj&auml;hren in der Regel ...',
+        options: ['nach 1 Jahr', 'nach 3 Jahren ab Kenntnis (&sect; 1489 ABGB)', 'nach 10 Jahren', 'nach 30 Jahren ab Kenntnis'],
+        answer: 1,
+        explanation: 'Die Verj&auml;hrungsfrist betr&auml;gt 3 Jahre ab Kenntnis von Schaden und Sch&auml;diger, h&ouml;chstens 30 Jahre ab Sch&auml;digung.'
+      },
+      {
+        question: 'Ein Kunde kauft ein fehlerhaftes Produkt. Welchen Schaden ersetzt das PHG?',
+        options: ['Den Schaden am Produkt selbst', 'Personensch&auml;den und Sch&auml;den an anderen Sachen', 'Jeden Schaden ohne Einschr&auml;nkung', 'Nur Verm&ouml;genssch&auml;den'],
+        answer: 1,
+        explanation: 'Das PHG ersetzt Personensch&auml;den und Sch&auml;den an anderen Sachen als dem fehlerhaften Produkt (&sect; 1 PHG).'
+      },
+      {
+        question: 'Welche Theorie pr&uuml;ft die Kausalit&auml;t im Schadenersatzrecht?',
+        options: ['Finalit&auml;tstheorie', '&Auml;quivalenztheorie (conditio sine qua non)', 'Willenstheorie', 'Erkl&auml;rungstheorie'],
+        answer: 1,
+        explanation: 'Die &Auml;quivalenztheorie pr&uuml;ft: W&auml;re der Schaden ohne die Handlung nicht eingetreten?'
+      },
+      {
+        question: 'Bei welchem Verschuldensgrad darf die Haftung in AGB nicht ausgeschlossen werden?',
+        options: ['Leichte Fahrl&auml;ssigkeit', 'Grobe Fahrl&auml;ssigkeit und Vorsatz', 'Nur bei Vorsatz', 'Bei allen Verschuldensgraden'],
+        answer: 1,
+        explanation: 'Die Haftung f&uuml;r Vorsatz und grobe Fahrl&auml;ssigkeit kann in AGB nicht wirksam ausgeschlossen werden.'
+      },
+      {
+        question: 'Was ist der "entgangene Gewinn" nach &sect; 1293 ABGB?',
+        options: ['Der tats&auml;chliche Verm&ouml;gensverlust', 'Die entgangene Vermehrung des Verm&ouml;gens', 'Ein ideeller Schaden', 'Eine Vertragsstrafe'],
+        answer: 1,
+        explanation: 'Entgangener Gewinn ist das, was jemand ohne das sch&auml;digende Ereignis voraussichtlich verdient h&auml;tte.'
+      }
+    ];
+
+    const flashcards = [
+      { term: 'Vier Voraussetzungen Schadenersatz', definition: 'Schaden + Kausalit&auml;t + Rechtswidrigkeit + Verschulden', example: 'Autofahrer &uuml;berf&auml;hrt rote Ampel (rechtswidrig) und verursacht Unfall mit Verletzten (Schaden).' },
+      { term: 'Vorsatz (dolus)', definition: 'Wissen und Wollen des rechtswidrigen Erfolgs oder Inkaufnehmen (Eventualvorsatz)', example: 'Jemand schl&auml;gt absichtlich zu.' },
+      { term: 'Grobe Fahrl&auml;ssigkeit', definition: 'Aussergew&ouml;hnliche Sorglosigkeit, bei der die gebotene Sorgfalt in besonders schwerem Ma&szlig; verletzt wird', example: 'Mit 100 km/h durch eine 30er-Zone.' },
+      { term: 'Leichte Fahrl&auml;ssigkeit', definition: 'Die im Verkehr erforderliche Sorgfalt wird ausser Acht gelassen (&sect; 1294 ABGB)', example: 'Beim Ausparken ein kleines Hindernis &uuml;bersehen.' },
+      { term: 'Produkthaftungsgesetz (PHG)', definition: 'Gef&auml;hrdungshaftung f&uuml;r fehlerhafte Produkte; Hersteller haftet ohne Verschulden', example: 'Fehlerhaftes Netzteil verursacht Stromschlag.' },
+      { term: 'Mitverschulden (&sect; 1304 ABGB)', definition: 'Der Gesch&auml;digte hat den Schaden mitverursacht, was zu einer Quotenteilung f&uuml;hrt', example: 'Nichtangeschnallter Fahrer wird bei Unfall verletzt.' },
+      { term: 'Ad&auml;quanztheorie', definition: 'Der Schaden muss nach allgemeiner Lebenserfahrung vorhersehbar gewesen sein', example: 'Ein unachtsamer Tritt kann zum Stolpern f&uuml;hren, das ist ad&auml;quat.' },
+      { term: 'Verj&auml;hrung (&sect; 1489 ABGB)', definition: 'Schadenersatzanspr&uuml;che verj&auml;hren in 3 Jahren ab Kenntnis, max. 30 Jahre', example: 'Ein Baufehler wird 5 Jahre nach Bauende entdeckt &rarr; verj&auml;hrt.' }
+    ];
+  </script>
+  <script src="../main.js"></script>
+</body>
+</html>

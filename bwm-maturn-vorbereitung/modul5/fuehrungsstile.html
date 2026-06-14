@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Führungsstile - BWM Modul 5</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .maslow-pyramide { display: flex; justify-content: center; margin: 2rem 0; }
+        .maslow-pyramide svg { max-width: 500px; height: auto; }
+        .spektrum { display: flex; justify-content: center; margin: 2rem 0; }
+        .spektrum svg { max-width: 600px; height: auto; }
+        .stile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+        .stil-card { background: #1a1a2e; border: 1px solid #333; border-radius: 8px; padding: 1.2rem; }
+        .stil-card h4 { color: #e94560; margin-bottom: 0.5rem; }
+        .stil-card .pros-cons { display: flex; gap: 1rem; margin-top: 0.5rem; font-size: 0.9rem; }
+        .stil-card .pros { color: #4ecca3; }
+        .stil-card .cons { color: #e94560; }
+        .vergleich-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .vergleich-table th, .vergleich-table td { border: 1px solid #333; padding: 0.7rem; text-align: left; }
+        .vergleich-table th { background: #16213e; color: #e94560; }
+    </style>
+</head>
+<body>
+    
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#003E7E" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#003E7E" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#003E7E" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#003E7E"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+      <a href="../index.html" style="color:#C8D8E8;font-size:0.75rem;display:block;margin-top:4px;">&larr; Dashboard</a>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 1: Externe UR</span></button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 2: Interne UR</span></button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 3: Betriebl. Funktionen</span></button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distribution</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikation</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffung</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 4: Organisation</span></button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 5: Management</span></button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="index.html">&Uuml;bersicht</a></li>
+          <li><a href="managementprozess.html">Managementprozess</a></li>
+          <li><a href="planung.html">Planung</a></li>
+          <li><a href="bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="fuehrungsstile.html" class="active">F&uuml;hrungsstile</a></li>
+          <li><a href="risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="finanzierung.html">Finanzierung</a></li>
+          <li><a href="investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="unternehmenszusammen-schluesse.html">Zusammenschl&uuml;sse</a></li>
+          <li><a href="businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 6: Recht</span></button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" onclick="toggleDarkMode()">&#9790; Dark Mode</button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content" id="mainContent" data-page-id="m5_fuehrungsstile">
+        <button class="sidebar-toggle" id="mobileMenuBtn">&#9776;</button>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="theorie">Theorie</button>
+            <button class="tab-btn" data-tab="bsp">Beispiele</button>
+            <button class="tab-btn" data-tab="uebungen">Übungen</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+        </div>
+
+        <section class="tab-content active" id="theorie">
+            <h1>Führungsstile</h1>
+            <p class="subtitle">Modelle und Theorien der Mitarbeiterführung</p>
+
+            <div class="card">
+                <h2>Was sind Führungsstile?</h2>
+                <p>Ein Führungsstil beschreibt das typische Verhalten einer Führungskraft gegenüber ihren Mitarbeitern. Es handelt sich um ein relativ stabiles Muster von Führungsverhalten, das durch bestimmte Einstellungen, Werte und Techniken geprägt ist.</p>
+                <p>Die Wahl des richtigen Führungsstils hängt von der Situation, der Aufgabe, den Mitarbeitern und der Führungskraft selbst ab.</p>
+            </div>
+
+            <div class="card">
+                <h2>Das Führungsstil-Kontinuum</h2>
+                <div class="spektrum">
+                    <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="600" height="180" fill="#0f0f23" rx="10"/>
+                        <!-- Spektrum Hintergrund -->
+                        <rect x="30" y="70" width="540" height="30" fill="url(#grad)" rx="15"/>
+                        <defs>
+                            <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#e94560"/>
+                                <stop offset="50%" stop-color="#533483"/>
+                                <stop offset="100%" stop-color="#4ecca3"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Pfeile -->
+                        <text x="30" y="55" text-anchor="start" fill="#e94560" font-size="10">autoritär</text>
+                        <text x="570" y="55" text-anchor="end" fill="#4ecca3" font-size="10">laissez-faire</text>
+
+                        <!-- Positionierungen -->
+                        <line x1="60" y1="70" x2="60" y2="130" stroke="#e94560" stroke-width="1" stroke-dasharray="3,3"/>
+                        <text x="60" y="148" text-anchor="middle" fill="#aaa" font-size="9">autoritär</text>
+
+                        <line x1="155" y1="70" x2="155" y2="130" stroke="#e94560" stroke-width="1" stroke-dasharray="3,3"/>
+                        <text x="155" y="148" text-anchor="middle" fill="#aaa" font-size="9">patriarchalisch</text>
+
+                        <line x1="250" y1="70" x2="250" y2="130" stroke="#e94560" stroke-width="1" stroke-dasharray="3,3"/>
+                        <text x="250" y="148" text-anchor="middle" fill="#aaa" font-size="9">beratend</text>
+
+                        <line x1="345" y1="70" x2="345" y2="130" stroke="#e94560" stroke-width="1" stroke-dasharray="3,3"/>
+                        <text x="345" y="148" text-anchor="middle" fill="#aaa" font-size="9">kooperativ</text>
+
+                        <line x1="440" y1="70" x2="440" y2="130" stroke="#e94560" stroke-width="1" stroke-dasharray="3,3"/>
+                        <text x="440" y="148" text-anchor="middle" fill="#aaa" font-size="9">demokratisch</text>
+
+                        <line x1="535" y1="70" x2="535" y2="130" stroke="#e94560" stroke-width="1" stroke-dasharray="3,3"/>
+                        <text x="535" y="148" text-anchor="middle" fill="#aaa" font-size="9">laissez-faire</text>
+
+                        <!-- Beschriftung oben -->
+                        <text x="160" y="25" text-anchor="middle" fill="#e94560" font-weight="bold" font-size="11">Führungszentriert</text>
+                        <text x="440" y="25" text-anchor="middle" fill="#4ecca3" font-weight="bold" font-size="11">Mitarbeiterzentriert</text>
+                        <line x1="300" y1="15" x2="300" y2="35" stroke="#e94560" stroke-width="1"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Die sechs klassischen Führungsstile</h2>
+                <div class="stile-grid">
+                    <div class="stil-card">
+                        <h4>1. Autoritärer Stil</h4>
+                        <p>Führungskraft entscheidet allein und gibt Anweisungen. Keine Diskussion, strikte Hierarchie.</p>
+                        <div class="pros-cons">
+                            <span class="pros">+ Schnelle Entscheidungen</span>
+                            <span class="cons">- Demotiviert Fachkräfte</span>
+                        </div>
+                    </div>
+                    <div class="stil-card">
+                        <h4>2. Patriarchalischer Stil</h4>
+                        <p>Führungskraft entscheidet, aber sorgt für das Wohl der Mitarbeiter ("fürsorglicher Autokrat").</p>
+                        <div class="pros-cons">
+                            <span class="pros">+ Klare Orientierung</span>
+                            <span class="cons">- Fördert Abhängigkeit</span>
+                        </div>
+                    </div>
+                    <div class="stil-card">
+                        <h4>3. Beratender Stil</h4>
+                        <p>Führungskraft holt Meinungen ein, entscheidet aber selbst. Mitarbeiter werden gehört.</p>
+                        <div class="pros-cons">
+                            <span class="pros">+ Beteiligung der MA</span>
+                            <span class="cons">- Entscheidung bleibt beim Chef</span>
+                        </div>
+                    </div>
+                    <div class="stil-card">
+                        <h4>4. Kooperativer Stil</h4>
+                        <p>Führungskraft und Mitarbeiter entscheiden gemeinsam. Partizipative Führung, Teamprinzip.</p>
+                        <div class="pros-cons">
+                            <span class="pros">+ Hohe Motivation</span>
+                            <span class="cons">- Zeitaufwendig</span>
+                        </div>
+                    </div>
+                    <div class="stil-card">
+                        <h4>5. Demokratischer Stil</h4>
+                        <p>Mehrheitsentscheidungen. Führungskraft ist primär Moderator. Alle stimmen ab.</p>
+                        <div class="pros-cons">
+                            <span class="pros">+ Faire Entscheidungen</span>
+                            <span class="cons">- Kann langsam sein</span>
+                        </div>
+                    </div>
+                    <div class="stil-card">
+                        <h4>6. Laissez-faire-Stil</h4>
+                        <p>Führungskraft gibt kaum Vorgaben, Mitarbeiter arbeiten eigenverantwortlich. Minimalste Steuerung.</p>
+                        <div class="pros-cons">
+                            <span class="pros">+ Hohe Freiheit</span>
+                            <span class="cons">- Risiko der Orientierungslosigkeit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Maslows Bedürfnispyramide</h2>
+                <p>Abraham Maslow (1943) beschreibt fünf hierarchische Bedürfnisstufen. Jede Stufe muss weitgehend erfüllt sein, bevor die nächste relevant wird.</p>
+                <div class="maslow-pyramide">
+                    <svg viewBox="0 0 500 450" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="500" height="450" fill="#0f0f23" rx="10"/>
+                        <!-- Selbstverwirklichung -->
+                        <polygon points="250,15 420,85 80,85" fill="#e94560" opacity="0.8"/>
+                        <text x="250" y="60" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Selbstverwirklichung</text>
+
+                        <!-- Ich-Bedürfnisse -->
+                        <rect x="100" y="95" width="300" height="60" fill="#0f3460" opacity="0.85" rx="5"/>
+                        <text x="250" y="122" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Ich-Bedürfnisse / Wertschätzung</text>
+                        <text x="250" y="140" text-anchor="middle" fill="#aaa" font-size="9">Status, Anerkennung, Erfolg</text>
+
+                        <!-- Soziale Bedürfnisse -->
+                        <rect x="60" y="170" width="380" height="60" fill="#533483" opacity="0.85" rx="5"/>
+                        <text x="250" y="197" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Soziale Bedürfnisse</text>
+                        <text x="250" y="215" text-anchor="middle" fill="#aaa" font-size="9">Freundschaft, Teamzugehörigkeit, Liebe</text>
+
+                        <!-- Sicherheit -->
+                        <rect x="30" y="250" width="440" height="60" fill="#0f3460" opacity="0.7" rx="5"/>
+                        <text x="250" y="277" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Sicherheitsbedürfnisse</text>
+                        <text x="250" y="295" text-anchor="middle" fill="#aaa" font-size="9">Arbeitsplatzsicherheit, Versicherung, Stabilität</text>
+
+                        <!-- Physiologische Bedürfnisse -->
+                        <rect x="10" y="330" width="480" height="60" fill="#e94560" opacity="0.5" rx="5"/>
+                        <text x="250" y="357" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Physiologische Grundbedürfnisse</text>
+                        <text x="250" y="375" text-anchor="middle" fill="#aaa" font-size="9">Essen, Trinken, Schlaf, Gehalt</text>
+
+                        <!-- Anmerkung -->
+                        <text x="250" y="430" text-anchor="middle" fill="#666" font-size="9">Nach Maslow (1943): Soziale Bedürfnisse werden erst relevant, wenn Sicherheit gegeben ist.</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Maslow im Management</h2>
+                <p>Die Pyramide hilft Führungskräften zu verstehen, welche Bedürfnisse ihre Mitarbeiter aktuell antreiben:</p>
+                <ul>
+                    <li><strong>Physiologisch:</strong> Angemessenes Gehalt, Pausen, gute Arbeitsbedingungen</li>
+                    <li><strong>Sicherheit:</strong> Arbeitsvertrag, Kündigungsschutz, Sicherheitsausrüstung</li>
+                    <li><strong>Sozial:</strong> Team-Events, offene Bürostruktur, Betriebsklima</li>
+                    <li><strong>Wertschätzung:</strong> Lob, Boni, Titel, Beförderungen</li>
+                    <li><strong>Selbstverwirklichung:</strong> Projekte Eigenverantwortung, Weiterbildung, Kreativität</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Theorie X und Theorie Y (McGregor)</h2>
+                <p>Douglas McGregor unterscheidet zwei gegensätzliche Menschenbilder, die das Führungsverhalten prägen:</p>
+                <table class="vergleich-table">
+                    <thead>
+                        <tr><th>Theorie X</th><th>Theorie Y</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Mitarbeiter arbeiten von Natur aus nicht gern</td><td>Mitarbeiter arbeiten gern und suchen Verantwortung</td></tr>
+                        <tr><td>Mitarbeiter müssen kontrolliert werden</td><td>Selbstkontrolle ist möglich</td></tr>
+                        <tr><td>Drohung und Strafe nötig</td><td>Motivation durch Anerkennung und Entwicklung</td></tr>
+                        <tr><td>Mitarbeiter vermeiden Verantwortung</td><td>Mitarbeiter suchen Verantwortung</td></tr>
+                        <tr><td>Führt zu autoritärem Führungsstil</td><td>Führt zu kooperativem Führungsstil</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Herzbergs Zwei-Faktoren-Theorie</h2>
+                <p>Frederick Herzberg unterscheidet zwei Gruppen von Faktoren, die auf die Arbeitsmotivation wirken:</p>
+                <table class="vergleich-table">
+                    <thead>
+                        <tr><th>Hygienefaktoren (Dissatifier)</th><th>Motivatoren (Satifier)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Gehalt und Arbeitsbedingungen</td><td>Leistung und Erfolg</td></tr>
+                        <tr><td>Unternehmenspolitik und Verwaltung</td><td>Anerkennung und Verantwortung</td></tr>
+                        <tr><td>Beziehung zu Vorgesetzten/Kollegen</td><td>Aufstieg und persönliches Wachstum</td></tr>
+                        <tr><td>Arbeitsplatzsicherheit</td><td>Inhalt der Arbeit selbst</td></tr>
+                        <tr><td><strong>Fehlen = Unzufriedenheit</strong><br>Vorhandensein = keine Unzufriedenheit</td><td><strong>Vorhandensein = Zufriedenheit</strong><br>Fehlen = keine Zufriedenheit</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>Kernerkenntnis:</strong> Das Gegenteil von "Zufriedenheit" ist nicht "Unzufriedenheit", sondern "keine Zufriedenheit". Das Gegenteil von "Unzufriedenheit" ist "keine Unzufriedenheit". Hygienefaktoren verhindern Unzufriedenheit, aber nur Motivatoren erzeugen echte Zufriedenheit.</p>
+            </div>
+
+            <div class="card">
+                <h2>Hersey/Blanchard – Situatives Führen</h2>
+                <p>Paul Hersey und Ken Blanchard argumentieren, dass der optimale Führungsstil vom Reifegrad der Mitarbeiter abhängt:</p>
+                <ul>
+                    <li><strong>M1 (niedrige Reife):</strong> "Anweisen" – klare Anweisungen, wenig Unterstützung</li>
+                    <li><strong>M2 (niedrig-mittlere Reife):</strong> "Überzeugen" – Anweisungen + viel Unterstützung</li>
+                    <li><strong>M3 (mittlere-höhere Reife):</strong> "Beteiligen" – wenig Anweisung, viel Unterstützung</li>
+                    <li><strong>M4 (hohe Reife):</strong> "Delegieren" – wenig Anweisung, wenig Unterstützung</li>
+                </ul>
+                <p>Der Reifegrad setzt sich aus Fachkompetenz und psychologischer Reife (Motivation, Engagement) zusammen.</p>
+            </div>
+        </section>
+
+        <section class="tab-content" id="bsp">
+            <h2>Beispiele</h2>
+
+            <div class="card">
+                <h3>Bsp. 1: TechAustria – Führungsstil-Wechsel</h3>
+                <p><strong>Situation:</strong> TechAustria stellt einen neuen KI-Entwickler ein. Der Gründer führt bisher autoritär. Nun passt er den Stil situativ an.</p>
+                <ul>
+                    <li><strong>M1 – Neue Fachkraft:</strong> Anweisen – klare Einarbeitung, definierte Aufgaben, enge Begleitung (1. Monat)</li>
+                    <li><strong>M2 – Fortgeschritten:</strong> Überzeugen – Ziele erklären, regelmäßiges Feedback, aber Struktur vorgeben (Monat 2–3)</li>
+                    <li><strong>M3 – Eigenständig:</strong> Beteiligen – in Entscheidungen einbeziehen, Projektverantwortung übertragen</li>
+                    <li><strong>M4 – Experte:</strong> Delegieren – volles Vertrauen, eigenständige Projektleitung</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 2: Führungsstile in der Krise</h3>
+                <p><strong>Situation:</strong> Ein Produktionsunternehmen steht vor einer existenzbedrohenden Krise (Großbrand in der Fabrik).</p>
+                <ul>
+                    <li><strong>Akutphase (Stunden):</strong> Autoritärer Stil notwendig – schnelle Entscheidungen, klare Anweisungen (Evakuierung, Brandbekämpfung)</li>
+                    <li><strong>Stabilisierungsphase (Wochen):</strong> Patriarchalischer Stil – Führung übernimmt Verantwortung, informiert transparent, gibt Sicherheit</li>
+                    <li><strong>Wiederaufbau (Monate):</strong> Kooperativer Stil – Team einbeziehen, gemeinsam Lösungen erarbeiten, Motivation</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 3: Start-up vs. Konzern</h3>
+                <p><strong>Situation:</strong> Vergleich der typischen Führungsstile.</p>
+                <ul>
+                    <li><strong>Start-up (agiler Stil):</strong> Laissez-faire / kooperativ – flache Hierarchien, hohe Eigenverantwortung, schnelle Entscheidungen im Team. Gefahr: Orientierungslosigkeit bei zu wenig Struktur.</li>
+                    <li><strong>Großkonzern:</strong> Eher autoritär/kooperativ gemischt – klar definierte Hierarchien, aber auch partizipative Elemente. Stabilität und Vorhersehbarkeit.</li>
+                    <li><strong>Öffentlicher Dienst:</strong> Eher autoritär/bürokratisch – strenge Hierarchien, klare Regeln, wenig Spielraum.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tab-content" id="uebungen">
+            <h2>Übungen</h2>
+
+            <div class="card exercise" data-exercise="1">
+                <h3>Übung 1: Führungsstil erkennen</h3>
+                <p>Welcher Führungsstil liegt vor?</p>
+                <ol>
+                    <li>"Chef entscheidet, fragt vorher nach Meinung."</li>
+                    <li>"Team entscheidet, Chef moderiert."</li>
+                    <li>"Chef gibt Anweisungen, keine Fragen."</li>
+                    <li>"Jeder macht, was er will, Chef mischt sich nicht ein."</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol5_1')">Lösung anzeigen</button>
+                <div id="sol5_1" class="solution" style="display:none;">
+                    <p>1. Beratend | 2. Demokratisch | 3. Autoritär | 4. Laissez-faire</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="2">
+                <h3>Übung 2: Maslow-Stufen</h3>
+                <p>Welche Maslow-Stufe spricht der Arbeitgeber an?</p>
+                <ol>
+                    <li>Betriebsfeier und Teamausflug</li>
+                    <li>Leistungsprämie und "Mitarbeiter des Monats"</li>
+                    <li>Kostenloser Kaffee und Obst im Büro</li>
+                    <li>Unbefristeter Arbeitsvertrag</li>
+                    <li>Freie Projektwahl und Forschungstage</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol5_2')">Lösung anzeigen</button>
+                <div id="sol5_2" class="solution" style="display:none;">
+                    <p>1. Soziale Bedürfnisse | 2. Wertschätzung | 3. Physiologische Grundbedürfnisse | 4. Sicherheitsbedürfnisse | 5. Selbstverwirklichung</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="3">
+                <h3>Übung 3: Theorie X oder Y?</h3>
+                <p>Ordne die Aussagen Theorie X oder Theorie Y zu:</p>
+                <ol>
+                    <li>"Mitarbeiter sind von Natur aus faul."</li>
+                    <li>"Mitarbeiter übernehmen gern Verantwortung."</li>
+                    <li>"Kontrolle ist notwendig."</li>
+                    <li>"Arbeit kann genauso natürlich sein wie Spiel."</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol5_3')">Lösung anzeigen</button>
+                <div id="sol5_3" class="solution" style="display:none;">
+                    <p>1. Theorie X | 2. Theorie Y | 3. Theorie X | 4. Theorie Y</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="4">
+                <h3>Übung 4: Situatives Führen</h3>
+                <p>Welchen Führungsstil empfiehlst du bei Hersey/Blanchard für diese Mitarbeiter?</p>
+                <ol>
+                    <li>Neuer Praktikant, unsicher, geringe Fachkenntnisse (M1)</li>
+                    <li>Erfahrene Fachkraft, hoch motiviert, exzellente Kenntnisse (M4)</li>
+                    <li>Mitarbeiter mit gutem Wissen, aber wenig Selbstvertrauen (M2)</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol5_4')">Lösung anzeigen</button>
+                <div id="sol5_4" class="solution" style="display:none;">
+                    <p>1. Anweisen (M1) | 2. Delegieren (M4) | 3. Überzeugen (M2)</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="5">
+                <h3>Übung 5: Herzberg-Zuordnung</h5>
+                <p>Sind die folgenden Faktoren Hygienefaktoren oder Motivatoren nach Herzberg?</p>
+                <ol>
+                    <li>Gehaltserhöhung</li>
+                    <li>Übertragung eines wichtigen Projekts</li>
+                    <li>Neues Büro mit besserer Ausstattung</li>
+                    <li>Öffentliche Anerkennung durch den CEO</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol5_5')">Lösung anzeigen</button>
+                <div id="sol5_5" class="solution" style="display:none;">
+                    <p>1. Hygienefaktor | 2. Motivator | 3. Hygienefaktor | 4. Motivator</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="quiz">
+            <h2>Quiz</h2>
+            <div id="quiz-container">
+                <div class="card quiz-card" data-question="0">
+                    <p class="quiz-question">1. Welcher Führungsstil zeichnet sich durch "Chef entscheidet, Mitarbeiter werden gehört" aus?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Autoritär</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Patriarchalisch</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Beratend</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Laissez-faire</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="1">
+                    <p class="quiz-question">2. Wie viele Stufen hat Maslows Bedürfnispyramide?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">3</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">4</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">5</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">6</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="2">
+                    <p class="quiz-question">3. Was besagt McGregors Theorie X?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Mitarbeiter arbeiten gern</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Mitarbeiter sind faul und müssen kontrolliert werden</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Mitarbeiter suchen Verantwortung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Selbstkontrolle ist möglich</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="3">
+                    <p class="quiz-question">4. Nach Hersey/Blanchard: Welcher Führungsstil ist bei M4 (hohe Reife) optimal?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Anweisen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Überzeugen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Beteiligen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Delegieren</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="4">
+                    <p class="quiz-question">5. Was ist ein Hygienefaktor nach Herzberg?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Erfolgserlebnis</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Anerkennung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Gehalt</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Verantwortung</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="5">
+                    <p class="quiz-question">6. Was ist die oberste Stufe in Maslows Pyramide?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Wertschätzung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Selbstverwirklichung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Soziale Bedürfnisse</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Sicherheit</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="6">
+                    <p class="quiz-question">7. Welcher Führungsstil ist in einer akuten Krise am effektivsten?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Autoritär</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Demokratisch</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Laissez-faire</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kooperativ</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="7">
+                    <p class="quiz-question">8. Was besagt Herzbergs Zwei-Faktoren-Theorie?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Es gibt nur extrinsische Motivation</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Hygienefaktoren verhindern Unzufriedenheit, Motivatoren erzeugen Zufriedenheit</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Geld ist der wichtigste Motivator</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Führung ist zweidimensional</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="8">
+                    <p class="quiz-question">9. Welche Dimensionen hat das situative Führen nach Hersey/Blanchard?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Autorität und Freiheit</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Aufgabenorientierung und Beziehungsorientierung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kontrolle und Vertrauen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Macht und Einfluss</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="9">
+                    <p class="quiz-question">10. Womit beschäftigt sich Maslows oberste Stufe?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Grundgehalt ist ausreichend</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Teams bilden</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Eigenes Potenzial voll entfalten</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Beförderung erhalten</button>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-result" id="quizResult"></div>
+        </section>
+
+        <section class="tab-content" id="flashcards">
+            <h2>Flashcards</h2>
+            <div class="flashcard-container" id="flashcardContainer">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche sechs klassischen Führungsstile gibt es?</p></div>
+                        <div class="flashcard-back"><p>Autoritär, patriarchalisch, beratend, kooperativ, demokratisch, laissez-faire</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wie lauten die fünf Stufen der Maslow-Pyramide (unten→oben)?</p></div>
+                        <div class="flashcard-back"><p>Physiologische Grundbedürfnisse → Sicherheit → Soziale Bedürfnisse → Wertschätzung → Selbstverwirklichung</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was besagt McGregors Theorie X?</p></div>
+                        <div class="flashcard-back"><p>Mitarbeiter sind faul, vermeiden Verantwortung, müssen kontrolliert werden → autoritärer Führungsstil</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was besagt McGregors Theorie Y?</p></div>
+                        <div class="flashcard-back"><p>Mitarbeiter arbeiten gern, suchen Verantwortung, Selbstkontrolle möglich → kooperativer Führungsstil</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was sind Hygienefaktoren nach Herzberg?</p></div>
+                        <div class="flashcard-back"><p>Faktoren, deren Fehlen Unzufriedenheit erzeugt (Gehalt, Bedingungen, Sicherheit). Ihr Vorhandensein motiviert nicht – es verhindert nur Unzufriedenheit.</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was sind Motivatoren nach Herzberg?</p></div>
+                        <div class="flashcard-back"><p>Faktoren die echte Zufriedenheit schaffen: Erfolg, Anerkennung, Verantwortung, Aufstieg, persönliches Wachstum</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche vier Stufen hat Hersey/Blanchard?</p></div>
+                        <div class="flashcard-back"><p>M1 = Anweisen, M2 = Überzeugen, M3 = Beteiligen, M4 = Delegieren (steigender Reifegrad)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist der Vorteil des kooperativen Führungsstils?</p></div>
+                        <div class="flashcard-back"><p>Hohe Mitarbeitermotivation und Identifikation, bessere Entscheidungen durch Einbeziehung vieler Perspektiven</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist der Nachteil des autoritären Führungsstils?</p></div>
+                        <div class="flashcard-back"><p>Demotiviert Fachkräfte, unterdrückt Kreativität, hohe Fluktuationsgefahr bei qualifizierten Mitarbeitern</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Warum ist situatives Führen oft besser als ein starrer Stil?</p></div>
+                        <div class="flashcard-back"><p>Weil Mitarbeiter unterschiedlichen Reifegrad haben und verschiedene Aufgaben/Führungssituationen verschiedene Stile erfordern</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-nav">
+                <button onclick="prevFlashcard()">Zurück</button>
+                <span id="flashcardCounter">1 / 10</span>
+                <button onclick="nextFlashcard()">Weiter</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../main.js"></script>
+<script>
+const quizData = [
+    {
+        question: "Welcher Führungsstil zeichnet sich durch 'Chef entscheidet, Mitarbeiter werden gehört' aus?",
+        options: ["Autoritär", "Patriarchalisch", "Beratend", "Laissez-faire"],
+        correct: 2,
+        explanation: "Beim beratenden Stil holt die Führungskraft Meinungen ein, entscheidet aber selbst."
+    },
+    {
+        question: "Wie viele Stufen umfasst Maslows Bedürfnispyramide?",
+        options: ["3", "4", "5", "6"],
+        correct: 2,
+        explanation: "Maslow definierte fünf Stufen: Physiologische Grundbedürfnisse, Sicherheit, Soziale Bedürfnisse, Wertschätzung und Selbstverwirklichung."
+    },
+    {
+        question: "Was besagt McGregors Theorie X über Mitarbeiter?",
+        options: [
+            "Sie arbeiten gern und suchen Verantwortung",
+            "Sie sind von Natur aus faul und müssen kontrolliert werden",
+            "Sie sind kreativ und einfallsreich",
+            "Sie bevorzugen kooperative Führung"
+        ],
+        correct: 1,
+        explanation: "Theorie X geht davon aus, dass Mitarbeiter faul sind, Verantwortung vermeiden und kontrolliert werden müssen."
+    },
+    {
+        question: "Welcher Führungsstil ist nach Hersey/Blanchard bei M4 (hohe Reife) optimal?",
+        options: ["Anweisen", "Überzeugen", "Beteiligen", "Delegieren"],
+        correct: 3,
+        explanation: "Bei hoher Fachkompetenz und psychologischer Reife (M4) ist Delegieren der passende Stil."
+    },
+    {
+        question: "Was ist ein Hygienefaktor nach Herzberg?",
+        options: ["Erfolgserlebnis", "Anerkennung", "Gehalt", "Verantwortung"],
+        correct: 2,
+        explanation: "Gehalt ist ein Hygienefaktor. Dessen Fehlen erzeugt Unzufriedenheit, aber mehr Gehalt allein motiviert nicht dauerhaft."
+    },
+    {
+        question: "Welche Stufe steht an der Spitze von Maslows Bedürfnispyramide?",
+        options: ["Wertschätzung", "Selbstverwirklichung", "Soziale Bedürfnisse", "Sicherheit"],
+        correct: 1,
+        explanation: "Die Selbstverwirklichung ist die höchste Stufe – das Streben, das eigene Potenzial voll zu entfalten."
+    },
+    {
+        question: "Welcher Führungsstil ist in einer akuten Unternehmenskrise am effektivsten?",
+        options: ["Autoritär", "Demokratisch", "Laissez-faire", "Kooperativ"],
+        correct: 0,
+        explanation: "In einer Krise sind schnelle, klare Entscheidungen nötig, was den autoritären Stil erfordert."
+    },
+    {
+        question: "Was ist die Kernaussage von Herzbergs Zwei-Faktoren-Theorie?",
+        options: [
+            "Es gibt nur extrinsische Motivation",
+            "Hygienefaktoren verhindern Unzufriedenheit, Motivatoren erzeugen Zufriedenheit",
+            "Geld ist der wichtigste Motivator",
+            "Führung ist zweidimensional"
+        ],
+        correct: 1,
+        explanation: "Das Gegenteil von Zufriedenheit ist nicht Unzufriedenheit, sondern 'keine Zufriedenheit'. Hygienefaktoren und Motivatoren wirken unabhängig."
+    },
+    {
+        question: "Welche zwei Dimensionen nutzt das situative Führen nach Hersey/Blanchard?",
+        options: [
+            "Autorität und Freiheit",
+            "Aufgabenorientierung und Beziehungsorientierung",
+            "Kontrolle und Vertrauen",
+            "Macht und Einfluss"
+        ],
+        correct: 1,
+        explanation: "Hersey/Blanchard kombinieren Aufgabenorientierung (Anweisung) und Beziehungsorientierung (Unterstützung) je nach Reifegrad."
+    },
+    {
+        question: "Welche Aussage trifft auf McGregors Theorie Y zu?",
+        options: [
+            "Mitarbeiter müssen streng kontrolliert werden",
+            "Arbeit ist für Menschen natürlich und sie suchen Verantwortung",
+            "Mitarbeiter sind von Natur aus passiv",
+            "Drohung und Strafe sind die besten Motivatoren"
+        ],
+        correct: 1,
+        explanation: "Theorie Y sieht Arbeit als natürlichen Teil des Lebens und geht davon aus, dass Menschen Verantwortung suchen und sich selbst steuern können."
+    }
+];
+
+const flashcards = [
+    {
+        front: "Welche sechs klassischen Führungsstile gibt es?",
+        back: "Autoritär, patriarchalisch, beratend, kooperativ, demokratisch, laissez-faire"
+    },
+    {
+        front: "Wie lauten die fünf Stufen der Maslow-Pyramide (von unten nach oben)?",
+        back: "Physiologische Grundbedürfnisse → Sicherheit → Soziale Bedürfnisse → Wertschätzung → Selbstverwirklichung"
+    },
+    {
+        front: "Was besagt McGregors Theorie X?",
+        back: "Mitarbeiter sind faul, vermeiden Verantwortung und müssen kontrolliert werden. Führt zu autoritärem Führungsstil."
+    },
+    {
+        front: "Was besagt McGregors Theorie Y?",
+        back: "Mitarbeiter arbeiten gern, suchen Verantwortung und können Selbstkontrolle ausüben. Führt zu kooperativem Führungsstil."
+    },
+    {
+        front: "Was sind Hygienefaktoren nach Herzberg?",
+        back: "Faktoren, deren Fehlen Unzufriedenheit erzeugt (z. B. Gehalt, Arbeitsbedingungen, Sicherheit). Ihr Vorhandensein motiviert nicht – es verhindert nur Unzufriedenheit."
+    },
+    {
+        front: "Was sind Motivatoren nach Herzberg?",
+        back: "Faktoren, die echte Zufriedenheit schaffen: Erfolg, Anerkennung, Verantwortung, Aufstieg und persönliches Wachstum."
+    },
+    {
+        front: "Welche vier Führungsstile gibt es nach Hersey/Blanchard?",
+        back: "M1 = Anweisen, M2 = Überzeugen, M3 = Beteiligen, M4 = Delegieren (steigender Reifegrad der Mitarbeiter)"
+    },
+    {
+        front: "Was ist der Vorteil des kooperativen Führungsstils?",
+        back: "Hohe Mitarbeitermotivation und Identifikation, bessere Entscheidungen durch Einbeziehung vieler Perspektiven."
+    },
+    {
+        front: "Was ist der Nachteil des autoritären Führungsstils?",
+        back: "Demotiviert Fachkräfte, unterdrückt Kreativität und Eigeninitiative, hohe Fluktuationsgefahr bei qualifizierten Mitarbeitern."
+    },
+    {
+        front: "Warum ist situatives Führen oft besser als ein starrer Führungsstil?",
+        back: "Weil Mitarbeiter unterschiedlichen Reifegrad haben und verschiedene Aufgaben bzw. Führungssituationen unterschiedliche Stile erfordern."
+    }
+];
+</script>
+</body>
+</html>

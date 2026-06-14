@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distributionspolitik | BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <svg class="sidebar-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/><path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/><rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/><path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/></svg>
+      <div class="sidebar-title">BWM Maturavorbereitung</div>
+      <div class="sidebar-subtitle">HTL Donaustadt</div>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label"><span>Gesamtfortschritt</span><span class="global-progress-text">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill global-progress-fill" style="width:0%"></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="module-group" data-module="m1"><button class="module-toggle">Modul 1: Rechnungswesen</button><div class="module-topics"><a href="../modul1/index.html">Modul 1 Übersicht</a><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a><a href="../modul1/buchungen.html">Buchungen</a><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a><a href="../modul1/abschreibungen.html">Abschreibungen</a><a href="../modul1/rueckstellungen.html">Rückstellungen</a><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a><a href="../modul1/kennzahlen.html">Kennzahlen</a></div></div>
+      <div class="module-group" data-module="m2"><button class="module-toggle">Modul 2: Kostenrechnung</button><div class="module-topics"><a href="../modul2/index.html">Modul 2 Übersicht</a><a href="../modul2/kostenrechnung.html">Kostenrechnung</a><a href="../modul2/break-even.html">Break-Even-Analyse</a><a href="../modul2/make-or-buy.html">Make or Buy</a><a href="../modul2/direct-costing.html">Direct Costing</a><a href="../modul2/engpaesse.html">Engpässe</a></div></div>
+      <div class="module-group" data-module="m3"><button class="module-toggle">Modul 3: Betriebliche Funktionen</button><div class="module-topics"><a href="./index.html">Modul 3 Übersicht</a><a href="./marketing-mix.html">Marketing-Mix</a><a href="./marktforschung.html">Marktforschung</a><a href="./produktpolitik.html">Produktpolitik</a><a href="./preispolitik.html">Preispolitik</a><a href="./distributionspolitik.html" class="active">Distributionspolitik</a><a href="./kommunikationspolitik.html">Kommunikationspolitik</a><a href="./beschaffungspolitik.html">Beschaffungspolitik</a><a href="./lagerhaltung.html">Lagerhaltung</a><a href="./abc-analyse.html">ABC-Analyse</a></div></div>
+      <div class="module-group" data-module="m4"><button class="module-toggle">Modul 4: Organisation</button><div class="module-topics"><a href="../modul4/index.html">Modul 4 Übersicht</a><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a><a href="../modul4/ablauforganisation.html">Ablauforganisation</a><a href="../modul4/projektorganisation.html">Projektorganisation</a><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></div></div>
+      <div class="module-group" data-module="m5"><button class="module-toggle">Modul 5: Unternehmensführung</button><div class="module-topics"><a href="../modul5/index.html">Modul 5 Übersicht</a><a href="../modul5/managementprozess.html">Managementprozess</a><a href="../modul5/planung.html">Planung</a><a href="../modul5/bcg-matrix.html">BCG-Matrix</a><a href="../modul5/unternehmensziele.html">Unternehmensziele</a><a href="../modul5/fuehrungsstile.html">Führungsstile</a><a href="../modul5/risikomanagement.html">Risikomanagement</a><a href="../modul5/krisenmanagement.html">Krisenmanagement</a><a href="../modul5/finanzierung.html">Finanzierung</a><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a><a href="../modul5/businessplan.html">Businessplan</a></div></div>
+      <div class="module-group" data-module="m6"><button class="module-toggle">Modul 6: Recht</button><div class="module-topics"><a href="../modul6/index.html">Modul 6 Übersicht</a><a href="../modul6/recht-staat.html">Recht &amp; Staat</a><a href="../modul6/sachenrecht.html">Sachenrecht</a><a href="../modul6/schadenersatz.html">Schadenersatz</a><a href="../modul6/kaufvertrag.html">Kaufvertrag</a><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></div></div>
+    </nav>
+    <div class="sidebar-footer"><button class="dark-toggle" onclick="toggleDarkMode()">🌙 Dunkles Design</button></div>
+  </aside>
+
+  <header class="mobile-header"><button class="sidebar-toggle" id="sidebarToggle">☰</button><span class="mh-title">Distributionspolitik</span></header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m3_distributionspolitik">
+
+    <div class="breadcrumb"><a href="../index.html">Dashboard</a><span class="sep">›</span><a href="./index.html">Modul 3</a><span class="sep">›</span><span class="current">Distributionspolitik</span></div>
+
+    <div class="page-header">
+      <h1>Distributionspolitik (Place)</h1>
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Direkte und indirekte Distributionswege unterscheiden können</li>
+            <li>Die drei Distributionsintensitäten kennen und zuordnen können</li>
+            <li>Franchising als Vertriebsform erklären können</li>
+            <li>Logistische Grundentscheidungen und Standortfaktoren verstehen</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 40 Min</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 5 Übungen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">❓</span> 10 Quiz</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Karteikarten</span>
+        </div>
+      </div>
+      <div class="page-progress">
+        <div class="page-progress-label"><span>Seitenfortschritt</span><span id="pageProgressText">Noch nicht bearbeitet</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="pageProgressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">📖 Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">🏢 Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">✏️ Übungen</button>
+      <button class="tab-btn" data-tab="quiz">❓ Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Karteikarten</button>
+    </nav>
+
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Grundlagen der Distributionspolitik</h2>
+        <p>Die Distributionspolitik (Place) ist das dritte Instrument des Marketing-Mix. Sie umfasst alle Entscheidungen, die den Weg eines Produkts vom Hersteller zum Kunden betreffen. Die Distributionspolitik lässt sich in zwei Teilbereiche gliedern: die Akquisitorische Distribution (Vertriebswege, Absatzmittler) und die Physische Distribution (Logistik, Transport, Lagerung). Eine gut durchdachte Distribution stellt sicher, dass das Produkt zur richtigen Zeit, am richtigen Ort, in der richtigen Menge und in der richtigen Qualität verfügbar ist.</p>
+
+        <div class="merksatz-box">
+          <p>Die Distributionspolitik beantwortet die Frage: Wie gelangt das Produkt zum Kunden? Sie umfasst sowohl die Wahl der Vertriebswege als auch die Logistik und Standortplanung.</p>
+        </div>
+
+        <h2>Distributionswege</h2>
+        <h3>Direkter Vertrieb</h3>
+        <p>Beim direkten Vertrieb verkauft der Hersteller ohne Zwischenhändler direkt an den Endkunden. Dies kann erfolgen durch: eigenen Online-Shop, Werksverkauf, eigene Ladengeschäfte, Außendienstmitarbeiter, Messen oder Kataloge. Vorteile des direkten Vertriebs sind die volle Kontrolle über Präsentation und Preis, direkter Kundenkontakt (wertvolles Feedback) und höhere Margen (keine Händlerspannen). Nachteile sind der hohe organisatorische Aufwand und die begrenzte Reichweite ohne Partner.</p>
+
+        <h3>Indirekter Vertrieb</h3>
+        <p>Beim indirekten Vertrieb werden Absatzmittler (Zwischenhändler) eingeschaltet. Man unterscheidet:</p>
+        <ul>
+          <li><strong>Großhändler:</strong> Kaufen Ware vom Hersteller und verkaufen sie an Einzelhändler weiter. Sie übernehmen Funktionen wie Lagerhaltung, Sortimentsbildung und Finanzierung.</li>
+          <li><strong>Einzelhändler:</strong> Verkaufen Ware direkt an Endkunden. Sie sind die letzte Stufe vor dem Konsumenten.</li>
+          <li><strong>Agenten/Makler:</strong> Vermitteln Geschäfte, ohne selbst Eigentümer der Ware zu werden. Sie arbeiten auf Provisionsbasis.</li>
+        </ul>
+        <p>Vorteile des indirekten Vertriebs: größere Reichweite, Nutzung der Händlerkompetenz, geringerer eigener Aufwand. Nachteile: geringere Margen, weniger Kontrolle, Abhängigkeit von Händlern.</p>
+
+        <h2>Distributionsintensität</h2>
+        <p>Die Distributionsintensität beschreibt, wie viele Verkaufsstellen ein Produkt führt:</p>
+        <ul>
+          <li><strong>Intensivvertrieb:</strong> Das Produkt ist in möglichst vielen Verkaufsstellen erhältlich. Ziel ist die maximale Verfügbarkeit. Geeignet für Güter des täglichen Bedarfs (Zigaretten, Getränke, Zeitungen, Grundnahrungsmittel).</li>
+          <li><strong>Selektivvertrieb:</strong> Das Produkt wird nur über eine begrenzte Anzahl ausgewählter Händler vertrieben. Kriterien sind Fachkompetenz, Sortimentsqualität oder Image. Geeignet für Elektronik, Markenkleidung, Kosmetik.</li>
+          <li><strong>Exklusivvertrieb:</strong> Das Produkt wird nur über wenige, exklusiv berechtigte Händler vertrieben. Oft verbunden mit Gebietsschutz (ein Händler pro Region). Geeignet für Luxusgüter, hochpreisige Autos, Designermöbel.</li>
+        </ul>
+
+        <h2>Franchising</h2>
+        <p>Franchising ist eine besondere Form der vertikalen Kooperation zwischen rechtlich selbstständigen Unternehmen. Der Franchisegeber gewährt dem Franchisenehmer gegen eine Gebühr das Recht, sein erprobtes Geschäftskonzept zu nutzen. Der Franchisenehmer erhält ein Komplettpaket: Marke, Produkte, Prozesse, Schulung, Werbung und laufende Unterstützung. Im Gegenzug zahlt er eine Eintrittsgebühr und laufende Lizenzgebühren (Royalties). Bekannte Franchise-Systeme sind McDonald's, Subway, Bipa, REPA und viele Fitnessstudios. Vorteile für den Franchisegeber: schnelles Wachstum mit geringem Kapitaleinsatz. Vorteile für den Franchisenehmer: erprobtes Konzept mit geringerem Risiko als eine eigene Gründung.</p>
+
+        <h2>E-Commerce</h2>
+        <p>Der elektronische Handel hat die Distributionspolitik revolutioniert. Unternehmen können heute auf verschiedenen Wegen online verkaufen:</p>
+        <ul>
+          <li><strong>Eigener Online-Shop:</strong> Volle Kontrolle, direkter Kundenkontakt, aber hoher Aufwand für Technik und Marketing.</li>
+          <li><strong>Marktplätze:</strong> Amazon, eBay, Etsy – große Reichweite, aber geringere Margen und Abhängigkeit.</li>
+          <li><strong>Social Commerce:</strong> Verkauf direkt über Instagram, TikTok, Facebook – besonders bei jungen Zielgruppen effektiv.</li>
+          <li><strong>Dropshipping:</strong> Der Händler verkauft Produkte, die der Hersteller direkt an den Kunden versendet. Der Händler führt kein eigenes Lager.</li>
+        </ul>
+
+        <h2>Logistik</h2>
+        <p>Die Logistik umfasst alle Aktivitäten der physischen Distribution: Transport, Lagerhaltung, Kommissionierung, Verpackung und Sendungsverfolgung. Wichtige Logistikkonzepte sind:</p>
+        <ul>
+          <li><strong>Just-in-Time (JIT):</strong> Materialien kommen genau dann an, wenn sie in der Produktion benötigt werden. Minimiert Lagerbestände, erfordert aber hohe Zuverlässigkeit der Lieferanten.</li>
+          <li><strong>Cross-Docking:</strong> Waren werden im Distributionszentrum direkt von Eingangs- auf Ausgangstransporte umgeladen, ohne eingelagert zu werden.</li>
+          <li><strong>Supply Chain Management (SCM):</strong> Ganzheitliche Steuerung der gesamten Lieferkette vom Rohstoff bis zum Endkunden.</li>
+        </ul>
+
+        <h2>Standortwahl</h2>
+        <p>Die Wahl des richtigen Standorts ist eine strategische Entscheidung mit langfristigen Auswirkungen. Wichtige Standortfaktoren sind:</p>
+        <ul>
+          <li><strong>Makrostandort:</strong> Region, Land, Stadt – beeinflusst durch Steuern, Arbeitsmarkt, Infrastruktur, Kundennähe.</li>
+          <li><strong>Mikrostandort:</strong> Konkrete Lage innerhalb einer Stadt – beeinflusst durch Mietpreise, Erreichbarkeit, Parkplätze, Laufkundschaft.</li>
+          <li><strong>Spezifische Faktoren:</strong> Arbeitskräftepotenzial, Grundstückspreise, Energieversorgung, Verkehrsanbindung, Nähe zu Lieferanten und Kunden.</li>
+        </ul>
+
+        <h2>Vertikale vs. Horizontale Kooperation</h2>
+        <p>In der Distribution arbeiten Unternehmen oft zusammen:</p>
+        <ul>
+          <li><strong>Vertikale Kooperation:</strong> Zusammenarbeit zwischen verschiedenen Handelsstufen (Hersteller + Händler). Beispiele: Franchising, Vertragshändlersysteme.</li>
+          <li><strong>Horizontale Kooperation:</strong> Zusammenarbeit zwischen Unternehmen derselben Handelsstufe (z. B. Einkaufsgemeinschaften von Einzelhändlern).</li>
+        </ul>
+
+        <div class="praxis-box">
+          <p>Die Digitalisierung verändert die Distributionspolitik grundlegend. Omnichannel-Strategien (Verkauf über alle Kanäle hinweg) sind heute der Standard. Kunden erwarten, dass sie online bestellen, im Geschäft abholen, umtauschen oder retournieren können – nahtlos über alle Kanäle hinweg.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Praxisbeispiele: Distributionspolitik</h2>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 1: Modehaus Müller – Omnichannel-Distribution</strong></p>
+          <p>Das Modehaus Müller hat eine Omnichannel-Strategie implementiert:</p>
+          <ul>
+            <li><strong>Stationär:</strong> 15 Filialen in Österreich, 3 auf Deutschland verteilt. Jede Filiale hat ein regional angepasstes Sortiment.</li>
+            <li><strong>Online:</strong> Eigener Onlineshop mit umfassendem Sortiment aller Filialen. Click & Collect: Online bestellen, in der Filiale abholen. Same-Day-Delivery in Wien und Umgebung.</li>
+            <li><strong>Retouren:</strong> Online gekaufte Ware kann in jeder Filiale zurückgegeben werden. Umtausch in der Filiale auch ohne Kaufbeleg (über Kundenkarte).</li>
+            <li><strong>Marktplätze:</strong> Verkauf über Zalando als Partner, um zusätzliche Reichweite zu generieren.</li>
+          </ul>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 2: McDonald's – Franchising als Erfolgsmodell</strong></p>
+          <p>McDonald's ist das weltweit bekannteste Franchise-System mit über 38.000 Restaurants in über 100 Ländern. Das Geschäftsmodell:</p>
+          <ul>
+            <li><strong>Franchisegeber (McDonald's):</strong> Stellt das Konzept (Marke, Rezepturen, Prozesse, Lieferanten), führt Marktforschung durch und betreibt überregionale Werbung. Bietet Schulungen und laufende Unterstützung.</li>
+            <li><strong>Franchisenehmer:</strong> Investiert in den Standort (ca. 150.000-400.000 € Eigenkapital), zahlt eine Eintrittsgebühr (45.000 €) und laufende Royalties (ca. 4% des Umsatzes) sowie Miete an McDonald's.</li>
+            <li><strong>Erfolg:</strong> Der Franchisenehmer profitiert von einem weltweit erprobten Konzept, McDonald's wächst schnell mit geringem eigenem Kapitaleinsatz.</li>
+          </ul>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 3: Eiskönig GmbH – Distributionsintensität eines Speiseeisherstellers</strong></p>
+          <p>Die Eiskönig GmbH produziert Premium-Speiseeis. Das Unternehmen wählt für verschiedene Produktlinien unterschiedliche Distributionsintensitäten:</p>
+          <ul>
+            <li><strong>Premium-Eis (5 €/Becher):</strong> Exklusivvertrieb – nur in Feinkostläden und eigenen Eissalons. Exklusivität ist Teil der Markenstrategie.</li>
+            <li><strong>Marken-Eis (3,50 €/Becher):</strong> Selektivvertrieb – in ausgewählten Supermärkten (Spar, Billa, Merkur) und Bioläden.</li>
+            <li><strong>Discounter-Eis (1,99 €/Liter):</strong> Intensivvertrieb – bei Hofer, Lidl, Penny. Maximale Verfügbarkeit, niedriger Preis.</li>
+          </ul>
+          <p>Diese Strategie erlaubt es der Eiskönig GmbH, verschiedene Marktsegmente mit jeweils passender Distribution zu bedienen.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen zur Distributionspolitik</h2>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 1</span><span class="badge-easy">Leicht</span></div>
+          <p class="ex-text">Ordne den folgenden Produkten die passende Distributionsintensität zu (Intensiv-, Selektiv- oder Exklusivvertrieb): a) Mercedes S-Klasse, b) Milch, c) Apple Watch, d) Tageszeitung, e) Parfüm, f) Privatjet.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>a) Mercedes S-Klasse → <strong>Exklusivvertrieb</strong> (nur ausgewählte Autohäuser, Luxussegment)</p>
+            <p>b) Milch → <strong>Intensivvertrieb</strong> (Grundnahrungsmittel, überall erhältlich)</p>
+            <p>c) Apple Watch → <strong>Selektivvertrieb</strong> (Apple Stores, autorisierte Fachhändler, nicht bei Discount)</p>
+            <p>d) Tageszeitung → <strong>Intensivvertrieb</strong> (Trafiken, Tankstellen, Supermärkte)</p>
+            <p>e) Parfüm → <strong>Selektivvertrieb</strong> (Parfümerien, Drogerien, Kaufhäuser)</p>
+            <p>f) Privatjet → <strong>Exklusivvertrieb</strong> (Spezialanbieter, Hersteller direkt)</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 2</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Ein Hersteller von Bio-Kosmetik steht vor der Entscheidung: Direktvertrieb über eigenen Online-Shop oder indirekter Vertrieb über Drogeriemärkte (dm, Bipa)? Vergleiche die Vor- und Nachteile beider Alternativen hinsichtlich Kontrolle, Kosten, Reichweite und Kundenerfahrung.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Direktvertrieb (eigener Online-Shop):</strong></p>
+            <ul>
+              <li>Vorteile: Volle Kontrolle über Preis und Präsentation, höhere Marge (keine Händlerspanne von 30-50%), direkter Kundenkontakt (Daten, Feedback), Möglichkeit zur Kundenbindung und Personalisierung.</li>
+              <li>Nachteile: Hoher Marketingaufwand zur Gewinnung von Besuchern, geringere Reichweite ohne die Laufkundschaft der Drogerien, Logistik (Versand, Retouren) selbst organisieren.</li>
+            </ul>
+            <p><strong>Indirekter Vertrieb (Drogeriemärkte):</strong></p>
+            <ul>
+              <li>Vorteile: Große Reichweite (dm hat über 2.000 Filialen in Österreich und Deutschland), hohe Kundenfrequenz, geringer eigener Vertriebsaufwand, zusätzliche Glaubwürdigkeit durch Listung.</li>
+              <li>Nachteile: Geringere Marge (30-50% Handelsspanne), weniger Kontrolle über Preis und Platzierung, Abhängigkeit vom Handel, keine direkten Kundendaten.</li>
+            </ul>
+            <p><strong>Empfehlung:</strong> Eine Kombination (Multi-Channel) ist oft optimal: eigener Shop für Stammkunden und Exklusivprodukte, Drogeriemärkte für Reichweite und Neukundengewinnung.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 3</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Ein mittelständischer Möbelhersteller (hochwertige Massivholzmöbel) möchte expandieren und überlegt, ein Franchise-System aufzubauen. Skizziere die wichtigsten Elemente des Franchise-Pakets (Leistungen des Franchisegebers) und die Pflichten des Franchisenehmers.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Leistungen des Franchisegebers (Möbelhersteller):</strong></p>
+            <ul>
+              <li>Nutzungsrecht der Marke und des Geschäftskonzepts</li>
+              <li>Einrichtungskonzept für die Ausstellungsräume (Corporate Design)</li>
+              <li>Sortiment mit Ausstellungsmöbeln</li>
+              <li>Schulung für Verkaufspersonal (Produktkenntnisse, Einrichtungstechnik)</li>
+              <li>EDV-System (Auftragsabwicklung, Lagerverwaltung)</li>
+              <li>Überregionale Werbung und Marketingunterstützung</li>
+              <li>Logistik (Anlieferung der bestellten Möbel an Kunden)</li>
+            </ul>
+            <p><strong>Pflichten des Franchisenehmers:</strong></p>
+            <ul>
+              <li>Eintrittsgebühr (z. B. 20.000 €)</li>
+              <li>Laufende Lizenzgebühr (z. B. 5% des Umsatzes)</li>
+              <li>Einrichtung und Betrieb des Ladengeschäfts auf eigene Kosten</li>
+              <li>Einhaltung der Marken- und Qualitätsstandards</li>
+              <li>Teilnahme an Schulungen</li>
+            </ul>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 4</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein Lebensmittelhersteller vertreibt seine Produkte derzeit über den Großhandel an Supermärkte (indirekter Vertrieb). Die Marge beträgt 30% für den Großhandel und 30% für den Einzelhandel. Der Herstellerpreis beträgt 1,00 € pro Einheit. Berechne: a) den Endkundenpreis, b) wie viel der Endkunde sparen würde, wenn der Hersteller direkt an den Einzelhandel verkauft (Großhandel wird umgangen), c) wie viel der Endkunde sparen würde bei Direktvertrieb (Hersteller verkauft direkt an Endkunden) – unter der Annahme, dass der Hersteller seine Marge nicht ändert.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>a) Aktueller Endkundenpreis:</strong></p>
+            <p>Herstellerpreis: 1,00 €</p>
+            <p>Großhandel: 1,00 € + 30% = 1,30 €</p>
+            <p>Einzelhandel: 1,30 € + 30% = <strong>1,69 €</strong></p>
+            <p><strong>b) Ohne Großhandel:</strong></p>
+            <p>Hersteller verkauft an Einzelhändler für 1,00 €. Einzelhandel: 1,00 € + 30% = <strong>1,30 €</strong></p>
+            <p>Ersparnis: 1,69 - 1,30 = 0,39 € (23% Rabatt für Endkunden)</p>
+            <p><strong>c) Direktvertrieb (Hersteller zu Endkunde):</strong></p>
+            <p>Preis = <strong>1,00 €</strong> (der Hersteller verkauft zum selben Preis direkt)</p>
+            <p>Ersparnis: 1,69 - 1,00 = 0,69 € (41% Rabatt)</p>
+            <p><strong>Hinweis:</strong> In der Praxis hat der Hersteller beim Direktvertrieb zusätzliche Kosten (Versand, Retouren, Kundenservice), die teilweise die höhere Marge auffressen.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 5</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein deutscher Möbelhändler möchte einen Online-Shop für den österreichischen Markt aufbauen. Analysiere die wichtigsten Standortfaktoren für das Logistikzentrum (Zentrallager für Österreich). Folgende Regionen stehen zur Auswahl: Wien, Linz, Salzburg, Graz. Bewerte jede Option.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Bewertungskriterien:</strong> Zentrale Lage, Verkehrsanbindung, Grundstückspreise, Arbeitskräfte, Nähe zu Ballungsräumen.</p>
+            <p><strong>Wien:</strong> Größter Ballungsraum (2 Mio. Einwohner) = größte Kundennähe, aber sehr hohe Grundstückspreise, starker Verkehr, teure Arbeitskräfte.</p>
+            <p><strong>Linz:</strong> Zentrale Lage in Oberösterreich, gute Autobahnanbindung (A1, A7), moderate Grundstückspreise, Nähe zum wirtschaftlichen Zentrum. Gute Verfügbarkeit von Logistikfachkräften.</p>
+            <p><strong>Salzburg:</strong> Sehr gute A1-Anbindung, Nähe zu Deutschland (Schnittstelle), aber hohe Grundstückspreise (Tourismusregion), weniger zentral für das gesamte Bundesgebiet.</p>
+            <p><strong>Graz:</strong> Zweitgrößte Stadt mit guter Abdeckung der Süd-Region, aber weit entfernt von Westösterreich (Vorarlberg, Tirol) – erhöhte Transportkosten.</p>
+            <p><strong>Empfehlung:</strong> Linz ist strategisch am besten positioniert – zentrale Lage, gute Verkehrsanbindung, moderate Kosten und gute Erreichbarkeit von Wien, Oberösterreich und dem Westen.</p>
+          </div></details>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="quiz">
+      <section class="content-section">
+        <h2>Quiz: Distributionspolitik</h2>
+        <p>Teste dein Wissen mit 10 Fragen zur Distributionspolitik.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="flashcards">
+      <section class="content-section flashcards-section">
+        <h2>Karteikarten: Distributionspolitik</h2>
+        <div class="flashcard-controls">
+          <button onclick="shuffleCards()">🔀 Durchmischen</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+          <button onclick="prevCard()">◀ Zurück</button>
+          <button onclick="nextCard()">Weiter ▶</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: "Was ist der Unterschied zwischen direktem und indirektem Vertrieb?", definition: "Direkter Vertrieb: Hersteller verkauft direkt an Endkunden (ohne Zwischenhändler). Indirekter Vertrieb: Absatzmittler (Groß-/Einzelhändler) werden eingeschaltet.", example: "Direkt: Tesla (eigene Shops). Indirekt: Coca-Cola (über Supermärkte)." },
+      { term: "Nenne die drei Distributionsintensitäten.", definition: "1) Intensivvertrieb (maximale Verfügbarkeit – Milch, Zeitung), 2) Selektivvertrieb (begrenzte Händler – Apple, Markenkleidung), 3) Exklusivvertrieb (wenige exklusive Händler – Rolex, Ferrari).", example: "Coca-Cola = Intensiv, Apple = Selektiv, Ferrari = Exklusiv." },
+      { term: "Was ist Franchising?", definition: "Eine vertikale Kooperation: Der Franchisegeber gewährt dem Franchisenehmer gegen Gebühr das Recht, sein Geschäftskonzept zu nutzen.", example: "McDonald's, Subway, Bipa – der Franchisenehmer profitiert vom erprobten Konzept." },
+      { term: "Nenne vier Standortfaktoren für die Standortwahl.", definition: "1) Verkehrsanbindung (Autobahn, Bahn, Flughafen), 2) Arbeitskräftepotenzial (Verfügbarkeit, Qualifikation), 3) Grundstücks- und Mietpreise, 4) Kundennähe (Ballungsräume, Laufkundschaft).", example: "Ein Logistikzentrum braucht gute Autobahnanbindung und günstige Grundstückspreise." },
+      { term: "Was versteht man unter Omnichannel-Distribution?", definition: "Eine nahtlose Verknüpfung aller Vertriebskanäle (stationär, online, mobil). Kunden können Kanäle beliebig kombinieren und wechseln.", example: "Online bestellen, im Geschäft abholen (Click & Collect). Im Geschäft gekaufte Ware online retournieren." },
+      { term: "Was ist der Unterschied zwischen Groß- und Einzelhandel?", definition: "Großhandel kauft vom Hersteller und verkauft an Einzelhändler (Zwischenstufe). Einzelhandel verkauft an Endkunden.", example: "Ein Großhändler beliefert Supermärkte. Der Supermarkt (Einzelhandel) verkauft an Kunden." },
+      { term: "Was bedeutet Just-in-Time (JIT)?", definition: "Materialien kommen genau dann an, wenn sie in der Produktion benötigt werden. Minimiert Lagerbestände, erfordert hohe Lieferanten-Zuverlässigkeit.", example: "Toyota: Komponenten treffen stundenweise genau für die jeweilige Produktionsschicht ein." },
+      { term: "Nenne drei E-Commerce-Formen.", definition: "1) Eigener Online-Shop (volle Kontrolle), 2) Marktplätze (Amazon, eBay – große Reichweite), 3) Social Commerce (Instagram, TikTok – junge Zielgruppen).", example: "Ein Möbelhändler verkauft auf seiner eigenen Webseite, auf Amazon und über Instagram Shopping." }
+    ];
+
+    const quizData = [
+      {
+        question: "Welche Distributionsintensität ist für Grundnahrungsmittel am besten geeignet?",
+        options: ["Exklusivvertrieb", "Selektivvertrieb", "Intensivvertrieb", "Direktvertrieb"],
+        answer: [2],
+        type: "single",
+        explanation: "Grundnahrungsmittel wie Milch und Brot brauchen maximale Verfügbarkeit – Intensivvertrieb."
+      },
+      {
+        question: "Was ist ein Nachteil des indirekten Vertriebs?",
+        options: ["Geringere Reichweite", "Kein Kontakt zu Endkunden", "Höhere Margen für den Hersteller", "Geringerer Aufwand"],
+        answer: [1],
+        type: "single",
+        explanation: "Beim indirekten Vertrieb hat der Hersteller keinen direkten Kundenkontakt und erhält kein direktes Feedback."
+      },
+      {
+        question: "Welche Aussage zum Franchising ist richtig?",
+        options: ["Der Franchisegeber erhält keine Gebühren", "Der Franchisenehmer ist rechtlich unselbstständig", "Der Franchisenehmer zahlt Eintrittsgebühr und laufende Royalties", "Franchising ist nur in der Gastronomie möglich"],
+        answer: [2],
+        type: "single",
+        explanation: "Der Franchisenehmer zahlt in der Regel eine Eintrittsgebühr und laufende Lizenzgebühren (Royalties)."
+      },
+      {
+        question: "Welcher Vertriebsweg bietet die höchste Marge für den Hersteller?",
+        options: ["Indirekter Vertrieb über Großhändler", "Indirekter Vertrieb über Einzelhändler", "Direkter Vertrieb", "Vertrieb über Marktplätze"],
+        answer: [2],
+        type: "single",
+        explanation: "Beim direkten Vertrieb entfallen die Händlerspannen, daher ist die Marge für den Hersteller am höchsten."
+      },
+      {
+        question: "Was ist ein Beispiel für Cross-Docking?",
+        options: ["Lagerung von Waren über mehrere Monate", "Umladung von Waren direkt von Eingang auf Ausgang ohne Einlagerung", "Transport von Waren per Bahn", "Kommissionierung von Waren im Lager"],
+        answer: [1],
+        type: "single",
+        explanation: "Cross-Docking bedeutet, dass Waren im Distributionszentrum direkt umgeladen werden, ohne ins Lager zu kommen."
+      },
+      {
+        question: "Welche Funktion erfüllt der Großhandel nicht?",
+        options: ["Lagerhaltung", "Sortimentsbildung", "Verkauf an Endkunden", "Finanzierung"],
+        answer: [2],
+        type: "single",
+        explanation: "Der Großhandel verkauft nicht an Endkunden, sondern an Einzelhändler oder gewerbliche Abnehmer."
+      },
+      {
+        question: "Was versteht man unter Dropshipping?",
+        options: ["Der Händler lagert die Ware selbst", "Der Hersteller versendet direkt an den Kunden, der Händler hat kein Lager", "Waren werden im Laden abgeholt", "Produkte werden per Bahn transportiert"],
+        answer: [1],
+        type: "single",
+        explanation: "Beim Dropshipping versendet der Hersteller die Ware direkt an den Endkunden. Der Händler führt kein eigenes Lager."
+      },
+      {
+        question: "Welche Aussage zum Exklusivvertrieb ist richtig?",
+        options: ["Das Produkt ist überall erhältlich", "Das Produkt ist nur bei wenigen ausgesuchten Händlern erhältlich", "Das Produkt wird nur online verkauft", "Der Exklusivvertrieb ist die häufigste Form"],
+        answer: [1],
+        type: "single",
+        explanation: "Exklusivvertrieb bedeutet Verkauf über wenige, ausgesuchte Händler – oft mit Gebietsschutz."
+      },
+      {
+        question: "Was ist eine vertikale Kooperation in der Distribution?",
+        options: ["Zusammenarbeit zwischen Herstellern derselben Branche", "Zusammenarbeit zwischen verschiedenen Handelsstufen", "Zusammenarbeit zwischen Händlern derselben Stufe", "Zusammenarbeit mit dem Staat"],
+        answer: [1],
+        type: "single",
+        explanation: "Vertikale Kooperation bedeutet Zusammenarbeit zwischen verschiedenen Handelsstufen (z. B. Hersteller und Händler)."
+      },
+      {
+        question: "Welcher Standortfaktor ist für ein Logistikzentrum am wichtigsten?",
+        options: ["Nähe zu Touristengebieten", "Gute Verkehrsanbindung (Autobahn, Bahn)", "Hohe Grundstückspreise", "Nähe zu Schulen"],
+        answer: [1],
+        type: "single",
+        explanation: "Logistikzentren benötigen eine gute Verkehrsanbindung für schnellen und effizienten Warentransport."
+      }
+    ];
+  </script>
+</body>
+</html>

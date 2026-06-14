@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kennzahlen - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group" data-module="m1">
+        <button class="module-toggle" data-target="m1-topics"><span>Modul 1: Rechnungswesen</span></button>
+        <ul class="module-topics" id="m1-topics">
+          <li><a href="index.html">Modul 1 Übersicht</a></li>
+          <li><a href="bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="buchungen.html">Buchungen</a></li>
+          <li><a href="forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="rueckstellungen.html">Rückstellungen</a></li>
+          <li><a href="bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m2">
+        <button class="module-toggle" data-target="m2-topics"><span>Modul 2: Kostenrechnung</span></button>
+        <ul class="module-topics" id="m2-topics">
+          <li><a href="../modul2/index.html">Modul 2 Übersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engpässe</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m3">
+        <button class="module-toggle" data-target="m3-topics"><span>Modul 3: Marketing &amp; Beschaffung</span></button>
+        <ul class="module-topics" id="m3-topics">
+          <li><a href="../modul3/index.html">Modul 3 Übersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m4">
+        <button class="module-toggle" data-target="m4-topics"><span>Modul 4: Organisation &amp; Rechtsformen</span></button>
+        <ul class="module-topics" id="m4-topics">
+          <li><a href="../modul4/index.html">Modul 4 Übersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m5">
+        <button class="module-toggle" data-target="m5-topics"><span>Modul 5: Unternehmensführung</span></button>
+        <ul class="module-topics" id="m5-topics">
+          <li><a href="../modul5/index.html">Modul 5 Übersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">Führungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m6">
+        <button class="module-toggle" data-target="m6-topics"><span>Modul 6: Recht</span></button>
+        <ul class="module-topics" id="m6-topics">
+          <li><a href="../modul6/index.html">Modul 6 Übersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Menü öffnen">
+      <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m1_kennzahlen">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">/</span>
+      <a href="index.html">Modul 1</a>
+      <span class="sep">/</span>
+      <span class="current">Kennzahlen</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Kennzahlen</h1>
+
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Alle wesentlichen <strong>Bilanzkennzahlen</strong> berechnen und interpretieren können</li>
+            <li>Die <strong>Kapitalstruktur</strong> (EK-Quote, FK-Quote, Verschuldungsgrad) analysieren</li>
+            <li><strong>Rentabilitätskennzahlen</strong> (EK-, GK-, Umsatzrentabilität) anwenden</li>
+            <li><strong>Liquiditätskennzahlen</strong> 1., 2. und 3. Grades berechnen und beurteilen</li>
+            <li><strong>Deckungskennzahlen</strong> (Anlagendeckung 1 und 2) nach der goldenen Bilanzregel prüfen</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱️</span> ca. 60 Minuten</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 10 Quiz-Fragen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Lernkarten</span>
+        </div>
+      </div>
+
+      <div class="page-progress">
+        <div class="page-progress-label">
+          <span>Seitenfortschritt</span>
+          <span id="pageProgressText">Noch nicht bearbeitet</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="theorie">Theorie</button>
+        <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+        <button class="tab-btn" data-tab="formeln">Formeln &amp; Methoden</button>
+        <button class="tab-btn" data-tab="rechner">Kennzahlenrechner</button>
+        <button class="tab-btn" data-tab="uebungen">Übungen</button>
+        <button class="tab-btn" data-tab="quiz">Quiz</button>
+        <button class="tab-btn" data-tab="lernkarten">Lernkarten</button>
+        <button class="tab-btn" data-tab="zusammenfassung">Zusammenfassung</button>
+      </div>
+    </div>
+
+    <!-- THEORIE -->
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Übersicht der Bilanzkennzahlen</h2>
+
+        <p><strong>Bilanzkennzahlen</strong> sind verdichtete Informationen aus dem Jahresabschluss, die einen schnellen und systematischen Überblick über die wirtschaftliche Lage eines Unternehmens geben. Sie werden in vier Hauptgruppen unterteilt:</p>
+
+        <div class="comparison-table">
+          <table>
+            <thead>
+              <tr><th>Kennzahlengruppe</th><th>Fragestellung</th><th>Wichtige Kennzahlen</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Kapitalstruktur</td><td>Wie ist das Unternehmen finanziert?</td><td>EK-Quote, FK-Quote, Verschuldungsgrad</td></tr>
+              <tr><td>Vermögensstruktur</td><td>Wo liegt das Vermögen?</td><td>Anlagenintensität, Umlaufintensität</td></tr>
+              <tr><td>Deckung (Goldene Regel)</td><td>Ist die Fristigkeit beachtet?</td><td>Anlagendeckung 1 und 2</td></tr>
+              <tr><td>Liquidität</td><td>Kann das Unternehmen zahlen?</td><td>Liquidität 1., 2., 3. Grades</td></tr>
+              <tr><td>Rentabilität</td><td>Arbeitet das Unternehmen profitabel?</td><td>EK-, GK-, Umsatzrentabilität</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Kapitalstruktur-Kennzahlen</h3>
+        <p>Sie zeigen, wie das Unternehmen finanziert ist — also das Verhältnis von Eigen- zu Fremdkapital.</p>
+
+        <p><strong>Eigenkapitalquote (EK-Quote):</strong></p>
+        <div class="formel-box">
+          <p>EK-Quote = Eigenkapital / Gesamtkapital × 100</p>
+          <p><strong>Normwert:</strong> ≥ 30% (je höher, desto stabiler)</p>
+          <p><strong>Interpretation:</strong> Eine hohe EK-Quote bedeutet geringe Verschuldung, hohe Unabhängigkeit und eine gute Haftungsbasis. Nachteile: Geringerer Leverage-Effekt, niedrigere EK-Rentabilität möglich.</p>
+        </div>
+
+        <p><strong>Fremdkapitalquote (FK-Quote):</strong></p>
+        <div class="formel-box">
+          <p>FK-Quote = Fremdkapital / Gesamtkapital × 100 = 100% - EK-Quote</p>
+          <p><strong>Normwert:</strong> ≤ 70%</p>
+        </div>
+
+        <p><strong>Verschuldungsgrad:</strong></p>
+        <div class="formel-box">
+          <p>Verschuldungsgrad = Fremdkapital / Eigenkapital × 100</p>
+          <p><strong>Normwert:</strong> ≤ 200%</p>
+          <p><strong>Interpretation:</strong> Ein Wert von 150% bedeutet: Auf 1 € Eigenkapital kommen 1,50 € Fremdkapital.</p>
+        </div>
+
+        <h3>Deckungskennzahlen (Goldene Bilanzregel)</h3>
+        <p>Die goldene Bilanzregel besagt, dass langfristiges Vermögen auch langfristig finanziert sein soll (Fristenkongruenz).</p>
+
+        <p><strong>Anlagendeckung 1:</strong></p>
+        <div class="formel-box">
+          <p>Anlagendeckung 1 = Eigenkapital / Anlagevermögen × 100 ≥ 100%</p>
+          <p><em>Nur das Eigenkapital deckt das Anlagevermögen (strenge Regel).</em></p>
+        </div>
+
+        <p><strong>Anlagendeckung 2:</strong></p>
+        <div class="formel-box">
+          <p>Anlagendeckung 2 = (EK + langfr. Fremdkapital) / Anlagevermögen × 100 > 100%</p>
+          <p><em>Erweiterte Regel: Auch langfristiges Fremdkapital wird berücksichtigt.</em></p>
+        </div>
+
+        <h3>Liquiditätskennzahlen</h3>
+        <p>Sie messen die Fähigkeit des Unternehmens, fällige Zahlungen zu leisten.</p>
+
+        <p><strong>Liquidität 1. Grades (Cash Ratio):</strong></p>
+        <div class="formel-box">
+          <p>Liquidität 1 = Flüssige Mittel / Kurzfristige Verbindlichkeiten × 100</p>
+          <p><strong>Normwert:</strong> 10% - 30%</p>
+          <p><em>Zeigt, wie viel der kurzfristigen Schulden sofort bezahlt werden können.</em></p>
+        </div>
+
+        <p><strong>Liquidität 2. Grades (Quick Ratio):</strong></p>
+        <div class="formel-box">
+          <p>Liquidität 2 = (Flüssige Mittel + Forderungen + Wertpapiere) / Kurzfristige Verbindlichkeiten × 100</p>
+          <p><strong>Normwert:</strong> ~ 100%</p>
+          <p><em>Auch als "Acid Test" bekannt — Forderungen werden als kurzfristig realisierbar betrachtet.</em></p>
+        </div>
+
+        <p><strong>Liquidität 3. Grades (Current Ratio):</strong></p>
+        <div class="formel-box">
+          <p>Liquidität 3 = Umlaufvermögen / Kurzfristige Verbindlichkeiten × 100</p>
+          <p><strong>Normwert:</strong> 150% - 200%</p>
+          <p><em>Berücksichtigt das gesamte Umlaufvermögen inkl. Vorräte.</em></p>
+        </div>
+
+        <h3>Rentabilitätskennzahlen</h3>
+        <p>Sie messen den Erfolg des Unternehmens im Verhältnis zum eingesetzten Kapital oder Umsatz.</p>
+
+        <p><strong>Eigenkapitalrentabilität (Return on Equity, ROE):</strong></p>
+        <div class="formel-box">
+          <p>EK-Rentabilität = Jahresüberschuss / Eigenkapital × 100</p>
+          <p><strong>Normwert:</strong> > 10% (branchenabhängig)</p>
+          <p><em>Zeigt die Verzinsung des eingesetzten Eigenkapitals.</em></p>
+        </div>
+
+        <p><strong>Gesamtkapitalrentabilität (Return on Assets, ROA):</strong></p>
+        <div class="formel-box">
+          <p>GK-Rentabilität = (Jahresüberschuss + Fremdkapitalzinsen) / Gesamtkapital × 100</p>
+          <p><strong>Normwert:</strong> > 5% (branchenabhängig)</p>
+          <p><em>Misst die Verzinsung des gesamten eingesetzten Kapitals (vor Fremdkapitalzinsen).</em></p>
+        </div>
+
+        <p><strong>Umsatzrentabilität (Return on Sales, ROS):</strong></p>
+        <div class="formel-box">
+          <p>Umsatzrentabilität = Jahresüberschuss / Umsatzerlöse × 100</p>
+          <p><strong>Normwert:</strong> 2% - 10% (je nach Branche)</p>
+          <p><em>Zeigt, wie viel Cent Gewinn pro 1 € Umsatz erwirtschaftet werden.</em></p>
+        </div>
+
+        <div class="warning-box">
+          <p><strong>Leverage-Effekt:</strong> Eine höhere Verschuldung (Fremdkapital) kann die EK-Rentabilität steigern — solange die Gesamtkapitalrentabilität höher ist als der Fremdkapitalzins. Dies ist der <strong>Hebeleffekt</strong> der Verschuldung.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- BEISPIELE -->
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Beispiele</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 1: Kapitalstruktur-Analyse</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH hat folgende Bilanzdaten:</p>
+            <ul>
+              <li>Eigenkapital: 800.000 €</li>
+              <li>Rückstellungen: 250.000 €</li>
+              <li>Verbindlichkeiten: 1.750.000 €</li>
+              <li>Bilanzsumme: 2.800.000 €</li>
+            </ul>
+            <p><strong>Aufgabe:</strong> Berechne EK-Quote, FK-Quote und Verschuldungsgrad.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>EK-Quote:</strong> 800.000 / 2.800.000 × 100 = <strong>28,6%</strong> (knapp unter Richtwert 30%)</p>
+              <p><strong>FK-Quote:</strong> (250.000 + 1.750.000) / 2.800.000 × 100 = <strong>71,4%</strong> (knapp über Richtwert 70%)</p>
+              <p><strong>Verschuldungsgrad:</strong> 2.000.000 / 800.000 × 100 = <strong>250%</strong> (uber Richtwert 200%)</p>
+              <p><em>Fazit: Die Kapitalstruktur ist leicht unterkapitalisiert. Die EK-Quote sollte gestärkt werden.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 2: Rentabilitätsanalyse</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH erwirtschaftete einen Jahresüberschuss von 120.000 €. Die Fremdkapitalzinsen betragen 60.000 €, die Umsatzerlöse 1.800.000 €. Bilanzsumme: 2.800.000 €. Eigenkapital: 800.000 €.</p>
+            <p><strong>Aufgabe:</strong> Berechne alle drei Rentabilitätskennzahlen.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>EK-Rentabilität:</strong> 120.000 / 800.000 × 100 = <strong>15,0%</strong></p>
+              <p><strong>GK-Rentabilität:</strong> (120.000 + 60.000) / 2.800.000 × 100 = <strong>6,4%</strong></p>
+              <p><strong>Umsatzrentabilität:</strong> 120.000 / 1.800.000 × 100 = <strong>6,7%</strong></p>
+              <p><em>Fazit: Die EK-Rentabilität von 15% ist gut. Der Leverage-Effekt wirkt positiv (GK-Rentabilität 6,4% > FK-Zinssatz von ca. 3%). Jeder Euro Fremdkapital bringt mehr Ertrag, als er Zinsen kostet.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 3: Vollständige Kennzahlenanalyse</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen hat folgende Werte (in 1.000 €):</p>
+            <ul>
+              <li>AV 5.000, UV 3.000 (davon Vorräte 1.800, Forderungen 800, Kassa 400)</li>
+              <li>EK 2.000, langfr. Verbindlichkeiten 3.500, kfr. Verbindlichkeiten 2.500</li>
+              <li>Jahresüberschuss 250, FK-Zinsen 180, Umsatzerlöse 4.000</li>
+            </ul>
+            <p><strong>Aufgabe:</strong> Berechne alle Kennzahlen (Kapitalstruktur, Deckung, Liquidität, Rentabilität) und beurteile die Lage.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Kapitalstruktur:</strong></p>
+              <p>EK-Quote: 2.000/8.000 × 100 = <strong>25%</strong> (zu niedrig, Soll 30%)</p>
+              <p>FK-Quote: 6.000/8.000 × 100 = <strong>75%</strong> (zu hoch, Soll 70%)</p>
+              <p>Verschuldungsgrad: 6.000/2.000 × 100 = <strong>300%</strong> (deutlich über 200%)</p>
+
+              <p><strong>Deckung:</strong></p>
+              <p>Anlagendeckung 1: 2.000/5.000 × 100 = <strong>40%</strong> (Regel verletzt, Soll ≥ 100%)</p>
+              <p>Anlagendeckung 2: (2.000+3.500)/5.000 × 100 = <strong>110%</strong> (Regel eingehalten, Soll > 100%)</p>
+
+              <p><strong>Liquidität:</strong></p>
+              <p>Liquidität 1: 400/2.500 × 100 = <strong>16%</strong> (i.O., Norm 10-30%)</p>
+              <p>Liquidität 2: (400+800)/2.500 × 100 = <strong>48%</strong> (zu niedrig, Soll ~100%)</p>
+              <p>Liquidität 3: 3.000/2.500 × 100 = <strong>120%</strong> (zu niedrig, Soll 150-200%)</p>
+
+              <p><strong>Rentabilität:</strong></p>
+              <p>EK-Rentabilität: 250/2.000 × 100 = <strong>12,5%</strong> (gut)</p>
+              <p>GK-Rentabilität: (250+180)/8.000 × 100 = <strong>5,4%</strong> (ausreichend)</p>
+              <p>Umsatzrentabilität: 250/4.000 × 100 = <strong>6,3%</strong> (ordentlich)</p>
+
+              <p><strong>Gesamturteil:</strong> Das Unternehmen hat eine zu hohe Verschuldung (300%) und ist in der Liquidität 2 und 3 unter den Richtwerten. Positiv sind die Rentabilitätskennzahlen. Handlungsbedarf: Kapitalstruktur verbessern (Eigenkapital stärken), kurzfristige Liquidität erhöhen.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- FORMELN -->
+    <div class="tab-content" id="formeln">
+      <section class="content-section">
+        <h2>Formeln und Methoden</h2>
+
+        <h3>Kapitalstruktur</h3>
+        <div class="formel-box">
+          <p><strong>EK-Quote:</strong> EK / Gesamtkapital × 100 [Norm: ≥ 30%]</p>
+        </div>
+        <div class="formel-box">
+          <p><strong>FK-Quote:</strong> FK / Gesamtkapital × 100 [Norm: ≤ 70%]</p>
+        </div>
+        <div class="formel-box">
+          <p><strong>Verschuldungsgrad:</strong> FK / EK × 100 [Norm: ≤ 200%]</p>
+        </div>
+
+        <h3>Deckung (Goldene Bilanzregel)</h3>
+        <div class="formel-box">
+          <p><strong>Anlagendeckung 1:</strong> EK / AV × 100 [Norm: ≥ 100%]</p>
+        </div>
+        <div class="formel-box">
+          <p><strong>Anlagendeckung 2:</strong> (EK + langfr. FK) / AV × 100 [Norm: > 100%]</p>
+        </div>
+
+        <h3>Liquidität</h3>
+        <div class="formel-box">
+          <p><strong>Liquidität 1 (Cash Ratio):</strong> Flüssige Mittel / kfr. Verbindlichkeiten × 100 [10-30%]</p>
+        </div>
+        <div class="formel-box">
+          <p><strong>Liquidität 2 (Quick Ratio):</strong> (Fl. Mittel + Ford. + WP) / kfr. Verbindlichkeiten × 100 [~100%]</p>
+        </div>
+        <div class="formel-box">
+          <p><strong>Liquidität 3 (Current Ratio):</strong> UV / kfr. Verbindlichkeiten × 100 [150-200%]</p>
+        </div>
+
+        <h3>Rentabilität</h3>
+        <div class="formel-box">
+          <p><strong>EK-Rentabilität (ROE):</strong> Jahresüberschuss / EK × 100 [> 10%]</p>
+        </div>
+        <div class="formel-box">
+          <p><strong>GK-Rentabilität (ROA):</strong> (JÜ + FK-Zinsen) / Gesamtkapital × 100 [> 5%]</p>
+        </div>
+        <div class="formel-box">
+          <p><strong>Umsatzrentabilität (ROS):</strong> Jahresüberschuss / Umsatz × 100 [2-10%]</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- KENNZAHLENRECHNER -->
+    <div class="tab-content" id="rechner">
+      <section class="content-section">
+        <h2>Kennzahlenrechner</h2>
+        <p>Gib die Werte aus der Bilanz und GuV ein, um alle wichtigen Kennzahlen automatisch berechnen zu lassen.</p>
+        <div id="kennzahlen-rechner"></div>
+      </section>
+    </div>
+
+    <!-- ÜBUNGEN -->
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen hat eine Bilanzsumme von 10.000.000 € und ein Eigenkapital von 3.500.000 €. Berechne die EK-Quote und den Verschuldungsgrad.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>EK-Quote:</strong> 3.500.000 / 10.000.000 × 100 = <strong>35%</strong> (i.O., über 30%)</p>
+              <p><strong>FK:</strong> 10.000.000 - 3.500.000 = 6.500.000 €</p>
+              <p><strong>Verschuldungsgrad:</strong> 6.500.000 / 3.500.000 × 100 = <strong>186%</strong> (i.O., unter 200%)</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Warum ist die goldene Bilanzregel wichtig? Erkläre in 2-3 Satzen.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p>Die goldene Bilanzregel stellt sicher, dass die Fristigkeiten von Vermögen und Kapital übereinstimmen. Wenn langfristiges Vermögen (z.B. eine Maschine) kurzfristig finanziert wird, entsteht ein Refinanzierungsrisiko. Die Regel schützt vor Liquiditätsengpässen und Zahlungsunfähigkeit.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen hat folgende Werte: AV 2.000.000 €, UV 1.500.000 €, EK 900.000 €, langfr. FK 1.600.000 €.</p>
+            <p>Berechne die Anlagendeckung 1 und 2. Interpretiere die Ergebnisse.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Anlagendeckung 1:</strong> 900.000 / 2.000.000 × 100 = <strong>45%</strong> (Regel verletzt, Soll ≥ 100%)</p>
+              <p><strong>Anlagendeckung 2:</strong> (900.000 + 1.600.000) / 2.000.000 × 100 = <strong>125%</strong> (Regel eingehalten, Soll > 100%)</p>
+              <p><em>Interpretation: Das Eigenkapital allein reicht nicht zur Deckung des Anlagevermögens. Mit Einbeziehung des langfristigen Fremdkapitals (125%) ist die erweiterte goldene Bilanzregel jedoch erfüllt.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen erzielt einen Jahresüberschuss von 180.000 € bei einem Eigenkapital von 1.200.000 €. Die Bilanzsumme beträgt 4.000.000 €, die FK-Zinsen 40.000 €, der Umsatz 2.500.000 €.</p>
+            <p>Berechne alle drei Rentabilitätskennzahlen.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>EK-Rentabilität:</strong> 180.000 / 1.200.000 × 100 = <strong>15,0%</strong></p>
+              <p><strong>GK-Rentabilität:</strong> (180.000 + 40.000) / 4.000.000 × 100 = <strong>5,5%</strong></p>
+              <p><strong>Umsatzrentabilität:</strong> 180.000 / 2.500.000 × 100 = <strong>7,2%</strong></p>
+              <p><em>Die EK-Rentabilität von 15% ist gut. Die Umsatzrentabilität liegt im gesunden Bereich.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die Bilanzen der TechAustria GmbH für zwei Jahre (in 1.000 €):</p>
+            <p><strong>2023:</strong> AV 1.400, UV 1.100, EK 700, langfr. FK 900, kfr. VB 900, JÜ 95, Umatz 1.600</p>
+            <p><strong>2024:</strong> AV 1.600, UV 1.200, EK 800, langfr. FK 1.100, kfr. VB 900, JÜ 120, Umatz 1.800</p>
+            <p><strong>Aufgabe:</strong> Berechne EK-Quote, Verschuldungsgrad, Anlagendeckung 2, Liquidität 2, EK-Rentabilität und Umsatzrentabilität für beide Jahre. Beurteile die Entwicklung.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Kennzahl</th><th>2023</th><th>2024</th><th>Entwicklung</th></tr></thead>
+                  <tbody>
+                    <tr><td>EK-Quote</td><td>28,0%</td><td>28,6%</td><td>↗ stabil</td></tr>
+                    <tr><td>Verschuldungsgrad</td><td>257%</td><td>250%</td><td>↘ leicht verbessert</td></tr>
+                    <tr><td>Anlagendeckung 2</td><td>114%</td><td>119%</td><td>↗ verbessert</td></tr>
+                    <tr><td>Liquidität 2</td><td>k.A.</td><td>k.A.</td><td>--</td></tr>
+                    <tr><td>EK-Rentabilität</td><td>13,6%</td><td>15,0%</td><td>↗ verbessert</td></tr>
+                    <tr><td>Umsatzrentabilität</td><td>5,9%</td><td>6,7%</td><td>↗ verbessert</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><em>Fazit: Die TechAustria hat sich in allen Kennzahlen verbessert. Die EK-Quote ist leicht gestiegen, die Rentabilität hat sich deutlich erhöht. Die Kapitalstruktur bleibt jedoch mit einem Verschuldungsgrad von 250% über dem Richtwert. Das Unternehmen ist auf einem guten Weg, sollte aber weiter an der Eigenkapitalstärkung arbeiten.</em></p>
+              <p><em>Hinweis: Liquidität 2 kann nicht berechnet werden, da die Aufteilung von UV in Vorräte, Forderungen und Flüssige Mittel nicht gegeben ist.</em></p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="tab-content" id="quiz">
+      <section class="content-section quiz-section">
+        <h2>Quiz: Kennzahlen</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <!-- LERNKARTEN -->
+    <div class="tab-content" id="lernkarten">
+      <section class="content-section flashcards-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zurück</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+        </div>
+        <div class="flashcard-counter" id="flashcard-counter">1 / 8</div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+    <!-- ZUSAMMENFASSUNG -->
+    <div class="tab-content" id="zusammenfassung">
+      <section class="content-section summary-section">
+        <h2>Zusammenfassung</h2>
+        <button class="print-btn" onclick="printSummary()">🖨️ Zusammenfassung drucken</button>
+
+        <p><strong>Bilanzkennzahlen gliedern sich in vier Hauptgruppen:</strong></p>
+
+        <p><strong>Kapitalstruktur:</strong></p>
+        <ul>
+          <li>EK-Quote: EK / GK × 100, Norm ≥ 30%</li>
+          <li>FK-Quote: FK / GK × 100, Norm ≤ 70%</li>
+          <li>Verschuldungsgrad: FK / EK × 100, Norm ≤ 200%</li>
+        </ul>
+        <p><strong>Deckung (Goldene Bilanzregel):</strong></p>
+        <ul>
+          <li>Anlagendeckung 1: EK / AV × 100 ≥ 100%</li>
+          <li>Anlagendeckung 2: (EK + langfr. FK) / AV × 100 > 100%</li>
+        </ul>
+        <p><strong>Liquidität:</strong></p>
+        <ul>
+          <li>Liquidität 1 (Cash Ratio): Flüssige Mittel / kfr. VB [10-30%]</li>
+          <li>Liquidität 2 (Quick Ratio): (Fl. M. + Ford.) / kfr. VB [~100%]</li>
+          <li>Liquidität 3 (Current Ratio): UV / kfr. VB [150-200%]</li>
+        </ul>
+        <p><strong>Rentabilität:</strong></p>
+        <ul>
+          <li>EK-Rentabilität (ROE): JÜ / EK × 100</li>
+          <li>GK-Rentabilität (ROA): (JÜ + FK-Zinsen) / GK × 100</li>
+          <li>Umsatzrentabilität (ROS): JÜ / Umsatz × 100</li>
+        </ul>
+        <p>Der <strong>Leverage-Effekt</strong> beschreibt die Hebelwirkung von Fremdkapital auf die EK-Rentabilität.</p>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: 'Eigenkapitalquote (EK-Quote)', definition: 'Anteil des Eigenkapitals am Gesamtkapital. Maß für die finanzielle Stabilität.', example: 'EK 800.000 / GK 2.800.000 × 100 = 28,6%. Richtwert: ≥ 30%.' },
+      { term: 'Verschuldungsgrad', definition: 'Verhältnis von Fremdkapital zu Eigenkapital. Zeigt die Abhängigkeit von Fremdkapitalgebern.', example: 'FK 2.000.000 / EK 800.000 × 100 = 250%. Richtwert: ≤ 200%.' },
+      { term: 'Goldene Bilanzregel', definition: 'Grundsatz der Fristenkongruenz: Langfristiges Vermögen muss langfristig finanziert sein.', example: 'Anlagendeckung 1 = EK/AV ≥ 100%. Anlagendeckung 2 = (EK+langfr.FK)/AV > 100%.' },
+      { term: 'Liquidität 2. Grades (Quick Ratio)', definition: '(Flüssige Mittel + Forderungen) / Kurzfristige Verbindlichkeiten × 100. Soll ~100% betragen.', example: '(400.000 + 800.000) / 2.500.000 × 100 = 48% → zu niedrig.' },
+      { term: 'EK-Rentabilität (ROE)', definition: 'Jahresüberschuss / Eigenkapital × 100. Zeigt die Verzinsung des eingesetzten Eigenkapitals.', example: 'JÜ 120.000 / EK 800.000 × 100 = 15,0%.' },
+      { term: 'GK-Rentabilität (ROA)', definition: '(Jahresüberschuss + Fremdkapitalzinsen) / Gesamtkapital × 100. Misst die Gesamtverzinsung.', example: '(120.000 + 60.000) / 2.800.000 × 100 = 6,4%.' },
+      { term: 'Umsatzrentabilität (ROS)', definition: 'Jahresüberschuss / Umsatzerlöse × 100. Zeigt die Gewinnmarge pro 1 € Umsatz.', example: 'JÜ 120.000 / Umsatz 1.800.000 × 100 = 6,7%.' },
+      { term: 'Leverage-Effekt', definition: 'Hebelwirkung von Fremdkapital auf die EK-Rentabilität. Wirkt positiv, wenn die GK-Rentabilität > FK-Zinssatz ist.', example: 'GK-Rentabilität 6,4% > FK-Zinssatz 3% → EK-Rentabilität 15% > GK-Rentabilität.' },
+    ];
+
+    const quizData = [
+      {
+        question: 'Die Eigenkapitalquote berechnet sich als EK / Gesamtkapital × 100.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'EK-Quote = Eigenkapital / Gesamtkapital × 100. Sie misst den Anteil des Eigenkapitals an der Bilanzsumme.'
+      },
+      {
+        question: 'Welcher Richtwert gilt für den Verschuldungsgrad?',
+        options: ['Maximal 100%', 'Maximal 200%', 'Maximal 300%', 'Maximal 50%'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Der Verschuldungsgrad sollte maximal 200% betragen. Höhere Werte bedeuten eine zu hohe Abhängigkeit von Fremdkapital.'
+      },
+      {
+        question: 'Die Anlagendeckung 1 sollte mindestens 100% betragen.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Anlagendeckung 1 = EK / AV × 100 ≥ 100%. Das Eigenkapital soll das gesamte Anlagevermögen decken können.'
+      },
+      {
+        question: 'Welche Liquiditätskennzahl hat einen Richtwert von etwa 100%?',
+        options: ['Liquidität 1. Grades', 'Liquidität 2. Grades', 'Liquidität 3. Grades', 'Alle drei'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Liquidität 2. Grades (Quick Ratio) sollte etwa 100% betragen. Liquidität 1 liegt bei 10-30%, Liquidität 3 bei 150-200%.'
+      },
+      {
+        question: 'Eine hohe EK-Quote bedeutet...',
+        options: ['Hohe Verschuldung', 'Geringe finanzielle Stabilität', 'Hohe Unabhängigkeit von Fremdkapitalgebern', 'Niedrige Bonität'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Eine hohe EK-Quote bedeutet geringe Verschuldung und hohe Unabhängigkeit von Fremdkapitalgebern.'
+      },
+      {
+        question: 'Die Gesamtkapitalrentabilität berücksichtigt auch die Fremdkapitalzinsen.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'GK-Rentabilität = (JÜ + FK-Zinsen) / Gesamtkapital × 100. Die FK-Zinsen werden zum JÜ addiert, da sie die Verzinsung des Fremdkapitals darstellen.'
+      },
+      {
+        question: 'Ein Unternehmen hat EK von 2 Mio. € und einen JÜ von 300.000 €. Wie hoch ist die EK-Rentabilität?',
+        options: ['10%', '15%', '20%', '25%'],
+        answer: 1,
+        type: 'single',
+        explanation: 'EK-Rentabilität = 300.000 / 2.000.000 × 100 = 15%.'
+      },
+      {
+        question: 'Was beschreibt der Leverage-Effekt?',
+        options: ['Die Steuerwirkung von Abschreibungen', 'Die Hebelwirkung von Fremdkapital auf die EK-Rentabilität', 'Die Wirkung von Preisänderungen auf den Gewinn', 'Den Effekt von Lagerbeständen auf die Liquidität'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Der Leverage-Effekt beschreibt, wie Fremdkapital die EK-Rentabilität erhöhen kann, wenn die GK-Rentabilität über dem FK-Zinssatz liegt.'
+      },
+      {
+        question: 'Ein Unternehmen hat eine Bilanzsumme von 6 Mio. €, EK 1,5 Mio. €. Wie hoch ist der Verschuldungsgrad?',
+        options: ['200%', '300%', '400%', '25%'],
+        answer: 1,
+        type: 'single',
+        explanation: 'FK = 6.000.000 - 1.500.000 = 4.500.000. Verschuldungsgrad = 4.500.000 / 1.500.000 × 100 = 300%.'
+      },
+      {
+        question: 'Die Liquidität 3. Grades (Current Ratio) sollte idealerweise zwischen 150% und 200% liegen.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Liquidität 3 (UV / kfr. VB) sollte zwischen 150% und 200% liegen. Unter 150% drohen Liquiditätsengpässe, über 200% deutet auf zu viel gebundenes Kapital hin.'
+      }
+    ];
+  </script>
+</body>
+</html>

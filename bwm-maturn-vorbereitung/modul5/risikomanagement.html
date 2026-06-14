@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risikomanagement - BWM Modul 5</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .risikomatrix { display: flex; justify-content: center; margin: 2rem 0; }
+        .risikomatrix svg { max-width: 450px; height: auto; }
+        .risk-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; width: 400px; height: 400px; margin: 1.5rem auto; border: 2px solid #e94560; }
+        .risk-cell { display: flex; align-items: center; justify-content: center; font-size: 0.7rem; text-align: center; padding: 4px; cursor: pointer; transition: all 0.3s; }
+        .risk-cell:hover { transform: scale(1.05); z-index: 2; }
+        .risk-cell.selected { border: 3px solid white; }
+        .fmea-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .fmea-table th, .fmea-table td { border: 1px solid #333; padding: 0.6rem; text-align: left; }
+        .fmea-table th { background: #16213e; color: #e94560; }
+        .massnahmen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+        .massnahmen-card { background: #1a1a2e; border: 1px solid #e94560; border-radius: 8px; padding: 1.2rem; text-align: center; }
+    </style>
+</head>
+<body>
+    
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#003E7E" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#003E7E" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#003E7E" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#003E7E"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+      <a href="../index.html" style="color:#C8D8E8;font-size:0.75rem;display:block;margin-top:4px;">&larr; Dashboard</a>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 1: Externe UR</span></button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 2: Interne UR</span></button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 3: Betriebl. Funktionen</span></button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distribution</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikation</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffung</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 4: Organisation</span></button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 5: Management</span></button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="index.html">&Uuml;bersicht</a></li>
+          <li><a href="managementprozess.html">Managementprozess</a></li>
+          <li><a href="planung.html">Planung</a></li>
+          <li><a href="bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="risikomanagement.html" class="active">Risikomanagement</a></li>
+          <li><a href="krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="finanzierung.html">Finanzierung</a></li>
+          <li><a href="investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="unternehmenszusammen-schluesse.html">Zusammenschl&uuml;sse</a></li>
+          <li><a href="businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 6: Recht</span></button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" onclick="toggleDarkMode()">&#9790; Dark Mode</button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content" id="mainContent" data-page-id="m5_risikomanagement">
+        <button class="sidebar-toggle" id="mobileMenuBtn">&#9776;</button>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="theorie">Theorie</button>
+            <button class="tab-btn" data-tab="bsp">Beispiele</button>
+            <button class="tab-btn" data-tab="uebungen">Übungen</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+        </div>
+
+        <section class="tab-content active" id="theorie">
+            <h1>Risikomanagement</h1>
+            <p class="subtitle">Identifikation, Bewertung und Steuerung von Unternehmensrisiken</p>
+
+            <div class="card">
+                <h2>Was ist Risikomanagement?</h2>
+                <p>Risikomanagement umfasst alle systematischen Maßnahmen zur Identifikation, Analyse, Bewertung, Steuerung und Überwachung von Risiken im Unternehmen. Ziel ist es, Risiken frühzeitig zu erkennen und angemessen zu behandeln – sei es durch Vermeidung, Verminderung, Überwälzung oder bewusste Akzeptanz.</p>
+                <p>Ein effektives Risikomanagement ist für Unternehmen ab einer bestimmten Größe gesetzlich vorgeschrieben (z.B. § 243 UGB für Österreich, KonTraG in Deutschland).</p>
+            </div>
+
+            <div class="card">
+                <h2>Risikoarten im Überblick</h2>
+                <table class="fmea-table">
+                    <thead>
+                        <tr><th>Risikokategorie</th><th>Beispiele</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Marktrisiken</strong></td><td>Nachfrageänderungen, Konkurrenzverhalten, Preisverfall</td></tr>
+                        <tr><td><strong>Finanzrisiken</strong></td><td>Zinsänderungen, Währungsschwankungen, Kreditausfälle, Liquiditätsengpässe</td></tr>
+                        <tr><td><strong>Operationelle Risiken</strong></td><td>Maschinenausfälle, IT-Störungen, Produktionsausfälle, Qualitätsmängel</td></tr>
+                        <tr><td><strong>Rechtliche Risiken</strong></td><td>Klagen, Gesetzesänderungen, Lizenzprobleme, Datenschutzverstöße</td></tr>
+                        <tr><td><strong>Personelle Risiken</strong></td><td>Fachkräftemangel, Fluktuation, Ausfälle von Schlüsselpersonen</td></tr>
+                        <tr><td><strong>Reputationsrisiken</strong></td><td>Skandale, negative Publicity, Bewertungen in sozialen Medien</td></tr>
+                        <tr><td><strong>Strategische Risiken</strong></td><td>Fehlentscheidungen bei Investitionen, falsche Marktpositionierung</td></tr>
+                        <tr><td><strong>Naturrisiken</strong></td><td>Hochwasser, Erdbeben, Pandemien, Klimawandel</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Der Risikoprozess</h2>
+                <ol>
+                    <li><strong>Risikoidentifikation:</strong> Alle potenziellen Risiken erfassen (Brainstorming, Checklisten, SWOT)</li>
+                    <li><strong>Risikoanalyse:</strong> Eintrittswahrscheinlichkeit und Schadensausmaß bestimmen</li>
+                    <li><strong>Risikobewertung:</strong> Risiken priorisieren (Risikomatrix, RPZ-Werte)</li>
+                    <li><strong>Risikosteuerung:</strong> Maßnahmen ergreifen (vermeiden, vermindern, überwälzen, akzeptieren)</li>
+                    <li><strong>Risikoüberwachung:</strong> Kontinuierliches Monitoring und Reporting</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h2>Risikomatrix 5x5</h2>
+                <p>In der Risikomatrix werden Risiken nach Eintrittswahrscheinlichkeit (1 = sehr gering bis 5 = sehr hoch) und Schadensausmaß (1 = geringfügig bis 5 = existenzbedrohend) eingetragen.</p>
+                <div class="risikomatrix">
+                    <svg viewBox="0 0 450 480" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="450" height="480" fill="#0f0f23" rx="10"/>
+                        <!-- Zellen -->
+                        <!-- Grün (gering) -->
+                        <rect x="50" y="360" width="68" height="68" fill="#4ecca3" opacity="0.7" rx="2"/>
+                        <rect x="118" y="360" width="68" height="68" fill="#4ecca3" opacity="0.7" rx="2"/>
+                        <rect x="186" y="360" width="68" height="68" fill="#88d8a0" opacity="0.7" rx="2"/>
+                        <rect x="50" y="292" width="68" height="68" fill="#4ecca3" opacity="0.7" rx="2"/>
+                        <rect x="118" y="292" width="68" height="68" fill="#88d8a0" opacity="0.7" rx="2"/>
+                        <rect x="50" y="224" width="68" height="68" fill="#88d8a0" opacity="0.7" rx="2"/>
+                        <!-- Gelb (mittel) -->
+                        <rect x="186" y="292" width="68" height="68" fill="#f0e68c" opacity="0.7" rx="2"/>
+                        <rect x="254" y="292" width="68" height="68" fill="#f0e68c" opacity="0.7" rx="2"/>
+                        <rect x="118" y="224" width="68" height="68" fill="#f0e68c" opacity="0.7" rx="2"/>
+                        <rect x="186" y="224" width="68" height="68" fill="#f0e68c" opacity="0.7" rx="2"/>
+                        <rect x="254" y="224" width="68" height="68" fill="#f0a500" opacity="0.7" rx="2"/>
+                        <rect x="50" y="156" width="68" height="68" fill="#f0e68c" opacity="0.7" rx="2"/>
+                        <rect x="118" y="156" width="68" height="68" fill="#f0a500" opacity="0.7" rx="2"/>
+                        <rect x="186" y="156" width="68" height="68" fill="#f0a500" opacity="0.7" rx="2"/>
+                        <!-- Rot (hoch) -->
+                        <rect x="254" y="156" width="68" height="68" fill="#e94560" opacity="0.7" rx="2"/>
+                        <rect x="322" y="156" width="68" height="68" fill="#e94560" opacity="0.7" rx="2"/>
+                        <rect x="322" y="224" width="68" height="68" fill="#e94560" opacity="0.7" rx="2"/>
+                        <rect x="254" y="360" width="68" height="68" fill="#f0a500" opacity="0.7" rx="2"/>
+                        <rect x="322" y="360" width="68" height="68" fill="#f0a500" opacity="0.7" rx="2"/>
+                        <rect x="186" y="88" width="68" height="68" fill="#e94560" opacity="0.7" rx="2"/>
+                        <rect x="254" y="88" width="68" height="68" fill="#e94560" opacity="0.7" rx="2"/>
+                        <rect x="322" y="88" width="68" height="68" fill="#e94560" opacity="0.7" rx="2"/>
+                        <rect x="50" y="88" width="68" height="68" fill="#f0a500" opacity="0.7" rx="2"/>
+                        <rect x="118" y="88" width="68" height="68" fill="#f0a500" opacity="0.7" rx="2"/>
+                        <rect x="322" y="292" width="68" height="68" fill="#e94560" opacity="0.7" rx="2"/>
+                        <!-- Gitterlinien -->
+                        <line x1="50" y1="80" x2="50" y2="436" stroke="#e94560" stroke-width="2"/>
+                        <line x1="50" y1="436" x2="396" y2="436" stroke="#e94560" stroke-width="2"/>
+                        <line x1="118" y1="80" x2="118" y2="436" stroke="#e94560" stroke-width="1" stroke-dasharray="2,2"/>
+                        <line x1="186" y1="80" x2="186" y2="436" stroke="#e94560" stroke-width="1" stroke-dasharray="2,2"/>
+                        <line x1="254" y1="80" x2="254" y2="436" stroke="#e94560" stroke-width="1" stroke-dasharray="2,2"/>
+                        <line x1="322" y1="80" x2="322" y2="436" stroke="#e94560" stroke-width="1" stroke-dasharray="2,2"/>
+                        <line x1="396" y1="80" x2="396" y2="436" stroke="#e94560" stroke-width="2"/>
+                        <line x1="50" y1="156" x2="396" y2="156" stroke="#e94560" stroke-width="1" stroke-dasharray="2,2"/>
+                        <line x1="50" y1="224" x2="396" y2="224" stroke="#e94560" stroke-width="1" stroke-dasharray="2,2"/>
+                        <line x1="50" y1="292" x2="396" y2="292" stroke="#e94560" stroke-width="1" stroke-dasharray="2,2"/>
+                        <line x1="50" y1="360" x2="396" y2="360" stroke="#e94560" stroke-width="1" stroke-dasharray="2,2"/>
+                        <line x1="50" y1="80" x2="396" y2="80" stroke="#e94560" stroke-width="2"/>
+                        <!-- Achsen -->
+                        <text x="223" y="468" text-anchor="middle" fill="white" font-weight="bold" font-size="11">Eintrittswahrscheinlichkeit →</text>
+                        <text x="15" y="260" text-anchor="middle" fill="white" font-weight="bold" font-size="11" transform="rotate(-90,15,260)">Schadensausmaß →</text>
+                        <text x="223" y="62" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Risikomatrix 5x5</text>
+                        <!-- Legende -->
+                        <circle cx="50" cy="450" r="4" fill="#4ecca3"/>
+                        <text x="58" y="454" fill="#aaa" font-size="8">gering</text>
+                        <circle cx="100" cy="450" r="4" fill="#f0e68c"/>
+                        <text x="108" y="454" fill="#aaa" font-size="8">mittel</text>
+                        <circle cx="155" cy="450" r="4" fill="#f0a500"/>
+                        <text x="163" y="454" fill="#aaa" font-size="8">hoch</text>
+                        <circle cx="205" cy="450" r="4" fill="#e94560"/>
+                        <text x="213" y="454" fill="#aaa" font-size="8">extrem</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Interaktive Risikomatrix</h2>
+                <p>Klicke auf eine Zelle, um ein Risiko zu platzieren. Die Farbe zeigt den Risikograd.</p>
+                <div class="risk-grid" id="riskGrid"></div>
+                <p id="riskStatus" style="text-align:center;color:#aaa;">Klicke in die Matrix, um ein Risiko zu setzen. Aktuell: 0 Risiken.</p>
+            </div>
+
+            <div class="card">
+                <h2>Risikosteuerung – Die vier Strategien</h2>
+                <div class="massnahmen-grid">
+                    <div class="massnahmen-card">
+                        <h4>Risikovermeidung</h4>
+                        <p>Das Risiko wird durch Unterlassen der risikobehafteten Aktivität komplett umgangen.</p>
+                        <p><small>Bsp.: Kein Markteintritt in unsicheres Land</small></p>
+                    </div>
+                    <div class="massnahmen-card">
+                        <h4>Risikoverminderung</h4>
+                        <p>Maßnahmen zur Reduktion von Wahrscheinlichkeit oder Schadensausmaß.</p>
+                        <p><small>Bsp.: Brandschutzmaßnahmen, Qualitätskontrollen</small></p>
+                    </div>
+                    <div class="massnahmen-card">
+                        <h4>Risikoüberwälzung</h4>
+                        <p>Das Risiko wird auf Dritte übertragen (Versicherung, Verträge).</p>
+                        <p><small>Bsp.: Betriebshaftpflichtversicherung</small></p>
+                    </div>
+                    <div class="massnahmen-card">
+                        <h4>Risikoakzeptanz</h4>
+                        <p>Das Risiko wird bewusst in Kauf genommen (Rückstellungen bilden).</p>
+                        <p><small>Bsp.: Selbstbehalt bei Versicherung</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>FMEA – Fehlermöglichkeits- und Einflussanalyse</h2>
+                <p>Die FMEA ist eine systematische Methode zur frühzeitigen Erkennung von potenziellen Fehlern in Produkten, Prozessen oder Systemen.</p>
+                <table class="fmea-table">
+                    <thead>
+                        <tr><th>Schritt</th><th>Beschreibung</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1. Funktion analysieren</td><td>Welche Funktion soll erfüllt werden?</td></tr>
+                        <tr><td>2. Fehler identifizieren</td><td>Was könnte schiefgehen?</td></tr>
+                        <tr><td>3. Fehlerfolge ermitteln</td><td>Welche Auswirkungen hat der Fehler?</td></tr>
+                        <tr><td>4. Ursachen finden</td><td>Welche Ursachen könnte der Fehler haben?</td></tr>
+                        <tr><td>5. Bewertung</td><td>Bewertung nach A (Auftreten), B (Bedeutung), E (Entdeckung)</td></tr>
+                        <tr><td>6. RPZ berechnen</td><td>RPZ = A x B x E (Risikoprioritätszahl)</td></tr>
+                        <tr><td>7. Maßnahmen</td><td>Maßnahmen für RPZ > Grenzwert definieren</td></tr>
+                    </tbody>
+                </table>
+                <p><strong>RPZ (Risikoprioritätszahl):</strong> Produkt aus Auftretenswahrscheinlichkeit (1–10), Bedeutung (1–10) und Entdeckungswahrscheinlichkeit (1–10). Maximalwert: 1.000. Maßnahmen sind ab einem definierten Schwellenwert (z.B. RPZ > 125) erforderlich.</p>
+            </div>
+        </section>
+
+        <section class="tab-content" id="bsp">
+            <h2>Beispiele</h2>
+
+            <div class="card">
+                <h3>Bsp. 1: TechAustria – IT-Risikomanagement</h3>
+                <p><strong>Situation:</strong> TechAustria betreibt eine Cloud-Plattform mit Kundendaten. Risikoanalyse:</p>
+                <ul>
+                    <li><strong>Risiko:</strong> Datenverlust durch Hackerangriff (Wahrscheinlichkeit 4, Schaden 5 → 20 = extrem)</li>
+                    <li><strong>Wahrscheinlichkeit:</strong> 4 von 5 (sehr hoch – Cloud-Plattform ist Ziel von Angriffen)</li>
+                    <li><strong>Schaden:</strong> 5 von 5 (existenzbedrohend – Vertrauensverlust, Abwanderung, Klagen)</li>
+                    <li><strong>Maßnahmen:</strong> Risikoverminderung durch Verschlüsselung, Firewalls, regelmäßige Penetrationstests, 2FA. Risikoüberwälzung durch Cyber-Versicherung.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 2: Produktionsbetrieb – FMEA</h3>
+                <p><strong>Situation:</strong> Ein Automobilzulieferer analysiert das Risiko eines Produktionsstillstands.</p>
+                <table class="fmea-table">
+                    <thead>
+                        <tr><th>Kriterium</th><th>Bewertung</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Fehler: Maschinenausfall (Hauptmotor)</td><td>–</td></tr>
+                        <tr><td>A – Auftreten (Häufigkeit)</td><td>4 von 10 (alle 2 Jahre)</td></tr>
+                        <tr><td>B – Bedeutung (Schwere)</td><td>9 von 10 (Produktionsausfall 3 Tage)</td></tr>
+                        <tr><td>E – Entdeckung (vor Schaden)</td><td>3 von 10 (Verschleiß wird früh erkannt)</td></tr>
+                        <tr><td><strong>RPZ = 4 x 9 x 3 = 108</strong></td><td>Maßnahme: Wartungsplan optimieren</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 3: Lieferkettenrisiko (Corona-Erfahrung)</h3>
+                <p><strong>Situation:</strong> Ein Elektronikhersteller ist von einem einzigen Chip-Lieferanten in Asien abhängig.</p>
+                <ul>
+                    <li><strong>Risiko:</strong> Lieferausfall des einzigen Lieferanten (Wahrscheinlichkeit 3, Schaden 5 → 15 = hoch)</li>
+                    <li><strong>Bisher:</strong> Keine Alternative, Just-in-Time-Produktion</li>
+                    <li><strong>Maßnahmen:</strong> Risikovermeidung ist nicht möglich. Risikoverminderung: Zweitlieferant in Europa etablieren. Risikoüberwälzung: Lieferausfall-Versicherung.</li>
+                    <li><strong>Ergebnis:</strong> Zweitlieferant reduziert Wahrscheinlichkeit von 3 auf 2, Schaden bleibt 5 (→ 10 = mittel).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tab-content" id="uebungen">
+            <h2>Übungen</h2>
+
+            <div class="card exercise" data-exercise="1">
+                <h3>Übung 1: Risikoarten zuordnen</h3>
+                <p>Welcher Risikoart gehören diese Risiken an?</p>
+                <ol>
+                    <li>Ein wichtiger Entwickler kündigt</li>
+                    <li>Der Euro sinkt gegenüber dem USD</li>
+                    <li>Fehlerhafte Produktion durch Maschinendefekt</li>
+                    <li>Negative Berichterstattung in den Medien</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol6_1')">Lösung anzeigen</button>
+                <div id="sol6_1" class="solution" style="display:none;">
+                    <p>1. Personelles Risiko | 2. Finanzrisiko (Währungsrisiko) | 3. Operationelles Risiko | 4. Reputationsrisiko</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="2">
+                <h3>Übung 2: Strategien zuordnen</h3>
+                <p>Welche Risikostrategie wird angewendet?</p>
+                <ol>
+                    <li>Abschluss einer Betriebsunterbrechungsversicherung</li>
+                    <li>Brandschutzschulung für Mitarbeiter</li>
+                    <li>Rückstellungen für Prozesskosten bilden</li>
+                    <li>Keine Geschäfte in politisch instabilen Ländern</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol6_2')">Lösung anzeigen</button>
+                <div id="sol6_2" class="solution" style="display:none;">
+                    <p>1. Risikoüberwälzung | 2. Risikoverminderung | 3. Risikoakzeptanz | 4. Risikovermeidung</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="3">
+                <h3>Übung 3: RPZ berechnen</h3>
+                <p>Ein Fehler hat Auftreten A=5, Bedeutung B=8, Entdeckung E=4. Berechne die RPZ. Ist eine Maßnahme nötig (Grenzwert 125)?</p>
+                <button class="solution-btn" onclick="toggleSolution('sol6_3')">Lösung anzeigen</button>
+                <div id="sol6_3" class="solution" style="display:none;">
+                    <p>RPZ = 5 x 8 x 4 = 160. Da 160 &gt; 125, ist eine Maßnahme erforderlich.</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="4">
+                <h3>Übung 4: Risikomatrix-Einordnung</h3>
+                <p>Ordne folgende Risiken in der 5x5-Matrix ein und gib den Risikograd an:</p>
+                <ol>
+                    <li>Hochwasser im Lager (W=1, S=4)</li>
+                    <li>Großkunde geht verloren (W=3, S=5)</li>
+                    <li>Kaffeemaschine defekt (W=4, S=1)</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol6_4')">Lösung anzeigen</button>
+                <div id="sol6_4" class="solution" style="display:none;">
+                    <p>1. W=1, S=4 → mittel | 2. W=3, S=5 → extrem | 3. W=4, S=1 → gering</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="5">
+                <h3>Übung 5: Risikoprozess</h3>
+                <p>Beschreibe die fünf Schritte des Risikoprozesses am Beispiel eines Cafés mit folgenden Risiken: (1) Schimmelbefall durch Wasserschaden, (2) Umsatzrückgang durch neue Konkurrenz, (3) Personalmangel.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol6_5')">Lösung anzeigen</button>
+                <div id="sol6_5" class="solution" style="display:none;">
+                    <p>1. Identifikation: drei Risiken erkannt | 2. Analyse: Schimmel (W=2,S=4), Konkurrenz (W=4,S=3), Personal (W=3,S=4) | 3. Bewertung: Konkurrenz (12=hoch), Personal (12=hoch), Schimmel (8=mittel) | 4. Steuerung: Schimmel→Versicherung, Konkurrenz→Marketing, Personal→Ausbildung | 5. Überwachung: jährliche Überprüfung</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="quiz">
+            <h2>Quiz</h2>
+            <div id="quiz-container">
+                <div class="card quiz-card" data-question="0">
+                    <p class="quiz-question">1. Was ist der erste Schritt im Risikoprozess?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Risikoidentifikation</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Risikoanalyse</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Risikosteuerung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Risikoüberwachung</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="1">
+                    <p class="quiz-question">2. Welche Risikostrategie wendet eine Versicherung an?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Vermeidung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Verminderung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Überwälzung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Akzeptanz</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="2">
+                    <p class="quiz-question">3. Wofür steht das Akronym FMEA?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Fehler-Möglichkeiten-Evaluations-Analyse</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Fehlermöglichkeits- und Einflussanalyse</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">FMEA ist kein Akronym</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Finanz-Methoden-Ergebnis-Analyse</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="3">
+                    <p class="quiz-question">4. Wie berechnet sich die RPZ?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">A + B + E</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">A x B x E</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">(A + B) x E</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">A x (B + E)</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="4">
+                    <p class="quiz-question">5. Welche Dimension hat die klassische Risikomatrix?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">2x2</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">3x3</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">4x4</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">5x5</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="5">
+                    <p class="quiz-question">6. Was ist ein operationelles Risiko?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Zinsänderung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Maschinenausfall in der Produktion</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Konkurrenzdruck</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Gesetzesänderung</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="6">
+                    <p class="quiz-question">7. Was ist der maximale RPZ-Wert?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">100</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">500</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">1000</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">10000</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="7">
+                    <p class="quiz-question">8. Welche Risikostrategie bedeutet, bewusst kein Risiko einzugehen?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Risikovermeidung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Risikoverminderung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Risikoüberwälzung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Risikoakzeptanz</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="8">
+                    <p class="quiz-question">9. Was sind die zwei Achsen der Risikomatrix?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kosten und Nutzen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Zeit und Ressourcen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Eintrittswahrscheinlichkeit und Schadensausmaß</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Intern und extern</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="9">
+                    <p class="quiz-question">10. Wofür ist Risikomanagement gesetzlich vorgeschrieben?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Nur für Banken</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Für alle Unternehmen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Für Unternehmen ab bestimmter Größe (z.B. § 243 UGB)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Nicht gesetzlich vorgeschrieben</button>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-result" id="quizResult"></div>
+        </section>
+
+        <section class="tab-content" id="flashcards">
+            <h2>Flashcards</h2>
+            <div class="flashcard-container" id="flashcardContainer">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche fünf Schritte umfasst der Risikoprozess?</p></div>
+                        <div class="flashcard-back"><p>Identifikation → Analyse → Bewertung → Steuerung → Überwachung</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche vier Risikostrategien gibt es?</p></div>
+                        <div class="flashcard-back"><p>Vermeiden, Vermindern, Überwälzen, Akzeptieren</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wie berechnet man die RPZ bei der FMEA?</p></div>
+                        <div class="flashcard-back"><p>RPZ = Auftreten (A) x Bedeutung (B) x Entdeckung (E) | max. 1000</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Nenne vier Risikoarten.</p></div>
+                        <div class="flashcard-back"><p>Marktrisiken, Finanzrisiken, operationelle Risiken, rechtliche Risiken, personelle Risiken, Reputationsrisiken u.a.</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche zwei Dimensionen hat die Risikomatrix?</p></div>
+                        <div class="flashcard-back"><p>Eintrittswahrscheinlichkeit (1–5) und Schadensausmaß (1–5)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was bedeutet Risikoüberwälzung?</p></div>
+                        <div class="flashcard-back"><p>Risiko durch Versicherung oder Verträge auf Dritte übertragen</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wozu dient die FMEA?</p></div>
+                        <div class="flashcard-back"><p>Systematische Erkennung potenzieller Fehler in Produkten, Prozessen oder Systemen</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist ein operationelles Risiko?</p></div>
+                        <div class="flashcard-back"><p>Risiken aus dem laufenden Betrieb: Maschinenausfälle, IT-Störungen, Qualitätsmängel</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-nav">
+                <button onclick="prevFlashcard()">Zurück</button>
+                <span id="flashcardCounter">1 / 8</span>
+                <button onclick="nextFlashcard()">Weiter</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../main.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var grid = document.getElementById('riskGrid');
+        if (!grid) return;
+        var labels = ['sehr gering','gering','mittel','hoch','sehr hoch'];
+        var riskCount = 0;
+        var riskStatus = document.getElementById('riskStatus');
+
+        for (var row = 0; row < 5; row++) {
+            for (var col = 0; col < 5; col++) {
+                var cell = document.createElement('div');
+                cell.className = 'risk-cell';
+                var product = (1 + col) * (1 + row);
+
+                var color;
+                if (row <= 1 && col <= 1) color = '#4ecca3';
+                else if (row <= 2 && col <= 1 || row <= 1 && col <= 2 || row === 0 && col === 3 || row === 1 && col === 2) color = '#88d8a0';
+                else if (row === 2 && col === 2 || row <= 2 && col === 3 && row >= 1 || row === 3 && col <= 2 || row === 4 && col === 0) color = '#f0e68c';
+                else if (row >= 3 && col === 3 || row === 4 && col >= 1 && col <= 2 || row === 2 && col === 4 || row === 3 && col === 4 && row <= 2) color = '#f0a500';
+                else color = '#e94560';
+
+                cell.style.background = color;
+                cell.style.opacity = '0.6';
+                cell.title = 'W='+(col+1)+', S='+(row+1)+' | Risiko: '+(product);
+
+                cell.addEventListener('click', function() {
+                    if (this.classList.contains('selected')) {
+                        this.classList.remove('selected');
+                        this.style.opacity = '0.6';
+                        riskCount--;
+                    } else {
+                        this.classList.add('selected');
+                        this.style.opacity = '1';
+                        riskCount++;
+                    }
+                    riskStatus.textContent = 'Risiken ausgewählt: '+riskCount+'. Klicke erneut zum Entfernen.';
+                });
+
+                grid.appendChild(cell);
+            }
+        }
+    });
+    </script>
+<script>
+var quizData = [
+    {
+        question: "Was ist der Hauptzweck des Risikomanagements?",
+        options: [
+            "Risiken vollständig eliminieren",
+            "Risiken systematisch identifizieren, bewerten und steuern",
+            "Nur finanzielle Risiken erfassen",
+            "Jegliche Risiken vermeiden"
+        ],
+        correct: 1
+    },
+    {
+        question: "Wechselkursschwankungen sind ein Beispiel für welche Risikoart?",
+        options: [
+            "Operationelles Risiko",
+            "Strategisches Risiko",
+            "Finanzrisiko (Währungsrisiko)",
+            "Reputationsrisiko"
+        ],
+        correct: 2
+    },
+    {
+        question: "Was beschreibt die 'Bedeutung' (B) in der FMEA?",
+        options: [
+            "Wie oft der Fehler auftritt",
+            "Wie schwerwiegend die Fehlerfolge ist",
+            "Wie wahrscheinlich die Entdeckung ist",
+            "Wie teuer die Behebung ist"
+        ],
+        correct: 1
+    },
+    {
+        question: "In welchen Bereich der 5x5-Risikomatrix fällt ein Risiko mit Eintrittswahrscheinlichkeit 5 und Schadensausmaß 5?",
+        options: [
+            "Geringer Bereich",
+            "Mittlerer Bereich",
+            "Hoher Bereich",
+            "Extrem hoher Bereich"
+        ],
+        correct: 3
+    },
+    {
+        question: "Was versteht man unter 'Risikovermeidung'?",
+        options: [
+            "Das Risiko durch eine Versicherung abdecken",
+            "Die risikobehaftete Aktivität komplett unterlassen",
+            "Das Risiko bewusst in Kauf nehmen",
+            "Das Risiko durch Schutzmaßnahmen reduzieren"
+        ],
+        correct: 1
+    },
+    {
+        question: "Welches der folgenden Risiken zählt zu den operationellen Risiken?",
+        options: [
+            "Zinsänderung",
+            "IT-Störung in der Produktion",
+            "Negatives Markenimage",
+            "Gesetzesänderung"
+        ],
+        correct: 1
+    },
+    {
+        question: "Wie lautet die korrekte Reihenfolge der FMEA-Schritte nach der Fehleridentifikation?",
+        options: [
+            "Ursachen finden -> Fehlerfolge ermitteln -> Bewertung",
+            "Fehlerfolge ermitteln -> Ursachen finden -> Bewertung",
+            "Bewertung -> Ursachen finden -> Fehlerfolge ermitteln",
+            "Ursachen finden -> Bewertung -> Fehlerfolge ermitteln"
+        ],
+        correct: 1
+    },
+    {
+        question: "Was bedeutet ein RPZ-Wert von 1000?",
+        options: [
+            "Kein Risiko vorhanden",
+            "Maximales Risiko (Auftreten 10 x Bedeutung 10 x Entdeckung 10)",
+            "Mittleres Risiko",
+            "Ein Fehler in der Berechnung"
+        ],
+        correct: 1
+    },
+    {
+        question: "Welche Maßnahme ist ein Beispiel für Risikoverminderung?",
+        options: [
+            "Verkauf eines riskanten Geschäftsbereichs",
+            "Abschluss einer Feuerversicherung",
+            "Regelmäßige Wartung von Maschinen",
+            "Rückstellungen für Prozesskosten bilden"
+        ],
+        correct: 2
+    },
+    {
+        question: "Welches österreichische Gesetz schreibt Risikomanagement für Unternehmen ab bestimmter Größe vor?",
+        options: [
+            "GmbH-Gesetz",
+            "Unternehmensgesetzbuch (§ 243 UGB)",
+            "Aktiengesetz",
+            "Gewerbeordnung"
+        ],
+        correct: 1
+    }
+];
+
+var flashcards = [
+    {
+        front: "Was ist der Unterschied zwischen Risikovermeidung und Risikoverminderung?",
+        back: "Vermeidung = risikobehaftete Aktivität komplett unterlassen. Verminderung = Wahrscheinlichkeit oder Schadensausmaß durch Maßnahmen reduzieren."
+    },
+    {
+        front: "Welche drei Bewertungskriterien verwendet die FMEA?",
+        back: "A = Auftreten (Häufigkeit 1-10), B = Bedeutung (Schwere 1-10), E = Entdeckung (Wahrscheinlichkeit der Erkennung 1-10)"
+    },
+    {
+        front: "Nenne typische Beispiele für Marktrisiken.",
+        back: "Nachfrageänderungen, Konkurrenzverhalten, Preisverfall, technologischer Wandel"
+    },
+    {
+        front: "Wie viele Zellen hat eine 5x5-Risikomatrix und wie ist sie aufgebaut?",
+        back: "25 Zellen (5 x 5). Achsen: Eintrittswahrscheinlichkeit (1-5) und Schadensausmaß (1-5). Zellen je nach Produktwert farbig: grün (gering), gelb (mittel), orange (hoch), rot (extrem)."
+    },
+    {
+        front: "Wann wendet ein Unternehmen die Risikoakzeptanz an?",
+        back: "Bei geringen Risiken oder wenn Maßnahmen teurer wären als der mögliche Schaden. Das Risiko wird bewusst getragen, z.B. durch Rückstellungen oder Selbstbehalt."
+    },
+    {
+        front: "Nenne die sieben Schritte der FMEA in korrekter Reihenfolge.",
+        back: "1. Funktion analysieren, 2. Fehler identifizieren, 3. Fehlerfolge ermitteln, 4. Ursachen finden, 5. Bewertung (A, B, E), 6. RPZ berechnen, 7. Maßnahmen definieren"
+    },
+    {
+        front: "Welche Risikoarten gelten als externe Risiken?",
+        back: "Marktrisiken (Konkurrenz, Nachfrage), Naturrisiken (Hochwasser, Pandemien), rechtliche Risiken (Gesetzesänderungen), politische Risiken"
+    },
+    {
+        front: "Ab wann sind bei der FMEA Maßnahmen erforderlich?",
+        back: "Wenn die RPZ einen definierten Schwellenwert übersteigt (z.B. RPZ > 125). Der Grenzwert wird vom Unternehmen festgelegt."
+    }
+];
+</script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lagerhaltung | BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <svg class="sidebar-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/><path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/><rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/><path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/></svg>
+      <div class="sidebar-title">BWM Maturavorbereitung</div>
+      <div class="sidebar-subtitle">HTL Donaustadt</div>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label"><span>Gesamtfortschritt</span><span class="global-progress-text">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill global-progress-fill" style="width:0%"></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="module-group" data-module="m1"><button class="module-toggle">Modul 1: Rechnungswesen</button><div class="module-topics"><a href="../modul1/index.html">Modul 1 Übersicht</a><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a><a href="../modul1/buchungen.html">Buchungen</a><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a><a href="../modul1/abschreibungen.html">Abschreibungen</a><a href="../modul1/rueckstellungen.html">Rückstellungen</a><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a><a href="../modul1/kennzahlen.html">Kennzahlen</a></div></div>
+      <div class="module-group" data-module="m2"><button class="module-toggle">Modul 2: Kostenrechnung</button><div class="module-topics"><a href="../modul2/index.html">Modul 2 Übersicht</a><a href="../modul2/kostenrechnung.html">Kostenrechnung</a><a href="../modul2/break-even.html">Break-Even-Analyse</a><a href="../modul2/make-or-buy.html">Make or Buy</a><a href="../modul2/direct-costing.html">Direct Costing</a><a href="../modul2/engpaesse.html">Engpässe</a></div></div>
+      <div class="module-group" data-module="m3"><button class="module-toggle">Modul 3: Betriebliche Funktionen</button><div class="module-topics"><a href="./index.html">Modul 3 Übersicht</a><a href="./marketing-mix.html">Marketing-Mix</a><a href="./marktforschung.html">Marktforschung</a><a href="./produktpolitik.html">Produktpolitik</a><a href="./preispolitik.html">Preispolitik</a><a href="./distributionspolitik.html">Distributionspolitik</a><a href="./kommunikationspolitik.html">Kommunikationspolitik</a><a href="./beschaffungspolitik.html">Beschaffungspolitik</a><a href="./lagerhaltung.html" class="active">Lagerhaltung</a><a href="./abc-analyse.html">ABC-Analyse</a></div></div>
+      <div class="module-group" data-module="m4"><button class="module-toggle">Modul 4: Organisation</button><div class="module-topics"><a href="../modul4/index.html">Modul 4 Übersicht</a><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a><a href="../modul4/ablauforganisation.html">Ablauforganisation</a><a href="../modul4/projektorganisation.html">Projektorganisation</a><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></div></div>
+      <div class="module-group" data-module="m5"><button class="module-toggle">Modul 5: Unternehmensführung</button><div class="module-topics"><a href="../modul5/index.html">Modul 5 Übersicht</a><a href="../modul5/managementprozess.html">Managementprozess</a><a href="../modul5/planung.html">Planung</a><a href="../modul5/bcg-matrix.html">BCG-Matrix</a><a href="../modul5/unternehmensziele.html">Unternehmensziele</a><a href="../modul5/fuehrungsstile.html">Führungsstile</a><a href="../modul5/risikomanagement.html">Risikomanagement</a><a href="../modul5/krisenmanagement.html">Krisenmanagement</a><a href="../modul5/finanzierung.html">Finanzierung</a><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a><a href="../modul5/businessplan.html">Businessplan</a></div></div>
+      <div class="module-group" data-module="m6"><button class="module-toggle">Modul 6: Recht</button><div class="module-topics"><a href="../modul6/index.html">Modul 6 Übersicht</a><a href="../modul6/recht-staat.html">Recht &amp; Staat</a><a href="../modul6/sachenrecht.html">Sachenrecht</a><a href="../modul6/schadenersatz.html">Schadenersatz</a><a href="../modul6/kaufvertrag.html">Kaufvertrag</a><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></div></div>
+    </nav>
+    <div class="sidebar-footer"><button class="dark-toggle" onclick="toggleDarkMode()">🌙 Dunkles Design</button></div>
+  </aside>
+
+  <header class="mobile-header"><button class="sidebar-toggle" id="sidebarToggle">☰</button><span class="mh-title">Lagerhaltung</span></header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m3_lagerhaltung">
+
+    <div class="breadcrumb"><a href="../index.html">Dashboard</a><span class="sep">›</span><a href="./index.html">Modul 3</a><span class="sep">›</span><span class="current">Lagerhaltung</span></div>
+
+    <div class="page-header">
+      <h1>Lagerhaltung</h1>
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Definition und Aufgaben der Lagerhaltung verstehen</li>
+            <li>Lagerarten und Lagerkosten unterscheiden können</li>
+            <li>Bestellpunkt- und Bestellrhythmusverfahren anwenden können</li>
+            <li>Meldebestand, Sicherheitsbestand und Höchstbestand berechnen können</li>
+            <li>Lagerkennzahlen (Umschlagshäufigkeit, Reichweite) interpretieren können</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 45 Min</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 5 Übungen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">❓</span> 10 Quiz</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Karteikarten</span>
+        </div>
+      </div>
+      <div class="page-progress">
+        <div class="page-progress-label"><span>Seitenfortschritt</span><span id="pageProgressText">Noch nicht bearbeitet</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="pageProgressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">📖 Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">🏢 Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">✏️ Übungen</button>
+      <button class="tab-btn" data-tab="quiz">❓ Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Karteikarten</button>
+    </nav>
+
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Grundlagen der Lagerhaltung</h2>
+        <p>Die Lagerhaltung umfasst alle Tätigkeiten, die mit der Aufbewahrung und Verwaltung von Materialbeständen in einem Unternehmen zusammenhängen. Sie ist eine Schnittstelle zwischen Beschaffung, Produktion und Absatz. Ein gut geführtes Lager sichert die Materialverfügbarkeit und trägt maßgeblich zur Termintreue und Kundenzufriedenheit bei.</p>
+
+        <p>Die Hauptaufgaben der Lagerhaltung sind:</p>
+        <ul>
+          <li><strong>Überbrückungsfunktion:</strong> Zeitliche Differenz zwischen Beschaffung und Produktion bzw. Produktion und Absatz ausgleichen</li>
+          <li><strong>Sicherungsfunktion:</strong> Schutz vor Lieferengpässen, Produktionsausfällen und Nachfrageschwankungen</li>
+          <li><strong>Spekulationsfunktion:</strong> Gezielte Bevorratung bei erwarteten Preissteigerungen</li>
+          <li><strong>Veredelungsfunktion:</strong> Reifungs- oder Trocknungsprozesse (z. B. Wein, Käse, Holz)</li>
+          <li><strong>Sortimentsfunktion:</strong> Bereitstellung eines vollständigen Sortiments für Kunden</li>
+        </ul>
+
+        <h2>Lagerarten</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kriterium</th><th>Arten</th><th>Beispiele</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Verwendungszweck</td><td>Produktions-, Handels-, Vorrats-, Zwischen-, Versandlager</td><td>Rohmateriallager, Fertigwarenlager, Hochregallager</td></tr>
+              <tr><td>Lagerform</td><td>Flachlager, Hochregallager, Blocklager, Etagenlager</td><td>Palettenregale, Fachbodenregale, Durchlaufregale</td></tr>
+              <tr><td>Standort</td><td>Zentrallager, Regionallager, Konsignationslager</td><td>Logistikzentrum, Auslieferungslager, Lieferantenlager</td></tr>
+              <tr><td>Automatisierung</td><td>Manuelles Lager, Automatisches Kleinteilelager (AKL), Hochregalbediengeräte</td><td>Fahrerlose Transportsysteme, Roboter</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Lagerkosten</h2>
+        <p>Die Lagerhaltung verursacht Kosten, die in der betrieblichen Kostenrechnung erfasst werden müssen:</p>
+        <ul>
+          <li><strong>Kapitalbindungskosten:</strong> Zinsen für das im Lagerbestand gebundene Kapital (ca. 8-15% des Lagerwertes pro Jahr)</li>
+          <li><strong>Lagerraummiete bzw. -abschreibung:</strong> Kosten für Hallen, Regale, Kühlung etc.</li>
+          <li><strong>Lagerpersonal:</strong> Löhne für Einlagerung, Auslagerung, Kommissionierung</li>
+          <li><strong>Lagerrisikokosten:</strong> Verderb, Diebstahl, Beschädigung, Veralterung (ca. 1-5%)</li>
+          <li><strong>Bestellkosten:</strong> Kosten pro Bestellung unabhängig von der Bestellmenge</li>
+        </ul>
+        <p>Der Lagerkostensatz (Lagerkosten in % des Durchschnittswertes) liegt typischerweise zwischen 12% und 25% pro Jahr.</p>
+
+        <h2>Bestellpunktverfahren (Meldebestand)</h2>
+        <p>Das Bestellpunktverfahren (auch Bestellpunkt- oder Meldebestandsverfahren) ist ein verbrauchsgesteuertes Verfahren. Es wird immer dann bestellt, wenn der Lagerbestand einen bestimmten Meldebestand unterschreitet.</p>
+
+        <div class="formel-box">
+          <strong>Wichtige Formeln der Lagerhaltung:</strong>
+          <br><br>
+          <strong>Meldebestand:</strong> M = V<sub>t</sub> × T<sub>WZ</sub> + S<br>
+          V<sub>t</sub> = täglicher Verbrauch, T<sub>WZ</sub> = Wiederbeschaffungszeit (Tage), S = Sicherheitsbestand
+          <br><br>
+          <strong>Höchstbestand:</strong> H = M + x<sub>opt</sub> (Meldebestand + optimale Bestellmenge)
+          <br><br>
+          <strong>Durchschnittlicher Lagerbestand:</strong> DLB = (Anfangsbestand + Endbestand) / 2
+          <br><br>
+          <strong>Lagerumschlagshäufigkeit:</strong> LU = Jahresverbrauch / DLB
+          <br><br>
+          <strong>Lagerreichweite:</strong> LR = DLB / V<sub>t</sub>  (Tage)
+        </div>
+
+        <h2>Bestellrhythmusverfahren</h2>
+        <p>Beim Bestellrhythmusverfahren (auch Bestellzyklusverfahren) wird in festen Zeitabständen bestellt (z. B. jeden Montag). Die Bestellmenge variiert je nach aktuell verfügbarem Bestand und Zielbestand:</p>
+        <p><strong>Bestellmenge = Zielbestand - aktueller Bestand + erwarteter Verbrauch bis zur Lieferung</strong></p>
+        <p>Das Verfahren eignet sich besonders für gleichmäßige Verbräuche und standardisierte Materialien.</p>
+
+        <h2>Bestellpunktdiagramm (Sägezahnmodell)</h2>
+        <p>Das Bestellpunktdiagramm (auch Sägezahnmodell) veranschaulicht den Lagerbestand über der Zeit. Der Bestand sinkt durch den täglichen Verbrauch gleichmäßig, bis der Meldebestand erreicht ist. Dann wird eine Bestellung ausgelöst. Nach der Wiederbeschaffungszeit trifft die Lieferung ein und der Bestand steigt auf den Höchstbestand.</p>
+
+        <div class="svg-container" style="text-align:center;margin:20px 0;">
+          <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+            <!-- Hintergrund -->
+            <rect width="800" height="400" fill="none" stroke="#333" stroke-width="1.5"/>
+            <!-- Y-Achsen-Beschriftung -->
+            <text x="45" y="30" font-size="13" fill="var(--text-color)" text-anchor="middle" font-weight="bold">Bestand</text>
+            <text x="65" y="80" font-size="11" fill="var(--text-secondary)">Höchstbestand</text>
+            <text x="65" y="200" font-size="11" fill="var(--text-secondary)">Meldebestand</text>
+            <text x="65" y="320" font-size="11" fill="var(--text-secondary)">Sicherheitsbestand</text>
+            <text x="65" y="380" font-size="11" fill="var(--text-secondary)">0</text>
+            <!-- Horizontale Linien -->
+            <line x1="80" y1="80" x2="720" y2="80" stroke="#6C63FF" stroke-width="0.8" stroke-dasharray="6,4"/>
+            <line x1="80" y1="200" x2="720" y2="200" stroke="#FF6B35" stroke-width="0.8" stroke-dasharray="6,4"/>
+            <line x1="80" y1="320" x2="720" y2="320" stroke="#28A745" stroke-width="0.8" stroke-dasharray="6,4"/>
+            <line x1="80" y1="380" x2="720" y2="380" stroke="#333" stroke-width="0.8"/>
+            <!-- Y-Achse -->
+            <line x1="80" y1="30" x2="80" y2="380" stroke="#333" stroke-width="1.5"/>
+            <!-- X-Achse -->
+            <line x1="80" y1="380" x2="720" y2="380" stroke="#333" stroke-width="1.5"/>
+            <text x="400" y="395" font-size="13" fill="var(--text-color)" text-anchor="middle" font-weight="bold">Zeit</text>
+            <!-- Sägezahn - erster Zyklus -->
+            <polyline points="100,80 220,330 220,80 340,330" fill="none" stroke="var(--text-color)" stroke-width="2.5"/>
+            <!-- Sägezahn - zweiter Zyklus -->
+            <polyline points="340,330 340,80 460,330" fill="none" stroke="var(--text-color)" stroke-width="2.5"/>
+            <!-- Sägezahn - dritter Zyklus -->
+            <polyline points="460,330 460,80 580,330" fill="none" stroke="var(--text-color)" stroke-width="2.5"/>
+            <!-- Sägezahn - vierter Zyklus -->
+            <polyline points="580,330 580,80 700,330" fill="none" stroke="var(--text-color)" stroke-width="2.5"/>
+            <!-- Markierung: Bestellpunkt 1 -->
+            <circle cx="220" cy="200" r="5" fill="#FF6B35"/>
+            <text x="210" y="185" font-size="10" fill="#FF6B35" font-weight="bold">P₁</text>
+            <!-- Markierung: Bestellpunkt 2 -->
+            <circle cx="340" cy="200" r="5" fill="#FF6B35"/>
+            <text x="330" y="185" font-size="10" fill="#FF6B35" font-weight="bold">P₂</text>
+            <!-- Markierung: Wareneingang 1 -->
+            <circle cx="100" cy="80" r="4" fill="#28A745"/>
+            <!-- Markierung: Wareneingang 2 -->
+            <circle cx="220" cy="80" r="4" fill="#28A745"/>
+            <!-- Markierung: Wareneingang 3 -->
+            <circle cx="340" cy="80" r="4" fill="#28A745"/>
+            <!-- Pfeile für Wiederbeschaffungszeit -->
+            <text x="160" y="50" font-size="10" fill="#6C63FF" text-anchor="middle">Wiederbeschaffungszeit (t)</text>
+            <line x1="100" y1="55" x2="220" y2="55" stroke="#6C63FF" stroke-width="1" marker-end="url(#arrow)"/>
+            <defs>
+              <marker id="arrow" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 Z" fill="#6C63FF"/>
+              </marker>
+            </defs>
+            <!-- Legende -->
+            <rect x="550" y="20" width="150" height="95" fill="rgba(0,0,0,0.05)" stroke="#ccc" stroke-width="1" rx="4"/>
+            <text x="560" y="38" font-size="10" fill="var(--text-secondary)" font-weight="bold">Legende:</text>
+            <line x1="560" y1="50" x2="590" y2="50" stroke="#6C63FF" stroke-width="2"/>
+            <text x="595" y="54" font-size="9" fill="var(--text-secondary)">Höchstbestand</text>
+            <line x1="560" y1="65" x2="590" y2="65" stroke="#FF6B35" stroke-width="2"/>
+            <text x="595" y="69" font-size="9" fill="var(--text-secondary)">Meldebestand</text>
+            <line x1="560" y1="80" x2="590" y2="80" stroke="#28A745" stroke-width="2"/>
+            <text x="595" y="84" font-size="9" fill="var(--text-secondary)">Sicherheitsbestand</text>
+            <polyline points="560,92 575,97 560,102" fill="none" stroke="#333" stroke-width="1.5"/>
+            <text x="595" y="99" font-size="9" fill="var(--text-secondary)">Sägezahnkurve</text>
+          </svg>
+        </div>
+
+        <h2>Weitere Lagerkennzahlen</h2>
+        <ul>
+          <li><strong>Lagerzins:</strong> Kalkulatorischer Zins auf das im Lager gebundene Kapital (10-12% pro Jahr)</li>
+          <li><strong>Servicegrad/Lieferbereitschaft:</strong> Anteil der Kundenanfragen, die sofort aus dem Lager bedient werden können (in Prozent)</li>
+          <li><strong>Lagerkosten je Stück:</strong> (Gesamte Lagerkosten) / (Jahresverbrauch)</li>
+          <li><strong>ABC-Analyse:</strong> Klassifizierung der Lagerartikel nach Wertanteil (A = 70-80% Wert bei 10-20% Menge)</li>
+        </ul>
+
+        <div class="merksatz-box">
+          <p><strong>Merksatz:</strong> Eine hohe Lagerumschlagshäufigkeit bedeutet: Weniger Kapitalbindung, geringere Lagerkosten, frischere Ware. Eine niedrige Reichweite zeigt, wie viele Tage der Lagerbestand reicht — je niedriger, desto besser.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Praxisbeispiele: Lagerhaltung</h2>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 1: AutoReparatur GmbH – Lagerkennzahlen optimieren</strong></p>
+          <p>Die AutoReparatur GmbH lagert durchschnittlich 1.200 Reifen. Der Jahresverbrauch beträgt 7.200 Reifen. Der Einstandspreis pro Reifen beträgt 85 €.</p>
+          <ul>
+            <li><strong>Lagerumschlagshäufigkeit:</strong> 7.200 / 1.200 = 6 (Der Lagerbestand wird 6x pro Jahr umgeschlagen)</li>
+            <li><strong>Lagerreichweite:</strong> 365 / 6 = 60,8 Tage (Ein Reifen bleibt durchschnittlich 61 Tage im Lager)</li>
+            <li><strong>Kapitalbindung:</strong> 1.200 × 85 € = 102.000 € (durchschnittlich gebundenes Kapital)</li>
+            <li><strong>Einsparpotenzial:</strong> Wenn die Umschlagshäufigkeit auf 8 erhöht wird, sinkt der DLB auf 900 Reifen → Kapitalbindung nur noch 76.500 € (−25%)</li>
+          </ul>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 2: ElektroHandel KG – Bestellpunktverfahren</strong></p>
+          <p>Eine Elektrohandelskette verkauft 120 Laptops pro Woche (ca. 17 Stück/Tag). Die Wiederbeschaffungszeit beträgt 7 Tage. Der Sicherheitsbestand beträgt 50 Stück.</p>
+          <ul>
+            <li><strong>Meldebestand:</strong> 17 × 7 + 50 = 119 + 50 = 169 Stück</li>
+            <li><strong>Bei Erreichen von 169 Stück</strong> wird eine neue Bestellung ausgelöst.</li>
+            <li><strong>Während der Lieferzeit (7 Tage):</strong> werden ca. 119 Stück verkauft → bei Wareneingang sind noch 50 Stück (Sicherheitsbestand) im Lager.</li>
+            <li><strong>Optimale Bestellmenge (nach Andler):</strong> Bei Bestellkosten von 80 € und Lagerkosten von 15 €/Stück/Jahr: x_opt = √(2 × 6.240 × 80 / 15) = √66.560 = 258 Stück (gerundet).</li>
+            <li><strong>Höchstbestand:</strong> 169 + 258 = 427 Stück</li>
+          </ul>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 3: BioSuperMarkt – Bestellrhythmusverfahren</strong></p>
+          <p>Ein Bio-Supermarkt bestellt jeden Montag frisches Obst und Gemüse. Der Zielbestand für Äpfel beträgt 500 kg. Letzten Montag waren noch 60 kg im Lager. Der tägliche Verbrauch beträgt ca. 55 kg.</p>
+          <ul>
+            <li><strong>Aktueller Bestand:</strong> 60 kg</li>
+            <li><strong>Erwarteter Verbrauch bis zur nächsten Lieferung:</strong> 7 × 55 = 385 kg<br>(Anmerkung: Die Lieferung erfolgt am Montag, der Verbrauch von Montag bis Sonntag muss für die nächste Lieferung eingeplant werden)</li>
+            <li><strong>Bestellmenge:</strong> 500 - 60 + 385 = 825 kg</li>
+          </ul>
+          <p>Wäre der Bestand am Montag bei 200 kg, würde die Bestellmenge nur 500 - 200 + 385 = 685 kg betragen. Die Bestellmenge variiert also je nach aktuellem Bestand.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen zur Lagerhaltung</h2>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 1</span><span class="badge-easy">Leicht</span></div>
+          <p class="ex-text">Ein Unternehmen hat einen Anfangsbestand von 5.000 Stück und einen Endbestand von 3.000 Stück. Der Jahresverbrauch beträgt 48.000 Stück. Berechne: a) den durchschnittlichen Lagerbestand, b) die Lagerumschlagshäufigkeit, c) die durchschnittliche Lagerreichweite in Tagen.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>a) DLB = (5.000 + 3.000) / 2 = <strong>4.000 Stück</strong></p>
+            <p>b) LU = 48.000 / 4.000 = <strong>12</strong> (Der Lagerbestand wird 12 Mal pro Jahr umgeschlagen)</p>
+            <p>c) LR = 365 / 12 = <strong>30,4 Tage</strong> (Ein Artikel bleibt durchschnittlich ~30 Tage im Lager)</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 2</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Ein Händler verkauft 200 Einheiten eines Produkts pro Woche. Die Wiederbeschaffungszeit beträgt 10 Tage. Der Sicherheitsbestand liegt bei 80 Einheiten. a) Berechne den Meldebestand. b) Der aktuelle Bestand beträgt 280 Einheiten. Wann muss bestellt werden? c) Wie viele Einheiten sind bei Wareneingang noch im Lager (ohne Berücksichtigung des Sicherheitsbestands)?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>a) Täglicher Verbrauch = 200 / 7 = <strong>28,6 Stück/Tag</strong></p>
+            <p>Meldebestand = 28,6 × 10 + 80 = 286 + 80 = <strong>366 Stück</strong></p>
+            <p>b) Aktuell 280 Stück < 366 (Meldebestand) → <strong>sofort bestellen</strong>, der Meldebestand wurde bereits unterschritten.</p>
+            <p>c) Während der Wiederbeschaffungszeit werden 28,6 × 10 = 286 Stück verkauft. Bei Wareneingang sind noch 280 - 286 = -6 Stück → Der Sicherheitsbestand (80 Stück) wird angegriffen. Es sind noch 80 - 6 = <strong>74 Stück (Sicherheitsbestand minus Überverbrauch)</strong> im Lager.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 3</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Ein Getränkehersteller hat einen Jahresverbrauch von 600.000 Flaschen. Der durchschnittliche Lagerbestand beträgt 75.000 Flaschen, der Einstandspreis 0,40 € pro Flasche. Die jährlichen Lagerkosten (Raum, Personal, etc.) betragen 18.000 €. Der kalkulatorische Zinssatz beträgt 10%. a) Berechne die Kapitalbindungskosten. b) Berechne die gesamten Lagerkosten. c) Wie hoch ist der Lagerkostensatz? d) Interpretiere das Ergebnis.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>a) <strong>Kapitalbindung:</strong> 75.000 × 0,40 € = 30.000 €</p>
+            <p><strong>Kapitalbindungskosten:</strong> 30.000 × 10% = <strong>3.000 €</strong></p>
+            <p>b) <strong>Gesamte Lagerkosten:</strong> 18.000 + 3.000 = <strong>21.000 €</strong></p>
+            <p>c) <strong>Lagerkostensatz:</strong> 21.000 / (75.000 × 0,40) = 21.000 / 30.000 = <strong>70%</strong></p>
+            <p>d) Interpretation: Der Lagerkostensatz von 70% ist sehr hoch. Das liegt vor allem an den hohen Raum- und Personalkosten (18.000 €) im Verhältnis zum Warenwert (30.000 €). Optimierung: Höhere Umschlagshäufigkeit oder günstigere Lagermöglichkeiten prüfen.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 4</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein Unternehmen verwendet das Bestellrhythmusverfahren mit einer wöchentlichen Bestellung (jeden Freitag). Der Zielbestand für das Produkt beträgt 800 Einheiten. Am Freitagmorgen sind noch 300 Einheiten im Lager. Der durchschnittliche Tagesverbrauch beträgt 65 Einheiten. Der Lieferant benötigt 3 Werktage für die Lieferung. a) Berechne die Bestellmenge. b) Wie würde sich die Bestellmenge ändern, wenn der Zielbestand auf 1.000 erhöht wird? c) Welcher Sicherheitsbestand ist implizit enthalten, wenn der Meldebestand theoretisch bei 455 Stück liegen würde?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>a) <strong>Bestellmenge:</strong> 800 - 300 + (7 × 65) = 800 - 300 + 455 = <strong>955 Einheiten</strong></p>
+            <p>(Der Verbrauch für 7 Tage wird eingeplant, da die nächste Bestellung erst in 7 Tagen erfolgt)</p>
+            <p>b) Bei Zielbestand 1.000: Bestellmenge = 1.000 - 300 + 455 = <strong>1.155 Einheiten</strong></p>
+            <p>c) Sicherheitsbestand aus Meldebestand: M = V_t × T_WZ + S → 455 = 65 × 3 + S → S = 455 - 195 = <strong>260 Einheiten</strong></p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 5</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein Möbelhaus hat folgende Daten: Jahresbedarf 36.000 Stühle, Bestellkosten 90 €/Bestellung, Lagerkostensatz 8 €/Stück/Jahr, Wiederbeschaffungszeit 14 Tage, Sicherheitsbestand 400 Stück. a) Berechne die optimale Bestellmenge (Andler). b) Berechne den Meldebestand. c) Berechne den Höchstbestand. d) Berechne die Anzahl der Bestellungen pro Jahr. e) Wie hoch ist der durchschnittliche Lagerbestand? f) Welche Ersparnis ergibt sich gegenüber einer Bestellung von 1.000 Stück?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>a) x_opt = √(2 × 36.000 × 90 / 8) = √6.480.000 / 8 = √810.000 = <strong>900 Stück</strong></p>
+            <p>b) Täglicher Verbrauch = 36.000 / 365 = <strong>98,6 Stück/Tag</strong></p>
+            <p>M = 98,6 × 14 + 400 = 1.380,4 + 400 = <strong>1.780 Stück</strong></p>
+            <p>c) H = 1.780 + 900 = <strong>2.680 Stück</strong></p>
+            <p>d) Bestellungen/Jahr = 36.000 / 900 = <strong>40 Bestellungen</strong></p>
+            <p>e) DLB = (Sicherheitsbestand) + (x_opt / 2) = 400 + 450 = <strong>850 Stück</strong></p>
+            <p>f) Kosten bei x_opt = 900: Bestell = 40 × 90 = 3.600 €; Lager = 850 × 8 = 6.800 €; Gesamt = <strong>10.400 €</strong></p>
+            <p>Kosten bei 1.000 Stück: Bestellungen = 36; Bestell = 36 × 90 = 3.240 €; DLB = 400 + 500 = 900; Lager = 900 × 8 = 7.200 €; Gesamt = <strong>10.440 €</strong></p>
+            <p>Ersparnis: 10.440 - 10.400 = <strong>40 €/Jahr</strong> → Geringer Unterschied, da 1.000 nahe am Optimum liegt.</p>
+          </div></details>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="quiz">
+      <section class="content-section">
+        <h2>Quiz: Lagerhaltung</h2>
+        <p>Teste dein Wissen mit 10 Fragen zur Lagerhaltung.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="flashcards">
+      <section class="content-section flashcards-section">
+        <h2>Karteikarten: Lagerhaltung</h2>
+        <div class="flashcard-controls">
+          <button onclick="shuffleCards()">🔀 Durchmischen</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+          <button onclick="prevCard()">◀ Zurück</button>
+          <button onclick="nextCard()">Weiter ▶</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: "Was ist der Meldebestand und wie berechnet man ihn?", definition: "Der Bestand, bei dem eine neue Bestellung ausgelöst wird. M = V_t × T_WZ + S. V_t = täglicher Verbrauch, T_WZ = Wiederbeschaffungszeit, S = Sicherheitsbestand.", example: "V_t=50, WZ=5 Tage, S=30 → M = 50×5+30 = 280 Stück." },
+      { term: "Was ist der Unterschied zwischen Bestellpunkt- und Bestellrhythmusverfahren?", definition: "Bestellpunkt: Bestellung bei Unterschreitung des Meldebestands (feste Menge, variable Zeit). Bestellrhythmus: Feste Zeitabstände, variable Menge.", example: "Bestellpunkt: Immer wenn 200 Stück erreicht sind. Bestellrhythmus: Jeden Montag." },
+      { term: "Wie berechnet man die Lagerumschlagshäufigkeit?", definition: "LU = Jahresverbrauch / durchschnittlicher Lagerbestand. Sie gibt an, wie oft der Lagerbestand pro Jahr erneuert wird.", example: "Jahresverbrauch 60.000, DLB 5.000 → LU = 12" },
+      { term: "Was versteht man unter dem Sicherheitsbestand?", definition: "Ein eiserner Bestand, der nie unterschritten werden soll. Er dient als Puffer gegen Lieferverzögerungen und Nachfrageschwankungen.", example: "Bei WZ=14 Tagen und V_t=100: Sicherheitsbestand = 3×100 = 300 für 3 Tage Sicherheit." },
+      { term: "Welche Lagerkostenarten gibt es?", definition: "1) Kapitalbindungskosten (Zinsen), 2) Lagerraumkosten, 3) Lagerpersonalkosten, 4) Lagerrisikokosten (Verderb, Diebstahl), 5) Bestellkosten.", example: "Lagerkostensatz: 15-25% des durchschnittlichen Lagerwerts pro Jahr." },
+      { term: "Was ist der Höchstbestand?", definition: "Der maximale Lagerbestand nach einem Wareneingang. H = Meldebestand + optimale Bestellmenge.", example: "M=500, x_opt=1.000 → H = 1.500 Stück" },
+      { term: "Was ist die Lagerreichweite?", definition: "Die Anzahl der Tage, die der durchschnittliche Lagerbestand reicht. LR = 365 / Lagerumschlagshäufigkeit.", example: "LU=12 → LR = 365/12 ≈ 30,4 Tage" },
+      { term: "Welche Aufgaben hat die Lagerhaltung?", definition: "1) Überbrückungsfunktion (Zeitausgleich), 2) Sicherungsfunktion (gegen Engpässe), 3) Spekulationsfunktion, 4) Veredelungsfunktion, 5) Sortimentsfunktion.", example: "Überbrückung: Saisonale Ernte wird ganzjährig genutzt." }
+    ];
+
+    const quizData = [
+      {
+        question: "Wie berechnet man den durchschnittlichen Lagerbestand?",
+        options: ["(Anfang + End) / 2", "Anfang + End", "(Anfang × End) / 2", "Anfang - End"],
+        answer: [0],
+        type: "single",
+        explanation: "Der durchschnittliche Lagerbestand wird berechnet als (Anfangsbestand + Endbestand) / 2."
+      },
+      {
+        question: "Der Meldebestand beträgt 300 Stück, die optimale Bestellmenge 800 Stück. Wie hoch ist der Höchstbestand?",
+        options: ["500 Stück", "1.100 Stück", "800 Stück", "300 Stück"],
+        answer: [1],
+        type: "single",
+        explanation: "Höchstbestand = Meldebestand + optimale Bestellmenge = 300 + 800 = 1.100 Stück."
+      },
+      {
+        question: "Was misst die Lagerumschlagshäufigkeit?",
+        options: ["Die Lagerkosten pro Stück", "Wie oft der Lagerbestand im Jahr umgeschlagen wird", "Die Anzahl der Lagermitarbeiter", "Die Größe des Lagers in m²"],
+        answer: [1],
+        type: "single",
+        explanation: "Die Lagerumschlagshäufigkeit gibt an, wie oft der durchschnittliche Lagerbestand in einem Jahr verbraucht und ersetzt wird."
+      },
+      {
+        question: "Beim Bestellpunktverfahren wird...",
+        options: ["Zu festen Zeitpunkten bestellt", "Bestellt, wenn der Meldebestand unterschritten wird", "Nie bestellt", "Nur bei Sonderangeboten bestellt"],
+        answer: [1],
+        type: "single",
+        explanation: "Das Bestellpunktverfahren löst eine Bestellung aus, sobald der Lagerbestand den Meldebestand unterschreitet."
+      },
+      {
+        question: "Welche Kosten gehören NICHT zu den Lagerkosten?",
+        options: ["Kapitalbindungskosten", "Lagerraummiete", "Vertriebskosten", "Lagerrisikokosten"],
+        answer: [2],
+        type: "single",
+        explanation: "Vertriebskosten sind keine Lagerkosten. Zu den Lagerkosten zählen Kapitalbindungs-, Raum-, Personal- und Risikokosten."
+      },
+      {
+        question: "Jahresverbrauch 36.500, DLB 5.000. Wie hoch ist die Lagerreichweite in Tagen?",
+        options: ["50 Tage", "30 Tage", "73 Tage", "60 Tage"],
+        answer: [0],
+        type: "single",
+        explanation: "LU = 36.500 / 5.000 = 7,3. LR = 365 / 7,3 = 50 Tage."
+      },
+      {
+        question: "Welche Funktion der Lagerhaltung gleicht zeitliche Differenzen aus?",
+        options: ["Spekulationsfunktion", "Überbrückungsfunktion", "Veredelungsfunktion", "Sicherungsfunktion"],
+        answer: [1],
+        type: "single",
+        explanation: "Die Überbrückungsfunktion gleicht zeitliche Differenzen zwischen Beschaffung, Produktion und Absatz aus."
+      },
+      {
+        question: "Der Sicherheitsbestand dient als Puffer für...",
+        options: ["Planmäßige Produktion", "Lieferverzögerungen und Nachfrageschwankungen", "Lagerräumung", "Jahresinventur"],
+        answer: [1],
+        type: "single",
+        explanation: "Der Sicherheitsbestand schützt vor unvorhergesehenen Lieferverzögerungen und kurzfristigen Nachfrageschwankungen."
+      },
+      {
+        question: "Das Bestellrhythmusverfahren eignet sich besonders für...",
+        options: ["Sehr teure Güter", "Gleichmäßige Verbräuche und Standardmaterialien", "Einmalige Sonderbestellungen", "Güter mit langer Lieferzeit"],
+        answer: [1],
+        type: "single",
+        explanation: "Das Bestellrhythmusverfahren mit festen Zeitabständen eignet sich besonders für gleichmäßige Verbräuche und standardisierte Materialien."
+      },
+      {
+        question: "Täglicher Verbrauch 40 Stück, Wiederbeschaffungszeit 8 Tage, Sicherheitsbestand 60. Wie hoch ist der Meldebestand?",
+        options: ["380 Stück", "320 Stück", "260 Stück", "440 Stück"],
+        answer: [0],
+        type: "single",
+        explanation: "M = 40 × 8 + 60 = 320 + 60 = 380 Stück."
+      }
+    ];
+  </script>
+</body>
+</html>

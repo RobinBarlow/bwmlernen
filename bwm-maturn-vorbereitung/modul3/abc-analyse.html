@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABC-Analyse | BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <svg class="sidebar-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/><path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/><rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/><path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/></svg>
+      <div class="sidebar-title">BWM Maturavorbereitung</div>
+      <div class="sidebar-subtitle">HTL Donaustadt</div>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label"><span>Gesamtfortschritt</span><span class="global-progress-text">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill global-progress-fill" style="width:0%"></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="module-group" data-module="m1"><button class="module-toggle">Modul 1: Rechnungswesen</button><div class="module-topics"><a href="../modul1/index.html">Modul 1 Übersicht</a><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a><a href="../modul1/buchungen.html">Buchungen</a><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a><a href="../modul1/abschreibungen.html">Abschreibungen</a><a href="../modul1/rueckstellungen.html">Rückstellungen</a><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a><a href="../modul1/kennzahlen.html">Kennzahlen</a></div></div>
+      <div class="module-group" data-module="m2"><button class="module-toggle">Modul 2: Kostenrechnung</button><div class="module-topics"><a href="../modul2/index.html">Modul 2 Übersicht</a><a href="../modul2/kostenrechnung.html">Kostenrechnung</a><a href="../modul2/break-even.html">Break-Even-Analyse</a><a href="../modul2/make-or-buy.html">Make or Buy</a><a href="../modul2/direct-costing.html">Direct Costing</a><a href="../modul2/engpaesse.html">Engpässe</a></div></div>
+      <div class="module-group" data-module="m3"><button class="module-toggle">Modul 3: Betriebliche Funktionen</button><div class="module-topics"><a href="./index.html">Modul 3 Übersicht</a><a href="./marketing-mix.html">Marketing-Mix</a><a href="./marktforschung.html">Marktforschung</a><a href="./produktpolitik.html">Produktpolitik</a><a href="./preispolitik.html">Preispolitik</a><a href="./distributionspolitik.html">Distributionspolitik</a><a href="./kommunikationspolitik.html">Kommunikationspolitik</a><a href="./beschaffungspolitik.html">Beschaffungspolitik</a><a href="./lagerhaltung.html">Lagerhaltung</a><a href="./abc-analyse.html" class="active">ABC-Analyse</a></div></div>
+      <div class="module-group" data-module="m4"><button class="module-toggle">Modul 4: Organisation</button><div class="module-topics"><a href="../modul4/index.html">Modul 4 Übersicht</a><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a><a href="../modul4/ablauforganisation.html">Ablauforganisation</a><a href="../modul4/projektorganisation.html">Projektorganisation</a><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></div></div>
+      <div class="module-group" data-module="m5"><button class="module-toggle">Modul 5: Unternehmensführung</button><div class="module-topics"><a href="../modul5/index.html">Modul 5 Übersicht</a><a href="../modul5/managementprozess.html">Managementprozess</a><a href="../modul5/planung.html">Planung</a><a href="../modul5/bcg-matrix.html">BCG-Matrix</a><a href="../modul5/unternehmensziele.html">Unternehmensziele</a><a href="../modul5/fuehrungsstile.html">Führungsstile</a><a href="../modul5/risikomanagement.html">Risikomanagement</a><a href="../modul5/krisenmanagement.html">Krisenmanagement</a><a href="../modul5/finanzierung.html">Finanzierung</a><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a><a href="../modul5/businessplan.html">Businessplan</a></div></div>
+      <div class="module-group" data-module="m6"><button class="module-toggle">Modul 6: Recht</button><div class="module-topics"><a href="../modul6/index.html">Modul 6 Übersicht</a><a href="../modul6/recht-staat.html">Recht &amp; Staat</a><a href="../modul6/sachenrecht.html">Sachenrecht</a><a href="../modul6/schadenersatz.html">Schadenersatz</a><a href="../modul6/kaufvertrag.html">Kaufvertrag</a><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></div></div>
+    </nav>
+    <div class="sidebar-footer"><button class="dark-toggle" onclick="toggleDarkMode()">🌙 Dunkles Design</button></div>
+  </aside>
+
+  <header class="mobile-header"><button class="sidebar-toggle" id="sidebarToggle">☰</button><span class="mh-title">ABC-Analyse</span></header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m3_abc_analyse">
+
+    <div class="breadcrumb"><a href="../index.html">Dashboard</a><span class="sep">›</span><a href="./index.html">Modul 3</a><span class="sep">›</span><span class="current">ABC-Analyse</span></div>
+
+    <div class="page-header">
+      <h1>ABC-Analyse</h1>
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Die ABC-Analyse als Instrument der Materialwirtschaft verstehen</li>
+            <li>Die Einteilung von Gütern in A-, B- und C-Klassen selbstständig durchführen können</li>
+            <li>Die XYZ-Analyse als Ergänzung zur ABC-Analyse kennen</li>
+            <li>Konsequenzen der Klassifizierung für die Beschaffungs- und Lagerstrategie ableiten</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 40 Min</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 5 Übungen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">❓</span> 10 Quiz</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Karteikarten</span>
+        </div>
+      </div>
+      <div class="page-progress">
+        <div class="page-progress-label"><span>Seitenfortschritt</span><span id="pageProgressText">Noch nicht bearbeitet</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="pageProgressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">📖 Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">🏢 Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">✏️ Übungen</button>
+      <button class="tab-btn" data-tab="quiz">❓ Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Karteikarten</button>
+      <button class="tab-btn" data-tab="tools">🧮 Tools</button>
+    </nav>
+
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Grundlagen der ABC-Analyse</h2>
+        <p>Die ABC-Analyse ist ein betriebswirtschaftliches Analyseverfahren, das auf dem Pareto-Prinzip (auch 80/20-Regel) basiert. Der italienische Ökonom Vilfredo Pareto stellte fest, dass 80% des Volksvermögens in den Händen von 20% der Bevölkerung lagen. Dieses Prinzip lässt sich auf viele Bereiche der Betriebswirtschaft übertragen, insbesondere auf die Materialwirtschaft.</p>
+
+        <div class="merksatz-box">
+          <p>Pareto-Prinzip (80/20-Regel): Mit 20% des Einsatzes lassen sich oft 80% der Wirkung erzielen. In der ABC-Analyse: Ein kleiner Teil der Artikel (A-Teile) macht den größten Teil des Wertes aus.</p>
+        </div>
+
+        <h2>Klasseneinteilung</h2>
+        <p>Bei der ABC-Analyse werden Artikel nach ihrem wertmäßigen Anteil am Gesamtbestand oder Gesamtumsatz klassifiziert:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Klasse</th><th>Mengenanteil (ungefähr)</th><th>Wertanteil (ungefähr)</th><th>Beispiele</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A-Teile</strong> (hoher Wert)</td><td>10-20%</td><td>70-80%</td><td>Spezialmaschinen, Hauptrohstoffe, teure Komponenten</td></tr>
+              <tr><td><strong>B-Teile</strong> (mittlerer Wert)</td><td>20-30%</td><td>15-25%</td><td>Standardkomponenten, Verbrauchsmaterialien</td></tr>
+              <tr><td><strong>C-Teile</strong> (geringer Wert)</td><td>60-70%</td><td>5-10%</td><td>Büroklammern, Schrauben, Reinigungsmittel</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Durchführung einer ABC-Analyse (Schritt für Schritt)</h2>
+        <ol>
+          <li><strong>Daten sammeln:</strong> Erfasse alle Artikel mit Menge und Einzelpreis (oder Jahresverbrauch und Einzelpreis).</li>
+          <li><strong>Wert pro Artikel berechnen:</strong> Menge × Preis = Jahresverbrauchswert (oder Gesamtwert).</li>
+          <li><strong>Nach Wert sortieren:</strong> Sortiere die Artikel absteigend nach ihrem Jahresverbrauchswert.</li>
+          <li><strong>Kumulierten Wert berechnen:</strong> Addiere die Werte fortlaufend (kumulierter Wert).</li>
+          <li><strong>Prozentanteile berechnen:</strong> Berechne den prozentualen Anteil jedes Artikels am Gesamtwert (kumuliert).</li>
+          <li><strong>Klassifizierung:</strong> Teile die Artikel nach ihren kumulierten Prozentanteilen in A, B und C ein:
+            <ul>
+              <li>A-Teile: bis ca. 75% des kumulierten Wertes</li>
+              <li>B-Teile: bis ca. 90% des kumulierten Wertes</li>
+              <li>C-Teile: restliche 10% des Wertes</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h2>Beispiel einer ABC-Analyse (10 Artikel)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Artikel</th><th>Menge</th><th>Preis/Stück</th><th>Wert</th><th>Kum. Wert</th><th>% kum.</th><th>Klasse</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Hydraulikpumpe</td><td>200</td><td>4.500 €</td><td>900.000 €</td><td>900.000 €</td><td>30,5%</td><td>A</td></tr>
+              <tr><td>Elektromotor</td><td>500</td><td>1.200 €</td><td>600.000 €</td><td>1.500.000 €</td><td>50,8%</td><td>A</td></tr>
+              <tr><td>Steuergerät</td><td>400</td><td>1.500 €</td><td>600.000 €</td><td>2.100.000 €</td><td>71,2%</td><td>A</td></tr>
+              <tr><td>Kugellager</td><td>2.000</td><td>150 €</td><td>300.000 €</td><td>2.400.000 €</td><td>81,4%</td><td>B</td></tr>
+              <tr><td>Dichtungsset</td><td>3.000</td><td>60 €</td><td>180.000 €</td><td>2.580.000 €</td><td>87,5%</td><td>B</td></tr>
+              <tr><td>Hydraulikschlauch</td><td>1.500</td><td>100 €</td><td>150.000 €</td><td>2.730.000 €</td><td>92,5%</td><td>C</td></tr>
+              <tr><td>Filtereinsatz</td><td>4.000</td><td>30 €</td><td>120.000 €</td><td>2.850.000 €</td><td>96,6%</td><td>C</td></tr>
+              <tr><td>Schrauben M8</td><td>10.000</td><td>5 €</td><td>50.000 €</td><td>2.900.000 €</td><td>98,3%</td><td>C</td></tr>
+              <tr><td>Ölfilter</td><td>2.500</td><td>15 €</td><td>37.500 €</td><td>2.937.500 €</td><td>99,5%</td><td>C</td></tr>
+              <tr><td>Reinigungstuch</td><td>5.000</td><td>3 €</td><td>15.000 €</td><td>2.952.500 €</td><td>100%</td><td>C</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Ergebnis:</strong> 3 A-Teile (30% der Artikel) machen 71,2% des Wertes aus. 2 B-Teile (20% der Artikel) machen 16,3% des Wertes aus. 5 C-Teile (50% der Artikel) machen nur 12,5% des Wertes aus.</p>
+
+        <h2>Strategische Konsequenzen der ABC-Analyse</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kriterium</th><th>A-Teile</th><th>B-Teile</th><th>C-Teile</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bestellstrategie</td><td>Individuelle Beschaffung, enge Lieferantenbindung</td><td>Gemischte Strategie</td><td>Automatisierte Bestellung (z. B. KANBAN)</td></tr>
+              <tr><td>Bestandsüberwachung</td><td>Strenge, kontinuierliche Kontrolle</td><td>Regelmäßige Kontrolle</td><td>Einfache, periodische Kontrolle</td></tr>
+              <tr><td>Bestellmenge</td><td>Klein, bedarfsgerecht (JIT)</td><td>Mittlere Lose</td><td>Große Mengen (Vorratsbeschaffung)</td></tr>
+              <tr><td>Dispositionsart</td><td>Programmorientiert</td><td>Gemischt</td><td>Verbrauchsorientiert</td></tr>
+              <tr><td>Sicherheitsbestand</td><td>Niedrig</td><td>Mittel</td><td>Hoch (einfach zu lagern)</td></tr>
+              <tr><td>Lieferantenanzahl</td><td>Eher Single Sourcing</td><td>Multiple Sourcing</td><td>Eher Multiple Sourcing</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>XYZ-Analyse (Ergänzung zur ABC-Analyse)</h2>
+        <p>Die XYZ-Analyse klassifiziert Materialien nach der Vorhersagbarkeit ihres Verbrauchs. Sie wird häufig in Kombination mit der ABC-Analyse verwendet (ABC-XYZ-Matrix):</p>
+        <ul>
+          <li><strong>X-Teile:</strong> Gleichmäßiger, konstanter Verbrauch → sehr gut planbar (z. B. Schrauben, Büromaterial)</li>
+          <li><strong>Y-Teile:</strong> Saisonaler oder trendbehafteter Verbrauch → bedingt planbar (z. B. Modeartikel, Heizöl)</li>
+          <li><strong>Z-Teile:</strong> Unregelmäßiger, sporadischer Verbrauch → schwer planbar (z. B. Ersatzteile, Spezialanfertigungen)</li>
+        </ul>
+        <p><strong>ABC-XYZ-Matrix:</strong> Die Kombination beider Analysen ergibt eine 3×3-Matrix, die differenzierte Strategien ermöglicht:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th></th><th>A (hoher Wert)</th><th>B (mittlerer Wert)</th><th>C (geringer Wert)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>X (gleichmäßig)</strong></td><td>Just-in-Time, enge Planung</td><td>Optimierte Bestellmengen</td><td>Automatisierte Bestellung</td></tr>
+              <tr><td><strong>Y (saisonal)</strong></td><td>Flexible Rahmenverträge</td><td>Bedarfsorientierte Disposition</td><td>Auf Vorrat bestellen</td></tr>
+              <tr><td><strong>Z (sporadisch)</strong></td><td>Einzelbeschaffung, hohe Sicherheit</td><td>Manuelle Disposition</td><td>Keine besondere Steuerung</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Grenzen der ABC-Analyse</h2>
+        <p>Die ABC-Analyse hat auch Einschränkungen: Sie berücksichtigt nur den monetären Wert, nicht jedoch die strategische Bedeutung oder Verfügbarkeit eines Artikels. Ein C-Artikel (geringer Wert) kann existenzielle Bedeutung haben, wenn er nur von einem einzigen Lieferanten bezogen werden kann. Daher sollte die ABC-Analyse durch weitere Kriterien ergänzt werden (z. B. Lieferrisiko-Analyse oder XYZ-Analyse).</p>
+      </section>
+    </div>
+
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Praxisbeispiele: ABC-Analyse</h2>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 1: Maschinenbau GmbH – ABC-Analyse des Lagermaterials</strong></p>
+          <p>Ein mittelständischer Maschinenbauer analysiert sein Lager mit 800 verschiedenen Artikeln. Nach der ABC-Analyse zeigt sich:</p>
+          <ul>
+            <li><strong>60 A-Artikel (7,5%):</strong> Wertanteil 72,4% (Spezialgetriebe, Steuerungen, Hydraulikaggregate) → JIT-Beschaffung, Einzeldisposition, enge Lieferantenbindung, tägliche Bestandskontrolle</li>
+            <li><strong>180 B-Artikel (22,5%):</strong> Wertanteil 19,8% (Standardmotoren, Kupplungen, Ventile) → Monatliche Bestellung, mittlere Sicherheitsbestände, EDV-gestützte Disposition</li>
+            <li><strong>560 C-Artikel (70%):</strong> Wertanteil 7,8% (Schrauben, Dichtungen, Filter) → Halbjährliche Grobbestellung, hohe Sicherheitsbestände, KANBAN-System, Lieferanten-Lagersystem</li>
+          </ul>
+          <p>Durch die Umstellung spart das Unternehmen jährlich ca. 35.000 € an Bestell- und Lagerkosten.</p>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 2: PharmaLogic AG – ABC-XYZ-Matrix für Medikamente</strong></p>
+          <p>Ein Pharma-Großhändler kombiniert ABC- und XYZ-Analyse für sein Sortiment von 5.000 Medikamenten:</p>
+          <ul>
+            <li><strong>AX (Hochwertig, konstant):</strong> Dauermedikamente wie Bluthochdruckmittel → Just-in-Time, Rahmenverträge mit Herstellern, tägliche Bestandsprüfung</li>
+            <li><strong>AY (Hochwertig, saisonal):</strong> Grippemittel, Allergiemedikamente → Flexible Kontingente, saisonale Vorratshaltung, enge Abstimmung mit Herstellern</li>
+            <li><strong>AZ (Hochwertig, sporadisch):</strong> Spezialmedikamente für seltene Erkrankungen → Einzelbeschaffung pro Bestellung, hohe Preise, geringe Mengen</li>
+            <li><strong>CX (Günstig, konstant):</strong> Pflaster, Verbandsmaterial → KANBAN-System, automatisierte Nachbestellung, große Lagermengen</li>
+          </ul>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 3: AutoTeile24 (Onlineshop) – Optimierung durch ABC-Analyse</strong></p>
+          <p>Ein Online-Händler für Autoteile führt eine ABC-Analyse von 100 Artikeln durch und erhält:</p>
+          <ul>
+            <li><strong>A-Teile (8 Artikel):</strong> Bremsbeläge, Ölfilter, Zündkerzen, Starterbatterien, Bremsflüssigkeit – diese 8 Artikel machen 74% des Gesamtumsatzes aus</li>
+            <li><strong>B-Teile (22 Artikel):</strong> Scheibenwischer, Glühbirnen, Motoröl, Kühlmittel – 21% des Umsatzes</li>
+            <li><strong>C-Teile (70 Artikel):</strong> Türgriffe, Blinker, Innenraumfilter, diverse Kleinteile – nur 5% des Umsatzes</li>
+          </ul>
+          <p>Der Händler richtet für die A-Teile ein eigenes Versandlager ein (schnellere Lieferung) und lagert C-Teile in einem günstigen Zentrallager. Ergebnis: Die Lieferzeit für A-Teile sinkt von 3 auf 1 Tag, die Kundenzufriedenheit steigt um 15%.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen zur ABC-Analyse</h2>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 1</span><span class="badge-easy">Leicht</span></div>
+          <p class="ex-text">Ein Betrieb hat folgende 5 Artikel im Lager: A: 500 Stück × 80 €; B: 200 Stück × 250 €; C: 1.000 Stück × 10 €; D: 150 Stück × 400 €; E: 300 Stück × 30 €. Führe eine ABC-Analyse durch: Berechne Werte, sortiere, ordne Klassen zu (A ≥ 70%, B ≥ 20%, C ≥ 10%).</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Werte berechnen:</strong></p>
+            <p>A: 500 × 80 = 40.000 € | B: 200 × 250 = 50.000 € | C: 1.000 × 10 = 10.000 €</p>
+            <p>D: 150 × 400 = 60.000 € | E: 300 × 30 = 9.000 €</p>
+            <p><strong>Gesamtwert:</strong> 40.000 + 50.000 + 60.000 + 10.000 + 9.000 = 169.000 €</p>
+            <p><strong>Nach Wert sortieren:</strong></p>
+            <p>1. D: 60.000 € (35,5%) → kum. 35,5% → A</p>
+            <p>2. B: 50.000 € (29,6%) → kum. 65,1% → A</p>
+            <p>3. A: 40.000 € (23,7%) → kum. 88,8% → B</p>
+            <p>4. C: 10.000 € (5,9%) → kum. 94,7% → C</p>
+            <p>5. E: 9.000 € (5,3%) → kum. 100% → C</p>
+            <p><strong>Ergebnis:</strong> A: D+B (40% Artikel, 65,1% Wert), B: A (20% Artikel, 23,7% Wert), C: C+E (40% Artikel, 11,2% Wert)</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 2</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Ein Elektronikhersteller hat folgende Komponenten im Lager (je Jahresverbrauch): IC-Chips: 10.000 Stk × 12 €; Widerstände: 100.000 Stk × 0,05 €; Kondensatoren: 50.000 Stk × 0,20 €; Display-Module: 2.000 Stk × 85 €; Gehäuse: 5.000 Stk × 15 €; Kabel: 20.000 Stk × 1,50 €; Netzteil: 3.000 Stk × 35 €. Führe eine vollständige ABC-Analyse durch.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Werte berechnen:</strong></p>
+            <p>IC-Chips: 10.000 × 12 = 120.000 € | Widerstände: 100.000 × 0,05 = 5.000 €</p>
+            <p>Kondensatoren: 50.000 × 0,20 = 10.000 € | Display-Module: 2.000 × 85 = 170.000 €</p>
+            <p>Gehäuse: 5.000 × 15 = 75.000 € | Kabel: 20.000 × 1,50 = 30.000 €</p>
+            <p>Netzteil: 3.000 × 35 = 105.000 €</p>
+            <p><strong>Gesamtwert:</strong> 120k+5k+10k+170k+75k+30k+105k = <strong>515.000 €</strong></p>
+            <p><strong>Sortiert:</strong></p>
+            <p>1. Display (170.000 € / 33,0%) → 33,0% → <strong>A</strong></p>
+            <p>2. IC-Chips (120.000 € / 23,3%) → 56,3% → <strong>A</strong></p>
+            <p>3. Netzteil (105.000 € / 20,4%) → 76,7% → <strong>A</strong></p>
+            <p>4. Gehäuse (75.000 € / 14,6%) → 91,3% → <strong>B</strong></p>
+            <p>5. Kabel (30.000 € / 5,8%) → 97,1% → <strong>C</strong></p>
+            <p>6. Kondensatoren (10.000 € / 1,9%) → 99,0% → <strong>C</strong></p>
+            <p>7. Widerstände (5.000 € / 1,0%) → 100% → <strong>C</strong></p>
+            <p><strong>Klassen:</strong> A: 3 Artikel (43%) = 76,7% Wert. B: 1 Artikel (14%) = 14,6% Wert. C: 3 Artikel (43%) = 8,7% Wert.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 3</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Ein Getränkehandel führt eine ABC-Analyse durch. Ordne folgende Artikel den Klassen zu und begründe: a) Mineralwasser (Jahresabsatz 50.000 Flaschen à 0,50 €), b) Champagner (200 Flaschen à 50 €), c) Orangensaft (10.000 Flaschen à 2 €), d) Energy-Drink (30.000 Dosen à 1 €). Welche unterschiedlichen Beschaffungsstrategien würdest du für die Klassen empfehlen?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Werte:</strong> Wasser: 50.000×0,50 = 25.000 €. Champagner: 200×50 = 10.000 €. Saft: 10.000×2 = 20.000 €. Energy: 30.000×1 = 30.000 €</p>
+            <p><strong>Gesamtwert:</strong> 85.000 €</p>
+            <p><strong>Sortiert:</strong> Energy (35,3%) → A. Wasser (29,4%) → A. Saft (23,5%) → B. Champagner (11,8%) → C.</p>
+            <p><strong>Empfehlungen:</strong></p>
+            <p><strong>A (Energy + Wasser):</strong> Strenge Bestandskontrolle, optimierte Bestellmengen, Rahmenverträge mit Lieferanten, JIT wenn möglich</p>
+            <p><strong>B (Saft):</strong> Regelmäßige Bestellung, mittlere Sicherheitsbestände, mehrere Lieferanten</p>
+            <p><strong>C (Champagner):</strong> Einfache Bestellabwicklung, hohe Bestände möglich (geringe Lagerkosten), Bestellung nach Bedarf</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 4</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein Autohändler hat folgende 8 Ersatzteile (Jahresverbrauch × Einzelpreis): Motoröl (800×15€), Bremsbeläge (150×80€), Zündkerzen (300×12€), Reifen (200×120€), Luftfilter (250×25€), Scheibenwischer (400×10€), Batterien (80×140€), Glühbirnen (500×5€). a) Führe eine ABC-Analyse durch. b) Wie viele A-, B-, C-Artikel gibt es? c) Welche der Teile würdest du als XYZ klassifizieren? d) Gib für AX-, BZ- und CY-Kombinationen jeweils eine Strategieempfehlung.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Werte:</strong> Motoröl=12.000, Bremsbeläge=12.000, Zündkerzen=3.600, Reifen=24.000, Luftfilter=6.250, Scheibenwischer=4.000, Batterien=11.200, Glühbirnen=2.500</p>
+            <p><strong>Gesamtwert:</strong> 75.550 €</p>
+            <p><strong>Sortiert:</strong> Reifen 24.000 (31,8%) → A (kum. 31,8%)</p>
+            <p>Bremsbeläge 12.000 (15,9%) → A (kum. 47,7%)</p>
+            <p>Motoröl 12.000 (15,9%) → B (kum. 63,6%)</p>
+            <p>Batterien 11.200 (14,8%) → B (kum. 78,4%)</p>
+            <p>Luftfilter 6.250 (8,3%) → B (kum. 86,7%)</p>
+            <p>Scheibenwischer 4.000 (5,3%) → C (kum. 92,0%)</p>
+            <p>Zündkerzen 3.600 (4,8%) → C (kum. 96,8%)</p>
+            <p>Glühbirnen 2.500 (3,3%) → C (kum. 100%)</p>
+            <p>a) A: 2 (25%), B: 3 (37,5%), C: 3 (37,5%)</p>
+            <p>b) A-Teile = Reifen, Bremsbeläge | B = Motoröl, Batterien, Luftfilter | C = Scheibenwischer, Zündkerzen, Glühbirnen</p>
+            <p>c) XYZ: Reifen (Y), Bremsbeläge (X), Motoröl (X), Batterien (Y), Luftfilter (X), Scheibenwischer (X), Zündkerzen (Y), Glühbirnen (X)</p>
+            <p>d) <strong>AX (Bremsbeläge):</strong> Just-in-Time, optimierte Bestellmengen, enge Lieferantenbindung. <strong>BZ (Batterien):</strong> Flexible Rahmenverträge, etwas höherer Sicherheitsbestand wegen Unregelmäßigkeit. <strong>CY (Zündkerzen):</strong> Auf Vorrat bestellen, einfache Kontrolle, große Bestellmengen.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 5</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein Krankenhaus führt eine ABC-Analyse für medizinische Verbrauchsmaterialien durch. Folgende Daten liegen vor (Jahresverbrauch): OP-Handschuhe (50.000×0,40€), Implantate (200×1.500€), Spritzen (100.000×0,15€), Verbandsmaterial (20.000×2€), Desinfektionsmittel (8.000×8€), Herzkatheter (500×200€), Infusionsschläuche (30.000×1,20€), OP-Abdecktücher (15.000×5€), Pflaster (200.000×0,05€), Einmalskalpelle (12.000×3€). a) Führe eine vollständige ABC-Analyse durch. b) Wie hoch sind die Anteile (Menge/Wert) pro Klasse? c) Erstelle eine Strategie-Empfehlung pro Klasse.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Werte:</strong></p>
+            <p>OP-Handschuhe: 50.000×0,40 = 20.000 €</p>
+            <p>Implantate: 200×1.500 = 300.000 €</p>
+            <p>Spritzen: 100.000×0,15 = 15.000 €</p>
+            <p>Verbandsmaterial: 20.000×2 = 40.000 €</p>
+            <p>Desinfektionsmittel: 8.000×8 = 64.000 €</p>
+            <p>Herzkatheter: 500×200 = 100.000 €</p>
+            <p>Infusionsschläuche: 30.000×1,20 = 36.000 €</p>
+            <p>OP-Abdecktücher: 15.000×5 = 75.000 €</p>
+            <p>Pflaster: 200.000×0,05 = 10.000 €</p>
+            <p>Einmalskalpelle: 12.000×3 = 36.000 €</p>
+            <p><strong>Gesamtwert:</strong> 696.000 €</p>
+            <p><strong>Nach Wert sortiert:</strong></p>
+            <p>1. Implantate 300.000 (43,1%) → A (kum. 43,1%)</p>
+            <p>2. Herzkatheter 100.000 (14,4%) → A (kum. 57,5%)</p>
+            <p>3. OP-Abdecktücher 75.000 (10,8%) → A (kum. 68,3%)</p>
+            <p>4. Desinfektionsmittel 64.000 (9,2%) → A (kum. 77,5%)</p>
+            <p>5. Verbandsmaterial 40.000 (5,7%) → B (kum. 83,2%)</p>
+            <p>6. Infusionsschläuche 36.000 (5,2%) → B (kum. 88,4%)</p>
+            <p>7. Einmalskalpelle 36.000 (5,2%) → B (kum. 93,6%)</p>
+            <p>8. OP-Handschuhe 20.000 (2,9%) → C (kum. 96,5%)</p>
+            <p>9. Spritzen 15.000 (2,2%) → C (kum. 98,7%)</p>
+            <p>10. Pflaster 10.000 (1,4%) → C (kum. 100%)</p>
+            <p><strong>Klassen:</strong></p>
+            <p>A: 4 Artikel (40% Menge, 77,5% Wert) – Implantate, Herzkatheter, OP-Abdecktücher, Desinfektion</p>
+            <p>B: 3 Artikel (30% Menge, 16,1% Wert) – Verband, Infusionsschläuche, Skalpelle</p>
+            <p>C: 3 Artikel (30% Menge, 6,4% Wert) – Handschuhe, Spritzen, Pflaster</p>
+            <p><strong>Strategien:</strong> A: Bedarfsgerechte Einzelbeschaffung, strenge Kontrolle, niedrige Bestände, JIT. B: EDV-gestützte Disposition, mittlere Sicherheitsbestände. C: Automatisierte Bestellung (KANBAN), hohe Bestände, Grobbestellungen mit Rabatten.</p>
+          </div></details>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="tools">
+      <section class="content-section">
+        <h2>Interaktive Tools</h2>
+        <div id="abc-rechner"></div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="quiz">
+      <section class="content-section">
+        <h2>Quiz: ABC-Analyse</h2>
+        <p>Teste dein Wissen mit 10 Fragen zur ABC-Analyse.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="flashcards">
+      <section class="content-section flashcards-section">
+        <h2>Karteikarten: ABC-Analyse</h2>
+        <div class="flashcard-controls">
+          <button onclick="shuffleCards()">🔀 Durchmischen</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+          <button onclick="prevCard()">◀ Zurück</button>
+          <button onclick="nextCard()">Weiter ▶</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: "Was ist die ABC-Analyse?", definition: "Eine betriebswirtschaftliche Methode zur Klassifizierung von Artikeln nach ihrem Wertanteil. Basierend auf dem Pareto-Prinzip (80/20-Regel).", example: "A = hoher Wert (10-20% der Artikel, 70-80% des Gesamtwerts)." },
+      { term: "Wie läuft eine ABC-Analyse ab?", definition: "1) Werte berechnen (Menge × Preis). 2) Absteigend sortieren. 3) Kumulierten Wert berechnen. 4) Prozentanteile bestimmen. 5) Klassen zuordnen.", example: "3 von 10 Artikeln (30%) machen 71% des Gesamtwerts aus → A-Artikel." },
+      { term: "Welche strategischen Konsequenzen haben A-Teile?", definition: "Strenge Bestandskontrolle, bedarfsgerechte Beschaffung (JIT), niedriger Sicherheitsbestand, enge Lieferantenbindung, Single Sourcing.", example: "Tägliche Inventur, individuelle Disposition für jeden A-Artikel." },
+      { term: "Welche strategischen Konsequenzen haben C-Teile?", definition: "Einfache Bestellabwicklung, automatisierte Bestellung (KANBAN), hohe Sicherheitsbestände, große Bestellmengen, weniger Kontrolle.", example: "Halbjährliche Grobbestellung, Lagerkosten sind vernachlässigbar." },
+      { term: "Was ist die XYZ-Analyse?", definition: "Ergänzung zur ABC-Analyse. Klassifiziert Materialien nach der Vorhersagbarkeit des Verbrauchs: X (konstant), Y (saisonal/trendbehaftet), Z (sporadisch).", example: "X = Schrauben (immer gleicher Verbrauch), Z = Spezialersatzteile (unregelmäßig)." },
+      { term: "Was ist die ABC-XYZ-Matrix?", definition: "Kombination beider Analysen (3×3-Matrix) für differenzierte Strategien. Z. B. AX = JIT, CZ = manuelle Disposition.", example: "Ein AX-Artikel: hoher Wert, gleichmäßiger Verbrauch → optimale JIT-Bestellung." },
+      { term: "Was ist eine Grenze der ABC-Analyse?", definition: "Sie berücksichtigt nur den monetären Wert, nicht die strategische Bedeutung oder Lieferrisiken. Ein C-Artikel kann existenzielle Bedeutung haben.", example: "Eine billige Schraube (C-Artikel) kann die gesamte Produktion stoppen, wenn sie fehlt." },
+      { term: "Wo wird die ABC-Analyse angewendet?", definition: "Materialwirtschaft, Lagerhaltung, Beschaffung, Vertrieb, Kundenanalyse, Sortimentsoptimierung.", example: "Lager: A-Teile werden JIT beschafft. Vertrieb: A-Kunden werden persönlich betreut." }
+    ];
+
+    const quizData = [
+      {
+        question: "Worauf basiert die ABC-Analyse?",
+        options: ["Pareto-Prinzip (80/20-Regel)", "Break-Even-Analyse", "Andler-Formel", "Make-or-Buy"],
+        answer: [0],
+        type: "single",
+        explanation: "Die ABC-Analyse basiert auf dem Pareto-Prinzip (80/20-Regel): Ein relativ kleiner Teil der Artikel macht den größten Teil des Wertes aus."
+      },
+      {
+        question: "Welcher Wertanteil kennzeichnet typischerweise A-Teile?",
+        options: ["30-40% des Wertes", "50-60% des Wertes", "70-80% des Wertes", "10-20% des Wertes"],
+        answer: [2],
+        type: "single",
+        explanation: "A-Teile machen typischerweise 70-80% des Gesamtwertes aus, obwohl sie nur 10-20% der Artikelmenge darstellen."
+      },
+      {
+        question: "Welche Artikel haben bei der ABC-Analyse den höchsten Wertanteil?",
+        options: ["A-Teile", "B-Teile", "C-Teile", "Alle gleich"],
+        answer: [0],
+        type: "single",
+        explanation: "A-Teile haben den höchsten Wertanteil (70-80%) bei geringer Mengenanteil (10-20%)."
+      },
+      {
+        question: "Wie berechnet man den Wert eines Artikels für die ABC-Analyse?",
+        options: ["Preis × Menge (Jahresverbrauch)", "Preis + Menge", "Menge / Preis", "(Preis + Menge) / 2"],
+        answer: [0],
+        type: "single",
+        explanation: "Der Wert wird berechnet als (Jahresverbrauchs-)Menge × Einzelpreis."
+      },
+      {
+        question: "Welche Beschaffungsstrategie empfiehlt sich für A-Teile?",
+        options: ["Vorratsbeschaffung in großen Mengen", "Just-in-Time, bedarfsgerechte Beschaffung", "Keine besondere Steuerung", "Einmalige Jahresbestellung"],
+        answer: [1],
+        type: "single",
+        explanation: "Für A-Teile empfiehlt sich Just-in-Time oder bedarfsgerechte Einzelbeschaffung, um die Kapitalbindung zu minimieren."
+      },
+      {
+        question: "Was ergänzt die XYZ-Analyse in Kombination mit der ABC-Analyse?",
+        options: ["Die Wertklassifizierung", "Die Vorhersagbarkeit des Verbrauchs", "Die Lieferantenanzahl", "Die Lagerkosten"],
+        answer: [1],
+        type: "single",
+        explanation: "Die XYZ-Analyse klassifiziert nach der Vorhersagbarkeit des Verbrauchs: X = konstant, Y = saisonal, Z = sporadisch."
+      },
+      {
+        question: "Welches Problem hat die ABC-Analyse?",
+        options: ["Sie ist zu teuer", "Sie berücksichtigt nicht die strategische Bedeutung eines Artikels", "Sie funktioniert nur für große Unternehmen", "Sie ist veraltet"],
+        answer: [1],
+        type: "single",
+        explanation: "Die ABC-Analyse berücksichtigt nur den monetären Wert, nicht jedoch die strategische Bedeutung oder Versorgungsrisiken eines Artikels."
+      },
+      {
+        question: "Ein Artikel hat einen kumulierten Wertanteil von 85%. In welche Klasse fällt er?",
+        options: ["A", "B", "C", "Nicht bestimmbar"],
+        answer: [1],
+        type: "single",
+        explanation: "B-Teile liegen typischerweise zwischen 75% und 90% des kumulierten Wertes. Bei 85% handelt es sich um einen B-Artikel."
+      },
+      {
+        question: "Welche Bestellstrategie empfiehlt sich für C-Teile?",
+        options: ["Einzelbeschaffung", "Automatisierte Bestellung in großen Mengen (KANBAN)", "Just-in-Time", "Tägliche Bestellung"],
+        answer: [1],
+        type: "single",
+        explanation: "C-Teile werden am besten automatisiert in großen Mengen bestellt (z. B. KANBAN), da sie geringe Lagerkosten verursachen."
+      },
+      {
+        question: "Was bedeutet die Bezeichnung 'AZ' in der ABC-XYZ-Matrix?",
+        options: ["Hoher Wert, gleichmäßiger Verbrauch", "Hoher Wert, sporadischer Verbrauch", "Geringer Wert, konstanter Verbrauch", "Geringer Wert, sporadischer Verbrauch"],
+        answer: [1],
+        type: "single",
+        explanation: "AZ bedeutet: A = hoher Wert (ABC), Z = sporadischer/unregelmäßiger Verbrauch (XYZ). Empfehlung: Einzelbeschaffung, hohe Sicherheit."
+      }
+    ];
+  </script>
+</body>
+</html>

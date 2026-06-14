@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investitionsrechnung - BWM Modul 5</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .rechner { background: #1a1a2e; border: 2px solid #e94560; border-radius: 10px; padding: 2rem; margin: 1.5rem 0; }
+        .rechner .row { display: flex; gap: 1rem; margin: 0.8rem 0; align-items: center; flex-wrap: wrap; }
+        .rechner label { min-width: 150px; color: #ccc; }
+        .rechner input { background: #0f0f23; border: 1px solid #333; color: white; padding: 0.5rem; border-radius: 4px; width: 120px; }
+        .rechner input:focus { border-color: #e94560; outline: none; }
+        .rechner select { background: #0f0f23; border: 1px solid #333; color: white; padding: 0.5rem; border-radius: 4px; }
+        .rechner button { background: #e94560; color: white; border: none; padding: 0.6rem 1.5rem; border-radius: 4px; cursor: pointer; margin: 0.5rem 0; }
+        .rechner button:hover { background: #d63850; }
+        .rechner .result { margin-top: 1rem; padding: 1rem; background: #0f0f23; border-radius: 6px; }
+        .rechner .result p { margin: 0.5rem 0; }
+        .rechner .caption { color: #aaa; font-size: 0.85rem; margin-top: 0.3rem; }
+        .abzinsung { display: flex; justify-content: center; margin: 2rem 0; }
+        .abzinsung svg { max-width: 550px; height: auto; }
+        .vergleich-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .vergleich-table th, .vergleich-table td { border: 1px solid #333; padding: 0.7rem; text-align: left; }
+        .vergleich-table th { background: #16213e; color: #e94560; }
+        .vergleich-table tr:nth-child(even) { background: #1a1a2e; }
+        .highlight { color: #e94560; font-weight: bold; }
+    </style>
+</head>
+<body>
+    
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#003E7E" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#003E7E" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#003E7E" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#003E7E"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+      <a href="../index.html" style="color:#C8D8E8;font-size:0.75rem;display:block;margin-top:4px;">&larr; Dashboard</a>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 1: Externe UR</span></button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 2: Interne UR</span></button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 3: Betriebl. Funktionen</span></button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distribution</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikation</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffung</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 4: Organisation</span></button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 5: Management</span></button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="index.html">&Uuml;bersicht</a></li>
+          <li><a href="managementprozess.html">Managementprozess</a></li>
+          <li><a href="planung.html">Planung</a></li>
+          <li><a href="bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="finanzierung.html">Finanzierung</a></li>
+          <li><a href="investitionsrechnung.html" class="active">Investitionsrechnung</a></li>
+          <li><a href="unternehmenszusammen-schluesse.html">Zusammenschl&uuml;sse</a></li>
+          <li><a href="businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 6: Recht</span></button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" onclick="toggleDarkMode()">&#9790; Dark Mode</button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content" id="mainContent" data-page-id="m5_investitionsrechnung">
+        <button class="sidebar-toggle" id="mobileMenuBtn">&#9776;</button>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="theorie">Theorie</button>
+            <button class="tab-btn" data-tab="bsp">Beispiele</button>
+            <button class="tab-btn" data-tab="uebungen">Übungen</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+        </div>
+
+        <section class="tab-content active" id="theorie">
+            <h1>Investitionsrechnung</h1>
+            <p class="subtitle">Statische und dynamische Verfahren zur Bewertung von Investitionen</p>
+
+            <div class="card">
+                <h2>Was ist Investitionsrechnung?</h2>
+                <p>Die Investitionsrechnung umfasst Verfahren zur wirtschaftlichen Bewertung von Investitionsprojekten. Sie hilft bei der Entscheidung, ob eine Investition vorteilhaft ist oder welche von mehreren Alternativen gewählt werden sollte.</p>
+                <p>Man unterscheidet zwischen <strong>statischen Verfahren</strong> (einfach, periodenbezogen, ohne Zinseszins) und <strong>dynamischen Verfahren</strong> (komplexer, zeitpunktbezogen, mit Abzinsung).</p>
+            </div>
+
+            <div class="card">
+                <h2>Statische Verfahren</h2>
+
+                <h3>1. Kostenvergleichsrechnung</h3>
+                <p>Vergleicht die durchschnittlichen Kosten pro Periode (Jahr) verschiedener Investitionsalternativen. Die kostengünstigste Alternative ist zu wählen.</p>
+                <p><strong>Formel:</strong> Gesamtkosten pro Jahr = Fixe Kosten (kalk. Abschreibung + kalk. Zinsen) + Variable Kosten (Menge x variable Stückkosten)</p>
+                <p><strong>Kalkulatorische Abschreibung:</strong> (Anschaffungswert - Restwert) / Nutzungsdauer</p>
+                <p><strong>Kalkulatorische Zinsen:</strong> (Anschaffungswert + Restwert) / 2 x Zinssatz</p>
+
+                <h3>2. Rentabilitätsvergleichsrechnung</h3>
+                <p>Berechnet die prozentuale Verzinsung des eingesetzten Kapitals (ROI) und vergleicht sie mit dem geforderten Mindestzinssatz.</p>
+                <p><strong>Formel:</strong> Rentabilität = (Gewinn pro Jahr / durchschnittlicher Kapitaleinsatz) x 100</p>
+                <p><strong>Durchschnittlicher Kapitaleinsatz:</strong> (Anschaffungswert + Restwert) / 2</p>
+
+                <h3>3. Amortisationsrechnung (Pay-off)</h3>
+                <p>Ermittelt die Zeit, nach der das investierte Kapital durch Rückflüsse (Gewinn + Abschreibung) zurückgeflossen ist.</p>
+                <p><strong>Formel:</strong> Amortisationszeit = Kapitaleinsatz / jährlicher Rückfluss</p>
+                <p>Je kürzer die Amortisationszeit, desto besser. Ein objektiver Vergleich ist jedoch schwierig, da Rückflüsse nach der Amortisation nicht berücksichtigt werden.</p>
+
+                <table class="vergleich-table">
+                    <thead>
+                        <tr><th>Verfahren</th><th>Frage</th><th>Ergebnis</th><th>Entscheidungsregel</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Kostenvergleich</td><td>Welche Alternative ist am günstigsten?</td><td>Kosten pro Jahr (EUR)</td><td>Minimale Kosten wählen</td></tr>
+                        <tr><td>Rentabilitätsvergleich</td><td>Wie hoch ist die Verzinsung?</td><td>Rentabilität in %</td><td>Höchste Rente > Mindestzins</td></tr>
+                        <tr><td>Amortisationsrechnung</td><td>Wann ist das Geld zurückgeflossen?</td><td>Amortisationszeit (Jahre)</td><td>Kürzeste Zeit wählen</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Abzinsungstabelle</h2>
+                <p>Die Abzinsung (Diskontierung) ist die Berechnung des heutigen Werts (Barwerts) eines zukünftigen Zahlungsstroms. Der Abzinsungsfaktor ist: <strong>1 / (1 + i)^n</strong></p>
+                <div class="abzinsung">
+                    <svg viewBox="0 0 550 300" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="550" height="300" fill="#0f0f23" rx="10"/>
+                        <text x="275" y="28" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Abzinsungsfaktoren 1/(1+i)^n</text>
+
+                        <!-- Tabelle -->
+                        <line x1="40" y1="45" x2="510" y2="45" stroke="#e94560" stroke-width="2"/>
+                        <line x1="40" y1="70" x2="510" y2="70" stroke="#e94560" stroke-width="1"/>
+                        <line x1="40" y1="95" x2="510" y2="95" stroke="#333" stroke-width="1"/>
+                        <line x1="40" y1="120" x2="510" y2="120" stroke="#333" stroke-width="1"/>
+                        <line x1="40" y1="145" x2="510" y2="145" stroke="#333" stroke-width="1"/>
+                        <line x1="40" y1="170" x2="510" y2="170" stroke="#333" stroke-width="1"/>
+                        <line x1="40" y1="195" x2="510" y2="195" stroke="#333" stroke-width="1"/>
+                        <line x1="40" y1="220" x2="510" y2="220" stroke="#333" stroke-width="1"/>
+                        <line x1="40" y1="245" x2="510" y2="245" stroke="#e94560" stroke-width="1"/>
+                        <line x1="40" y1="45" x2="40" y2="245" stroke="#e94560" stroke-width="2"/>
+                        <line x1="130" y1="45" x2="130" y2="245" stroke="#e94560" stroke-width="1"/>
+                        <line x1="220" y1="45" x2="220" y2="245" stroke="#e94560" stroke-width="1"/>
+                        <line x1="310" y1="45" x2="310" y2="245" stroke="#e94560" stroke-width="1"/>
+                        <line x1="400" y1="45" x2="400" y2="245" stroke="#e94560" stroke-width="1"/>
+                        <line x1="510" y1="45" x2="510" y2="245" stroke="#e94560" stroke-width="2"/>
+
+                        <!-- Kopf -->
+                        <text x="85" y="63" text-anchor="middle" fill="#e94560" font-size="11" font-weight="bold">n</text>
+                        <text x="175" y="63" text-anchor="middle" fill="#e94560" font-size="11" font-weight="bold">i=3%</text>
+                        <text x="265" y="63" text-anchor="middle" fill="#e94560" font-size="11" font-weight="bold">i=5%</text>
+                        <text x="355" y="63" text-anchor="middle" fill="#e94560" font-size="11" font-weight="bold">i=8%</text>
+                        <text x="455" y="63" text-anchor="middle" fill="#e94560" font-size="11" font-weight="bold">i=10%</text>
+
+                        <!-- Zeilen -->
+                        <text x="85" y="88" text-anchor="middle" fill="white" font-size="10">1</text>
+                        <text x="175" y="88" text-anchor="middle" fill="white" font-size="10">0,9709</text>
+                        <text x="265" y="88" text-anchor="middle" fill="white" font-size="10">0,9524</text>
+                        <text x="355" y="88" text-anchor="middle" fill="white" font-size="10">0,9259</text>
+                        <text x="455" y="88" text-anchor="middle" fill="white" font-size="10">0,9091</text>
+
+                        <text x="85" y="113" text-anchor="middle" fill="white" font-size="10">2</text>
+                        <text x="175" y="113" text-anchor="middle" fill="white" font-size="10">0,9426</text>
+                        <text x="265" y="113" text-anchor="middle" fill="white" font-size="10">0,9070</text>
+                        <text x="355" y="113" text-anchor="middle" fill="white" font-size="10">0,8573</text>
+                        <text x="455" y="113" text-anchor="middle" fill="white" font-size="10">0,8264</text>
+
+                        <text x="85" y="138" text-anchor="middle" fill="white" font-size="10">3</text>
+                        <text x="175" y="138" text-anchor="middle" fill="white" font-size="10">0,9151</text>
+                        <text x="265" y="138" text-anchor="middle" fill="white" font-size="10">0,8638</text>
+                        <text x="355" y="138" text-anchor="middle" fill="white" font-size="10">0,7938</text>
+                        <text x="455" y="138" text-anchor="middle" fill="white" font-size="10">0,7513</text>
+
+                        <text x="85" y="163" text-anchor="middle" fill="white" font-size="10">4</text>
+                        <text x="175" y="163" text-anchor="middle" fill="white" font-size="10">0,8885</text>
+                        <text x="265" y="163" text-anchor="middle" fill="white" font-size="10">0,8227</text>
+                        <text x="355" y="163" text-anchor="middle" fill="white" font-size="10">0,7350</text>
+                        <text x="455" y="163" text-anchor="middle" fill="white" font-size="10">0,6830</text>
+
+                        <text x="85" y="188" text-anchor="middle" fill="white" font-size="10">5</text>
+                        <text x="175" y="188" text-anchor="middle" fill="white" font-size="10">0,8626</text>
+                        <text x="265" y="188" text-anchor="middle" fill="white" font-size="10">0,7835</text>
+                        <text x="355" y="188" text-anchor="middle" fill="white" font-size="10">0,6806</text>
+                        <text x="455" y="188" text-anchor="middle" fill="white" font-size="10">0,6209</text>
+
+                        <!-- Fuss -->
+                        <text x="275" y="272" text-anchor="middle" fill="#aaa" font-size="9">Barwert = Zukunftswert x Abzinsungsfaktor</text>
+
+                        <!-- Legende -->
+                        <text x="40" y="295" fill="#aaa" font-size="10">n = Jahr | i = Kalkulationszinssatz | 1/(1+i)^n</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Dynamische Verfahren</h2>
+
+                <h3>4. Kapitalwertmethode (Net Present Value)</h3>
+                <p>Der Kapitalwert ist die Summe aller abgezinsten Ein- und Auszahlungen einer Investition. Er gibt an, ob die Investition mehr (positiv) oder weniger (negativ) erwirtschaftet als die geforderte Verzinsung.</p>
+                <p><strong>Formel:</strong> C₀ = -I₀ + Σ (R_t / (1+i)^t)</p>
+                <p>Wobei: I₀ = Anschaffungsauszahlung, R_t = Rückfluss in Jahr t, i = Kalkulationszinssatz</p>
+                <p><strong>Entscheidungsregel:</strong> Kapitalwert > 0 = Investition vorteilhaft. Bei Alternativen: höchster Kapitalwert wählen.</p>
+
+                <h3>5. Methode des internen Zinsfußes (IRR)</h3>
+                <p>Der interne Zinsfuß ist der Zinssatz, bei dem der Kapitalwert einer Investition genau Null ist. Er entspricht der tatsächlichen Rendite der Investition.</p>
+                <p><strong>Entscheidungsregel:</strong> IRR > Kalkulationszinssatz = Investition vorteilhaft. Bei Alternativen: höchster IRR wählen.</p>
+                <p><strong>Näherungsweise Berechnung:</strong> IRR = i₁ + (C₀₁ / (C₀₁ - C₀₂)) x (i₂ - i₁)</p>
+                <p>Wobei C₀₁ bei i₁ positiv und C₀₂ bei i₂ negativ ist.</p>
+            </div>
+
+            <div class="card">
+                <h2>Vor- und Nachteile der Verfahren</h2>
+                <table class="vergleich-table">
+                    <thead>
+                        <tr><th>Verfahren</th><th>Vorteile</th><th>Nachteile</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Statisch</td><td>Einfach, schnell, für erste Einschätzung geeignet</td><td>Keine Zinseszinsen, periodenbezogen, keine zeitliche Verteilung</td></tr>
+                        <tr><td>Dynamisch</td><td>Zeitliche Verteilung, Zinseszinsen, genauere Bewertung</td><td>Komplexer, Prognose der Zahlungsströme nötig</td></tr>
+                        <tr><td>Kapitalwert</td><td>Absoluter Wert, Liquidität berücksichtigt</td><td>Kalkulationszinssatz muss geschätzt werden</td></tr>
+                        <tr><td>Interner Zinsfuß</td><td>Relative Rendite, Vergleich mit Marktzins</td><td>Mehrere Lösungen möglich bei unregelmäßigen Zahlungen</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Interaktiver Investitionsrechner</h2>
+                <div class="rechner" id="investitions-rechner">
+                    <h3>Investitionsrechner</h3>
+
+                    <div class="row">
+                        <label>Anschaffungskosten:</label>
+                        <input type="number" id="invAnschaffung" value="100000" step="1000">
+                        <span class="caption">Euro</span>
+                    </div>
+                    <div class="row">
+                        <label>Restwert (nach Nutzung):</label>
+                        <input type="number" id="invRestwert" value="5000" step="1000">
+                        <span class="caption">Euro</span>
+                    </div>
+                    <div class="row">
+                        <label>Nutzungsdauer:</label>
+                        <input type="number" id="invNutzungsdauer" value="5" min="1" max="20">
+                        <span class="caption">Jahre</span>
+                    </div>
+                    <div class="row">
+                        <label>Jährlicher Rückfluss (Cashflow):</label>
+                        <input type="number" id="invRueckfluss" value="28000" step="1000">
+                        <span class="caption">Euro pro Jahr</span>
+                    </div>
+                    <div class="row">
+                        <label>Kalkulationszinssatz:</label>
+                        <input type="number" id="invZins" value="8" step="0.5">
+                        <span class="caption">% pro Jahr</span>
+                    </div>
+                    <div class="row">
+                        <label>Verfahren:</label>
+                        <select id="invVerfahren">
+                            <option value="alle">Alle Verfahren berechnen</option>
+                            <option value="kosten">Kostenvergleichsrechnung</option>
+                            <option value="rentabilitaet">Rentabilitätsvergleich</option>
+                            <option value="amortisation">Amortisationsrechnung</option>
+                            <option value="kapitalwert">Kapitalwertmethode</option>
+                            <option value="irr">Interner Zinsfuß</option>
+                        </select>
+                    </div>
+                    <button onclick="berechnenInvestition()">Berechnen</button>
+
+                    <div class="result" id="invResult">
+                        <p>Ergebnisse erscheinen hier nach der Berechnung.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="bsp">
+            <h2>Beispiele</h2>
+
+            <div class="card">
+                <h3>Bsp. 1: TechAustria – Software-Investition</h3>
+                <p><strong>Situation:</strong> TechAustria überlegt, eine neue KI-Entwicklungsplattform für 200.000 Euro anzuschaffen. Nutzungsdauer 4 Jahre, Restwert 20.000 Euro. Jährlicher Gewinn: 55.000 Euro. Kalkulationszins: 8%.</p>
+                <ul>
+                    <li><strong>Kostenvergleich:</strong> Abschreibung = (200.000 - 20.000)/4 = 45.000 Euro. Zinsen = (200.000+20.000)/2 x 8% = 8.800 Euro. Jährliche Fixkosten = 45.000 + 8.800 = 53.800 Euro.</li>
+                    <li><strong>Rentabilität:</strong> Ø Kapitaleinsatz = (200.000+20.000)/2 = 110.000 Euro. Rentabilität = 55.000/110.000 = 50%.</li>
+                    <li><strong>Amortisation:</strong> Rückfluss = 55.000 + 45.000 = 100.000 Euro/Jahr. Amortisation = 200.000/100.000 = 2 Jahre.</li>
+                    <li><strong>Kapitalwert:</strong> C₀ = -200.000 + 100.000/1,08 + 100.000/1,08² + 100.000/1,08³ + (100.000+20.000)/1,08⁴ = +153.651 Euro (> 0 → Investition lohnt sich)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 2: Maschinenvergleich</h3>
+                <p><strong>Situation:</strong> Ein Produktionsbetrieb vergleicht zwei Maschinen.</p>
+                <table class="vergleich-table">
+                    <thead>
+                        <tr><th>Kriterium</th><th>Maschine A</th><th>Maschine B</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Anschaffungskosten</td><td>80.000 Euro</td><td>120.000 Euro</td></tr>
+                        <tr><td>Restwert</td><td>5.000 Euro</td><td>10.000 Euro</td></tr>
+                        <tr><td>Nutzungsdauer</td><td>5 Jahre</td><td>5 Jahre</td></tr>
+                        <tr><td>Jährliche Betriebskosten</td><td>15.000 Euro</td><td>10.000 Euro</td></tr>
+                        <tr><td>Kalkulationszins</td><td>8%</td><td>8%</td></tr>
+                        <tr><td>Jährlicher Gewinn</td><td>25.000 Euro</td><td>30.000 Euro</td></tr>
+                    </tbody>
+                </table>
+                <ul>
+                    <li><strong>Kosten pro Jahr:</strong> A = Abschreibung (80.000-5.000)/5=15.000 + Zinsen (80.000+5.000)/2x8%=3.400 + Betrieb 15.000 = 33.400 Euro. B = (120.000-10.000)/5=22.000 + 5.200 + 10.000 = 37.200 Euro. A ist günstiger.</li>
+                    <li><strong>Rentabilität:</strong> A = 25.000/42.500 = 58,8%. B = 30.000/65.000 = 46,2%. A ist rentabler.</li>
+                    <li><strong>Fazit:</strong> Maschine A ist in beiden Verfahren vorteilhafter.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 3: Kapitalwert einer Immobilieninvestition</h3>
+                <p><strong>Situation:</strong> Eine Immobilie kostet 500.000 Euro. Jährliche Mieteinnahmen: 40.000 Euro. Laufende Kosten: 10.000 Euro. Verkauf nach 10 Jahren für 550.000 Euro. Kalkulationszins: 5%.</p>
+                <ul>
+                    <li><strong>Jährlicher Netto-Rückfluss:</strong> 40.000 - 10.000 = 30.000 Euro</li>
+                    <li><strong>Kapitalwert:</strong> C₀ = -500.000 + 30.000 x ((1,05¹⁰-1)/(0,05x1,05¹⁰)) + 550.000/1,05¹⁰</li>
+                    <li><strong>Barwert der Rückflüsse:</strong> 30.000 x 7,7217 = 231.651 Euro</li>
+                    <li><strong>Barwert Verkauf:</strong> 550.000 x 0,6139 = 337.645 Euro</li>
+                    <li><strong>Kapitalwert:</strong> -500.000 + 231.651 + 337.645 = <strong>+69.296 Euro</strong> (> 0 → lohnt sich)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tab-content" id="uebungen">
+            <h2>Übungen</h2>
+
+            <div class="card exercise" data-exercise="1">
+                <h3>Übung 1: Amortisationsrechnung</h3>
+                <p>Eine Maschine kostet 60.000 Euro. Jährliche Rückflüsse (Gewinn + Abschreibung) betragen 15.000 Euro. Berechne die Amortisationszeit.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol9_1')">Lösung anzeigen</button>
+                <div id="sol9_1" class="solution" style="display:none;">
+                    <p>Amortisationszeit = 60.000 / 15.000 = 4 Jahre.</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="2">
+                <h3>Übung 2: Rentabilität berechnen</h3>
+                <p>Eine Investition von 200.000 Euro (Restwert 20.000 Euro) erwirtschaftet einen jährlichen Gewinn von 30.000 Euro. Berechne die Rentabilität.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol9_2')">Lösung anzeigen</button>
+                <div id="sol9_2" class="solution" style="display:none;">
+                    <p>Ø Kapitaleinsatz = (200.000 + 20.000) / 2 = 110.000 Euro. Rentabilität = 30.000 / 110.000 = 27,3%.</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="3">
+                <h3>Übung 3: Kapitalwertmethode</h3>
+                <p>Eine Investition von 80.000 Euro erbringt jährliche Rückflüsse von 25.000 Euro über 4 Jahre. Restwert 0 Euro. Kalkulationszins 10%. Berechne den Kapitalwert.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol9_3')">Lösung anzeigen</button>
+                <div id="sol9_3" class="solution" style="display:none;">
+                    <p>Abzinsungsfaktoren: 1/1,1=0,9091 | 1/1,1²=0,8264 | 1/1,1³=0,7513 | 1/1,1⁴=0,6830. Barwerte: 22.727 + 20.660 + 18.783 + 17.075 = 79.245 Euro. C₀ = -80.000 + 79.245 = -755 Euro. C₀ &lt; 0 → Investition nicht vorteilhaft.</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="4">
+                <h3>Übung 4: Verfahrenswahl</h3>
+                <p>In welcher Situation ist welches Verfahren am besten geeignet?</p>
+                <ol>
+                    <li>Du musst schnell zwei Angebote vergleichen.</li>
+                    <li>Eine langfristige Investition mit zeitlich stark schwankenden Rückflüssen.</li>
+                    <li>Du willst wissen, wann sich die Investition amortisiert hat.</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol9_4')">Lösung anzeigen</button>
+                <div id="sol9_4" class="solution" style="display:none;">
+                    <p>1. Kostenvergleichsrechnung (schnell, einfach) | 2. Kapitalwertmethode (berücksichtigt Zeit und Zinseszins) | 3. Amortisationsrechnung (Pay-off-Dauer)</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="5">
+                <h3>Übung 5: Statisch vs. Dynamisch</h3>
+                <p>Erkläre die wesentlichen Unterschiede zwischen statischen und dynamischen Verfahren der Investitionsrechnung. Nenne je zwei Vor- und Nachteile.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol9_5')">Lösung anzeigen</button>
+                <div id="sol9_5" class="solution" style="display:none;">
+                    <p>Statisch: periodenbezogen, einfach, keine Zinseszinsen, ignoriert zeitliche Verteilung. Dynamisch: zeitpunktbezogen, mit Abzinsung, genauer, aber komplexer und prognoseabhängig.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="quiz">
+            <h2>Quiz</h2>
+            <div id="quiz-container">
+                <div class="card quiz-card" data-question="0">
+                    <p class="quiz-question">1. Welches Verfahren gehört zu den statischen Verfahren?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kapitalwertmethode</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Kostenvergleichsrechnung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Interner Zinsfuß</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Barwertmethode</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="1">
+                    <p class="quiz-question">2. Was berechnet die Kapitalwertmethode?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Die durchschnittlichen Kosten pro Jahr</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Die Summe aller abgezinsten Zahlungsströme abzüglich der Anfangsauszahlung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Die Zeit bis zur Rückzahlung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Die prozentuale Verzinsung</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="2">
+                    <p class="quiz-question">3. Wann ist eine Investition nach der Kapitalwertmethode vorteilhaft?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Kapitalwert > 0</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kapitalwert = 0</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kapitalwert < 0</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kapitalwert ist egal</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="3">
+                    <p class="quiz-question">4. Wie lautet die Formel für die kalkulatorische Abschreibung?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Anschaffungswert x 2 / Nutzungsdauer</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">(Anschaffungswert - Restwert) / Nutzungsdauer</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Anschaffungswert / (Restwert x Nutzungsdauer)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Anschaffungswert + Restwert / Nutzungsdauer</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="4">
+                    <p class="quiz-question">5. Wie wird der durchschnittliche Kapitaleinsatz berechnet?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Anschaffungswert - Restwert</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Anschaffungswert + Restwert</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">(Anschaffungswert + Restwert) / 2</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Anschaffungswert / Nutzungsdauer</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="5">
+                    <p class="quiz-question">6. Was ist der interne Zinsfuß (IRR)?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Der von der Bank verlangte Zins</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Der Zinssatz, bei dem der Kapitalwert = 0 ist</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Der durchschnittliche Marktzins</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Der Zinssatz der Inflation</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="6">
+                    <p class="quiz-question">7. Welches Verfahren berücksichtigt keine Zinseszinsen?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Statische Verfahren</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Dynamische Verfahren</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kapitalwertmethode</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Interner Zinsfuß</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="7">
+                    <p class="quiz-question">8. Was misst die Amortisationsrechnung?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Die Rentabilität der Investition</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Die Zeit bis zur Rückzahlung des investierten Kapitals</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Die Kosten pro Jahr</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Den Barwert einer Investition</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="8">
+                    <p class="quiz-question">9. Eine Investition kostet 100.000 Euro. Der jährliche Rückfluss beträgt 25.000 Euro. Wie lange ist die Amortisationszeit?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">2 Jahre</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">3 Jahre</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">4 Jahre</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">5 Jahre</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="9">
+                    <p class="quiz-question">10. Was ist der Hauptvorteil dynamischer Verfahren?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Sie sind einfacher als statische Verfahren</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Sie berücksichtigen die zeitliche Verteilung der Zahlungen und Zinseszinsen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Sie brauchen weniger Daten</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Sie sind immer genauer als statische Verfahren</button>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-result" id="quizResult"></div>
+        </section>
+
+        <section class="tab-content" id="flashcards">
+            <h2>Flashcards</h2>
+            <div class="flashcard-container" id="flashcardContainer">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche drei statischen Verfahren der Investitionsrechnung gibt es?</p></div>
+                        <div class="flashcard-back"><p>Kostenvergleichsrechnung, Rentabilitätsvergleichsrechnung, Amortisationsrechnung</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche zwei dynamischen Verfahren gibt es?</p></div>
+                        <div class="flashcard-back"><p>Kapitalwertmethode (NPV) und Interner Zinsfuß (IRR)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wann ist eine Investition nach der Kapitalwertmethode vorteilhaft?</p></div>
+                        <div class="flashcard-back"><p>Wenn der Kapitalwert > 0 ist. Das bedeutet, die Investition erwirtschaftet mehr als die geforderte Verzinsung.</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wie lautet die Formel für die Amortisationszeit?</p></div>
+                        <div class="flashcard-back"><p>Amortisationszeit = Kapitaleinsatz / jährlicher Rückfluss (Gewinn + Abschreibung)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wie berechnet man den durchschnittlichen Kapitaleinsatz?</p></div>
+                        <div class="flashcard-back"><p>(Anschaffungswert + Restwert) / 2</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist der Abzinsungsfaktor?</p></div>
+                        <div class="flashcard-back"><p>1 / (1 + i)^n | Damit berechnet man den Barwert eines zukünftigen Zahlungsstroms</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist der interne Zinsfuß (IRR)?</p></div>
+                        <div class="flashcard-back"><p>Der Zinssatz, bei dem der Kapitalwert einer Investition genau Null ist (= tatsächliche Rendite)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wie lautet die Entscheidungsregel für den internen Zinsfuß?</p></div>
+                        <div class="flashcard-back"><p>IRR > Kalkulationszinssatz = Investition vorteilhaft</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-nav">
+                <button onclick="prevFlashcard()">Zurück</button>
+                <span id="flashcardCounter">1 / 8</span>
+                <button onclick="nextFlashcard()">Weiter</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../main.js"></script>
+    <script>
+    function berechnenInvestition() {
+        var A = parseFloat(document.getElementById('invAnschaffung').value) || 0;
+        var R = parseFloat(document.getElementById('invRestwert').value) || 0;
+        var n = parseInt(document.getElementById('invNutzungsdauer').value) || 1;
+        var CF = parseFloat(document.getElementById('invRueckfluss').value) || 0;
+        var i = (parseFloat(document.getElementById('invZins').value) || 0) / 100;
+        var verfahren = document.getElementById('invVerfahren').value;
+
+        var ergebnis = '';
+
+        if (verfahren === 'alle' || verfahren === 'kosten') {
+            var abschreibung = (A - R) / n;
+            var avgKapital = (A + R) / 2;
+            var zinsen = avgKapital * i;
+            var gesamtkosten = abschreibung + zinsen;
+            ergebnis += 'Kostenvergleichsrechnung:\n';
+            ergebnis += '  Kalk. Abschreibung: ' + abschreibung.toFixed(2) + ' Euro/Jahr\n';
+            ergebnis += '  Kalk. Zinsen: ' + zinsen.toFixed(2) + ' Euro/Jahr\n';
+            ergebnis += '  Gesamtkosten p.a.: ' + gesamtkosten.toFixed(2) + ' Euro\n\n';
+        }
+
+        if (verfahren === 'alle' || verfahren === 'rentabilitaet') {
+            var avgKaptialR = (A + R) / 2;
+            var gewinn = CF - (A - R) / n;
+            var rent = (gewinn / avgKaptialR) * 100;
+            ergebnis += 'Rentabilitätsvergleichsrechnung:\n';
+            ergebnis += '  Durchschn. Kapitaleinsatz: ' + avgKaptialR.toFixed(2) + ' Euro\n';
+            ergebnis += '  Geschätzter Gewinn: ' + gewinn.toFixed(2) + ' Euro/Jahr\n';
+            ergebnis += '  Rentabilität: ' + rent.toFixed(2) + '%\n\n';
+        }
+
+        if (verfahren === 'alle' || verfahren === 'amortisation') {
+            var rueckfluss = CF;
+            var amort = A / rueckfluss;
+            ergebnis += 'Amortisationsrechnung:\n';
+            ergebnis += '  Jährlicher Rückfluss: ' + rueckfluss.toFixed(2) + ' Euro\n';
+            ergebnis += '  Amortisationszeit: ' + amort.toFixed(2) + ' Jahre\n\n';
+        }
+
+        if (verfahren === 'alle' || verfahren === 'kapitalwert') {
+            var kapitalwert = -A;
+            for (var t = 1; t <= n; t++) {
+                var restwert = (t === n) ? R : 0;
+                kapitalwert += (CF + restwert) / Math.pow(1 + i, t);
+            }
+            var kwBeurteilung = kapitalwert > 0 ? 'vorteilhaft (C₀ > 0)' : (kapitalwert < 0 ? 'nicht vorteilhaft (C₀ < 0)' : 'neutral (C₀ = 0)');
+            ergebnis += 'Kapitalwertmethode (NPV):\n';
+            ergebnis += '  Kapitalwert (C₀): ' + kapitalwert.toFixed(2) + ' Euro\n';
+            ergebnis += '  Beurteilung: Investition ist ' + kwBeurteilung + '\n\n';
+        }
+
+        if (verfahren === 'alle' || verfahren === 'irr') {
+            var irr = irrBerechnen(-A, CF, n, R);
+            ergebnis += 'Interner Zinsfuß (IRR):\n';
+            ergebnis += '  Interner Zinsfuß: ca. ' + irr.toFixed(2) + '%\n';
+            var irrBeurt = irr > (i*100) ? 'vorteilhaft (IRR > ' + (i*100).toFixed(1) + '%)' : 'nicht vorteilhaft (IRR < ' + (i*100).toFixed(1) + '%)';
+            ergebnis += '  Beurteilung: Investition ist ' + irrBeurt + '\n';
+        }
+
+        document.getElementById('invResult').innerHTML = '<h4>Berechnungsergebnisse</h4><pre style="white-space:pre-wrap;color:#ccc;font-size:0.9rem;">' + ergebnis + '</pre>';
+    }
+
+    function irrBerechnen(inv, cf, n, rest) {
+        var guess = 0.1;
+        for (var iter = 0; iter < 100; iter++) {
+            var npv = inv;
+            for (var t = 1; t <= n; t++) {
+                var rw = (t === n) ? rest : 0;
+                npv += (cf + rw) / Math.pow(1 + guess, t);
+            }
+            var dnpv = 0;
+            for (var t2 = 1; t2 <= n; t2++) {
+                var rw2 = (t2 === n) ? rest : 0;
+                dnpv += -t2 * (cf + rw2) / Math.pow(1 + guess, t2 + 1);
+            }
+            if (Math.abs(dnpv) < 0.0001) break;
+            guess = guess - npv / dnpv;
+        }
+        return guess * 100;
+    }
+    </script>
+
+<script>
+// ====== quizData – 10 Zusatzfragen zur Investitionsrechnung ======
+const quizData = [
+    {
+        question: "Was versteht man unter dem Kapitalwert einer Investition?",
+        options: [
+            "Den Gewinn am Ende der Nutzungsdauer",
+            "Die Summe aller abgezinsten Ein- und Auszahlungen",
+            "Den durchschnittlichen Jahresgewinn",
+            "Die Anschaffungskosten abzüglich Restwert"
+        ],
+        correct: 1
+    },
+    {
+        question: "Bei welchem Zinssatz ist der Kapitalwert einer Investition gleich Null?",
+        options: [
+            "Kalkulationszinssatz",
+            "Marktzinssatz",
+            "Interner Zinsfuß",
+            "Leitzins"
+        ],
+        correct: 2
+    },
+    {
+        question: "Eine Investition hat einen Kapitalwert von -5.000 Euro. Was bedeutet das?",
+        options: [
+            "Die Investition ist vorteilhaft",
+            "Die Investition ist nicht vorteilhaft",
+            "Die Investition ist genau wirtschaftlich",
+            "Der IRR entspricht dem Kalkulationszins"
+        ],
+        correct: 1
+    },
+    {
+        question: "Wie berechnet man die kalkulatorischen Zinsen?",
+        options: [
+            "Anschaffungswert x Zinssatz",
+            "(Anschaffungswert + Restwert) / 2 x Zinssatz",
+            "Restwert x Zinssatz",
+            "Anschaffungswert / Nutzungsdauer x Zinssatz"
+        ],
+        correct: 1
+    },
+    {
+        question: "Welche Aussage zur Amortisationsrechnung ist richtig?",
+        options: [
+            "Sie berücksichtigt Zinseszinsen",
+            "Je länger die Amortisationszeit, desto besser",
+            "Je kürzer die Amortisationszeit, desto besser",
+            "Sie berechnet den Gewinn"
+        ],
+        correct: 2
+    },
+    {
+        question: "Was ist ein Nachteil der statischen Verfahren der Investitionsrechnung?",
+        options: [
+            "Sie sind zu komplex für die Praxis",
+            "Sie benötigen zu viele Eingabedaten",
+            "Sie ignorieren die zeitliche Verteilung der Zahlungen",
+            "Sie berücksichtigen keine Kosten"
+        ],
+        correct: 2
+    },
+    {
+        question: "Eine Investition von 50.000 Euro erbringt jährliche Rückflüsse von 12.000 Euro. Wie hoch ist die Amortisationszeit?",
+        options: [
+            "3,17 Jahre",
+            "4,17 Jahre",
+            "5,17 Jahre",
+            "6,17 Jahre"
+        ],
+        correct: 1
+    },
+    {
+        question: "Was gibt die Rentabilität einer Investition an?",
+        options: [
+            "Die absolute Höhe des jährlichen Gewinns",
+            "Die prozentuale Verzinsung des eingesetzten Kapitals",
+            "Die gesamten Kosten pro Jahr",
+            "Die maximale Nutzungsdauer"
+        ],
+        correct: 1
+    },
+    {
+        question: "Wann verwendet man am besten die Kapitalwertmethode?",
+        options: [
+            "Bei sehr kurzen Investitionen unter einem Jahr",
+            "Bei langfristigen Investitionen mit zeitlich schwankenden Rückflüssen",
+            "Wenn gar keine Daten zur Verfügung stehen",
+            "Nur bei Immobilieninvestitionen"
+        ],
+        correct: 1
+    },
+    {
+        question: "Was ist ein Vorteil des internen Zinsfußes gegenüber der Kapitalwertmethode?",
+        options: [
+            "Er ist einfacher zu berechnen",
+            "Er liefert eine relative Rendite in Prozent, vergleichbar mit dem Marktzins",
+            "Er benötigt keinen Kalkulationszinssatz",
+            "Er ist bei unregelmäßigen Zahlungen immer eindeutig"
+        ],
+        correct: 1
+    }
+];
+
+// ====== flashcardData – 8 Lernkarten zur Investitionsrechnung ======
+const flashcardData = [
+    {
+        front: "Wie lautet die vollständige Formel für den Kapitalwert (C₀)?",
+        back: "C₀ = -I₀ + Σ (R_t / (1 + i)^t) | I₀ = Anschaffungsauszahlung, R_t = Rückfluss in Jahr t, i = Kalkulationszinssatz"
+    },
+    {
+        front: "Was ist der grundlegende Unterschied zwischen statischen und dynamischen Verfahren?",
+        back: "Statische Verfahren sind periodenbezogen, einfach und berücksichtigen keine Zinseszinsen. Dynamische Verfahren sind zeitpunktbezogen, arbeiten mit Abzinsung und bilden Zinseszinsen ab."
+    },
+    {
+        front: "Wie lautet die Formel für die Rentabilität einer Investition?",
+        back: "Rentabilität = (Gewinn pro Jahr / durchschnittlicher Kapitaleinsatz) x 100 | durchschnittlicher Kapitaleinsatz = (Anschaffungswert + Restwert) / 2"
+    },
+    {
+        front: "Was bedeutet ein positiver Kapitalwert für die Investitionsentscheidung?",
+        back: "Ein positiver Kapitalwert (C₀ > 0) bedeutet, dass die Investition mehr erwirtschaftet als die geforderte Verzinsung und somit vorteilhaft ist."
+    },
+    {
+        front: "Welche Rolle spielt der Kalkulationszinssatz in der dynamischen Investitionsrechnung?",
+        back: "Er ist der geforderte Mindestzinssatz. Alle zukünftigen Zahlungen werden mit ihm auf den Barwert abgezinst. Ein hoher Kalkulationszins senkt den Kapitalwert."
+    },
+    {
+        front: "Was versteht man unter der Pay-off-Dauer (Amortisationszeit)?",
+        back: "Die Zeit (in Jahren), nach der das investierte Kapital durch die jährlichen Rückflüsse (Gewinn + Abschreibung) vollständig zurückgeflossen ist."
+    },
+    {
+        front: "Wie lautet die Formel für den Abzinsungsfaktor?",
+        back: "Abzinsungsfaktor = 1 / (1 + i)^n | Damit wird ein zukünftiger Zahlungsstrom auf seinen heutigen Wert (Barwert) abgezinst."
+    },
+    {
+        front: "Welche Entscheidungsregel gilt beim internen Zinsfuß (IRR)?",
+        back: "IRR > Kalkulationszinssatz → Investition vorteilhaft | IRR < Kalkulationszinssatz → Investition nicht vorteilhaft | IRR ist die tatsächliche Rendite der Investition."
+    }
+];
+</script>
+</body>
+</html>

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kostenrechnung - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+        <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+        <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+        <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+      </svg>
+    </div>
+    <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+  </div>
+
+  <div class="sidebar-progress">
+    <div class="sidebar-progress-label">
+      <span>Gesamtfortschritt</span>
+      <span class="global-progress-text">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill global-progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <!-- Modul 1 -->
+    <div class="module-group" data-module="m1">
+      <button class="module-toggle"><span>Modul 1: Externe Unternehmensrechnung</span></button>
+      <div class="module-topics">
+        <a href="../modul1/index.html">Ubersicht</a>
+        <a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a>
+        <a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a>
+        <a href="../modul1/buchungen.html">Buchungen</a>
+        <a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a>
+        <a href="../modul1/abschreibungen.html">Abschreibungen</a>
+        <a href="../modul1/rueckstellungen.html">Ruckstellungen</a>
+        <a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a>
+        <a href="../modul1/kennzahlen.html">Kennzahlen</a>
+      </div>
+    </div>
+    <!-- Modul 2 -->
+    <div class="module-group" data-module="m2">
+      <button class="module-toggle"><span>Modul 2: Kostenrechnung</span></button>
+      <div class="module-topics">
+        <a href="../modul2/index.html">Ubersicht</a>
+        <a href="../modul2/kostenrechnung.html">Kostenrechnung</a>
+        <a href="../modul2/break-even.html">Break-Even-Analyse</a>
+        <a href="../modul2/make-or-buy.html">Make or Buy</a>
+        <a href="../modul2/direct-costing.html">Direct Costing</a>
+        <a href="../modul2/engpaesse.html">Engpasse</a>
+      </div>
+    </div>
+    <!-- Modul 3 -->
+    <div class="module-group" data-module="m3">
+      <button class="module-toggle"><span>Modul 3: Marketing &amp; Beschaffung</span></button>
+      <div class="module-topics">
+        <a href="../modul3/index.html">Ubersicht</a>
+        <a href="../modul3/marketing-mix.html">Marketing-Mix</a>
+        <a href="../modul3/marktforschung.html">Marktforschung</a>
+        <a href="../modul3/produktpolitik.html">Produktpolitik</a>
+        <a href="../modul3/preispolitik.html">Preispolitik</a>
+        <a href="../modul3/distributionspolitik.html">Distributionspolitik</a>
+        <a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a>
+        <a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a>
+        <a href="../modul3/lagerhaltung.html">Lagerhaltung</a>
+        <a href="../modul3/abc-analyse.html">ABC-Analyse</a>
+      </div>
+    </div>
+    <!-- Modul 4 -->
+    <div class="module-group" data-module="m4">
+      <button class="module-toggle"><span>Modul 4: Organisation &amp; Rechtsformen</span></button>
+      <div class="module-topics">
+        <a href="../modul4/index.html">Ubersicht</a>
+        <a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a>
+        <a href="../modul4/ablauforganisation.html">Ablauforganisation</a>
+        <a href="../modul4/projektorganisation.html">Projektorganisation</a>
+        <a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a>
+        <a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a>
+      </div>
+    </div>
+    <!-- Modul 5 -->
+    <div class="module-group" data-module="m5">
+      <button class="module-toggle"><span>Modul 5: Unternehmensfuhrung</span></button>
+      <div class="module-topics">
+        <a href="../modul5/index.html">Ubersicht</a>
+        <a href="../modul5/managementprozess.html">Managementprozess</a>
+        <a href="../modul5/planung.html">Planung</a>
+        <a href="../modul5/bcg-matrix.html">BCG-Matrix</a>
+        <a href="../modul5/unternehmensziele.html">Unternehmensziele</a>
+        <a href="../modul5/fuehrungsstile.html">Fuhrungsstile</a>
+        <a href="../modul5/risikomanagement.html">Risikomanagement</a>
+        <a href="../modul5/krisenmanagement.html">Krisenmanagement</a>
+        <a href="../modul5/finanzierung.html">Finanzierung</a>
+        <a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a>
+        <a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlusse</a>
+        <a href="../modul5/businessplan.html">Businessplan</a>
+      </div>
+    </div>
+    <!-- Modul 6 -->
+    <div class="module-group" data-module="m6">
+      <button class="module-toggle"><span>Modul 6: Recht</span></button>
+      <div class="module-topics">
+        <a href="../modul6/index.html">Ubersicht</a>
+        <a href="../modul6/recht-staat.html">Recht &amp; Staat</a>
+        <a href="../modul6/sachenrecht.html">Sachenrecht</a>
+        <a href="../modul6/schadenersatz.html">Schadenersatz</a>
+        <a href="../modul6/kaufvertrag.html">Kaufvertrag</a>
+        <a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a>
+        <a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button class="dark-toggle" onclick="toggleDarkMode()">
+      <span>Dark Mode</span>
+    </button>
+  </div>
+</aside>
+
+<!-- Mobile Header -->
+<header class="mobile-header">
+  <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+  <span class="mh-title">BWM Maturavorbereitung</span>
+</header>
+
+<!-- Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Main Content -->
+<main class="main-content" data-page-id="m2_kostenrechnung">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    <a href="../modul2/index.html">Modul 2</a>
+    <span class="sep">/</span>
+    <span class="current">Kostenrechnung</span>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Kostenrechnung</h1>
+    <p>Grundlagen der Kostenarten-, Kostenstellen- und Kostentragerrechnung inklusive Betriebsabrechnungsbogen (BAB).</p>
+
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Kostenarten nach verschiedenen Kriterien gliedern konnen</li>
+          <li>Den Betriebsabrechnungsbogen (BAB) erstellen und Zuschlagssatze berechnen</li>
+          <li>Einstandspreise mittels Zuschlagskalkulation ermitteln</li>
+          <li>Vollkostenrechnung von Teilkostenrechnung abgrenzen</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 60 Min</span>
+        <span class="meta-stat"><span class="meta-stat-icon">📄</span> Theorie + BAB</span>
+        <span class="meta-stat"><span class="meta-stat-icon">🎯</span> Kernbereich</span>
+      </div>
+    </div>
+
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span>Seitenfortschritt</span>
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab Navigation -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="theorie">Theorie</button>
+    <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+    <button class="tab-btn" data-tab="uebungen">Ubungen</button>
+    <button class="tab-btn" data-tab="quiz">Quiz</button>
+    <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+  </nav>
+
+  <!-- TAB: Theorie -->
+  <section id="theorie" class="tab-content active">
+
+    <div class="content-section">
+      <h2>Was ist Kostenrechnung?</h2>
+      <p>Die Kostenrechnung (auch Kosten- und Leistungsrechnung genannt) ist ein Teilgebiet des betrieblichen Rechnungswesens. Sie dient der Erfassung, Verarbeitung und Auswertung von Kosten, die im Unternehmen bei der Leistungserstellung anfallen. Im Gegensatz zur Finanzbuchhaltung, die sich an gesetzlichen Vorschriften orientiert, ist die Kostenrechnung nicht gesetzlich reglementiert und kann flexibel an die Bedurfnisse des Unternehmens angepasst werden.</p>
+
+      <p>Die zentrale Aufgabe der Kostenrechnung ist die <strong>Ermittlung der Selbstkosten</strong> von Produkten oder Dienstleistungen. Dies ist die Grundlage fur die Preisbildung, die Wirtschaftlichkeitskontrolle und betriebliche Entscheidungen wie Make-or-Buy, Produktionsprogrammoptimierung oder Preisuntergrenzenbestimmung.</p>
+
+      <h3>Die drei Saulen des Rechnungswesens</h3>
+      <p>Im betrieblichen Rechnungswesen unterscheidet man:</p>
+      <ul>
+        <li><strong>Finanzbuchhaltung:</strong> externe Rechnungslegung, erfasst Geschaftsfalle, bildet Jahresabschluss (Bilanz, GuV)</li>
+        <li><strong>Kostenrechnung:</strong> interne Rechnungslegung, erfasst Kosten der Leistungserstellung, dient der Planung und Kontrolle</li>
+        <li><strong>Statistik und Vergleichsrechnung:</strong> Auswertung und Analyse der Daten aus Fibu und KLR</li>
+      </ul>
+
+      <h3>Einstandspreisberechnung</h3>
+      <p>Die Einstandspreisberechnung (auch Bezugskalkulation genannt) ermittelt den Preis, den ein Unternehmen fur ein beschafftes Gut tatsachlich bezahlen muss. Ausgehend vom Listenpreis werden Rabatte (Mengen-, Funktions-, Treuerabatt) abgezogen, Skonto abgezogen und Bezugskosten (Fracht, Transportversicherung, Verpackung, Zoll) hinzugerechnet.</p>
+
+      <div class="formel-box">
+        Einstandspreis = Listenpreis - Rabatt - Skonto + Bezugskosten
+      </div>
+
+      <p>Der Einstandspreis ist die Basis fur die Kalkulation der Selbstkosten und damit fur die Preisbildung bei Weiterverkauf oder Weiterverarbeitung.</p>
+
+      <h2>Gliederung der Kostenrechnung</h2>
+      <p>Die Kostenrechnung wird in drei Bereiche gegliedert, die aufeinander aufbauen:</p>
+
+      <div class="merksatz-box">
+        <p><strong>Die drei Stufen der Kostenrechnung:</strong><br>
+        1. <strong>Kostenartenrechnung</strong> - Welche Kosten sind angefallen?<br>
+        2. <strong>Kostenstellenrechnung</strong> - Wo sind die Kosten angefallen?<br>
+        3. <strong>Kostentragerrechnung</strong> - Wofur sind die Kosten angefallen?</p>
+      </div>
+
+      <h3>1. Kostenartenrechnung</h3>
+      <p>Die Kostenartenrechnung erfasst und gliedert alle angefallenen Kosten nach ihrer Art. Sie beantwortet die Frage: <em>Welche Kosten sind in einer Periode angefallen?</em> Typische Kostenarten sind Materialkosten, Fertigungslohne, Gehalter, Mieten, Abschreibungen, Energiekosten, Versicherungen, Steuern und Zinsen.</p>
+
+      <h3>2. Kostenstellenrechnung</h3>
+      <p>Die Kostenstellenrechnung verteilt die Gemeinkosten auf die Kostenstellen, in denen sie angefallen sind. Sie beantwortet die Frage: <em>Wo sind die Kosten angefallen?</em> Kostenstellen konnen sein: Materiallager, Fertigung, Montage, Verwaltung, Vertrieb. Hilfskostenstellen (z.B. Kantine, Instandhaltung, Fuhrpark) werden auf Hauptkostenstellen umgelegt.</p>
+
+      <h3>3. Kostentragerrechnung</h3>
+      <p>Die Kostentragerrechnung rechnet die Kosten den einzelnen Kostentragern (Produkten, Dienstleistungen, Auftragen) zu. Sie beantwortet die Frage: <em>Wofur sind die Kosten angefallen?</em> Sie liefert die Selbstkosten pro Stuck und ist die Grundlage fur die Preisbildung.</p>
+
+      <h2>Vollkostenrechnung (Istkostenrechnung)</h2>
+      <p>Die Vollkostenrechnung ist das traditionelle Verfahren der Kostenrechnung. <strong>Alle</strong> anfallenden Kosten (Einzel- und Gemeinkosten) werden auf die Kostentrager verrechnet. Die Gesamtkosten eines Produkts setzen sich aus der Summe aller direkt und indirekt zurechenbaren Kosten zusammen.</p>
+
+      <p>Das Hauptproblem der Vollkostenrechnung: Gemeinkosten mussen <strong>geschlusselt</strong> werden. Die Schlusselung erfolgt mithilfe von Zuschlagssatzen im Betriebsabrechnungsbogen (BAB). Die Verteilung ist immer mit einem gewissen Grad an Willkur verbunden.</p>
+
+      <h2>Kostenarten im Detail</h2>
+
+      <h3>Nach der Zurechenbarkeit</h3>
+      <ul>
+        <li><strong>Einzelkosten:</strong> Direkt einem Kostentrager zurechenbar, z.B. Fertigungsmaterial, Fertigungslohne</li>
+        <li><strong>Gemeinkosten:</strong> Nicht direkt zurechenbar, mussen uber Zuschlagssatze verteilt werden, z.B. Miete, Strom, Gehalter der Verwaltung</li>
+      </ul>
+
+      <h3>Nach dem Verhalten bei Beschaftigungsanderung</h3>
+      <p>Die Unterscheidung in fixe und variable Kosten ist eine der wichtigsten in der Kostenrechnung:</p>
+      <ul>
+        <li><strong>Fixe Kosten:</strong> Andern sich nicht mit der Beschaftigung (Produktionsmenge). Sie fallen auch bei Produktion von 0 Stuck an.</li>
+        <li><strong>Variable Kosten:</strong> Andern sich mit der Beschaftigung (Produktionsmenge). Je mehr produziert wird, desto hoher sind die variablen Kosten.</li>
+      </ul>
+
+      <p>Innerhalb der fixen Kosten unterscheidet man:</p>
+      <ul>
+        <li><strong>Absolut fixe Kosten:</strong> Unabhangig von der Beschaftigung, z.B. Miete, Grundgehalter, Versicherungspramien</li>
+        <li><strong>Sprungfixe Kosten:</strong> Bleiben innerhalb eines bestimmten Beschaftigungsintervalls konstant, steigen dann aber sprunghaft an, z.B. bei Kapazitatserweiterung (neue Maschine, neue Halle)</li>
+      </ul>
+
+      <p>Bei den variablen Kosten unterscheidet man den Verlauf:</p>
+      <ul>
+        <li><strong>Proportionale Kosten:</strong> Steigen im gleichen Verhaltnis wie die Beschaftigung (z.B. Fertigungsmaterial, Akkordlohne)</li>
+        <li><strong>Progressive Kosten:</strong> Steigen uberproportional zur Beschaftigung (z.B. bei Uberstundenzuschlagen)</li>
+        <li><strong>Degressive Kosten:</strong> Steigen unterproportional zur Beschaftigung (z.B. Energiekosten bei besserer Auslastung)</li>
+        <li><strong>Regressive Kosten:</strong> Sinken bei steigender Beschaftigung (selten, z.B. Ausschussraten bei Lernkurveneffekten)</li>
+      </ul>
+
+      <h3>Gesamtkostenfunktion</h3>
+      <p>Die Gesamtkosten setzen sich aus fixen und variablen Kosten zusammen:</p>
+
+      <div class="formel-box">
+        K<sub>ges</sub> = K<sub>fix</sub> + K<sub>var</sub>(x)<br>
+        wobei:<br>
+        K<sub>fix</sub> = Fixkosten (beschaftigungsunabhangig)<br>
+        K<sub>var</sub>(x) = variable Kosten in Abhangigkeit der Menge x<br>
+        K<sub>ges</sub> = Gesamtkosten
+      </div>
+
+      <p>Die <strong>Stuckkosten</strong> (Durchschnittskosten) ergeben sich aus: k = K<sub>ges</sub> / x</p>
+
+      <h2>Betriebsabrechnungsbogen (BAB)</h2>
+      <p>Der Betriebsabrechnungsbogen (BAB) ist das zentrale Instrument der Kostenstellenrechnung. Er verteilt die in der Kostenartenrechnung erfassten Gemeinkosten auf die Kostenstellen und berechnet die Zuschlagssatze fur die Kalkulation.</p>
+
+      <h3>Aufbau eines BAB</h3>
+      <p>Der BAB ist eine Tabelle mit folgender Struktur:</p>
+      <ul>
+        <li><strong>Spalten:</strong> Kostenstellen (Material, Fertigung, Verwaltung, Vertrieb)</li>
+        <li><strong>Zeilen:</strong> Gemeinkostenarten (Gehalter, Miete, Strom, Abschreibungen etc.)</li>
+        <li><strong>Zuschlagsbasen:</strong> Fertigungsmaterial (FM), Fertigungslohne (FL), Herstellkosten (HK)</li>
+      </ul>
+
+      <h3>Berechnung der Zuschlagssatze</h3>
+
+      <div class="formel-box">
+        <strong>Materialzuschlagssatz:</strong> MZS = (MGK / FM)  x  100<br><br>
+        <strong>Fertigungszuschlagssatz:</strong> FZS = (FGK / FL)  x  100<br><br>
+        <strong>Verwaltungszuschlagssatz:</strong> VwZS = (VwGK / HK)  x  100<br><br>
+        <strong>Vertriebszuschlagssatz:</strong> VtZS = (VtGK / HK)  x  100
+      </div>
+
+      <p>Wobei:<br>
+      MGK = Materialgemeinkosten, FM = Fertigungsmaterial<br>
+      FGK = Fertigungsgemeinkosten, FL = Fertigungslohne<br>
+      HK = Herstellkosten (FM + MGK + FL + FGK + Sondereinzelkosten)<br>
+      VwGK = Verwaltungsgemeinkosten, VtGK = Vertriebsgemeinkosten</p>
+
+      <h3>Vollstandiges BAB-Beispiel: TechAustria GmbH</h3>
+      <p>Die TechAustria GmbH produziert zwei Produkte (A und B). Folgende Daten liegen vor:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Kostenart</th><th>Betrag (Euro)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fertigungsmaterial</td><td>120.000</td></tr>
+            <tr><td>Fertigungslohne</td><td>80.000</td></tr>
+            <tr><td>Materialgemeinkosten</td><td>30.000</td></tr>
+            <tr><td>Fertigungsgemeinkosten</td><td>60.000</td></tr>
+            <tr><td>Verwaltungsgemeinkosten</td><td>25.000</td></tr>
+            <tr><td>Vertriebsgemeinkosten</td><td>20.000</td></tr>
+            <tr><td>Sondereinzelkosten d. Fertigung</td><td>5.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Berechnung der Zuschlagssatze:</strong></p>
+      <div class="formel-box">
+        MZS = 30.000 / 120.000 x 100 = <strong>25%</strong><br>
+        FZS = 60.000 / 80.000 x 100 = <strong>75%</strong><br>
+        HK = 120.000 + 30.000 + 80.000 + 60.000 + 5.000 = 295.000 Euro<br>
+        VwZS = 25.000 / 295.000 x 100 = <strong>8,47%</strong><br>
+        VtZS = 20.000 / 295.000 x 100 = <strong>6,78%</strong>
+      </div>
+
+      <p>Mit diesen Zuschlagssatzen konnen die Selbstkosten fur jedes Produkt berechnet werden. Fur Produkt A mit FM 25.000 Euro und FL 18.000 Euro:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Position</th><th>Berechnung</th><th>Betrag</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fertigungsmaterial</td><td></td><td>25.000,00</td></tr>
+            <tr><td>+ Materialgemeinkosten</td><td>25.000 x 25%</td><td>6.250,00</td></tr>
+            <tr><td>= <strong>Materialkosten</strong></td><td></td><td><strong>31.250,00</strong></td></tr>
+            <tr><td>Fertigungslohne</td><td></td><td>18.000,00</td></tr>
+            <tr><td>+ Fertigungsgemeinkosten</td><td>18.000 x 75%</td><td>13.500,00</td></tr>
+            <tr><td>+ Sondereinzelkosten d. Fertigung</td><td>(anteilig)</td><td>1.200,00</td></tr>
+            <tr><td>= <strong>Herstellkosten</strong></td><td></td><td><strong>63.950,00</strong></td></tr>
+            <tr><td>+ Verwaltungsgemeinkosten</td><td>63.950 x 8,47%</td><td>5.416,57</td></tr>
+            <tr><td>+ Vertriebsgemeinkosten</td><td>63.950 x 6,78%</td><td>4.335,81</td></tr>
+            <tr><td>= <strong>Selbstkosten</strong></td><td></td><td><strong>73.702,38</strong></td></tr>
+            <tr><td>Selbstkosten pro Stuck (bei 1.000 St.)</td><td></td><td><strong>73,70</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Beispiel: Tischlerei Schellander</h2>
+      <p>Die Tischlerei Schellander fertigt Kuchen und Kleiderschranke. Aus der Kostenrechnung liegen folgende Werte vor:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Kostenart</th><th>Betrag (Euro)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fertigungsmaterial (FM)</td><td>180.000</td></tr>
+            <tr><td>Fertigungslohne (FL)</td><td>120.000</td></tr>
+            <tr><td>Materialgemeinkosten (MGK)</td><td>54.000</td></tr>
+            <tr><td>Fertigungsgemeinkosten (FGK)</td><td>90.000</td></tr>
+            <tr><td>Verwaltungsgemeinkosten (VwGK)</td><td>36.000</td></tr>
+            <tr><td>Vertriebsgemeinkosten (VtGK)</td><td>24.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>1. Schritt: Zuschlagssatze berechnen</strong></p>
+      <div class="formel-box">
+        MZS = 54.000 / 180.000 x 100 = <strong>30%</strong><br>
+        FZS = 90.000 / 120.000 x 100 = <strong>75%</strong><br>
+        HK = 180.000 + 54.000 + 120.000 + 90.000 = 444.000 Euro<br>
+        VwZS = 36.000 / 444.000 x 100 = <strong>8,11%</strong><br>
+        VtZS = 24.000 / 444.000 x 100 = <strong>5,41%</strong>
+      </div>
+
+      <p><strong>2. Schritt: Kalkulation fur einen Kleiderschrank</strong><br>
+      Der Kleiderschrank verursacht FM von 420 Euro und FL von 280 Euro:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Position</th><th>Berechnung</th><th>Betrag</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fertigungsmaterial</td><td></td><td>420,00</td></tr>
+            <tr><td>+ Materialgemeinkosten</td><td>420 x 30%</td><td>126,00</td></tr>
+            <tr><td>= <strong>Materialkosten</strong></td><td></td><td><strong>546,00</strong></td></tr>
+            <tr><td>Fertigungslohne</td><td></td><td>280,00</td></tr>
+            <tr><td>+ Fertigungsgemeinkosten</td><td>280 x 75%</td><td>210,00</td></tr>
+            <tr><td>= <strong>Herstellkosten</strong></td><td></td><td><strong>1.036,00</strong></td></tr>
+            <tr><td>+ Verwaltungsgemeinkosten</td><td>1.036 x 8,11%</td><td>84,02</td></tr>
+            <tr><td>+ Vertriebsgemeinkosten</td><td>1.036 x 5,41%</td><td>56,05</td></tr>
+            <tr><td>= <strong>Selbstkosten</strong></td><td></td><td><strong>1.176,07</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Die Tischlerei Schellander muss mindestens 1.176,07 Euro fur den Kleiderschrank verlangen, um alle Kosten zu decken.</p>
+
+      <h3>BAB als Tabelle (grafische Darstellung)</h3>
+      <div class="svg-diagram">
+        <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:Arial,sans-serif;">
+          <rect x="10" y="10" width="680" height="360" fill="none" stroke="#003E7E" stroke-width="2" rx="4"/>
+          <text x="350" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="#003E7E">Betriebsabrechnungsbogen (BAB)</text>
+
+          <!-- Header row -->
+          <rect x="12" y="40" width="120" height="28" fill="#003E7E" rx="2"/>
+          <text x="72" y="58" text-anchor="middle" font-size="10" fill="white" font-weight="bold">Kostenarten</text>
+
+          <rect x="134" y="40" width="100" height="28" fill="#003E7E" rx="2"/>
+          <text x="184" y="58" text-anchor="middle" font-size="10" fill="white" font-weight="bold">Summe</text>
+
+          <rect x="236" y="40" width="110" height="28" fill="#1A5BA8" rx="2"/>
+          <text x="291" y="58" text-anchor="middle" font-size="9" fill="white" font-weight="bold">Material</text>
+
+          <rect x="348" y="40" width="110" height="28" fill="#1A5BA8" rx="2"/>
+          <text x="403" y="58" text-anchor="middle" font-size="9" fill="white" font-weight="bold">Fertigung</text>
+
+          <rect x="460" y="40" width="110" height="28" fill="#1A5BA8" rx="2"/>
+          <text x="515" y="58" text-anchor="middle" font-size="9" fill="white" font-weight="bold">Verwaltung</text>
+
+          <rect x="572" y="40" width="116" height="28" fill="#1A5BA8" rx="2"/>
+          <text x="630" y="58" text-anchor="middle" font-size="9" fill="white" font-weight="bold">Vertrieb</text>
+
+          <!-- Data rows -->
+          <rect x="12" y="70" width="120" height="24" fill="#E8F0FE"/>
+          <text x="16" y="86" font-size="9" fill="#1A1A2E">Gehalter</text>
+          <rect x="134" y="70" width="100" height="24" fill="#E8F0FE"/>
+          <text x="184" y="86" text-anchor="middle" font-size="9" fill="#1A1A2E">120.000</text>
+          <rect x="236" y="70" width="110" height="24" fill="#E8F0FE"/>
+          <text x="291" y="86" text-anchor="middle" font-size="9" fill="#1A1A2E">30.000</text>
+          <rect x="348" y="70" width="110" height="24" fill="#E8F0FE"/>
+          <text x="403" y="86" text-anchor="middle" font-size="9" fill="#1A1A2E">60.000</text>
+          <rect x="460" y="70" width="110" height="24" fill="#E8F0FE"/>
+          <text x="515" y="86" text-anchor="middle" font-size="9" fill="#1A1A2E">20.000</text>
+          <rect x="572" y="70" width="116" height="24" fill="#E8F0FE"/>
+          <text x="630" y="86" text-anchor="middle" font-size="9" fill="#1A1A2E">10.000</text>
+
+          <rect x="12" y="96" width="120" height="24" fill="white"/>
+          <text x="16" y="112" font-size="9" fill="#1A1A2E">Miete</text>
+          <rect x="134" y="96" width="100" height="24" fill="white"/>
+          <text x="184" y="112" text-anchor="middle" font-size="9" fill="#1A1A2E">48.000</text>
+          <rect x="236" y="96" width="110" height="24" fill="white"/>
+          <text x="291" y="112" text-anchor="middle" font-size="9" fill="#1A1A2E">8.000</text>
+          <rect x="348" y="96" width="110" height="24" fill="white"/>
+          <text x="403" y="112" text-anchor="middle" font-size="9" fill="#1A1A2E">32.000</text>
+          <rect x="460" y="96" width="110" height="24" fill="white"/>
+          <text x="515" y="112" text-anchor="middle" font-size="9" fill="#1A1A2E">5.000</text>
+          <rect x="572" y="96" width="116" height="24" fill="white"/>
+          <text x="630" y="112" text-anchor="middle" font-size="9" fill="#1A1A2E">3.000</text>
+
+          <rect x="12" y="122" width="120" height="24" fill="#E8F0FE"/>
+          <text x="16" y="138" font-size="9" fill="#1A1A2E">Strom</text>
+          <rect x="134" y="122" width="100" height="24" fill="#E8F0FE"/>
+          <text x="184" y="138" text-anchor="middle" font-size="9" fill="#1A1A2E">18.000</text>
+          <rect x="236" y="122" width="110" height="24" fill="#E8F0FE"/>
+          <text x="291" y="138" text-anchor="middle" font-size="9" fill="#1A1A2E">2.000</text>
+          <rect x="348" y="122" width="110" height="24" fill="#E8F0FE"/>
+          <text x="403" y="138" text-anchor="middle" font-size="9" fill="#1A1A2E">15.000</text>
+          <rect x="460" y="122" width="110" height="24" fill="#E8F0FE"/>
+          <text x="515" y="138" text-anchor="middle" font-size="9" fill="#1A1A2E">800</text>
+          <rect x="572" y="122" width="116" height="24" fill="#E8F0FE"/>
+          <text x="630" y="138" text-anchor="middle" font-size="9" fill="#1A1A2E">200</text>
+
+          <rect x="12" y="148" width="120" height="24" fill="white"/>
+          <text x="16" y="164" font-size="9" fill="#1A1A2E">Abschreibungen</text>
+          <rect x="134" y="148" width="100" height="24" fill="white"/>
+          <text x="184" y="164" text-anchor="middle" font-size="9" fill="#1A1A2E">30.000</text>
+          <rect x="236" y="148" width="110" height="24" fill="white"/>
+          <text x="291" y="164" text-anchor="middle" font-size="9" fill="#1A1A2E">4.000</text>
+          <rect x="348" y="148" width="110" height="24" fill="white"/>
+          <text x="403" y="164" text-anchor="middle" font-size="9" fill="#1A1A2E">22.000</text>
+          <rect x="460" y="148" width="110" height="24" fill="white"/>
+          <text x="515" y="164" text-anchor="middle" font-size="9" fill="#1A1A2E">2.500</text>
+          <rect x="572" y="148" width="116" height="24" fill="white"/>
+          <text x="630" y="164" text-anchor="middle" font-size="9" fill="#1A1A2E">1.500</text>
+
+          <!-- Summenzeile -->
+          <rect x="12" y="175" width="120" height="24" fill="#D4A017"/>
+          <text x="16" y="191" font-size="9" font-weight="bold" fill="white">Gemeinkosten gesamt</text>
+          <rect x="134" y="175" width="100" height="24" fill="#D4A017"/>
+          <text x="184" y="191" text-anchor="middle" font-size="9" font-weight="bold" fill="white">216.000</text>
+          <rect x="236" y="175" width="110" height="24" fill="#D4A017"/>
+          <text x="291" y="191" text-anchor="middle" font-size="9" font-weight="bold" fill="white">44.000</text>
+          <rect x="348" y="175" width="110" height="24" fill="#D4A017"/>
+          <text x="403" y="191" text-anchor="middle" font-size="9" font-weight="bold" fill="white">129.000</text>
+          <rect x="460" y="175" width="110" height="24" fill="#D4A017"/>
+          <text x="515" y="191" text-anchor="middle" font-size="9" font-weight="bold" fill="white">28.300</text>
+          <rect x="572" y="175" width="116" height="24" fill="#D4A017"/>
+          <text x="630" y="191" text-anchor="middle" font-size="9" font-weight="bold" fill="white">14.700</text>
+
+          <!-- Zuschlagsbasen -->
+          <rect x="12" y="205" width="120" height="24" fill="#E8F0FE"/>
+          <text x="16" y="221" font-size="9" fill="#1A1A2E">Zuschlagsbasis</text>
+          <rect x="134" y="205" width="100" height="24" fill="#E8F0FE"/>
+          <text x="184" y="221" text-anchor="middle" font-size="9" fill="#1A1A2E">-</text>
+          <rect x="236" y="205" width="110" height="24" fill="#E8F0FE"/>
+          <text x="291" y="221" text-anchor="middle" font-size="9" fill="#1A1A2E">FM: 160.000</text>
+          <rect x="348" y="205" width="110" height="24" fill="#E8F0FE"/>
+          <text x="403" y="221" text-anchor="middle" font-size="9" fill="#1A1A2E">FL: 140.000</text>
+          <rect x="460" y="205" width="110" height="24" fill="#E8F0FE"/>
+          <text x="515" y="221" text-anchor="middle" font-size="9" fill="#1A1A2E">HK: 473.000</text>
+          <rect x="572" y="205" width="116" height="24" fill="#E8F0FE"/>
+          <text x="630" y="221" text-anchor="middle" font-size="9" fill="#1A1A2E">HK: 473.000</text>
+
+          <!-- Zuschlagssatze -->
+          <rect x="12" y="232" width="120" height="24" fill="#D4A017"/>
+          <text x="16" y="248" font-size="9" font-weight="bold" fill="white">Zuschlagssatz</text>
+          <rect x="134" y="232" width="100" height="24" fill="#D4A017"/>
+          <text x="184" y="248" text-anchor="middle" font-size="9" font-weight="bold" fill="white">-</text>
+          <rect x="236" y="232" width="110" height="24" fill="#D4A017"/>
+          <text x="291" y="248" text-anchor="middle" font-size="9" font-weight="bold" fill="white">27,5%</text>
+          <rect x="348" y="232" width="110" height="24" fill="#D4A017"/>
+          <text x="403" y="248" text-anchor="middle" font-size="9" font-weight="bold" fill="white">92,1%</text>
+          <rect x="460" y="232" width="110" height="24" fill="#D4A017"/>
+          <text x="515" y="248" text-anchor="middle" font-size="9" font-weight="bold" fill="white">5,98%</text>
+          <rect x="572" y="232" width="116" height="24" fill="#D4A017"/>
+          <text x="630" y="248" text-anchor="middle" font-size="9" font-weight="bold" fill="white">3,11%</text>
+
+          <!-- Legende -->
+          <text x="20" y="285" font-size="9" fill="#666">FM = Fertigungsmaterial | FL = Fertigungslohne | HK = Herstellkosten</text>
+          <text x="20" y="305" font-size="9" fill="#666">MZS = MGK / FM x 100 | FZS = FGK / FL x 100 | VwZS = VwGK / HK x 100 | VtZS = VtGK / HK x 100</text>
+
+          <!-- Pfeil zu Kalkulation -->
+          <path d="M 350 310 L 350 330 L 200 330 L 200 345" fill="none" stroke="#003E7E" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L8,3 L0,6 Z" fill="#003E7E"/>
+            </marker>
+          </defs>
+          <text x="280" y="345" text-anchor="middle" font-size="10" fill="#003E7E">Zuschlagssatze fur Kalkulation verwenden</text>
+        </svg>
+        <div class="svg-caption">Abbildung: Betriebsabrechnungsbogen (BAB) mit Zuschlagsbasen und Zuschlagssatzen</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TAB: Beispiele -->
+  <section id="beispiele" class="tab-content">
+
+    <div class="content-section">
+      <h2>Beispiel 1: Einstandspreisberechnung</h2>
+      <p>Ein Handler kauft 500 Stuck eines Artikels zum Listenpreis von 45,00 Euro pro Stuck. Er erhalt 12% Mengenrabatt und 2% Skonto. Die Frachtkosten betragen 180,00 Euro, die Verpackung 95,00 Euro. Berechne den Einstandspreis pro Stuck.</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Schritt 1: Listenpreis gesamt</strong><br>500 x 45,00 = 22.500,00 Euro</p>
+          <p><strong>Schritt 2: Rabatt abziehen</strong><br>22.500,00 x 12% = 2.700,00 Euro<br>Zielpreis: 22.500,00 - 2.700,00 = 19.800,00 Euro</p>
+          <p><strong>Schritt 3: Skonto abziehen</strong><br>19.800,00 x 2% = 396,00 Euro<br>Zieleinkaufspreis: 19.800,00 - 396,00 = 19.404,00 Euro</p>
+          <p><strong>Schritt 4: Bezugskosten hinzurechnen</strong><br>19.404,00 + 180,00 + 95,00 = 19.679,00 Euro</p>
+          <p><strong>Einstandspreis pro Stuck:</strong> 19.679,00 / 500 = <strong>39,36 Euro</strong></p>
+        </div>
+      </details>
+    </div>
+
+    <div class="content-section">
+      <h2>Beispiel 2: Zuschlagskalkulation</h2>
+      <p>Die Huber GmbH produziert drei Produkte. Fur das Produkt X sind folgende Daten bekannt: Fertigungsmaterial 35.000 Euro, Fertigungslohne 22.000 Euro. Aus dem BAB: MZS = 32%, FZS = 80%, VwZS = 9%, VtZS = 4,5%. Berechne die Selbstkosten und die Selbstkosten pro Stuck bei 2.500 Stuck.</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Position</th><th>Berechnung</th><th>Betrag</th></tr></thead>
+              <tbody>
+                <tr><td>Fertigungsmaterial</td><td></td><td>35.000,00</td></tr>
+                <tr><td>+ Materialgemeinkosten</td><td>35.000 x 32%</td><td>11.200,00</td></tr>
+                <tr><td>= Materialkosten</td><td></td><td>46.200,00</td></tr>
+                <tr><td>Fertigungslohne</td><td></td><td>22.000,00</td></tr>
+                <tr><td>+ Fertigungsgemeinkosten</td><td>22.000 x 80%</td><td>17.600,00</td></tr>
+                <tr><td>= Herstellkosten</td><td></td><td>85.800,00</td></tr>
+                <tr><td>+ Verwaltungsgemeinkosten</td><td>85.800 x 9%</td><td>7.722,00</td></tr>
+                <tr><td>+ Vertriebsgemeinkosten</td><td>85.800 x 4,5%</td><td>3.861,00</td></tr>
+                <tr><td><strong>= Selbstkosten gesamt</strong></td><td></td><td><strong>97.383,00</strong></td></tr>
+                <tr><td>Selbstkosten pro Stuck</td><td>97.383 / 2.500</td><td><strong>38,95</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="content-section">
+      <h2>Beispiel 3: Fixe und variable Kosten analysieren</h2>
+      <p>Ein Unternehmen hat folgende monatliche Kosten:</p>
+      <ul>
+        <li>Miete: 8.000 Euro</li>
+        <li>Fertigungsmaterial: 12 Euro pro Stuck</li>
+        <li>Gehalter (Fixum): 15.000 Euro</li>
+        <li>Akkordlohne: 8 Euro pro Stuck</li>
+        <li>Versicherung: 1.200 Euro</li>
+        <li>Energiekosten: 3.000 Euro Grundgebuhr + 1,50 Euro pro Stuck</li>
+        <li>Werkzeugkosten: 5.000 Euro (bis 1.000 Stuck), dann +3.000 Euro</li>
+      </ul>
+      <p>Erstelle die Gesamtkostenfunktion fur eine Produktion von bis zu 1.500 Stuck und berechne die Stuckkosten bei 800 und 1.200 Stuck.</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Fixkosten (absolut fix):</strong> Miete 8.000 + Gehalter 15.000 + Versicherung 1.200 = 24.200 Euro</p>
+          <p><strong>Sprungfixe Kosten:</strong> Werkzeugkosten: 5.000 (0-1.000 Stuck), 8.000 (1.001+ Stuck)</p>
+          <p><strong>Variable Kosten pro Stuck:</strong> Fertigungsmaterial 12 + Akkordlohne 8 + Energie 1,50 = 21,50 Euro/Stuck</p>
+
+          <p><strong>Kostenfunktion bei x = 800:</strong><br>
+          Kfix = 24.200 + 5.000 = 29.200 Euro<br>
+          Kvar = 800 x 21,50 = 17.200 Euro<br>
+          Kges = 29.200 + 17.200 = 46.400 Euro<br>
+          Stuckkosten = 46.400 / 800 = <strong>58,00 Euro</strong></p>
+
+          <p><strong>Kostenfunktion bei x = 1.200:</strong><br>
+          Kfix = 24.200 + 8.000 = 32.200 Euro (Sprungfix)<br>
+          Kvar = 1.200 x 21,50 = 25.800 Euro<br>
+          Kges = 32.200 + 25.800 = 58.000 Euro<br>
+          Stuckkosten = 58.000 / 1.200 = <strong>48,33 Euro</strong></p>
+
+          <p>Die Stuckkosten sinken trotz hoherer Fixkosten durch die Fixkostendegression (Verteilung auf mehr Einheiten).</p>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- TAB: Ubungen -->
+  <section id="uebungen" class="tab-content">
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 1</span>
+        <span class="badge-easy">Leicht</span>
+      </div>
+      <p class="ex-text">Ein Betrieb kauft 800 Stuck eines Rohstoffs zum Listenpreis von 28,00 Euro/Stuck. Es werden 10% Rabatt und 2% Skonto gewahrt. Die Fracht betragt 240 Euro, Verpackung 60 Euro. Berechne den Einstandspreis pro Stuck.</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content"><strong>Einstandspreis/Stuck:</strong> (800x28x0,9x0,98 + 240 + 60) / 800 = (19.756,80 + 300) / 800 = 25,07 Euro</div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 2</span>
+        <span class="badge-medium">Mittel</span>
+      </div>
+      <p class="ex-text">Die Fertigungskostenstelle einer Tischlerei hat im Monat Februar folgende Gemeinkosten: Gehalter 28.000 Euro, Miete 4.500 Euro, Energiekosten 3.200 Euro, Abschreibungen 6.800 Euro, Instandhaltung 1.500 Euro. Die Fertigungslohne betragen 52.000 Euro. Berechne den Fertigungszuschlagssatz.</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content"><strong>FGK:</strong> 28.000 + 4.500 + 3.200 + 6.800 + 1.500 = 44.000 Euro<br><strong>FZS:</strong> 44.000 / 52.000 x 100 = <strong>84,62%</strong></div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 3</span>
+        <span class="badge-medium">Mittel</span>
+      </div>
+      <p class="ex-text">Ein Produkt hat Fertigungsmaterial von 8.500 Euro und Fertigungslohne von 5.200 Euro. Der MZS betragt 28%, der FZS 65%, der VwZS 7,2% und der VtZS 3,8%. Berechne die Selbstkosten und die Selbstkosten pro Stuck bei 400 Stuck.</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          MK = 8.500 + 8.500x0,28 = 10.880<br>
+          FK = 5.200 + 5.200x0,65 = 8.580<br>
+          HK = 10.880 + 8.580 = 19.460<br>
+          VwGK = 19.460x0,072 = 1.401,12<br>
+          VtGK = 19.460x0,038 = 739,48<br>
+          <strong>SK gesamt:</strong> 19.460 + 1.401,12 + 739,48 = 21.600,60 Euro<br>
+          <strong>SK pro Stuck:</strong> 21.600,60 / 400 = <strong>54,00 Euro</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 4</span>
+        <span class="badge-hard">Schwer</span>
+      </div>
+      <p class="ex-text">Ein Unternehmen hat folgende Daten: FM 240.000 Euro, FL 160.000 Euro, MGK 60.000 Euro, FGK 120.000 Euro, VwGK 45.000 Euro, VtGK 30.000 Euro, Sondereinzelkosten d. Fertigung 12.000 Euro. Erstelle den vollstandigen BAB, berechne alle Zuschlagssatze und kalkuliere die Selbstkosten fur ein Produkt mit FM 18.000 Euro und FL 12.000 Euro (Stuckzahl: 1.000).</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Zuschlagssatze:</strong></p>
+          <p>MZS = 60.000 / 240.000 x 100 = 25%<br>FZS = 120.000 / 160.000 x 100 = 75%<br>HK = 240.000 + 60.000 + 160.000 + 120.000 + 12.000 = 592.000<br>VwZS = 45.000 / 592.000 x 100 = 7,60%<br>VtZS = 30.000 / 592.000 x 100 = 5,07%</p>
+          <p><strong>Kalkulation:</strong></p>
+          <p>FM 18.000 + MGK 4.500 (25%) = MK 22.500<br>FL 12.000 + FGK 9.000 (75%) = FK 21.000<br>+ SEKF anteilig 900 = HK 44.400<br>+ VwGK 3.374,40 (7,60%)<br>+ VtGK 2.251,08 (5,07%)<br><strong>SK gesamt: 50.025,48 Euro<br>SK pro Stuck: 50,03 Euro</strong></p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 5</span>
+        <span class="badge-hard">Schwer</span>
+      </div>
+      <p class="ex-text">Ein Unternehmen produziert 3.000 Stuck eines Produkts. Die monatlichen Fixkosten betragen 95.000 Euro. Die variablen Kosten pro Stuck betragen 42 Euro bei einer Produktion bis 2.500 Stuck. Ab 2.501 Stuck sinken die variablen Kosten auf 38 Euro (Mengenrabatt beim Material). Berechne die Gesamtkosten und die Stuckkosten. Welches Kostenverhalten liegt vor?</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Gesamtkosten:</strong> Kfix = 95.000 Euro<br>Kvar = (2.500 x 42) + (500 x 38) = 105.000 + 19.000 = 124.000 Euro<br>Kges = 95.000 + 124.000 = 219.000 Euro</p>
+          <p><strong>Stuckkosten:</strong> 219.000 / 3.000 = <strong>73,00 Euro</strong></p>
+          <p>Die variablen Kosten sind hier <strong>degressiv</strong> (sinkender Satz ab einer bestimmten Menge). Die Fixkosten pro Stuck sinken ebenfalls (Fixkostendegression). Die Stuckkosten fallen von 73,67 Euro (bei 2.500 St.) auf 73,00 Euro (bei 3.000 St.).</p>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- TAB: Quiz -->
+  <section id="quiz" class="tab-content">
+
+    <div class="quiz-section">
+      <div id="quiz-container"></div>
+    </div>
+
+  </section>
+
+  <!-- TAB: Flashcards -->
+  <section id="flashcards" class="tab-content">
+
+    <div class="flashcards-section">
+      <div class="flashcard-controls">
+        <button onclick="prevCard()">Zuruck</button>
+        <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+        <button onclick="nextCard()">Weiter</button>
+        <button onclick="shuffleCards()">Mischen</button>
+      </div>
+      <div class="flashcard-container" id="flashcard-container"></div>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="../main.js"></script>
+<script>
+// ============================
+// Quiz Data: Kostenrechnung
+// ============================
+const quizData = [
+  {
+    question: 'Was ist der Betriebsabrechnungsbogen (BAB)?',
+    options: ['Ein Instrument zur Erstellung der Bilanz', 'Ein Instrument zur Verteilung der Gemeinkosten auf Kostenstellen', 'Eine Methode zur Berechnung der Abschreibung', 'Ein Formular fur die Gehaltsabrechnung'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Der BAB verteilt die Gemeinkosten auf die Kostenstellen und berechnet die Zuschlagssatze fur die Kalkulation.'
+  },
+  {
+    question: 'Welche Kosten sind fixe Kosten?',
+    options: ['Fertigungsmaterial', 'Akkordlohne', 'Miete', 'Frachtkosten'],
+    answer: 2,
+    type: 'single',
+    explanation: 'Miete ist unabhangig von der Produktionsmenge und fallt auch bei Produktion von 0 Stuck an.'
+  },
+  {
+    question: 'Ordne die drei Stufen der Kostenrechnung in der richtigen Reihenfolge.',
+    options: ['Kostentrager - Kostenstellen - Kostenarten', 'Kostenarten - Kostenstellen - Kostentrager', 'Kostenstellen - Kostenarten - Kostentrager', 'Kostenarten - Kostentrager - Kostenstellen'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Die Kostenartenrechnung fragt "Welche?", die Kostenstellenrechnung "Wo?" und die Kostentragerrechnung "Wofur?"'
+  },
+  {
+    question: 'Der Materialzuschlagssatz berechnet sich als MGK / FM x 100.',
+    options: ['Richtig', 'Falsch'],
+    answer: 0,
+    type: 'truefalse',
+    explanation: 'MZS = Materialgemeinkosten / Fertigungsmaterial x 100.'
+  },
+  {
+    question: 'Welche der folgenden Kostenarten sind variable Kosten?',
+    options: ['Gehalter der Verwaltung', 'Fertigungsmaterial', 'Versicherungspramien', 'Miete fur die Produktionshalle'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Fertigungsmaterial andert sich proportional zur Produktionsmenge.'
+  },
+  {
+    question: 'Welches Kostenverhalten liegt vor, wenn die Kosten unterproportional zur Beschaftigung steigen?',
+    options: ['Progressiv', 'Degressiv', 'Regressiv', 'Sprungfix'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Degressive Kosten steigen unterproportional zur Beschaftigung.'
+  },
+  {
+    question: 'In welchem Fall spricht man von sprungfixen Kosten?',
+    options: ['Die Kosten steigen proportional zur Menge', 'Die Kosten sinken bei steigender Menge', 'Die Kosten bleiben in einem Intervall konstant und steigen dann sprunghaft', 'Die Kosten sind komplett unabhangig von der Menge'],
+    answer: 2,
+    type: 'single',
+    explanation: 'Sprungfixe Kosten bleiben innerhalb eines bestimmten Beschaftigungsintervalls konstant und steigen bei Kapazitatserweiterung sprunghaft an.'
+  },
+  {
+    question: 'Was gehort zu den Einzelkosten?',
+    options: ['Miete', 'Stromkosten', 'Fertigungslohne', 'Gehalter der Geschaftsfuhrung'],
+    answer: 2,
+    type: 'single',
+    explanation: 'Fertigungslohne sind direkt dem Kostentrager zurechenbar und daher Einzelkosten.'
+  },
+  {
+    question: 'Die Gesamtkostenfunktion lautet Kges = Kfix + Kvar(x). Welche Aussage ist richtig?',
+    options: ['Kvar(x) ist immer konstant', 'Kfix andert sich mit der Menge x', 'Kvar(x) ist von der Menge x abhangig', 'Kges ist unabhangig von x'],
+    answer: 2,
+    type: 'single',
+    explanation: 'Kvar(x) sind die variablen Kosten, die von der Menge x abhangen.'
+  },
+  {
+    question: 'Welche Zuschlagssatze werden im BAB berechnet?',
+    options: ['Material-, Fertigungs-, Verwaltungs- und Vertriebszuschlagssatz', 'Einkaufs-, Produktions- und Vertriebszuschlagssatz', 'Lohn-, Material- und Gemeinkostenzuschlagssatz', 'Fixkosten- und Personalkostenzuschlagssatz'],
+    answer: 0,
+    type: 'single',
+    explanation: 'Im BAB werden MZS, FZS, VwZS und VtZS berechnet.'
+  }
+];
+
+// ============================
+// Flashcards: Kostenrechnung
+// ============================
+const flashcards = [
+  { term: 'Kostenartenrechnung', definition: 'Erfasst und gliedert alle anfallenden Kosten nach ihrer Art (Welche Kosten?)', example: 'Materialkosten, Fertigungslohne, Gehalter, Mieten, Abschreibungen' },
+  { term: 'Kostenstellenrechnung', definition: 'Verteilt die Gemeinkosten auf die Kostenstellen, in denen sie anfallen (Wo?)', example: 'Materiallager, Fertigung, Montage, Verwaltung, Vertrieb' },
+  { term: 'Kostentragerrechnung', definition: 'Rechnet die Kosten den Produkten/Dienstleistungen zu (Wofur?)', example: 'Ermittlung der Selbstkosten pro Stuck eines Produkts' },
+  { term: 'Einzelkosten', definition: 'Kosten, die einem Kostentrager direkt zugerechnet werden konnen', example: 'Fertigungsmaterial, Fertigungslohne, Sondereinzelkosten' },
+  { term: 'Gemeinkosten', definition: 'Kosten, die nicht direkt zurechenbar sind und geschlusselt werden mussen', example: 'Miete, Strom, Gehalter der Verwaltung, Abschreibungen' },
+  { term: 'Fixe Kosten', definition: 'Kosten, die sich bei Beschaftigungsanderungen nicht verandern (beschaftigungsunabhangig)', example: 'Miete, Grundgehalter, Versicherungen, Leasingraten' },
+  { term: 'Variable Kosten', definition: 'Kosten, die sich mit der Beschaftigung (Menge) andern', example: 'Fertigungsmaterial, Akkordlohne, Energiekosten (anteilig)' },
+  { term: 'Betriebsabrechnungsbogen (BAB)', definition: 'Tabellenform zur Verteilung der Gemeinkosten auf Kostenstellen und Berechnung der Zuschlagssatze', example: 'MZS = MGK/FM x 100, FZS = FGK/FL x 100' }
+];
+</script>
+</body>
+</html>

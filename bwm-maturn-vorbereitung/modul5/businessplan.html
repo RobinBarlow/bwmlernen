@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Businessplan - BWM Modul 5</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .bp-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+        .bp-card { background: #1a1a2e; border: 1px solid #e94560; border-radius: 8px; padding: 1.2rem; text-align: center; }
+        .bp-card h4 { color: #e94560; margin-bottom: 0.4rem; }
+        .bp-card .bp-num { display: inline-block; background: #e94560; color: white; width: 1.5rem; height: 1.5rem; border-radius: 50%; line-height: 1.5rem; font-weight: bold; font-size: 0.8rem; margin-bottom: 0.5rem; }
+        .bp-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .bp-table th, .bp-table td { border: 1px solid #333; padding: 0.7rem; text-align: left; }
+        .bp-table th { background: #16213e; color: #e94560; }
+        .bp-table tr:nth-child(even) { background: #1a1a2e; }
+    </style>
+</head>
+<body>
+    
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#003E7E" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#003E7E" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#003E7E" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#003E7E"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+      <a href="../index.html" style="color:#C8D8E8;font-size:0.75rem;display:block;margin-top:4px;">&larr; Dashboard</a>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 1: Externe UR</span></button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 2: Interne UR</span></button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 3: Betriebl. Funktionen</span></button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distribution</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikation</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffung</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 4: Organisation</span></button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 5: Management</span></button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="index.html">&Uuml;bersicht</a></li>
+          <li><a href="managementprozess.html">Managementprozess</a></li>
+          <li><a href="planung.html">Planung</a></li>
+          <li><a href="bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="finanzierung.html">Finanzierung</a></li>
+          <li><a href="investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="unternehmenszusammen-schluesse.html">Zusammenschl&uuml;sse</a></li>
+          <li><a href="businessplan.html" class="active">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 6: Recht</span></button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" onclick="toggleDarkMode()">&#9790; Dark Mode</button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content" id="mainContent" data-page-id="m5_businessplan">
+        <button class="sidebar-toggle" id="mobileMenuBtn">&#9776;</button>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="theorie">Theorie</button>
+            <button class="tab-btn" data-tab="bsp">Beispiele</button>
+            <button class="tab-btn" data-tab="uebungen">Übungen</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+        </div>
+
+        <section class="tab-content active" id="theorie">
+            <h1>Businessplan</h1>
+            <p class="subtitle">Die neun Kapitel des erfolgreichen Businessplans</p>
+
+            <div class="card">
+                <h2>Was ist ein Businessplan?</h2>
+                <p>Ein Businessplan ist ein schriftliches Dokument, das die Geschäftsidee, die Strategie, den Markt, die Organisation und die Finanzplanung eines Unternehmens darstellt. Er dient als:</p>
+                <ul>
+                    <li><strong>Fahrplan:</strong> Leitfaden für die Unternehmensentwicklung in den ersten Jahren</li>
+                    <li><strong>Entscheidungsgrundlage:</strong> Für Gründer, Investoren und Banken</li>
+                    <li><strong>Kommunikationsinstrument:</strong> Gegenüber Kapitalgebern, Partnern, Mitarbeitern</li>
+                    <li><strong>Kontrollinstrument:</strong> Soll-Ist-Vergleich im laufenden Betrieb</li>
+                </ul>
+                <p>Ein guter Businessplan umfasst in der Regel 15–30 Seiten und folgt einem klaren Aufbau mit neun Kapiteln.</p>
+            </div>
+
+            <div class="card">
+                <h2>Die neun Kapitel des Businessplans</h2>
+                <div class="bp-grid">
+                    <div class="bp-card">
+                        <div class="bp-num">1</div>
+                        <h4>Executive Summary</h4>
+                        <p>Kurzzusammenfassung auf 1–2 Seiten. Enthält alle Kernaussagen. Wichtigstes Kapitel – entscheidet über Weiterlesen.</p>
+                    </div>
+                    <div class="bp-card">
+                        <div class="bp-num">2</div>
+                        <h4>Geschäftsidee / Produkt</h4>
+                        <p>Beschreibung der Idee, des Produkts/der Dienstleistung, Kundennutzen, USP, Alleinstellungsmerkmale.</p>
+                    </div>
+                    <div class="bp-card">
+                        <div class="bp-num">3</div>
+                        <h4>Markt & Wettbewerb</h4>
+                        <p>Marktgröße, Marktwachstum, Zielgruppen, Wettbewerbsanalyse, Markteintrittsbarrieren.</p>
+                    </div>
+                    <div class="bp-card">
+                        <div class="bp-num">4</div>
+                        <h4>Marketing & Vertrieb</h4>
+                        <p>Marketingstrategie, Vertriebskanäle, Preispolitik, Kommunikation, Verkaufsprozess.</p>
+                    </div>
+                    <div class="bp-card">
+                        <div class="bp-num">5</div>
+                        <h4>Management & Team</h4>
+                        <p>Gründerteam, Schlüsselpersonen, Organigramm, Berater, fehlende Kompetenzen und wie sie geschlossen werden.</p>
+                    </div>
+                    <div class="bp-card">
+                        <div class="bp-num">6</div>
+                        <h4>Rechtsform & Organisation</h4>
+                        <p>Gewählte Rechtsform (GmbH, AG, etc.), Gründe, Gesellschafter, Beiräte, Prozesse.</p>
+                    </div>
+                    <div class="bp-card">
+                        <div class="bp-num">7</div>
+                        <h4>Chancen & Risiken</h4>
+                        <p>SWOT-Analyse, Risikobewertung, Maßnahmen, Worst-Case-Betrachtung.</p>
+                    </div>
+                    <div class="bp-card">
+                        <div class="bp-num">8</div>
+                        <h4>Finanzplanung</h4>
+                        <p>Kapitalbedarfsplan, Liquiditätsplan, Gewinn- und Verlustplan, Rentabilitätsvorschau, Szenarien.</p>
+                    </div>
+                    <div class="bp-card">
+                        <div class="bp-num">9</div>
+                        <h4>Anhang</h4>
+                        <p>Lebensläufe, Marktstudien, Rechtsdokumente, Produktbeschreibungen, Referenzen.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Executive Summary – Die Kunst der Kurzzusammenfassung</h2>
+                <p>Die Executive Summary ist das wichtigste Kapitel. Sie muss auf 1–2 Seiten alle wesentlichen Punkte des Businessplans zusammenfassen:</p>
+                <ul>
+                    <li><strong>Problem:</strong> Welches Problem wird gelöst?</li>
+                    <li><strong>Lösung:</strong> Wie wird es gelöst?</li>
+                    <li><strong>Markt:</strong> Wie groß ist der Markt?</li>
+                    <li><strong>Geschäftsmodell:</strong> Wie wird Geld verdient?</li>
+                    <li><strong>Team:</strong> Wer setzt die Idee um?</li>
+                    <li><strong>Finanzen:</strong> Kapitalbedarf, Umsatzprognose, Rentabilität</li>
+                </ul>
+                <p style="background:#16213e;padding:1rem;border-radius:6px;border-left:3px solid #e94560;"><strong>Tipp:</strong> Investoren lesen oft nur die Executive Summary. Wenn sie nicht überzeugt, wird der Rest nicht gelesen.</p>
+            </div>
+
+            <div class="card">
+                <h2>Finanzplanung im Detail</h2>
+                <table class="bp-table">
+                    <thead>
+                        <tr><th>Teilplan</th><th>Inhalt</th><th>Zeitraum</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Kapitalbedarfsplan</td><td>Welche Investitionen sind nötig? (Anlagen, Software, Vorräte)</td><td>Einmalig bei Gründung</td></tr>
+                        <tr><td>Finanzierungsplan</td><td>Wie wird der Kapitalbedarf gedeckt? (EK, FK, Fördermittel)</td><td>Einmalig bei Gründung</td></tr>
+                        <tr><td>Liquiditätsplan</td><td>Zahlungsströme: Ein- und Auszahlungen pro Monat</td><td>Monatlich, 3 Jahre</td></tr>
+                        <tr><td>Gewinn- und Verlustplan (GuV)</td><td>Umsätze, Kosten, Gewinn pro Jahr</td><td>Jährlich, 3–5 Jahre</td></tr>
+                        <tr><td>Rentabilitätsvorschau</td><td>Break-Even-Analyse, ROI, Kennzahlen</td><td>Bis Break-even + 3 Jahre</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Break-Even-Analyse</h2>
+                <p>Der Break-Even-Punkt ist der Punkt, an dem Umsatz und Kosten gleich hoch sind. Ab hier wird Gewinn erzielt.</p>
+                <p><strong>Formel:</strong> Break-Even-Menge = Fixkosten / (Preis - variable Stückkosten)</p>
+                <p><strong>Beispiel:</strong> Fixkosten 50.000 Euro, Verkaufspreis 100 Euro, variable Kosten 40 Euro → Break-Even = 50.000 / (100 - 40) = 834 Stück pro Jahr.</p>
+            </div>
+
+            <div class="card">
+                <h2>Tipps für einen überzeugenden Businessplan</h2>
+                <ul>
+                    <li><strong>Realismus:</strong> Übertreiben Sie nicht. Zu optimistische Prognosen schrecken erfahrene Investoren ab.</li>
+                    <li><strong>Zahlen:</strong> Alle Behauptungen mit Zahlen belegen. "Großer Markt" reicht nicht – konkrete Marktgrößen nennen.</li>
+                    <li><strong>Team:</strong> Investoren investieren in Menschen, nicht nur in Ideen. Teamqualifikation betonen.</li>
+                    <li><strong>USP:</strong> Was ist das einzigartige Verkaufsversprechen? Warum wird das Produkt gekauft?</li>
+                    <li><strong>Risiken:</strong> Auch Risiken ansprechen und zeigen, wie Sie damit umgehen. Das schafft Glaubwürdigkeit.</li>
+                    <li><strong>Klarheit:</strong> Verständliche Sprache, keine Fachbegriffe ohne Erklärung, überzeugende Grafiken.</li>
+                    <li><strong>Länge:</strong> 15–30 Seiten sind ideal. Zu langweilig ab, zu kurz wirkt oberflächlich.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Businessplan für unterschiedliche Zielgruppen</h2>
+                <table class="bp-table">
+                    <thead>
+                        <tr><th>Zielgruppe</th><th>Fokus</th><th>Besonderheit</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Bank (Fremdkapital)</td><td>Sicherheiten, Liquidität, Risikominimierung</td><td>Konservative Prognosen, Sicherheiten hervorheben</td></tr>
+                        <tr><td>Investor (Eigenkapital)</td><td>Wachstum, Rendite, Exit, Team</td><td>Skalierbarkeit, Marktpotenzial, Teamqualifikation</td></tr>
+                        <tr><td>Förderstelle</td><td>Innovationsgehalt, Arbeitsplätze</td><td>Technologie, regionale Effekte, Arbeitsplätze</td></tr>
+                        <tr><td>Intern (Führungsteam)</td><td>Strategie, Meilensteine, Budgets</td><td>Detailtiefe, operative Umsetzung</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="tab-content" id="bsp">
+            <h2>Beispiele</h2>
+
+            <div class="card">
+                <h3>Bsp. 1: TechAustria – Businessplan für KI-Produkt</h3>
+                <p><strong>Situation:</strong> TechAustria sucht 2 Mio. Euro von einem VC-Investor für die KI-Buchhaltungssoftware. Auszug aus dem Businessplan:</p>
+                <ul>
+                    <li><strong>Executive Summary:</strong> "TechAustria entwickelt KI-gestützte Buchhaltungssoftware für KMU. Markt: 500.000 KMU in DACH. Geschäftsmodell: SaaS (99-499 Euro/Monat). Team: 15 erfahrene Entwickler. Kapitalbedarf: 2 Mio. Euro für Produktentwicklung und Vertrieb. Umsatzprognose: 5 Mio. Euro in Jahr 3."</li>
+                    <li><strong>USP:</strong> "100% automatische Buchungserkennung durch selbstlernende KI – 90% weniger Aufwand als herkömmliche Software."</li>
+                    <li><strong>Finanzplanung:</strong> Break-even in Monat 18. Kapitalbedarf: 1,2 Mio. Entwicklung + 0,5 Mio. Vertrieb + 0,3 Mio. Betrieb.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 2: Gastronomie-Gründung – Businessplan Café</h3>
+                <p><strong>Situation:</strong> Ein Gründerteam plant ein Spezialitätencafé in Wien. Kapitalbedarf 150.000 Euro bei der Hausbank.</p>
+                <ul>
+                    <li><strong>Executive Summary:</strong> "Spezialitätencafé mit Fokus auf Third-Wave-Coffee und hausgemachten Kuchen. Zielgruppe: 25–45 Jahre, Innenstadt. Ersteröffnung mit 50 Sitzplätzen."</li>
+                    <li><strong>Marktanalyse:</strong> 5 direkte Wettbewerber in 1km Radius. Positionierung als hochwertigste Alternative. Marktwachstum Spezialitätenkaffee: 12% p.a.</li>
+                    <li><strong>Finanzplanung:</strong> Investition 150.000 Euro (Einrichtung 80.000, Küche 40.000, Betriebsmittel 30.000). Break-even nach 8 Monaten. Jahresumsatz Jahr 1: 280.000 Euro, Gewinn: 35.000 Euro.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 3: Businessplan für ein Beratungsunternehmen</h3>
+                <p><strong>Situation:</strong> Ein erfahrener IT-Berater gründet ein Einzelunternehmen als IT-Sicherheitsberatung.</p>
+                <ul>
+                    <li><strong>Executive Summary:</strong> "IT-Sicherheitsberatung für KMU. Spezialisiert auf Penetrationstests und ISO 27001-Zertifizierung. Zielmarkt: 50 Unternehmen im Einzugsgebiet."</li>
+                    <li><strong>Chancen & Risiken:</strong> Stärke: langjährige Erfahrung des Gründers. Risiko: Abhängigkeit von Einzelperson. Maßnahme: Aufbau eines zweiten Beraters ab Jahr 2.</li>
+                    <li><strong>Finanzplanung:</strong> Stundensatz 150 Euro. Auslastung Jahr 1: 70% = 1.260 Stunden = 189.000 Euro Umsatz. Fixkosten: 45.000 Euro. Gewinn: ca. 100.000 Euro (nach variablen Kosten).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tab-content" id="uebungen">
+            <h2>Übungen</h2>
+
+            <div class="card exercise" data-exercise="1">
+                <h3>Übung 1: Businessplan-Kapitel</h3>
+                <p>Nenne die neun Kapitel eines Businessplans in der richtigen Reihenfolge.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol11_1')">Lösung anzeigen</button>
+                <div id="sol11_1" class="solution" style="display:none;">
+                    <p>1. Executive Summary | 2. Geschäftsidee/Produkt | 3. Markt & Wettbewerb | 4. Marketing & Vertrieb | 5. Management & Team | 6. Rechtsform & Organisation | 7. Chancen & Risiken | 8. Finanzplanung | 9. Anhang</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="2">
+                <h3>Übung 2: Executive Summary</h3>
+                <p>Schreibe eine Executive Summary (< 200 Wörter) für eine Geschäftsidee deiner Wahl (z.B. nachhaltiger Lieferservice, KI-Coach für Schüler, Repair-Café-Kette).</p>
+                <button class="solution-btn" onclick="toggleSolution('sol11_2')">Lösung anzeigen</button>
+                <div id="sol11_2" class="solution" style="display:none;">
+                    <p>Beispiel: "EcoDelivery – Nachhaltiger Lieferservice für Bio-Lebensmittel. Wir liefern regionale Bio-Produkte in Mehrwegverpackungen in Wien. Markt: 200.000 umweltbewusste Haushalte. Geschäftsmodell: 10 Euro/Monat Mitgliedschaft + 3,50 Euro Liefergebühr. Team: 2 Gründer mit 15 Jahren Lebensmittelhandel-Erfahrung. Kapitalbedarf: 180.000 Euro. Break-even: Monat 10. Umsatz Jahr 3: 1,2 Mio. Euro."</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="3">
+                <h3>Übung 3: Break-Even berechnen</h3>
+                <p>Ein Start-up hat monatliche Fixkosten von 20.000 Euro. Der Verkaufspreis pro Einheit beträgt 80 Euro, die variablen Kosten 30 Euro. Berechne die Break-Even-Menge pro Monat.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol11_3')">Lösung anzeigen</button>
+                <div id="sol11_3" class="solution" style="display:none;">
+                    <p>Break-Even = 20.000 / (80 - 30) = 20.000 / 50 = 400 Einheiten pro Monat.</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="4">
+                <h3>Übung 4: Zielgruppengerechter BP</h3>
+                <p>Du suchst 500.000 Euro für dein Tech-Start-up. Bei wem beantragst du das Kapital und wie unterscheidet sich dein Businessplan für eine Bank vs. einen VC-Investor?</p>
+                <button class="solution-btn" onclick="toggleSolution('sol11_4')">Lösung anzeigen</button>
+                <div id="sol11_4" class="solution" style="display:none;">
+                    <p>Bank: Fokus auf Sicherheiten, konservative Prognosen, nachweisbare Liquidität, weniger Risiko. VC: Fokus auf Wachstum, Skalierbarkeit, Team, Marktpotenzial, Exit-Möglichkeit. Ein Tech-Start-up geht eher zum VC, da Banken das Risiko scheuen.</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="5">
+                <h3>Übung 5: Finanzplanung</h3>
+                <p>Erstelle eine Übersicht der fünf Teilpläne der Finanzplanung im Businessplan. Welche Fragen beantwortet jeder Teilplan?</p>
+                <button class="solution-btn" onclick="toggleSolution('sol11_5')">Lösung anzeigen</button>
+                <div id="sol11_5" class="solution" style="display:none;">
+                    <p>1. Kapitalbedarfsplan → Was muss ich kaufen/bezahlen? | 2. Finanzierungsplan → Woher kommt das Geld? | 3. Liquiditätsplan → Habe ich immer genug Geld auf dem Konto? | 4. GuV-Plan → Mache ich Gewinn oder Verlust? | 5. Rentabilitätsvorschau → Wann ist der Break-even erreicht?</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="quiz">
+            <h2>Quiz</h2>
+            <div id="quiz-container">
+                <div class="card quiz-card" data-question="0">
+                    <p class="quiz-question">1. Wie viele Kapitel umfasst ein klassischer Businessplan?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">5</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">7</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">9</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">12</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="1">
+                    <p class="quiz-question">2. Welches Kapitel ist das wichtigste im Businessplan?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Finanzplanung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Marktanalyse</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Executive Summary</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Geschäftsidee</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="2">
+                    <p class="quiz-question">3. Was beschreibt der USP?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Den Unternehmenssitz</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Das Alleinstellungsmerkmal (Unique Selling Proposition)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Die Rechtsform</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Die Finanzierung</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="3">
+                    <p class="quiz-question">4. Welcher Teilplan gehört zur Finanzplanung?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Executive Summary</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">SWOT-Analyse</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Liquiditätsplan</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Organigramm</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="4">
+                    <p class="quiz-question">5. Wie lang sollte ein Businessplan idealerweise sein?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">5-10 Seiten</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">15-30 Seiten</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">50-70 Seiten</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Über 100 Seiten</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="5">
+                    <p class="quiz-question">6. Was wird im Kapitel "Markt & Wettbewerb" beschrieben?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Die Rechtsform</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Marktgröße, Zielgruppen, Konkurrenz</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Das Managementteam</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Die Produktbeschreibung</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="6">
+                    <p class="quiz-question">7. Was versteht man unter dem Break-Even-Punkt?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Der Punkt höchster Liquidität</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Der Punkt, an dem Umsatz = Kosten (Gewinnschwelle)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Der Punkt maximalen Gewinns</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Der Punkt der Markteinführung</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="7">
+                    <p class="quiz-question">8. Welche Kapitel-Nummer hat die Finanzplanung im Businessplan?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kapitel 5</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kapitel 6</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kapitel 7</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Kapitel 8</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="8">
+                    <p class="quiz-question">9. Auf was legen Banken bei einem Businessplan besonderen Wert?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Exitstrategie</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Wachstumsfantasie</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Sicherheiten und konservative Prognosen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Internationalisierung</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="9">
+                    <p class="quiz-question">10. Was gehört in den Anhang eines Businessplans?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Executive Summary</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Finanzplanung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Lebensläufe, Marktstudien, Rechtsdokumente</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Marketingstrategie</button>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-result" id="quizResult"></div>
+        </section>
+
+        <section class="tab-content" id="flashcards">
+            <h2>Flashcards</h2>
+            <div class="flashcard-container" id="flashcardContainer">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche neun Kapitel hat ein Businessplan?</p></div>
+                        <div class="flashcard-back"><p>1. Executive Summary, 2. Geschäftsidee, 3. Markt & Wettbewerb, 4. Marketing & Vertrieb, 5. Management & Team, 6. Rechtsform & Organisation, 7. Chancen & Risiken, 8. Finanzplanung, 9. Anhang</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Warum ist die Executive Summary das wichtigste Kapitel?</p></div>
+                        <div class="flashcard-back"><p>Weil Investoren/Banken oft nur dieses Kapitel lesen. Wenn es nicht überzeugt, wird der Rest ignoriert.</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche fünf Teilpläne umfasst die Finanzplanung?</p></div>
+                        <div class="flashcard-back"><p>Kapitalbedarfsplan, Finanzierungsplan, Liquiditätsplan, GuV-Plan, Rentabilitätsvorschau</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist die Break-Even-Formel?</p></div>
+                        <div class="flashcard-back"><p>Break-Even-Menge = Fixkosten / (Preis - variable Stückkosten)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wie unterscheidet sich ein BP für Banken vs. VCs?</p></div>
+                        <div class="flashcard-back"><p>Bank: Sicherheiten, konservativ, Risikominimierung. VC: Wachstum, Rendite, Skalierbarkeit, Exit.</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was bedeutet USP?</p></div>
+                        <div class="flashcard-back"><p>Unique Selling Proposition – das einzigartige Alleinstellungsmerkmal des Produkts/der Dienstleistung</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wie lang sollte ein Businessplan sein?</p></div>
+                        <div class="flashcard-back"><p>15–30 Seiten. Kürzer wirkt oberflächlich, länger wird nicht gelesen.</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was gehört in Kapitel 7 (Chancen & Risiken)?</p></div>
+                        <div class="flashcard-back"><p>SWOT-Analyse, Risikobewertung, Gegenmaßnahmen, Worst-Case-Szenario</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-nav">
+                <button onclick="prevFlashcard()">Zurück</button>
+                <span id="flashcardCounter">1 / 8</span>
+                <button onclick="nextFlashcard()">Weiter</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../main.js"></script>
+    <script>
+        const quizData = [
+            {
+                question: "Was ist der primäre Zweck der Executive Summary im Businessplan?",
+                options: [
+                    "Detaillierte Marktanalyse darstellen",
+                    "Auf 1-2 Seiten alle Kernaussagen zusammenfassen und zum Weiterlesen motivieren",
+                    "Die gesamte Finanzplanung im Detail zeigen",
+                    "Die Rechtsform ausführlich begründen"
+                ],
+                correct: 1
+            },
+            {
+                question: "Welche fünf Teilpläne umfasst die Finanzplanung im Businessplan?",
+                options: [
+                    "Executive Summary, Geschäftsidee, Marktanalyse, Marketing, Finanzen",
+                    "Kapitalbedarf, Finanzierung, Liquidität, GuV, Rentabilität",
+                    "SWOT, Break-Even, ROI, Cashflow, Bilanz",
+                    "Fixkosten, variable Kosten, Deckungsbeitrag, Gewinn, Umsatz"
+                ],
+                correct: 1
+            },
+            {
+                question: "Welches Kapitel im Businessplan behandelt die SWOT-Analyse?",
+                options: [
+                    "Kapitel 4 – Marketing & Vertrieb",
+                    "Kapitel 6 – Rechtsform & Organisation",
+                    "Kapitel 7 – Chancen & Risiken",
+                    "Kapitel 9 – Anhang"
+                ],
+                correct: 2
+            },
+            {
+                question: "Wie wird der Break-Even-Punkt berechnet?",
+                options: [
+                    "Umsatz - Kosten = Break-Even",
+                    "Fixkosten / (Preis - variable Stückkosten)",
+                    "(Preis - variable Kosten) * Absatzmenge",
+                    "Fixkosten + variable Kosten / Umsatz"
+                ],
+                correct: 1
+            },
+            {
+                question: "Worauf legen Venture-Capital-Investoren bei einem Businessplan besonderen Wert?",
+                options: [
+                    "Sicherheiten und konservative Prognosen",
+                    "Wachstum, Skalierbarkeit, Rendite und Exit-Möglichkeit",
+                    "Regionale Effekte und Arbeitsplätze",
+                    "Detaillierte Rechtsformbegründung"
+                ],
+                correct: 1
+            },
+            {
+                question: "Was gehört in den Anhang (Kapitel 9) eines Businessplans?",
+                options: [
+                    "Die Executive Summary doppelt",
+                    "Lebensläufe, Marktstudien, Rechtsdokumente und Referenzen",
+                    "Die Break-Even-Analyse",
+                    "Die Preispolitik"
+                ],
+                correct: 1
+            },
+            {
+                question: "Welche Frage beantwortet der Liquiditätsplan in der Finanzplanung?",
+                options: [
+                    "Wie hoch ist der Gewinn im ersten Jahr?",
+                    "Welche Investitionen sind nötig?",
+                    "Habe ich jederzeit genug Geld auf dem Konto, um Rechnungen zu bezahlen?",
+                    "Wie wird der Kapitalbedarf finanziert?"
+                ],
+                correct: 2
+            },
+            {
+                question: "Wie lang sollte ein professioneller Businessplan idealerweise sein?",
+                options: [
+                    "5-10 Seiten",
+                    "15-30 Seiten",
+                    "40-60 Seiten",
+                    "Über 100 Seiten"
+                ],
+                correct: 1
+            },
+            {
+                question: "Was versteht man unter dem USP im Businessplan?",
+                options: [
+                    "Unternehmenssitz und Partner",
+                    "Unique Selling Proposition – das Alleinstellungsmerkmal des Produkts",
+                    "Die Umsatzprognose für die ersten drei Jahre",
+                    "Die Unternehmensform"
+                ],
+                correct: 1
+            },
+            {
+                question: "Welche Zielgruppe legt bei einem Businessplan besonderen Wert auf den Innovationsgehalt und die Schaffung von Arbeitsplätzen?",
+                options: [
+                    "Banken",
+                    "Venture-Capital-Investoren",
+                    "Förderstellen",
+                    "Lieferanten"
+                ],
+                correct: 2
+            }
+        ];
+
+        const flashcards = [
+            {
+                front: "Was sind die neun Kapitel eines Businessplans?",
+                back: "1. Executive Summary, 2. Geschäftsidee/Produkt, 3. Markt & Wettbewerb, 4. Marketing & Vertrieb, 5. Management & Team, 6. Rechtsform & Organisation, 7. Chancen & Risiken, 8. Finanzplanung, 9. Anhang"
+            },
+            {
+                front: "Warum ist die Executive Summary das wichtigste Kapitel?",
+                back: "Weil Investoren und Banken oft nur die Executive Summary lesen. Wenn sie nicht überzeugt, wird der gesamte Businessplan nicht weiter gelesen."
+            },
+            {
+                front: "Welche fünf Teilpläne gehören zur Finanzplanung?",
+                back: "Kapitalbedarfsplan, Finanzierungsplan, Liquiditätsplan, Gewinn- und Verlustplan (GuV), Rentabilitätsvorschau (inkl. Break-Even-Analyse)"
+            },
+            {
+                front: "Wie unterscheidet sich ein Businessplan für eine Bank vs. einen VC-Investor?",
+                back: "Bank: Fokus auf Sicherheiten, konservative Prognosen, Liquidität und Risikominimierung. VC: Fokus auf Wachstum, Rendite, Skalierbarkeit, Teamqualifikation und Exit-Möglichkeit."
+            },
+            {
+                front: "Was gehört in das Kapitel 'Chancen & Risiken'?",
+                back: "SWOT-Analyse (Stärken, Schwächen, Chancen, Risiken), Risikobewertung, Gegenmaßnahmen und Worst-Case-Betrachtung."
+            },
+            {
+                front: "Was wird im Kapitel 'Markt & Wettbewerb' analysiert?",
+                back: "Marktgröße, Marktwachstum, Zielgruppen, Wettbewerbsanalyse, Markteintrittsbarrieren und Positionierung."
+            },
+            {
+                front: "Welche Formel wird für die Break-Even-Analyse verwendet?",
+                back: "Break-Even-Menge = Fixkosten / (Preis - variable Stückkosten). Beispiel: 50.000 EUR Fixkosten, 100 EUR Preis, 40 EUR var. Kosten = 834 Stück."
+            },
+            {
+                front: "Was sollte man bei einem Businessplan vermeiden?",
+                back: "Zu optimistische Prognosen (schreckt Investoren ab), unbegründete Behauptungen (Zahlen fehlen), zu viele Fachbegriffe ohne Erklärung, fehlende Risikoansprache."
+            }
+        ];
+    </script>
+</body>
+</html>

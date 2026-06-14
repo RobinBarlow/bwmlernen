@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krisenmanagement - BWM Modul 5</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .phasen-diagramm { display: flex; justify-content: center; margin: 2rem 0; }
+        .phasen-diagramm svg { max-width: 600px; height: auto; }
+        .krisenplan-steps { counter-reset: kstep; list-style: none; padding: 0; }
+        .krisenplan-steps li { counter-increment: kstep; padding: 0.7rem 0 0.7rem 3rem; position: relative; border-left: 2px solid #e94560; margin-left: 1rem; }
+        .krisenplan-steps li::before { content: counter(kstep); position: absolute; left: -0.8rem; top: 0.5rem; background: #e94560; color: white; width: 2rem; height: 2rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .fruehwarn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+        .fruehwarn-card { background: #1a1a2e; border: 1px solid #e94560; border-radius: 8px; padding: 1.2rem; }
+    </style>
+</head>
+<body>
+    
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#003E7E" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#003E7E" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#003E7E" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#003E7E"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+      <a href="../index.html" style="color:#C8D8E8;font-size:0.75rem;display:block;margin-top:4px;">&larr; Dashboard</a>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 1: Externe UR</span></button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 2: Interne UR</span></button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 3: Betriebl. Funktionen</span></button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distribution</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikation</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffung</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 4: Organisation</span></button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 5: Management</span></button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="index.html">&Uuml;bersicht</a></li>
+          <li><a href="managementprozess.html">Managementprozess</a></li>
+          <li><a href="planung.html">Planung</a></li>
+          <li><a href="bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="krisenmanagement.html" class="active">Krisenmanagement</a></li>
+          <li><a href="finanzierung.html">Finanzierung</a></li>
+          <li><a href="investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="unternehmenszusammen-schluesse.html">Zusammenschl&uuml;sse</a></li>
+          <li><a href="businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 6: Recht</span></button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" onclick="toggleDarkMode()">&#9790; Dark Mode</button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content" id="mainContent" data-page-id="m5_krisenmanagement">
+        <button class="sidebar-toggle" id="mobileMenuBtn">&#9776;</button>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="theorie">Theorie</button>
+            <button class="tab-btn" data-tab="bsp">Beispiele</button>
+            <button class="tab-btn" data-tab="uebungen">Übungen</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+        </div>
+
+        <section class="tab-content active" id="theorie">
+            <h1>Krisenmanagement</h1>
+            <p class="subtitle">Krisenerkennung, -bewältigung und Prävention</p>
+
+            <div class="card">
+                <h2>Was ist eine Unternehmenskrise?</h2>
+                <p>Eine Unternehmenskrise ist ein ungeplanter und unerwünschter Prozess, der den Fortbestand des Unternehmens gefährdet oder langfristig beeinträchtigt. Sie unterscheidet sich vom normalen Risiko durch ihre existenzbedrohende Dimension und den hohen Zeitdruck bei der Bewältigung.</p>
+                <p>Krisen können verschiedene Ursachen haben: wirtschaftliche Schieflage, technologische Umbrüche, Reputationsverlust, Naturkatastrophen oder Pandemien.</p>
+            </div>
+
+            <div class="card">
+                <h2>Krisenphasen</h2>
+                <div class="phasen-diagramm">
+                    <svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="600" height="250" fill="#0f0f23" rx="10"/>
+                        <!-- Kurve -->
+                        <path d="M 50 200 Q 150 200 200 180 Q 250 160 280 100 Q 310 40 380 30 Q 450 20 500 50 Q 530 70 550 100" stroke="#e94560" stroke-width="3" fill="none"/>
+
+                        <circle cx="200" cy="180" r="6" fill="#4ecca3"/>
+                        <circle cx="280" cy="100" r="6" fill="#f0e68c"/>
+                        <circle cx="380" cy="30" r="6" fill="#e94560"/>
+                        <circle cx="500" cy="50" r="6" fill="#4ecca3"/>
+
+                        <!-- Phasen -->
+                        <text x="120" y="160" text-anchor="middle" fill="#4ecca3" font-weight="bold" font-size="10">Potenzielle</text>
+                        <text x="120" y="175" text-anchor="middle" fill="#4ecca3" font-weight="bold" font-size="10">Krise</text>
+
+                        <text x="220" y="85" text-anchor="middle" fill="#f0e68c" font-weight="bold" font-size="10">Latente</text>
+                        <text x="220" y="100" text-anchor="middle" fill="#f0e68c" font-weight="bold" font-size="10">Krise</text>
+
+                        <text x="340" y="18" text-anchor="middle" fill="#e94560" font-weight="bold" font-size="10">Akute</text>
+                        <text x="340" y="33" text-anchor="middle" fill="#e94560" font-weight="bold" font-size="10">Krise</text>
+
+                        <text x="480" y="38" text-anchor="middle" fill="#4ecca3" font-weight="bold" font-size="10">Nach-</text>
+                        <text x="480" y="53" text-anchor="middle" fill="#4ecca3" font-weight="bold" font-size="10">krise</text>
+
+                        <!-- Zeitachse -->
+                        <line x1="50" y1="220" x2="550" y2="220" stroke="#333" stroke-width="1"/>
+                        <text x="50" y="240" text-anchor="start" fill="#aaa" font-size="9">Zeit →</text>
+                        <text x="530" y="240" text-anchor="end" fill="#aaa" font-size="9">Krisenintensität →</text>
+                    </svg>
+                </div>
+                <ol>
+                    <li><strong>Potenzielle Krise:</strong> Erste Anzeichen deuten auf mögliche Probleme hin. Frühwarnsysteme schlagen Alarm.</li>
+                    <li><strong>Latente Krise:</strong> Probleme bestehen bereits, sind aber noch nicht offensichtlich. Das Unternehmen kann noch gegensteuern.</li>
+                    <li><strong>Akute Krise:</strong> Die Krise ist offen sichtbar. Das Unternehmen ist massiv bedroht. Sofortmaßnahmen sind erforderlich.</li>
+                    <li><strong>Nachkrise:</strong> Die akute Bedrohung ist abgewendet. Fokus auf Wiederaufbau, Lernen und Prävention für die Zukunft.</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h2>Frühwarnsysteme</h2>
+                <p>Frühwarnsysteme sollen Krisen frühzeitig erkennen, bevor sie existenzbedrohend werden. Sie basieren auf Indikatoren (Leading Indicators), die frühzeitig auf Veränderungen hinweisen.</p>
+                <div class="fruehwarn-grid">
+                    <div class="fruehwarn-card">
+                        <h4>Finanzielle Frühindikatoren</h4>
+                        <ul style="margin:0.3rem 0 0 0;padding-left:1.2rem;">
+                            <li>Sinkende Eigenkapitalquote</li>
+                            <li>Steigende Verschuldung</li>
+                            <li>Forderungsausfälle nehmen zu</li>
+                            <li>Liquiditätsengpässe</li>
+                        </ul>
+                    </div>
+                    <div class="fruehwarn-card">
+                        <h4>Operative Frühindikatoren</h4>
+                        <ul style="margin:0.3rem 0 0 0;padding-left:1.2rem;">
+                            <li>Steigende Ausschussquote</li>
+                            <li>Sinkende Produktivität</li>
+                            <li>Lieferverzögerungen</li>
+                            <li>Qualitätsmängel</li>
+                        </ul>
+                    </div>
+                    <div class="fruehwarn-card">
+                        <h4>Personelle Frühindikatoren</h4>
+                        <ul style="margin:0.3rem 0 0 0;padding-left:1.2rem;">
+                            <li>Hohe Fluktuation</li>
+                            <li>Sinkende Mitarbeiterzufriedenheit</li>
+                            <li>Häufige Krankenstände</li>
+                            <li>Mangelnde Motivation</li>
+                        </ul>
+                    </div>
+                    <div class="fruehwarn-card">
+                        <h4>Markt-Frühindikatoren</h4>
+                        <ul style="margin:0.3rem 0 0 0;padding-left:1.2rem;">
+                            <li>Marktanteilsverluste</li>
+                            <li>Nachfrageänderungen</li>
+                            <li>Neue Wettbewerber</li>
+                            <li>Negative Kundenbewertungen</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Der Krisenplan</h2>
+                <p>Ein Krisenplan ist ein vorbereitetes Dokument, das im Krisenfall sofortiges Handeln ermöglicht. Er sollte regelmäßig aktualisiert und geübt werden.</p>
+                <ol class="krisenplan-steps">
+                    <li><strong>Krisenteam bestimmen:</strong> Wer gehört zum Kernteam? Wer ist Stellvertreter? Erreichbarkeit klarstellen.</li>
+                    <li><strong>Krisenkommunikation:</strong> Wer informiert wen? Interne Kommunikation (Mitarbeiter) und externe Kommunikation (Presse, Kunden, Behörden).</li>
+                    <li><strong>Maßnahmenkatalog:</strong> Vordefinierte Maßnahmen für verschiedene Krisenszenarien (Brand, Datenleck, Produktrückruf).</li>
+                    <li><strong>Ressourcenplanung:</strong> Welche Ressourcen stehen im Krisenfall zur Verfügung? (Finanzen, Personal, Ausweichstandorte)</li>
+                    <li><strong>Notfallkontakte:</strong> Telefonnummern von Behörden, Versicherungen, Rechtsanwälten, PR-Beratern.</li>
+                    <li><strong>Übungen:</strong> Regelmäßige Simulation von Krisenfällen, um Abläufe zu trainieren und zu verbessern.</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h2>Krisenkommunikation</h2>
+                <p>Effektive Kommunikation ist in einer Krise entscheidend. Die Grundsätze:</p>
+                <ul>
+                    <li><strong>Schnelligkeit:</strong> Das Unternehmen sollte sich innerhalb weniger Stunden äußern. Schweigen wird als Schuld gewertet.</li>
+                    <li><strong>Transparenz:</strong> Offene und ehrliche Kommunikation – auch über Fehler. Beschönigen verschlimmert die Krise.</li>
+                    <li><strong>Einheitlichkeit:</strong> Es spricht nur eine Person (CEO oder PR-Verantwortlicher). Widersprüchliche Aussagen vermeiden.</li>
+                    <li><strong>Empathie:</strong> Betroffenheit zeigen, Verständnis ausdrücken, sich bei Betroffenen entschuldigen.</li>
+                    <li><strong>Handlungsorientierung:</strong> Kommunizieren, welche Maßnahmen ergriffen werden. Das schafft Vertrauen.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Krisentypen</h2>
+                <table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+                    <thead>
+                        <tr><th style="background:#16213e;color:#e94560;padding:0.6rem;border:1px solid #333;text-align:left;">Krisentyp</th><th style="background:#16213e;color:#e94560;padding:0.6rem;border:1px solid #333;text-align:left;">Beispiel</th><th style="background:#16213e;color:#e94560;padding:0.6rem;border:1px solid #333;text-align:left;">Besonderheit</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="border:1px solid #333;padding:0.6rem;">Finanzkrise</td><td style="border:1px solid #333;padding:0.6rem;">Zahlungsunfähigkeit</td><td style="border:1px solid #333;padding:0.6rem;">Oft lange Vorgeschichte, aber plötzlicher Höhepunkt</td></tr>
+                        <tr><td style="border:1px solid #333;padding:0.6rem;">Reputationskrise</td><td style="border:1px solid #333;padding:0.6rem;">Skandal, Datenleck</td><td style="border:1px solid #333;padding:0.6rem;">Schwer zu kontrollieren, soziale Medien verstärken</td></tr>
+                        <tr><td style="border:1px solid #333;padding:0.6rem;">Naturkrise</td><td style="border:1px solid #333;padding:0.6rem;">Hochwasser, Pandemie</td><td style="border:1px solid #333;padding:0.6rem;">Keine Schuldfrage, aber existenzielle Bedrohung</td></tr>
+                        <tr><td style="border:1px solid #333;padding:0.6rem;">Technologiekrise</td><td style="border:1px solid #333;padding:0.6rem;">Systemausfall, Cyberangriff</td><td style="border:1px solid #333;padding:0.6rem;">Schnelle Eskalation, technisches Verständnis nötig</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Lernen aus Krisen</h2>
+                <p>Nach einer Krise sollte das Unternehmen systematisch aufarbeiten:</p>
+                <ul>
+                    <li>Was waren die Ursachen der Krise?</li>
+                    <li>Was hat gut funktioniert im Krisenmanagement?</li>
+                    <li>Was muss verbessert werden?</li>
+                    <li>Welche Frühwarnsysteme müssen angepasst werden?</li>
+                    <li>Update des Krisenplans</li>
+                </ul>
+                <p>Unternehmen, die gut aus Krisen lernen, gehen oft gestärkt daraus hervor.</p>
+            </div>
+        </section>
+
+        <section class="tab-content" id="bsp">
+            <h2>Beispiele</h2>
+
+            <div class="card">
+                <h3>Bsp. 1: TechAustria – Datenpanne</h3>
+                <p><strong>Situation:</strong> TechAustria stellt einen Datenleck-Vorfall fest: 10.000 Kundendatensätze wurden durch eine Sicherheitslücke abgegriffen.</p>
+                <ul>
+                    <li><strong>Akutphase (erste 6h):</strong> Krisenteam einberufen, IT-Sicherheitsoffensive, Server isoliert. Kommunikation: CEO informiert Kunden per E-Mail, Pressekonferenz nach 4h.</li>
+                    <li><strong>Stabilisierung (48h):</strong> Sicherheitslücke geschlossen, forensische Analyse, Kommunikation laufend aktualisiert.</li>
+                    <li><strong>Nachkrise:</strong> Entschädigung für betroffene Kunden (1 Jahr Identity-Protection), neues Sicherheitskonzept, externes Audit, Entlassung des IT-Sicherheitschefs.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 2: Gastronomie – Hygieneskandal</h3>
+                <p><strong>Situation:</strong> In einem Restaurant werden mehrere Gäste mit Salmonellen infiziert. Das Gesundheitsamt ermittelt.</p>
+                <ul>
+                    <li><strong>Krisenteam:</strong> Geschäftsführer, Küchenchef, PR-Berater, Rechtsanwalt</li>
+                    <li><strong>Kommunikation:</strong> Sofortige Schließung (freiwillig), Presseaussendung mit Entschuldigung, Offenlegung der Maßnahmen, Gästeliste an Gesundheitsamt</li>
+                    <li><strong>Maßnahmen:</strong> Komplette Desinfektion, neue Kühlkette, Schulung des gesamten Personals zur Lebensmittelhygiene</li>
+                    <li><strong>Ergebnis:</strong> Nach Wiedereröffnung mit Hygienesiegel +50% mehr Gäste (Vertrauensgewinn durch transparente Kommunikation)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 3: Produktion – Lieferkettenkrise</h3>
+                <p><strong>Situation:</strong> Ein wichtiger Zulieferer (Single Source) fällt durch einen Brand für 6 Monate aus. Das Unternehmen kann nicht produzieren.</p>
+                <ul>
+                    <li><strong>Krisenplan aktiviert:</strong> Notfallkontakte, Krisenteam einberufen</li>
+                    <li><strong>Kurzfristig:</strong> Alternativlieferanten in Europa suchen (30% Mehrkosten), Kurzarbeit für 200 Mitarbeiter, Kommunikation mit Kunden über Lieferverzögerungen</li>
+                    <li><strong>Mittelfristig:</strong> Aufbau eines Zweitlieferanten, Prüfung von Lagerbestands-Erhöhung, neue Beschaffungsstrategie</li>
+                    <li><strong>Lessons Learned:</strong> Single-Source-Strategie aufgegeben, Frühwarnsystem für Lieferketten etabliert</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tab-content" id="uebungen">
+            <h2>Übungen</h2>
+
+            <div class="card exercise" data-exercise="1">
+                <h3>Übung 1: Krisenphasen</h3>
+                <p>Ein Unternehmen bemerkt, dass die Absatzzahlen seit 3 Monaten sinken. Die Geschäftsführung ignoriert es. Nach 6 Monaten ist der Umsatz um 30% eingebrochen, Kredite werden gekündigt.</p>
+                <p>In welcher Phase befand sich das Unternehmen nach 3 Monaten? Nach 6 Monaten? Was hätte in der ersten Phase getan werden müssen?</p>
+                <button class="solution-btn" onclick="toggleSolution('sol7_1')">Lösung anzeigen</button>
+                <div id="sol7_1" class="solution" style="display:none;">
+                    <p>3 Monate = latente Krise (Probleme bestehen, aber noch nicht offensichtlich). 6 Monate = akute Krise (existenzbedrohend). In der latenten Phase hätte das Unternehmen gegensteuern können: Ursachenanalyse, Kostensenkung, strategische Anpassung.</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="2">
+                <h3>Übung 2: Krisenplan erstellen</h3>
+                <p>Du bist Geschäftsführer eines Mittelständlers mit 50 Mitarbeitern. Skizziere einen Krisenplan mit mindestens 4 Elementen.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol7_2')">Lösung anzeigen</button>
+                <div id="sol7_2" class="solution" style="display:none;">
+                    <p>Mögliche Elemente: 1. Krisenteam (GF, Abteilungsleiter, Assistentin) | 2. Kommunikationsplan (Mitarbeiter-Info, Presse-Vorlage) | 3. Maßnahmenkatalog (Brand, Datenverlust, Produktrückruf) | 4. Notfallkontakte (Feuerwehr, Versicherung, Anwalt) | 5. Evakuierungsplan</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="3">
+                <h3>Übung 3: Krisenkommunikation</h3>
+                <p>Bewerte folgende Aussagen in einer Krise als angemessen ("A") oder unangemessen ("U"):</p>
+                <ol>
+                    <li>"Wir haben die Situation unter Kontrolle, Details folgen." (nach 2h)</li>
+                    <li>"Kein Kommentar." (nach 48h)</li>
+                    <li>"Es tut uns leid, wir haben einen Fehler gemacht."</li>
+                    <li>"Die Schuld liegt allein beim Lieferanten."</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol7_3')">Lösung anzeigen</button>
+                <div id="sol7_3" class="solution" style="display:none;">
+                    <p>1. A (schnell und handlungsorientiert) | 2. U (Schweigen wird als Schuld gewertet) | 3. A (transparent, empathisch) | 4. U (Schuldzuweisungen schaden dem Unternehmen, wirkt unsouverän)</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="4">
+                <h3>Übung 4: Frühindikatoren</h3>
+                <p>Nenne je zwei Frühindikatoren aus den Bereichen Finanzen, Personal und Markt, die auf eine sich anbahnende Krise hindeuten.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol7_4')">Lösung anzeigen</button>
+                <div id="sol7_4" class="solution" style="display:none;">
+                    <p>Finanzen: sinkende EK-Quote, steigende Forderungsausfälle | Personal: hohe Fluktuation, steigende Krankenstände | Markt: Marktanteilsverluste, negative Kundenbewertungen</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="5">
+                <h3>Übung 5: Lessons Learned</h3>
+                <p>Nach einer überstandenen Krise: Formuliere 5 konkrete Fragen, die das Unternehmen im Rahmen der Aufarbeitung beantworten sollte.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol7_5')">Lösung anzeigen</button>
+                <div id="sol7_5" class="solution" style="display:none;">
+                    <p>Mögliche Fragen: 1. Was waren die Ursachen der Krise? | 2. Hat das Frühwarnsystem funktioniert? | 3. War der Krisenplan ausreichend? | 4. Was hat in der Kommunikation gut/nicht gut geklappt? | 5. Welche Maßnahmen verhindern eine Wiederholung?</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="quiz">
+            <h2>Quiz</h2>
+            <div id="quiz-container">
+                <div class="card quiz-card" data-question="0">
+                    <p class="quiz-question">1. Wie viele Phasen hat der Krisenverlauf?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">2</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">3</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">4</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">5</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="1">
+                    <p class="quiz-question">2. In welcher Phase ist die Krise bereits sichtbar, aber noch nicht existenzbedrohend?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Potenzielle Krise</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Latente Krise</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Akute Krise</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Nachkrise</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="2">
+                    <p class="quiz-question">3. Was ist das wichtigste Prinzip der Krisenkommunikation?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Abwarten und schweigen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Schnelligkeit und Transparenz</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Schuldige suchen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Nur positiv kommunizieren</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="3">
+                    <p class="quiz-question">4. Wozu dienen Frühwarnsysteme?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Krisen zu verhindern</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Krisen frühzeitig zu erkennen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Krisen zu dokumentieren</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Krisen zu kommunizieren</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="4">
+                    <p class="quiz-question">5. Was ist ein finanzieller Frühindikator?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Steigende Produktivität</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Sinkende Eigenkapitalquote</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Hohe Mitarbeiterzufriedenheit</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Steigende Nachfrage</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="5">
+                    <p class="quiz-question">6. Wer sollte im Krisenfall kommunizieren?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Jeder Mitarbeiter</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Die Personalabteilung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Eine benannte Person (CEO/PR)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Der Rechtsanwalt</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="6">
+                    <p class="quiz-question">7. Was sollte ein Krisenplan enthalten?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Nur Telefonnummern</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Eine Liste aller Mitarbeiter</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Krisenteam, Kommunikationsplan, Maßnahmenkatalog, Notfallkontakte</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Den Jahresabschluss</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="7">
+                    <p class="quiz-question">8. Welche Krisenart ist durch soziale Medien besonders schwer zu kontrollieren?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Finanzkrise</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Reputationskrise</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Naturkrise</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Technologiekrise</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="8">
+                    <p class="quiz-question">9. Was versteht man unter "Lessons Learned" im Krisenmanagement?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kosten der Krise berechnen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Systematische Aufarbeitung und Verbesserung nach der Krise</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Schuldige bestrafen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Krisenplan archivieren</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="9">
+                    <p class="quiz-question">10. Wie oft sollte ein Krisenplan geübt werden?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Nie, nur im Ernstfall</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Regelmäßig (mind. 1x jährlich)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Nur einmal bei Erstellung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Nur nach einer Krise</button>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-result" id="quizResult"></div>
+        </section>
+
+        <section class="tab-content" id="flashcards">
+            <h2>Flashcards</h2>
+            <div class="flashcard-container" id="flashcardContainer">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche vier Krisenphasen gibt es?</p></div>
+                        <div class="flashcard-back"><p>Potenzielle Krise → Latente Krise → Akute Krise → Nachkrise</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was sind die fünf Grundsätze der Krisenkommunikation?</p></div>
+                        <div class="flashcard-back"><p>Schnelligkeit, Transparenz, Einheitlichkeit, Empathie, Handlungsorientierung</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Nenne vier Elemente eines Krisenplans.</p></div>
+                        <div class="flashcard-back"><p>Krisenteam, Kommunikationsplan, Maßnahmenkatalog, Notfallkontakte, Ressourcenplanung, Übungen</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was sind Frühindikatoren für eine Krise?</p></div>
+                        <div class="flashcard-back"><p>Messbare Signale, die frühzeitig auf Probleme hinweisen (z.B. sinkende EK-Quote, hohe Fluktuation)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was unterscheidet eine Krise von einem normalen Risiko?</p></div>
+                        <div class="flashcard-back"><p>Eine Krise ist existenzbedrohend, hat hohen Zeitdruck und ist oft unerwartet.</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Warum ist Schweigen in der Krise gefährlich?</p></div>
+                        <div class="flashcard-back"><p>Weil Schweigen als Schuld gewertet wird. Das Unternehmen muss sich innerhalb weniger Stunden äußern.</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Nenne vier Krisentypen.</p></div>
+                        <div class="flashcard-back"><p>Finanzkrise, Reputationskrise, Naturkrise, Technologiekrise</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist das Ziel der Nachkrisenphase?</p></div>
+                        <div class="flashcard-back"><p>Wiederaufbau, Lernen aus der Krise (Lessons Learned), Prävention für die Zukunft</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-nav">
+                <button onclick="prevFlashcard()">Zurück</button>
+                <span id="flashcardCounter">1 / 8</span>
+                <button onclick="nextFlashcard()">Weiter</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../main.js"></script>
+<script>
+const quizData = [
+    {
+        question: "Wie viele Phasen durchläuft eine Krise typischerweise?",
+        options: ["2", "3", "4", "5"],
+        correct: 2,
+        explanation: "Potenzielle Krise → Latente Krise → Akute Krise → Nachkrise"
+    },
+    {
+        question: "In welcher Krisenphase bestehen Probleme bereits, sind aber noch nicht offensichtlich?",
+        options: ["Potenzielle Krise", "Latente Krise", "Akute Krise", "Nachkrise"],
+        correct: 1,
+        explanation: "In der latenten Krise sind die Probleme vorhanden, das Unternehmen kann aber noch gegensteuern."
+    },
+    {
+        question: "Was ist das oberste Prinzip der Krisenkommunikation?",
+        options: ["Abwarten und schweigen", "Schnelligkeit und Transparenz", "Schuldige suchen", "Nur positiv kommunizieren"],
+        correct: 1,
+        explanation: "Schnelligkeit (innerhalb weniger Stunden äußern) und Transparenz sind entscheidend."
+    },
+    {
+        question: "Wozu dienen Frühwarnsysteme im Krisenmanagement?",
+        options: ["Krisen zu verhindern", "Krisen frühzeitig zu erkennen", "Krisen zu dokumentieren", "Krisen zu kommunizieren"],
+        correct: 1,
+        explanation: "Frühwarnsysteme erkennen Krisen frühzeitig anhand von Indikatoren (Leading Indicators)."
+    },
+    {
+        question: "Welcher der folgenden Indikatoren zählt zu den finanziellen Frühindikatoren?",
+        options: ["Steigende Produktivität", "Sinkende Eigenkapitalquote", "Hohe Mitarbeiterzufriedenheit", "Steigende Nachfrage"],
+        correct: 1,
+        explanation: "Eine sinkende Eigenkapitalquote ist ein klassischer finanzieller Frühindikator."
+    },
+    {
+        question: "Wer sollte im Krisenfall die Kommunikation nach außen übernehmen?",
+        options: ["Jeder Mitarbeiter", "Die Personalabteilung", "Eine benannte Person (CEO/PR)", "Der Rechtsanwalt"],
+        correct: 2,
+        explanation: "Eine einzelne Person (CEO oder PR-Verantwortlicher) kommuniziert einheitlich, um Widersprüche zu vermeiden."
+    },
+    {
+        question: "Welcher Krisentyp ist durch soziale Medien besonders schwer zu kontrollieren?",
+        options: ["Finanzkrise", "Reputationskrise", "Naturkrise", "Technologiekrise"],
+        correct: 1,
+        explanation: "Reputationskrisen eskalieren schnell über soziale Medien und sind schwer zu kontrollieren."
+    },
+    {
+        question: "Was versteht man unter 'Lessons Learned' im Krisenmanagement?",
+        options: ["Kosten der Krise berechnen", "Systematische Aufarbeitung und Verbesserung nach der Krise", "Schuldige bestrafen", "Krisenplan archivieren"],
+        correct: 1,
+        explanation: "Nach der Krise werden Ursachen analysiert und Maßnahmen zur Verbesserung abgeleitet."
+    },
+    {
+        question: "Wie oft sollte ein Krisenplan idealerweise geübt werden?",
+        options: ["Nie, nur im Ernstfall", "Mindestens 1x jährlich", "Nur einmal bei Erstellung", "Nur nach einer Krise"],
+        correct: 1,
+        explanation: "Regelmäßige Übungen (Simulationen) trainieren Abläufe und decken Verbesserungspotenzial auf."
+    },
+    {
+        question: "Welche Aussage zur Krisenkommunikation ist richtig?",
+        options: [
+            "Schweigen ist in den ersten 48 Stunden akzeptabel",
+            "Schuldzuweisungen an Dritte stärken das Vertrauen",
+            "Empathie und Handlungsorientierung sind zentrale Prinzipien",
+            "Nur positive Nachrichten kommunizieren"
+        ],
+        correct: 2,
+        explanation: "Empathie zeigen und gleichzeitig Maßnahmen kommunizieren schafft Vertrauen."
+    }
+];
+
+const flashcards = [
+    {
+        front: "Welche vier Krisenphasen gibt es?",
+        back: "Potenzielle Krise → Latente Krise → Akute Krise → Nachkrise"
+    },
+    {
+        front: "Was sind die fünf Grundsätze der Krisenkommunikation?",
+        back: "Schnelligkeit, Transparenz, Einheitlichkeit, Empathie, Handlungsorientierung"
+    },
+    {
+        front: "Nenne vier Elemente eines Krisenplans.",
+        back: "Krisenteam, Kommunikationsplan, Maßnahmenkatalog, Notfallkontakte"
+    },
+    {
+        front: "Was sind Frühindikatoren?",
+        back: "Messbare Signale, die frühzeitig auf Probleme hinweisen, z. B. sinkende EK-Quote oder hohe Fluktuation."
+    },
+    {
+        front: "Was unterscheidet eine Krise von einem normalen Risiko?",
+        back: "Eine Krise ist existenzbedrohend, steht unter hohem Zeitdruck und ist oft unerwartet."
+    },
+    {
+        front: "Warum ist Schweigen in der Krise gefährlich?",
+        back: "Schweigen wird als Schuld gewertet. Das Unternehmen muss sich innerhalb weniger Stunden äußern."
+    },
+    {
+        front: "Nenne vier Krisentypen.",
+        back: "Finanzkrise, Reputationskrise, Naturkrise, Technologiekrise"
+    },
+    {
+        front: "Was ist das Ziel der Nachkrisenphase?",
+        back: "Wiederaufbau, systematisches Lernen aus der Krise (Lessons Learned) und Prävention für die Zukunft."
+    }
+];
+</script>
+</body>
+</html>

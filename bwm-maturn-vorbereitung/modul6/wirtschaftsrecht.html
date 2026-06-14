@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wirtschaftsrecht – BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m6_wirtschaftsrecht">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">&#8250;</span>
+      <a href="../modul6/index.html">Modul 6: Recht</a>
+      <span class="sep">&#8250;</span>
+      <span class="current">Wirtschaftsrecht</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Wirtschaftsrecht</h1>
+    </div>
+
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Die wichtigsten wirtschaftsrechtlichen Gesetze (UGB, KSchG, ECG, PHG, UWG) kennen</li>
+          <li>Allgemeine Gesch&auml;ftsbedingungen (AGB) rechtlich beurteilen</li>
+          <li>Verbraucherrechte nach dem KSchG erkl&auml;ren</li>
+          <li>Die Grundz&uuml;ge des Wettbewerbsrechts (UWG, Kartellrecht) verstehen</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128218;</span>
+          Theorie
+        </span>
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128337;</span>
+          ca. 45 Min
+        </span>
+      </div>
+    </div>
+
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span>Lernfortschritt</span>
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">&Uuml;bungen</button>
+      <button class="tab-btn" data-tab="quiz">Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">Lernkarten</button>
+    </div>
+
+    <!-- ==================== THEORIE ==================== -->
+    <div class="tab-content active" id="theorie">
+
+      <section class="content-section">
+        <h2>&Uuml;berblick Wirtschaftsrecht</h2>
+        <p>Das Wirtschaftsrecht umfasst alle Rechtsvorschriften, die die wirtschaftliche T&auml;tigkeit von Unternehmen und Verbrauchern regeln. Es ist kein eigenes Gesetzbuch, sondern ein Sammelbegriff f&uuml;r verschiedene Gesetze. Die wichtigsten sind: <strong>UGB</strong> (Unternehmensgesetzbuch), <strong>KSchG</strong> (Konsumentenschutzgesetz), <strong>ECG</strong> (E-Commerce-Gesetz), <strong>PHG</strong> (Produkthaftungsgesetz) und <strong>UWG</strong> (Gesetz gegen den unlauteren Wettbewerb). Dazu kommen das <strong>Kartellrecht</strong> und die <strong>Gewerbeordnung (GewO)</strong>.</p>
+
+        <h3>Unternehmensgesetzbuch (UGB)</h3>
+        <p>Das UGB (fr&uuml;her HGB) regelt das <strong>Unternehmensrecht</strong>. Es enth&auml;lt Vorschriften f&uuml;r:</p>
+        <ul>
+          <li><strong>Kaufleute/Unternehmer</strong> (&sect;&sect; 1&ndash;3 UGB) &ndash; Definition und Rechte/Pflichten</li>
+          <li><strong>Firmenbuch</strong> (&sect;&sect; 7&ndash;38 UGB) &ndash; Eintragung von Unternehmen</li>
+          <li><strong>Unternehmensbezogene Gesch&auml;fte</strong> (&sect;&sect; 343&ndash;380 UGB) &ndash; besondere Regeln f&uuml;r B2B-Gesch&auml;fte</li>
+          <li><strong>Personengesellschaften</strong> (OG, KG) (&sect;&sect; 105&ndash;187 UGB)</li>
+          <li>Prokura (&sect;&sect; 48&ndash;54 UGB) und Handlungsvollmacht</li>
+        </ul>
+        <p>Das UGB gilt nur f&uuml;r <strong>Unternehmer</strong> im Sinne des &sect; 1 UGB. Im Zweifel gilt f&uuml;r Nicht-Unternehmer das ABGB.</p>
+
+        <h3>Allgemeine Gesch&auml;ftsbedingungen (AGB)</h3>
+        <p>AGB sind vorformulierte Vertragsbedingungen, die ein Unternehmer seinen Vertr&auml;gen zugrunde legt. Sie m&uuml;ssen folgende Voraussetzungen erf&uuml;llen:</p>
+        <ul>
+          <li><strong>Einbeziehung</strong> in den Vertrag: Sie m&uuml;ssen dem Vertragspartner bei Vertragsabschluss zur Kenntnis gebracht werden</li>
+          <li><strong>Transparenzgebot</strong>: AGB m&uuml;ssen klar und verst&auml;ndlich sein (&sect; 6 KSchG)</li>
+          <li><strong>Keine &uuml;berraschenden Klauseln</strong>: Klauseln, mit denen der Kunde nicht rechnen kann, werden nicht Vertragsbestandteil</li>
+          <li><strong>Inhaltskontrolle</strong>: Unangemessene Benachteiligungen sind unwirksam (&sect; 879 ABGB, &sect; 6 KSchG)</li>
+        </ul>
+        <div class="merksatz-box">
+          <p><strong>Merksatz:</strong> AGB sind wirksam, wenn sie rechtzeitig bekannt gegeben wurden, keine &uuml;berraschenden Klauseln enthalten und den Vertragspartner nicht gr&ouml;blich benachteiligen.</p>
+        </div>
+
+        <h3>Konsumentenschutzgesetz (KSchG)</h3>
+        <p>Das KSchG sch&uuml;tzt Verbraucher (Konsumenten) bei Gesch&auml;ften mit Unternehmern. Wichtige Regelungen:</p>
+        <ul>
+          <li><strong>R&uuml;cktrittsrecht</strong> (&sect; 3 KSchG) &ndash; Verbraucher k&ouml;nnen innerhalb von 14 Tagen ohne Angabe von Gr&uuml;nden vom Vertrag zur&uuml;cktreten (bei Haust&uuml;rgesch&auml;ften, Fernabsatz)</li>
+          <li><strong>Unwirksame Klauseln</strong> (&sect; 6 KSchG) &ndash; bestimmte Klauseln in AGB sind absolut oder relativ unwirksam (z. B. Haftungsausschluss f&uuml;r leichte Fahrl&auml;ssigkeit bei Personenschaden)</li>
+          <li><strong>Zahlungsverzug</strong> (&sect; 5a KSchG) &ndash; Verzugszinsen f&uuml;r Verbraucher betragen max. 4 % p. a.</li>
+          <li><strong>Verbandsklage</strong> (&sect; 28 KSchG) &ndash; Konsumentenschutzverb&auml;nde k&ouml;nnen gegen unzul&auml;ssige AGB klagen</li>
+          <li><strong>Gew&auml;hrleistung</strong> &ndash; das KSchG erg&auml;nzt die ABGB-Gew&auml;hrleistung zugunsten des Verbrauchers</li>
+        </ul>
+
+        <h4>R&uuml;cktrittsrecht im Detail</h4>
+        <p>Das gesetzliche R&uuml;cktrittsrecht besteht insbesondere bei:</p>
+        <ul>
+          <li><strong>Haust&uuml;rgesch&auml;ften</strong> (&sect; 3 KSchG) &ndash; am Arbeitsplatz, in der Wohnung, auf der Stra&szlig;e</li>
+          <li><strong>Fernabsatzvertr&auml;gen</strong> (&sect; 5a KSchG iVm FAGG) &ndash; Online-K&auml;ufe, Telefonbestellungen</li>
+          <li><strong>Kreditvertr&auml;gen</strong> (&sect; 12 VKrG) &ndash; 14 Tage R&uuml;cktritt</li>
+        </ul>
+        <p>Das R&uuml;cktrittsrecht betr&auml;gt grunds&auml;tzlich <strong>14 Tage</strong> und muss belehrt werden. Bei fehlender Belehrung verl&auml;ngert es sich auf 12 Monate.</p>
+
+        <h3>Wettbewerbsrecht</h3>
+        <p>Das Wettbewerbsrecht soll einen fairen und funktionierenden Wettbewerb sicherstellen. Es unterteilt sich in:</p>
+
+        <h4>Gesetz gegen den unlauteren Wettbewerb (UWG)</h4>
+        <p>Das UWG verbietet unlautere Gesch&auml;ftspraktiken, insbesondere:</p>
+        <ul>
+          <li><strong>Irref&uuml;hrung</strong> (&sect; 2 UWG) &ndash; falsche oder irref&uuml;hrende Angaben &uuml;ber Produkte (z. B. falsche Herkunft, irref&uuml;hrende Werbung "100 % Rabatt")</li>
+          <li><strong>Aggressive Gesch&auml;ftspraktiken</strong> (&sect; 1a UWG) &ndash; Druck, N&ouml;tigung, unzul&auml;ssige Beeinflussung</li>
+          <li><strong>Vergleichende Werbung</strong> (&sect; 2a UWG) &ndash; erlaubt unter bestimmten Voraussetzungen (sachlich, nicht herabsetzend)</li>
+          <li><strong>Geheimnisverrat</strong> (&sect; 11 UWG) &ndash; Verrat von Gesch&auml;ftsgeheimnissen</li>
+          <li><strong>Beschimpfung/Anschw&auml;rzung</strong> (&sect; 7 UWG) &ndash; Verbreiten unwahrer Tatsachen &uuml;ber ein Unternehmen</li>
+        </ul>
+        <p>Verst&ouml;sse gegen das UWG k&ouml;nnen mit <strong>Unterlassungs-</strong> und <strong>Schadenersatzanspr&uuml;chen</strong> geahndet werden. Auch Mitbewerber und Verb&auml;nde k&ouml;nnen klagen.</p>
+
+        <h4>Kartellrecht</h4>
+        <p>Das Kartellrecht (WettbG, KartG) soll den Wettbewerb sch&uuml;tzen, indem es Marktmachtmissbrauch und Wettbewerbsbeschr&auml;nkungen verhindert:</p>
+        <ul>
+          <li><strong>Kartellverbot</strong> (&sect; 1 KartG) &ndash; Absprachen zwischen Unternehmen, die den Wettbewerb beschr&auml;nken (z. B. Preisabsprachen, Gebietsaufteilungen)</li>
+          <li><strong>Missbrauch einer marktbeherrschenden Stellung</strong> (&sect; 4 KartG) &ndash; wenn ein Unternehmen seine Marktmacht missbr&auml;uchlich ausnutzt (z. B. Verkauf unter Einstandspreis zur Verdr&auml;ngung)</li>
+          <li><strong>Fusionskontrolle</strong> (&sect; 7 KartG) &ndash; Zusammenschl&uuml;sse von Unternehmen m&uuml;ssen bei bestimmten Umsatzschwellen angemeldet werden</li>
+        </ul>
+
+        <div class="praxis-box">
+          <p><strong>Praxisbeispiel:</strong> Zwei gro&szlig;e Lebensmittelhandelsketten vereinbaren, ihre Preise f&uuml;r Milchprodukte auf dem gleichen Niveau zu halten. Dies ist ein verbotenes <strong>Preiskartell</strong> (&sect; 1 KartG). Die Kartellbeh&ouml;rde kann Geldbussen bis zu 10 % des Jahresumsatzes verh&auml;ngen.</p>
+        </div>
+
+      </section>
+
+      <section class="summary-section">
+        <h2>Zusammenfassung</h2>
+        <ul>
+          <li>UGB = Unternehmensrecht, Firmenbuch, besondere B2B-Regeln</li>
+          <li>AGB = vorformulierte Vertragsbedingungen, die rechtzeitig bekannt gegeben werden m&uuml;ssen</li>
+          <li>KSchG = sch&uuml;tzt Verbraucher mit R&uuml;cktrittsrecht (14 Tage) und Klauselverboten</li>
+          <li>UWG = verbietet unlauteren Wettbewerb (Irref&uuml;hrung, aggressive Praktiken)</li>
+          <li>Kartellrecht = verbietet Kartelle und Marktmachtmissbrauch</li>
+        </ul>
+        <button class="print-btn" onclick="printSummary()">&#128424; Zusammenfassung drucken</button>
+      </section>
+
+    </div>
+
+    <!-- ==================== BEISPIELE ==================== -->
+    <div class="tab-content" id="beispiele">
+
+      <section class="content-section">
+        <h2>Praxisbeispiele</h2>
+
+        <div class="praxis-box">
+          <h4>Beispiel 1: Irref&uuml;hrende Werbung (UWG)</h4>
+          <p>Ein Online-Shop wirbt mit "50 % auf ALLES" &ndash; bei Klick stellt sich heraus, dass viele Markenartikel ausgenommen sind. Der Rabatt gilt nur f&uuml;r ausgew&auml;hlte Restposten. <strong>L&ouml;sung:</strong> Dies ist eine irref&uuml;hrende Gesch&auml;ftspraktik nach &sect; 2 UWG. Die Werbung erweckt den unrichtigen Eindruck, dass der Rabatt ausnahmslos gilt. Kunden haben ein Recht auf Aufkl&auml;rung. Die Werbung muss entweder angepasst werden oder ist zu unterlassen. Ein Mitbewerber oder der Verein f&uuml;r Konsumenteninformation (VKI) kann eine Unterlassungsklage einbringen.</p>
+        </div>
+
+        <div class="praxis-box">
+          <h4>Beispiel 2: Online-Kauf und R&uuml;cktritt (KSchG)</h4>
+          <p>K bestellt auf einer Website ein Paar Schuhe um 120 EUR. Nach 5 Tagen &uuml;berlegt er es sich anders und m&ouml;chte den Kauf r&uuml;ckg&auml;ngig machen. Der H&auml;ndler verweigert die R&uuml;cknahme mit Hinweis auf seine AGB, die eine R&uuml;cknahme ausschliessen. <strong>L&ouml;sung:</strong> Bei Fernabsatzvertr&auml;gen (Online-Kauf) steht dem Verbraucher ein gesetzliches R&uuml;cktrittsrecht von 14 Tagen zu (&sect; 5a KSchG iVm FAGG). Der H&auml;ndler kann dieses Recht nicht durch AGB ausschliessen. K kann den Vertrag innerhalb von 14 Tagen ohne Angabe von Gr&uuml;nden widerrufen. Die AGB-Klausel, die das R&uuml;cktrittsrecht ausschliesst, ist unwirksam (&sect; 6 KSchG). K bekommt den Kaufpreis zur&uuml;ck, tr&auml;gt allerdings die R&uuml;cksendekosten, wenn der H&auml;ndler darauf hingewiesen hat.</p>
+        </div>
+
+        <div class="praxis-box">
+          <h4>Beispiel 3: &Uuml;berraschende AGB-Klausel</h4>
+          <p>Ein Kunde mietet &uuml;ber eine Online-Plattform ein Ferienhaus. In den AGB (16 Seiten) findet sich eine Klausel, dass der Mieter f&uuml;r alle Sch&auml;den bis 5.000 EUR haftet, auch f&uuml;r leichte Fahrl&auml;ssigkeit. Der Kunde unterschreibt, ohne die AGB gelesen zu haben. <strong>L&ouml;sung:</strong> Die Klausel k&ouml;nnte als &uuml;berraschende Klausel unwirksam sein, wenn sie an versteckter Stelle steht und der Kunde nicht mit ihr rechnen musste. Zudem ist ein Haftungsausschluss f&uuml;r leichte Fahrl&auml;ssigkeit bei Personensch&auml;den absolut unwirksam (&sect; 6 KSchG). Bei Sachsch&auml;den durch leichte Fahrl&auml;ssigkeit kann die Haftung in AGB eingeschr&auml;nkt, aber nicht v&ouml;llig ausgeschlossen werden, wenn es sich um Vertr&auml;ge mit Verbrauchern handelt. Die Klausel m&uuml;sste einer Inhaltskontrolle standhalten und darf den Kunden nicht gr&ouml;blich benachteiligen.</p>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- ==================== ÜBUNGEN ==================== -->
+    <div class="tab-content" id="uebungen">
+
+      <section class="content-section">
+        <h2>&Uuml;bungen</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <p class="ex-text">Wie lange betr&auml;gt das gesetzliche R&uuml;cktrittsrecht f&uuml;r Verbraucher bei Online-K&auml;ufen?</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>14 Tage. Dieses Recht steht dem Verbraucher bei Fernabsatzvertr&auml;gen (Online-Kauf, Telefonbestellung) sowie bei Haust&uuml;rgesch&auml;ften zu. Bei fehlender Belehrung verl&auml;ngert es sich auf 12 Monate.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <p class="ex-text">Was ist ein Kartell? Nennen Sie ein Beispiel f&uuml;r eine verbotene Kartellabsprache.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>Ein Kartell ist eine Absprache zwischen Unternehmen, die den Wettbewerb beschr&auml;nkt (&sect; 1 KartG). Beispiele: Preisabsprachen (alle Anbieter vereinbaren denselben Preis), Gebietsaufteilungen (jeder darf nur in seiner Region verkaufen), Quotenabsprachen (jeder produziert nur eine bestimmte Menge).</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <p class="ex-text">Ein Unternehmen wirbt mit "Das g&uuml;nstigste Handy-&Auml;rzte im Test!" Tats&auml;chlich wurde nur ein Preisvergleich mit drei anderen Anbietern durchgef&uuml;hrt. Liegt ein Verstoss gegen das UWG vor?</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>Ja, dies ist eine irref&uuml;hrende Werbung nach &sect; 2 UWG. Die Aussage "das g&uuml;nstigste" erweckt den Eindruck eines umfassenden Preisvergleichs mit allen relevanten Anbietern am Markt. Ein Vergleich mit nur drei Anbietern ist nicht ausreichend, um diese Behauptung zu st&uuml;tzen. Die Werbung m&uuml;sste entweder klarmachen, dass es sich um einen begrenzten Vergleich handelt, oder auf die pauschale Spitzenstellung verzichten.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <p class="ex-text">Pr&uuml;fen Sie folgende AGB-Klausel: "Der Verk&auml;ufer haftet nicht f&uuml;r Sch&auml;den, die durch leichte Fahrl&auml;ssigkeit entstehen." Ist diese Klausel bei einem Verbrauchergesch&auml;ft wirksam?</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Pr&uuml;fung:</strong> Nach &sect; 6 KSchG sind Klauseln unwirksam, die die Haftung des Unternehmers f&uuml;r leichte Fahrl&auml;ssigkeit bei Personensch&auml;den ausschliessen (&sect; 6 Abs. 1 Z 9 KSchG). Bei Sachsch&auml;den und reinen Verm&ouml;genssch&auml;den ist ein Haftungsausschluss f&uuml;r leichte Fahrl&auml;ssigkeit grunds&auml;tzlich zul&auml;ssig, sofern er nicht gegen das Transparenzgebot verst&ouml;sst oder den Kunden gr&ouml;blich benachteiligt (&sect; 879 ABGB). Die Klausel m&uuml;sste klar und verst&auml;ndlich sein. Ein pauschaler Ausschluss "f&uuml;r alle Sch&auml;den" k&ouml;nnte zu weit gehen und unwirksam sein.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <p class="ex-text">Ein marktbeherrschender Getr&auml;nkehersteller verlangt von Einzelh&auml;ndlern, dass sie keine Produkte eines bestimmten Konkurrenten f&uuml;hren, sonst w&uuml;rden sie keine Belieferung mehr erhalten. Pr&uuml;fen Sie die Rechtslage nach dem Kartellrecht.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Pr&uuml;fung:</strong> Der Getr&auml;nkehersteller ist marktbeherrschend (hoher Marktanteil, wenige Alternativen f&uuml;r H&auml;ndler). Die Forderung, keine Konkurrenzprodukte zu f&uuml;hren, ist ein <strong>Missbrauch einer marktbeherrschenden Stellung</strong> (&sect; 4 KartG, Art. 102 AEUV). Konkret handelt es sich um eine <strong>Koppelungs- oder Ausschliesslichkeitsbindung</strong>, die den Wettbewerb behindert und den Konkurrenten vom Markt verdr&auml;ngt. Die Kartellbeh&ouml;rde (BWB) kann ein Verfahren einleiten, Geldbussen verh&auml;ngen und das Verhalten untersagen. Der betroffene Konkurrent kann Unterlassung und Schadenersatz verlangen. Die Klausel in den Vertr&auml;gen mit den Einzelh&auml;ndlern ist nichtig.</p>
+            </div>
+          </details>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- ==================== QUIZ ==================== -->
+    <div class="tab-content" id="quiz">
+
+      <section class="content-section">
+        <h2>Quiz: Wirtschaftsrecht</h2>
+        <div id="quiz-container"></div>
+      </section>
+
+    </div>
+
+    <!-- ==================== FLASHCARDS ==================== -->
+    <div class="tab-content" id="flashcards">
+
+      <section class="content-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcards-section">
+          <div class="flashcard-controls">
+            <button onclick="prevCard()">&#9664; Zur&uuml;ck</button>
+            <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+            <button onclick="nextCard()">Weiter &#9654;</button>
+            <button onclick="shuffleCards()">&#128256; Mischen</button>
+          </div>
+          <div class="flashcard-container" id="flashcard-container"></div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+    const quizData = [
+      {
+        question: 'Welches Gesetz sch&uuml;tzt Verbraucher bei Gesch&auml;ften mit Unternehmern?',
+        options: ['UGB', 'KSchG', 'UWG', 'GewO'],
+        answer: 1,
+        explanation: 'Das Konsumentenschutzgesetz (KSchG) sch&uuml;tzt Verbraucher bei Rechtsgesch&auml;ften mit Unternehmern.'
+      },
+      {
+        question: 'Wie lange betr&auml;gt das gesetzliche R&uuml;cktrittsrecht f&uuml;r Verbraucher bei Online-K&auml;ufen?',
+        options: ['7 Tage', '14 Tage', '30 Tage', 'Kein R&uuml;cktrittsrecht'],
+        answer: 1,
+        explanation: 'Bei Fernabsatzvertr&auml;gen steht dem Verbraucher ein R&uuml;cktrittsrecht von 14 Tagen zu.'
+      },
+      {
+        question: 'Was ist ein Kartell?',
+        options: ['Ein grosses Unternehmen mit vielen Filialen', 'Eine Absprache zwischen Unternehmen, die den Wettbewerb beschr&auml;nkt', 'Eine Unternehmensform', 'Eine Art von Werbung'],
+        answer: 1,
+        explanation: 'Ein Kartell ist eine wettbewerbsbeschr&auml;nkende Absprache zwischen Unternehmen (&sect; 1 KartG).'
+      },
+      {
+        question: 'Welche Voraussetzung m&uuml;ssen AGB erf&uuml;llen, um wirksam zu sein?',
+        options: ['Sie m&uuml;ssen notariell beglaubigt sein', 'Sie m&uuml;ssen rechtzeitig bekannt gegeben werden, klar und nicht &uuml;berraschend sein', 'Sie m&uuml;ssen vom Verbraucher gegengezeichnet werden', 'Sie m&uuml;ssen im Amtsblatt ver&ouml;ffentlicht werden'],
+        answer: 1,
+        explanation: 'AGB m&uuml;ssen rechtzeitig zur Kenntnis gebracht werden, verst&auml;ndlich sein und d&uuml;rfen keine &uuml;berraschenden Klauseln enthalten.'
+      },
+      {
+        question: 'Was verbietet &sect; 2 UWG?',
+        options: ['Preiskartelle', 'Irref&uuml;hrende Gesch&auml;ftspraktiken', 'Die Gr&uuml;ndung von GmbHs', 'Steuerhinterziehung'],
+        answer: 1,
+        explanation: '&sect; 2 UWG verbietet irref&uuml;hrende Gesch&auml;ftspraktiken, wie falsche Informationen &uuml;ber Produkte.'
+      },
+      {
+        question: 'Das Unternehmensgesetzbuch (UGB) gilt f&uuml;r ...',
+        options: ['alle B&uuml;rger', 'nur Unternehmer (Kaufleute)', 'nur Verbraucher', 'nur Kapitalgesellschaften'],
+        answer: 1,
+        explanation: 'Das UGB gilt f&uuml;r Unternehmer im Sinne des &sect; 1 UGB (fr&uuml;her Kaufleute).'
+      },
+      {
+        question: 'Ein marktbeherrschendes Unternehmen darf seine Marktmacht ...',
+        options: ['frei nutzen', 'nicht missbr&auml;uchlich ausnutzen (&sect; 4 KartG)', 'jederzeit einschr&auml;nken', 'nur mit Genehmigung aus&uuml;ben'],
+        answer: 1,
+        explanation: 'Der Missbrauch einer marktbeherrschenden Stellung ist nach &sect; 4 KartG verboten.'
+      },
+      {
+        question: 'Welche Rechtsfolge hat ein Verstoss gegen das UWG?',
+        options: ['Gef&auml;ngnisstrafe', 'Unterlassungs- und Schadenersatzanspr&uuml;che', 'L&ouml;schung des Unternehmens', 'Keine Rechtsfolgen'],
+        answer: 1,
+        explanation: 'Bei Verst&ouml;ssen gegen das UWG k&ouml;nnen Mitbewerber Unterlassung und Schadenersatz verlangen.'
+      },
+      {
+        question: 'Bei fehlender Belehrung &uuml;ber das R&uuml;cktrittsrecht verl&auml;ngert sich die Frist auf ...',
+        options: ['3 Monate', '6 Monate', '12 Monate', 'Die Frist bleibt gleich'],
+        answer: 2,
+        explanation: 'Wenn der Unternehmer den Verbraucher nicht &uuml;ber das R&uuml;cktrittsrecht belehrt, verl&auml;ngert sich die Frist auf 12 Monate.'
+      },
+      {
+        question: 'Klauseln in AGB, die den Vertragspartner gr&ouml;blich benachteiligen, sind ...',
+        options: ['teilweise g&uuml;ltig', 'anfechtbar', 'gem&auml;&szlig; &sect; 879 ABGB unwirksam', 'immer g&uuml;ltig, wenn unterschrieben'],
+        answer: 2,
+        explanation: 'Nach &sect; 879 ABGB sind sittenwidrige Klauseln, die einen Partner gr&ouml;blich benachteiligen, nichtig.'
+      }
+    ];
+
+    const flashcards = [
+      { term: 'KSchG (Konsumentenschutzgesetz)', definition: 'Sch&uuml;tzt Verbraucher vor Unternehmern: R&uuml;cktrittsrecht, Klauselverbote, Verbandsklage', example: 'Ein Online-Kauf kann 14 Tage lang ohne Grund widerrufen werden.' },
+      { term: 'R&uuml;cktrittsrecht', definition: 'Verbraucher k&ouml;nnen bei Online-/Haust&uuml;rgesch&auml;ften 14 Tage zur&uuml;cktreten', example: 'Schuhe online bestellt, passen nicht &rarr; 14 Tage Widerrufsrecht.' },
+      { term: 'AGB (Allgemeine Gesch&auml;ftsbedingungen)', definition: 'Vorformulierte Vertragsbedingungen des Unternehmers, m&uuml;ssen klar und rechtzeitig bekannt gegeben sein', example: 'Die AGB eines Online-Shops sind vor dem Kauf einsehbar.' },
+      { term: 'UWG (Gesetz gegen unlauteren Wettbewerb)', definition: 'Verbietet irref&uuml;hrende Werbung, aggressive Verkaufspraktiken und Anschw&auml;rzung', example: '"100 % Rabatt" ist irref&uuml;hrend, wenn nur Restposten reduziert sind.' },
+      { term: 'Kartellverbot (&sect; 1 KartG)', definition: 'Absprachen zwischen Unternehmen, die den Wettbewerb beschr&auml;nken, sind verboten', example: 'Zwei Bierbrauer einigen sich auf denselben Preis f&uuml;r ein Bier.' },
+      { term: 'Missbrauch marktbeherrschender Stellung', definition: 'Ein marktbeherrschendes Unternehmen darf seine Macht nicht missbr&auml;uchlich ausnutzen (&sect; 4 KartG)', example: 'Ein marktbeherrschender Hersteller zwingt H&auml;ndler zum Ausschliesslichkeitskauf.' },
+      { term: 'UGB (Unternehmensgesetzbuch)', definition: 'Regelt das Unternehmensrecht: Firmenbuch, Prokura, B2B-Gesch&auml;fte, Personengesellschaften', example: 'Ein Unternehmer muss seine Firma ins Firmenbuch eintragen lassen.' },
+      { term: 'Irref&uuml;hrung (&sect; 2 UWG)', definition: 'Falsche oder irref&uuml;hrende Angaben &uuml;ber Produkte, die den Verbraucher zu Kaufentscheidungen verleiten', example: 'Werbung mit "das g&uuml;nstigste" ohne ausreichenden Preisvergleich.' }
+    ];
+  </script>
+  <script src="../main.js"></script>
+</body>
+</html>

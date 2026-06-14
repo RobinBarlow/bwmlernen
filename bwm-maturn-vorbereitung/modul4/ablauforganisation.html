@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ablauforganisation - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="ablauforganisation.html" class="active">Ablauforganisation</a></li>
+          <li><a href="projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m4_ablauforganisation">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">&#9654;</span>
+      <a href="index.html">Modul 4</a>
+      <span class="sep">&#9654;</span>
+      <span class="current">Ablauforganisation</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Ablauforganisation</h1>
+      <p style="color:var(--text-secondary);">Prozesse, Arbeitsabl&auml;ufe und die zeitlich-logische Struktur von betrieblichen Aufgaben.</p>
+    </div>
+
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Den Unterschied zwischen Aufbau- und Ablauforganisation erkl&auml;ren</li>
+          <li>Die vier Dimensionen der Ablauforganisation (Zeit, Raum, Menge, Logik) beschreiben</li>
+          <li>Flussdiagramme und Swimlane-Diagramme lesen und erstellen</li>
+          <li>Schwachstellen in Gesch&auml;ftsprozessen identifizieren</li>
+          <li>Prozessoptimierungsma&szlig;nahmen vorschlagen</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat"><span class="meta-stat-icon">&#9200;</span>ca. 45 Min.</span>
+        <span class="meta-stat"><span class="meta-stat-icon">&#128200;</span>Prozessanalyse</span>
+        <span class="meta-stat"><span class="meta-stat-icon">&#128196;</span>Themenpool 4</span>
+      </div>
+    </div>
+
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn" data-tab="theorie">&#128214; Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">&#127775; Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">&#9997;&#65039; &Uuml;bungen</button>
+      <button class="tab-btn" data-tab="quiz">&#128220; Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">&#128161; Flashcards</button>
+    </nav>
+
+    <!-- ======================== THEORIE ======================== -->
+    <div class="tab-content" id="theorie">
+
+      <h2>1. Grundlagen der Ablauforganisation</h2>
+      <p>W&auml;hrend die <strong>Aufbauorganisation</strong> die Frage "Wer macht was?" beantwortet (statische Struktur), besch&auml;ftigt sich die <strong>Ablauforganisation</strong> mit der Frage "Wie laufen die Prozesse ab?" (dynamische Abl&auml;ufe). Die Ablauforganisation gestaltet die zeitliche, r&auml;umliche, mengenm&auml;&szlig;ige und logische Struktur von Arbeitsprozessen.</p>
+
+      <div class="def-box">
+        <strong>Definition:</strong> Die Ablauforganisation ist die Gestaltung der Arbeits- und Informationsfl&uuml;sse in einem Unternehmen. Sie legt fest, in welcher Reihenfolge, an welchem Ort, in welcher Menge und nach welchen logischen Regeln Aufgaben ausgef&uuml;hrt werden.
+      </div>
+
+      <p>W&auml;hrend die Aufbauorganisation den Rahmen vorgibt (die "Spielregeln"), sorgt die Ablauforganisation f&uuml;r das t&auml;gliche Zusammenspiel (das "Spiel selbst"). Beide sind eng miteinander verwoben: Eine gute Aufbauorganisation erleichtert effiziente Abl&auml;ufe, und umgekehrt k&ouml;nnen ineffiziente Abl&auml;ufe auf Schw&auml;chen in der Aufbauorganisation hinweisen.</p>
+
+      <h3>1.1 Abgrenzung: Aufbau- vs. Ablauforganisation</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Merkmal</th><th>Aufbauorganisation</th><th>Ablauforganisation</th></tr></thead>
+          <tbody>
+            <tr><td>Betrachtung</td><td>Statisch (Strukturen)</td><td>Dynamisch (Prozesse)</td></tr>
+            <tr><td>Fragestellung</td><td>Wer macht was?</td><td>Wie werden Aufgaben ausgef&uuml;hrt?</td></tr>
+            <tr><td>Darstellung</td><td>Organigramm</td><td>Flussdiagramm, Swimlane</td></tr>
+            <tr><td>Fokus</td><td>Hierarchien, Stellen, Abteilungen</td><td>Arbeitsschritte, Reihenfolgen, Schnittstellen</td></tr>
+            <tr><td>Zeitbezug</td><td>Dauerhaft</td><td>Zeitlich-logische Abfolge</td></tr>
+            <tr><td>Optimierung</td><td>Strukturreform</td><td>Prozessoptimierung</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. Die vier Dimensionen der Ablauforganisation</h2>
+
+      <h3>2.1 Zeitdimension</h3>
+      <p>Die Zeitdimension legt die <strong>zeitliche Reihenfolge</strong> der Arbeitsschritte fest:</p>
+      <ul>
+        <li><strong>Reihenfolge:</strong> Welcher Schritt muss vor einem anderen abgeschlossen sein? (z. B. erst Bestellung erfassen, dann Ware pr&uuml;fen, dann einlagern)</li>
+        <li><strong>Parallelisierung:</strong> Welche Schritte k&ouml;nnen gleichzeitig ausgef&uuml;hrt werden? (z. B. Versandvorbereitung und Rechnungsstellung parallel)</li>
+        <li><strong>Dauer:</strong> Wie lange dauert jeder Schritt? (Bearbeitungszeit, Liegezeit, Transportzeit)</li>
+        <li><strong>Termine:</strong> Bis wann muss ein Schritt abgeschlossen sein? (Deadlines, Meilensteine)</li>
+      </ul>
+      <div class="merksatz-box">
+        <p><strong>Durchlaufzeit = Bearbeitungszeit + Liegezeit + Transportzeit + Kontrollzeit.</strong> In der Praxis macht die reine Bearbeitungszeit oft nur 10-20 % der gesamten Durchlaufzeit aus. Die gr&ouml;&szlig;ten Potenziale liegen in der Reduktion von Liege- und Wartezeiten.</p>
+      </div>
+
+      <h3>2.2 Raumdimension</h3>
+      <p>Die Raumdimension bestimmt den <strong>Ort der Aufgabenerf&uuml;llung</strong>:</p>
+      <ul>
+        <li><strong>Zentralisation:</strong> Aufgaben werden an einem Ort geb&uuml;ndelt (z. B. zentrale Rechnungspr&uuml;fung)</li>
+        <li><strong>Dezentralisation:</strong> Aufgaben werden an verschiedenen Orten ausgef&uuml;hrt (z. B. dezentrale Lager an mehreren Standorten)</li>
+        <li><strong>Wegoptimierung:</strong> Minimierung von Transportwegen und Laufwegen zwischen Arbeitspl&auml;tzen</li>
+      </ul>
+
+      <h3>2.3 Mengendimension</h3>
+      <p>Die Mengendimension bestimmt den <strong>Umfang der Aufgaben</strong>:</p>
+      <ul>
+        <li><strong>Auflagen:</strong> Wie viele Einheiten werden pro Zeiteinheit bearbeitet?</li>
+        <li><strong>Losgr&ouml;&szlig;en:</strong> Werden Einzelst&uuml;cke, Kleinserien oder Massenproduktion gefertigt?</li>
+        <li><strong>Kapazit&auml;tsauslastung:</strong> Sind die Ressourcen gleichm&auml;&szlig;ig ausgelastet?</li>
+      </ul>
+
+      <h3>2.4 Logikdimension</h3>
+      <p>Die Logikdimension legt die <strong>logischen Regeln</strong> fest:</p>
+      <ul>
+        <li><strong>Wenn-dann-Beziehungen:</strong> Wenn die Qualit&auml;tspr&uuml;fung negativ ausf&auml;llt, dann wird die Ware zur&uuml;ckgewiesen</li>
+        <li><strong>Entscheidungsregeln:</strong> Bei welchen Bedingungen wird welcher Zweig eingeschlagen?</li>
+        <li><strong>Ausschlusskriterien:</strong> Welche Kombinationen sind nicht m&ouml;glich?</li>
+      </ul>
+
+      <h2>3. Flussdiagramme und Swimlane-Diagramme</h2>
+      <p>Flussdiagramme sind die wichtigste grafische Darstellungsform der Ablauforganisation. Sie zeigen die Reihenfolge der Arbeitsschritte, Entscheidungen und Verzweigungen.</p>
+
+      <h3>3.1 Symbolik nach DIN 66001</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Symbol</th><th>Bedeutung</th><th>Darstellung</th></tr></thead>
+          <tbody>
+            <tr><td>Rechteck</td><td>Aktivit&auml;t / Vorgang</td><td>Abgerundet oder eckig, z. B. "Rechnung pr&uuml;fen"</td></tr>
+            <tr><td>Raute</td><td>Entscheidung / Pr&uuml;fung</td><td>Ja/Nein-Verzweigung</td></tr>
+            <tr><td>Parallelogramm</td><td>Daten / Beleg</td><td>Eingabe oder Ausgabe von Daten</td></tr>
+            <tr><td>Kreis</td><td>Verbindung / &Uuml;bergang</td><td>Anschluss auf anderer Seite</td></tr>
+            <tr><td>Linie mit Pfeil</td><td>Ablaufrichtung</td><td>Zeigt die Prozessrichtung an</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.2 Swimlane-Diagramm (Spaltendarstellung)</h3>
+      <p>Ein Swimlane-Diagramm ordnet die Aktivit&auml;ten den zust&auml;ndigen Stellen oder Abteilungen in Spalten (Swimlanes) zu. Es verbindet die Aufbauorganisation (wer macht es?) mit der Ablauforganisation (wie l&auml;uft es ab?).</p>
+
+      <div class="svg-diagram">
+        <svg viewBox="0 0 700 620" xmlns="http://www.w3.org/2000/svg" style="font-family:Arial,sans-serif;">
+          <!-- Header Swimlanes -->
+          <rect x="0" y="0" width="140" height="40" fill="#003E7E"/>
+          <text x="70" y="26" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">Rolle</text>
+          <rect x="140" y="0" width="186" height="40" fill="#003E7E"/>
+          <text x="233" y="26" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">Kunde</text>
+          <rect x="326" y="0" width="186" height="40" fill="#D4A017"/>
+          <text x="419" y="26" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">Vertrieb</text>
+          <rect x="512" y="0" width="188" height="40" fill="#1D9E75"/>
+          <text x="606" y="26" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">Lager/Produktion</text>
+          <!-- Lane backgrounds -->
+          <rect x="140" y="40" width="186" height="580" fill="#E8F0FE" opacity="0.3"/>
+          <rect x="326" y="40" width="186" height="580" fill="#FEF5E7" opacity="0.3"/>
+          <rect x="512" y="40" width="188" height="580" fill="#E8F8F3" opacity="0.3"/>
+          <!-- Lane dividers -->
+          <line x1="140" y1="0" x2="140" y2="620" stroke="#003E7E" stroke-width="2"/>
+          <line x1="326" y1="0" x2="326" y2="620" stroke="#D4A017" stroke-width="2"/>
+          <line x1="512" y1="0" x2="512" y2="620" stroke="#1D9E75" stroke-width="2"/>
+
+          <!-- Start -->
+          <rect x="170" y="60" width="130" height="45" rx="6" fill="#fff" stroke="#003E7E" stroke-width="2"/>
+          <text x="235" y="86" text-anchor="middle" fill="#003E7E" font-size="11" font-weight="bold">Bedarf melden</text>
+          <line x1="300" y1="82" x2="326" y2="82" stroke="#003E7E" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+          <!-- Vertrieb -->
+          <rect x="340" y="60" width="160" height="45" rx="6" fill="#fff" stroke="#D4A017" stroke-width="2"/>
+          <text x="420" y="86" text-anchor="middle" fill="#003E7E" font-size="11" font-weight="bold">Angebot erstellen</text>
+          <line x1="420" y1="105" x2="420" y2="140" stroke="#D4A017" stroke-width="1.5"/>
+          <rect x="340" y="140" width="160" height="45" rx="6" fill="#fff" stroke="#D4A017" stroke-width="2"/>
+          <text x="420" y="166" text-anchor="middle" fill="#003E7E" font-size="11" font-weight="bold">Bonit&auml;t pr&uuml;fen</text>
+          <line x1="420" y1="185" x2="420" y2="210" stroke="#D4A017" stroke-width="1.5"/>
+          <line x1="300" y1="210" x2="420" y2="210" stroke="#D4A017" stroke-width="1.5"/>
+          <line x1="300" y1="210" x2="300" y2="250" stroke="#D4A017" stroke-width="1.5"/>
+
+          <!-- Kunde bestellt -->
+          <rect x="170" y="230" width="130" height="45" rx="6" fill="#fff" stroke="#003E7E" stroke-width="2"/>
+          <text x="235" y="256" text-anchor="middle" fill="#003E7E" font-size="11" font-weight="bold">Bestellung aufgebn</text>
+          <line x1="300" y1="252" x2="326" y2="252" stroke="#003E7E" stroke-width="1.5"/>
+
+          <!-- Vertrieb prüft -->
+          <rect x="340" y="230" width="160" height="45" rx="6" fill="#fff" stroke="#D4A017" stroke-width="2"/>
+          <text x="420" y="256" text-anchor="middle" fill="#003E7E" font-size="11" font-weight="bold">Bestellung erfassen</text>
+          <line x1="500" y1="252" x2="512" y2="252" stroke="#D4A017" stroke-width="1.5"/>
+
+          <!-- Produktion -->
+          <rect x="525" y="230" width="160" height="45" rx="6" fill="#fff" stroke="#1D9E75" stroke-width="2"/>
+          <text x="605" y="256" text-anchor="middle" fill="#003E7E" font-size="11" font-weight="bold">Ware kommission.</text>
+          <line x1="605" y1="275" x2="605" y2="310" stroke="#1D9E75" stroke-width="1.5"/>
+          <rect x="525" y="310" width="160" height="45" rx="6" fill="#fff" stroke="#1D9E75" stroke-width="2"/>
+          <text x="605" y="336" text-anchor="middle" fill="#003E7E" font-size="11" font-weight="bold">Lieferschein</text>
+          <line x1="525" y1="332" x2="500" y2="332" stroke="#1D9E75" stroke-width="1.5"/>
+
+          <!-- Vertrieb Rechnung -->
+          <rect x="340" y="310" width="160" height="45" rx="6" fill="#fff" stroke="#D4A017" stroke-width="2"/>
+          <text x="420" y="336" text-anchor="middle" fill="#003E7E" font-size="11" font-weight="bold">Rechnung erstellen</text>
+          <line x1="340" y1="332" x2="300" y2="332" stroke="#D4A017" stroke-width="1.5"/>
+
+          <!-- Kunde zahlt -->
+          <rect x="170" y="310" width="130" height="45" rx="6" fill="#fff" stroke="#003E7E" stroke-width="2"/>
+          <text x="235" y="336" text-anchor="middle" fill="#003E7E" font-size="11" font-weight="bold">Zahlung</text>
+
+          <!-- Parallel arrows from comp & invoice -->
+          <line x1="500" y1="332" x2="500" y2="400" stroke="#D4A017" stroke-width="1"/>
+          <line x1="525" y1="332" x2="525" y2="400" stroke="#1D9E75" stroke-width="1"/>
+          <line x1="420" y1="400" x2="420" y2="440" stroke="#D4A017" stroke-width="1.5"/>
+
+          <!-- Parallel box -->
+          <rect x="340" y="440" width="160" height="45" rx="6" fill="#fff" stroke="#D4A017" stroke-width="2"/>
+          <text x="420" y="466" text-anchor="middle" fill="#003E7E" font-size="11" font-weight="bold">Lieferschein pr&uuml;fen</text>
+          <line x1="420" y1="485" x2="420" y2="510" stroke="#D4A017" stroke-width="1.5"/>
+
+          <!-- Decision -->
+          <polygon points="420,510 500,545 420,580 340,545" fill="#fff" stroke="#D85A30" stroke-width="2"/>
+          <text x="420" y="545" text-anchor="middle" fill="#003E7E" font-size="10">Daten OK?</text>
+          <line x1="500" y1="545" x2="525" y2="545" stroke="#1D9E75" stroke-width="1.5"/>
+          <text x="515" y="538" fill="#1D9E75" font-size="10">Ja</text>
+          <line x1="340" y1="545" x2="300" y2="545" stroke="#D85A30" stroke-width="1.5"/>
+          <text x="315" y="538" fill="#D85A30" font-size="10">Nein</text>
+
+          <!-- Rücksprache -->
+          <rect x="170" y="520" width="130" height="45" rx="6" fill="#fff" stroke="#D85A30" stroke-width="2"/>
+          <text x="235" y="542" text-anchor="middle" fill="#D85A30" font-size="10">R&uuml;cksprache</text>
+
+          <!-- Ende OK -->
+          <rect x="525" y="520" width="130" height="45" rx="6" fill="#fff" stroke="#1D9E75" stroke-width="2"/>
+          <text x="590" y="542" text-anchor="middle" fill="#1D9E75" font-size="11" font-weight="bold">Zahlung buchen</text>
+
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#003E7E"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="svg-caption">Abbildung: Swimlane-Diagramm (Bestellprozess) — Die Aktivit&auml;ten sind den zust&auml;ndigen Rollen (Kunde, Vertrieb, Lager) zugeordnet.</div>
+      </div>
+
+      <h2>4. Schwachstellen in der Ablauforganisation</h2>
+      <p>Typische Schwachstellen in Gesch&auml;ftsprozessen sind:</p>
+      <ul>
+        <li><strong>Medienbr&uuml;che:</strong> Wechsel zwischen Papier und digitalen Medien (z. B. Bestellung per E-Mail, Weiterverarbeitung im ERP-System)</li>
+        <li><strong>Schnittstellenprobleme:</strong> Unklare &Uuml;bergaben zwischen Abteilungen f&uuml;hren zu Fehlern und Verz&ouml;gerungen</li>
+        <li><strong>Doppelarbeiten:</strong> Derselbe Vorgang wird von mehreren Stellen ausgef&uuml;hrt (z. B. zweimalige Datenerfassung)</li>
+        <li><strong>Flaschenh&auml;lse:</strong> Eine Stelle wird zum Engpass, weil alle Vorg&auml;nge &uuml;ber sie laufen m&uuml;ssen</li>
+        <li><strong>Fehlende Standardisierung:</strong> Abl&auml;ufe sind nicht einheitlich geregelt und h&auml;ngen von einzelnen Personen ab</li>
+        <li><strong>Zu lange Durchlaufzeiten:</strong> Liegezeiten und Wartezeiten dominieren gegen&uuml;ber der reinen Bearbeitungszeit</li>
+      </ul>
+
+      <div class="merksatz-box">
+        <p><strong>Optimierungsans&auml;tze:</strong> Prozessautomatisierung, Parallelisierung von Schritten, Vermeidung von Medienbr&uuml;chen, Einf&uuml;hrung von Workflow-Management-Systemen, regelm&auml;&szlig;ige Prozessaudits.</p>
+      </div>
+
+      <h2>5. Arbeitsvorbereitung</h2>
+      <p>Die Arbeitsvorbereitung (AV) ist ein zentrales Element der Ablauforganisation in der Produktion. Sie umfasst:</p>
+      <ul>
+        <li><strong>Arbeitsplanung:</strong> Festlegung der optimalen Verfahren, Maschinen und Arbeitsmethoden</li>
+        <li><strong>Terminplanung:</strong> Festlegung von Start- und Endterminen f&uuml;r Arbeitsg&auml;nge</li>
+        <li><strong>Kapazit&auml;tsplanung:</strong> Abstimmung von Arbeitsvolumen und verf&uuml;gbaren Kapazit&auml;ten</li>
+        <li><strong>Bereitstellungsplanung:</strong> Zeitgerechte Bereitstellung von Material, Werkzeugen und Unterlagen</li>
+      </ul>
+
+      <h2>6. organisatorische Grunds&auml;tze der Ablauforganisation</h2>
+      <ul>
+        <li><strong>Wirtschaftlichkeit:</strong> Die Abl&auml;ufe sollen mit minimalem Mitteleinsatz die gew&uuml;nschte Leistung erbringen</li>
+        <li><strong>Transparenz:</strong> Jeder Beteiligte muss seine Aufgaben und die Schnittstellen kennen</li>
+        <li><strong>Flexibilit&auml;t:</strong> Die Abl&auml;ufe m&uuml;ssen an ver&auml;nderte Rahmenbedingungen anpassbar sein</li>
+        <li><strong>Termintreue:</strong> Die Einhaltung von Terminen ist ein zentrales Qualit&auml;tsmerkmal</li>
+        <li><strong>Fehlertoleranz:</strong> Gute Prozesse verhindern Fehler oder erkennen sie fr&uuml;hzeitig (Poka Yoke)</li>
+      </ul>
+
+    </div>
+
+    <!-- ======================== BEISPIELE ======================== -->
+    <div class="tab-content" id="beispiele">
+
+      <h2>Praxisbeispiele zur Ablauforganisation</h2>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 1: Rechnungspr&uuml;fungsprozess</span>
+          <span class="ex-difficulty"><span class="badge-easy">Einfach</span></span>
+        </div>
+        <div class="ex-text">
+          <p>In einem mittelst&auml;ndischen Unternehmen geht eine Rechnung ein. Der Posteingang scannt die Rechnung und leitet sie per E-Mail an die Fachabteilung weiter. Die Fachabteilung pr&uuml;ft die Rechnung sachlich und gibt sie frei. Die freigegebene Rechnung wird an die Buchhaltung weitergeleitet, die die Zahlung anweist. Der gesamte Prozess dauert durchschnittlich 14 Tage.</p>
+          <p><strong>Analyse:</strong> Die reine Bearbeitungszeit betr&auml;gt ca. 30 Minuten (Scan 2 Min., Pr&uuml;fung 15 Min., Freigabe 5 Min., Buchung 8 Min.). Die restlichen fast 14 Tage sind Liege- und Transportzeit. Eine Digitalisierung des gesamten Prozesses (Workflow-System) k&ouml;nnte die Durchlaufzeit auf 1-2 Tage reduzieren.</p>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 2: Bestellprozess mit Engpass</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Handelsunternehmen hat folgende Bestellabwicklung: 1) Kunde gibt Bestellung auf (Website), 2) Bestellung wird automatisch im ERP erfasst, 3) Manuelle Bonit&auml;tspr&uuml;fung durch die Finanzabteilung, 4) Freigabe an das Lager, 5) Kommissionierung und Versand.</p>
+          <p>Die manuelle Bonit&auml;tspr&uuml;fung dauert 2-4 Stunden, da der Finanzmitarbeiter nur dreimal t&auml;glich die Pr&uuml;fungen durchf&uuml;hrt. Das Lager wartet in dieser Zeit auf Freigaben. Ab 15 Uhr eingehende Bestellungen werden erst am n&auml;chsten Tag bearbeitet.</p>
+          <p><strong>L&ouml;sungsansatz:</strong> Automatisierung der Bonit&auml;tspr&uuml;fung durch ein Regelwerk (z. B. Kunden unter 1.000 EUR Bestellvolumen und Zahlungserfahrung &gt; 12 Monate werden automatisch freigegeben). Nur Ausnahmef&auml;lle werden manuell gepr&uuml;ft.</p>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 3: Medienbruch in der Reisekostenabrechnung</span>
+          <span class="ex-difficulty"><span class="badge-hard">Fortgeschritten</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Mitarbeiter eines Unternehmens reichen ihre Reisekostenabrechnung in Papierform mit Belegen ein. Die Assistenz pr&uuml;ft die Belege manuell, reicht sie zum Vorgesetzten (Unterschrift), dann in die Buchhaltung (Erfassung im System), dann an den Gesch&auml;ftsf&uuml;hrer (Freigabe). Oft fehlen Belege oder die Betr&auml;ge sind falsch berechnet, was R&uuml;ckfragen ausl&ouml;st.</p>
+          <p><strong>L&ouml;sungsansatz:</strong> Einf&uuml;hrung einer digitalen Reisekosten-App: Mitarbeiter fotografieren Belege und geben Daten ein, das System pr&uuml;ft Plausibilit&auml;t, genehmigt automatisch bis 500 EUR, leitet gr&ouml;&szlig;ere Betr&auml;ge digital an die n&auml;chste Stufe weiter. Die Buchhaltung erh&auml;lt fertige Datens&auml;tze f&uuml;r die Verbuchung.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================== ÜBUNGEN ======================== -->
+    <div class="tab-content" id="uebungen">
+
+      <h2>&Uuml;bungen zur Ablauforganisation</h2>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 1</span>
+          <span class="ex-difficulty"><span class="badge-easy">Einfach</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmen stellt fest, dass die Bearbeitung eines Kundenauftrags durchschnittlich 8 Werktage dauert. Die reine Bearbeitungszeit betr&auml;gt 4 Stunden.</p>
+          <p><strong>Frage:</strong> Berechne den Anteil der Bearbeitungszeit an der Durchlaufzeit. Welche Zeitanteile dominieren? Nenne zwei konkrete Ma&szlig;nahmen zur Reduktion der Durchlaufzeit.</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Anteil der Bearbeitungszeit:</strong> 4 Stunden / (8 Tage x 8 Stunden) = 4/64 = 6,25 %. Die restlichen 93,75 % der Zeit sind Liege- und Transportzeit.</p>
+            <p><strong>Ma&szlig;nahmen:</strong></p>
+            <ol>
+              <li>Parallelisierung von Arbeitsschritten, die nicht voneinander abh&auml;ngen</li>
+              <li>Einf&uuml;hrung von Bearbeitungsfristen (z. B. jedes Postfach muss innerhalb von 4 Stunden bearbeitet werden)</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 2</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>In einem Unternehmen m&uuml;ssen alle Rechnungen &uuml;ber 5.000 EUR von drei Personen genehmigt werden: dem Abteilungsleiter, dem Bereichsleiter und der Gesch&auml;ftsf&uuml;hrung. Die Genehmigung erfolgt nacheinander. H&auml;ufig sind die Vorgesetzten nicht verf&uuml;gbar, sodass Rechnungen liegen bleiben.</p>
+          <p><strong>Frage:</strong> Welche Schwachstelle liegt vor? Wie k&ouml;nnte der Prozess optimiert werden? Zeichne in Worten einen verbesserten Ablauf.</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Schwachstelle:</strong> Flaschenhals durch sequenzielle Genehmigung und fehlende Stellvertreterregelung.</p>
+            <p><strong>Optimierung:</strong></p>
+            <ul>
+              <li>Stufenweise Freigrenzen einf&uuml;hren: Abteilungsleiter bis 5.000 EUR, Bereichsleiter bis 20.000 EUR, Gesch&auml;ftsf&uuml;hrung &uuml;ber 20.000 EUR</li>
+              <li>Elektronische Genehmigung mit Eskalation: Wenn eine Person nicht innerhalb von 24h genehmigt, geht es automatisch an die n&auml;chste Ebene</li>
+              <li>Vertretungsregelung festschreiben</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 3</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmen f&uuml;hrt eine interne Analyse durch und stellt fest, dass die Daten f&uuml;r einen neuen Kunden dreimal erfasst werden: einmal durch den Vertriebsmitarbeiter im CRM, einmal durch den Sachbearbeiter im ERP-System und einmal durch die Buchhaltung im Finanzsystem.</p>
+          <p><strong>Frage:</strong> Welches Problem liegt vor? Welche L&ouml;sung schl&auml;gst du vor? Welche Dimension der Ablauforganisation ist betroffen?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Problem:</strong> Doppelarbeit (Mehrfacherfassung) und potenzielle Medienbr&uuml;che zwischen den Systemen.</p>
+            <p><strong>L&ouml;sung:</strong> Integration der Systeme (CRM &rarr; ERP &rarr; Finanzbuchhaltung) durch Schnittstellen oder ein einheitliches ERP-System. Einmalige Erfassung, automatische Weitergabe.</p>
+            <p><strong>Betroffene Dimension:</strong> Raumdimension (Verteilung der Aufgaben auf mehrere Systeme/Stellen) und Logikdimension (fehlende Regel, dass nur einmal erfasst wird).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 4</span>
+          <span class="ex-difficulty"><span class="badge-hard">Schwierig</span></span>
+        </div>
+        <div class="ex-text">
+          <p>In einer Produktion werden Kleinteile in charge von 1.000 St&uuml;ck gefertigt. Die R&uuml;stzeit der Maschine betr&auml;gt 2 Stunden. Die reine Produktionszeit pro St&uuml;ck betr&auml;gt 3 Minuten. Der Kunde ben&ouml;tigt die Teile in unterschiedlichen Mengen (50 bis 500 St&uuml;ck) mit einer Lieferzeit von 5 Werktagen.</p>
+          <p><strong>Frage:</strong> Berechne die Gesamtzeit f&uuml;r eine Charge von 1.000 St&uuml;ck. Wie k&ouml;nnte die Losgr&ouml;&szlig;e optimiert werden, wenn die R&uuml;stkosten pro St&uuml;ck 50 EUR betragen?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Gesamtzeit:</strong> R&uuml;stzeit 120 Min. + Produktion (1.000 x 3 Min. = 3.000 Min.) = 3.120 Minuten = 52 Stunden = 6,5 Werktage.</p>
+            <p><strong>Optimierung:</strong> Die Losgr&ouml;&szlig;e ist zu gro&szlig;, wenn der Kunde nur 50-500 St&uuml;ck ben&ouml;tigt. Ans&auml;tze:</p>
+            <ul>
+              <li>Reduzierung der R&uuml;stzeit (SMED-Methode) erm&ouml;glicht kleinere Lose</li>
+              <li>Fertigung auf Bestellung statt auf Lager</li>
+              <li>Optimale Losgr&ouml;&szlig;e nach Andler berechnen</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 5</span>
+          <span class="ex-difficulty"><span class="badge-hard">Schwierig</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmen f&uuml;hrt ein Swimlane-Diagramm f&uuml;r den Auftragsabwicklungsprozess ein. Bisher wurden die Abl&auml;ufe nur textuell beschrieben. Nach der Einf&uuml;hrung zeigt sich, dass ein Auftrag durchschnittlich 17 &Uuml;bergaben zwischen Abteilungen durchl&auml;uft, bevor er abgeschlossen ist.</p>
+          <p><strong>Frage:</strong> Warum ist eine hohe Anzahl von &Uuml;bergaben problematisch? Welche Zielzahl w&auml;re realistisch? Welche Methode hilft, die Anzahl der &Uuml;bergaben zu reduzieren?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Problematik:</strong> Jede &Uuml;bergabe birgt Fehlerpotenzial (Informationsverlust, Missverst&auml;ndnisse), verursacht Liegezeit (Warten auf n&auml;chsten Bearbeiter) und erh&ouml;ht die Koordinationskosten.</p>
+            <p><strong>Zielzahl:</strong> 3-5 &Uuml;bergaben w&auml;ren f&uuml;r einen Standard-Auftragsprozess realistisch (z. B. Auftragserfassung, Kreditpr&uuml;fung, Lager/Produktion, Versand, Faktura).</p>
+            <p><strong>Methode:</strong> Business Process Reengineering (BPR) oder Prozessoptimierung mittels Lean Management. Ziel ist die Prozessverschlankung durch Zusammenlegung von Aufgaben und Reduzierung von Schnittstellen.</p>
+          </div>
+        </details>
+      </div>
+
+    </div>
+
+    <!-- ======================== QUIZ ======================== -->
+    <div class="tab-content" id="quiz">
+      <div class="quiz-section">
+        <h2>Quiz: Ablauforganisation</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </div>
+    </div>
+
+    <!-- ======================== FLASHCARDS ======================== -->
+    <div class="tab-content" id="flashcards">
+      <div class="flashcards-section">
+        <h2>Flashcards: Ablauforganisation</h2>
+        <p>Wiederhole die wichtigsten Begriffe mit Karteikarten.</p>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zur&uuml;ck</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const quizData = [
+      {
+        question: "Womit beschäftigt sich die Ablauforganisation?",
+        options: [
+          "Mit der dauerhaften Struktur eines Unternehmens",
+          "Mit der zeitlichen, räumlichen, mengenmäßigen und logischen Gestaltung von Arbeitsprozessen",
+          "Mit der Rechtsform eines Unternehmens",
+          "Mit der Finanzplanung"
+        ],
+        answer: 1,
+        explanation: "Die Ablauforganisation gestaltet die dynamischen Arbeits- und Informationsflüsse in vier Dimensionen: Zeit, Raum, Menge und Logik."
+      },
+      {
+        question: "Wie viele Dimensionen der Ablauforganisation gibt es?",
+        options: ["2", "3", "4", "5"],
+        answer: 2,
+        explanation: "Die vier Dimensionen der Ablauforganisation sind Zeit, Raum, Menge und Logik."
+      },
+      {
+        question: "Welches Diagramm ordnet Aktivitäten den zuständigen Abteilungen in Spalten zu?",
+        options: ["Organigramm", "Swimlane-Diagramm", "Gantt-Diagramm", "Netzplan"],
+        answer: 1,
+        explanation: "Ein Swimlane-Diagramm (auch Spaltendiagramm) ordnet Aktivitäten in Spalten (Swimlanes) den zuständigen Stellen oder Abteilungen zu."
+      },
+      {
+        question: "Welche Zeit macht in der Praxis oft den größten Anteil der Durchlaufzeit aus?",
+        options: ["Bearbeitungszeit", "Liegezeit", "Rüstzeit", "Kontrollzeit"],
+        answer: 1,
+        explanation: "Die reine Bearbeitungszeit beträgt oft nur 10-20 % der Durchlaufzeit. Liege- und Wartezeiten dominieren mit 60-80 %."
+      },
+      {
+        question: "Was ist ein Beispiel für einen Medienbruch?",
+        options: [
+          "Eine Bestellung wird per E-Mail empfangen und manuell in ein ERP-System übertragen",
+          "Ein Mitarbeiter nutzt zwei Bildschirme",
+          "Zwei Abteilungen nutzen dasselbe System",
+          "Ein Dokument wird per Cloud geteilt"
+        ],
+        answer: 0,
+        explanation: "Ein Medienbruch liegt vor, wenn zwischen zwei Systemen oder Medien gewechselt werden muss (z. B. Papier zu digital, E-Mail zu ERP)."
+      },
+      {
+        question: "Die Arbeitsvorbereitung umfasst...",
+        options: [
+          "Nur die Terminplanung",
+          "Arbeitsplanung, Terminplanung, Kapazitätsplanung und Bereitstellungsplanung",
+          "Nur die Maschinenauswahl",
+          "Nur die Materialbereitstellung"
+        ],
+        answer: 1,
+        explanation: "Die Arbeitsvorbereitung umfasst vier Bereiche: Arbeitsplanung, Terminplanung, Kapazitätsplanung und Bereitstellungsplanung."
+      },
+      {
+        question: "Welche Darstellungsform wird NICHT für die Ablauforganisation verwendet?",
+        options: ["Flussdiagramm", "Swimlane-Diagramm", "Organigramm", "Wertstromanalyse"],
+        answer: 2,
+        explanation: "Das Organigramm ist ein Werkzeug der Aufbauorganisation, nicht der Ablauforganisation."
+      },
+      {
+        question: "Ein Flaschenhals in einem Prozess liegt vor, wenn...",
+        options: [
+          "eine Stelle zum Engpass wird, weil alle Vorgänge über sie laufen",
+          "die Nachfrage geringer ist als die Kapazität",
+          "alle Schritte parallel laufen",
+          "keine Standardisierung vorhanden ist"
+        ],
+        answer: 0,
+        explanation: "Ein Flaschenhals (Engpass) entsteht, wenn eine Stelle oder Ressource die Kapazität des gesamten Prozesses begrenzt."
+      },
+      {
+        question: "Was ist keine typische Schwachstelle in der Ablauforganisation?",
+        options: [
+          "Doppelarbeiten",
+          "Schnittstellenprobleme",
+          "Klare Prozessstandards",
+          "Medienbrüche"
+        ],
+        answer: 2,
+        explanation: "Klare Prozessstandards sind ein Qualitätsmerkmal, keine Schwachstelle. Schwachstellen sind Medienbrüche, Doppelarbeiten und Schnittstellenprobleme."
+      },
+      {
+        question: "Welcher Grundsatz der Ablauforganisation besagt, dass Abläufe an veränderte Rahmenbedingungen anpassbar sein müssen?",
+        options: ["Wirtschaftlichkeit", "Transparenz", "Flexibilität", "Termintreue"],
+        answer: 2,
+        explanation: "Flexibilität bedeutet, dass Abläufe bei veränderten Bedingungen (neue Produkte, geänderte Nachfrage) angepasst werden können."
+      }
+    ];
+
+    const flashcards = [
+      {
+        term: "Ablauforganisation",
+        definition: "Gestaltung der Arbeits- und Informationsflüsse in einem Unternehmen in den Dimensionen Zeit, Raum, Menge und Logik.",
+        example: "Ein Bestellprozess mit den Schritten: Bestellung erfassen, prüfen, freigeben, versenden."
+      },
+      {
+        term: "Durchlaufzeit",
+        definition: "Gesamtzeit von Beginn bis Abschluss eines Prozesses. Setzt sich zusammen aus Bearbeitungs-, Liege-, Transport- und Kontrollzeit.",
+        example: "Bearbeitungszeit 4h, Durchlaufzeit 8 Tage => Anteil 6,25 %."
+      },
+      {
+        term: "Swimlane-Diagramm",
+        definition: "Darstellungsform der Ablauforganisation, bei der Aktivitäten in Spalten den zuständigen Stellen/Abteilungen zugeordnet werden.",
+        example: "Vertriebsspalte: Angebot erstellen; Lagerspalte: Ware kommissionieren."
+      },
+      {
+        term: "Medienbruch",
+        definition: "Wechsel zwischen unterschiedlichen Medien oder Systemen während eines Prozesses, der zu Effizienzverlusten führt.",
+        example: "Bestellung per E-Mail erhalten, dann manuell ins ERP-System übertragen."
+      },
+      {
+        term: "Flaschenhals (Engpass)",
+        definition: "Stelle in einem Prozess, die die Gesamtkapazität begrenzt, weil alle Vorgänge über sie laufen müssen.",
+        example: "Eine manuelle Bonitätsprüfung, die nur 3x täglich durchgeführt wird."
+      },
+      {
+        term: "Arbeitsvorbereitung",
+        definition: "Planung der Produktionsabläufe: Arbeitsplanung, Terminplanung, Kapazitätsplanung, Bereitstellungsplanung.",
+        example: "Festlegung, welche Maschine für einen Auftrag verwendet wird."
+      },
+      {
+        term: "Parallelisierung",
+        definition: "Gleichzeitige Ausführung von Arbeitsschritten, die nicht voneinander abhängen, zur Reduktion der Durchlaufzeit.",
+        example: "Versandvorbereitung und Rechnungsstellung können parallel erfolgen."
+      },
+      {
+        term: "Prozessoptimierung",
+        definition: "Systematische Verbesserung von Geschäftsprozessen durch Analyse, Neugestaltung und Automatisierung.",
+        example: "Automatisierung einer Bonitätsprüfung durch Regelwerk reduziert Durchlaufzeit von 4h auf 5 Min."
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof initQuiz !== 'undefined' && document.getElementById('quiz-container')) {
+        initQuiz(quizData);
+      }
+      if (typeof initFlashcards !== 'undefined' && document.getElementById('flashcard-container')) {
+        initFlashcards(flashcards);
+      }
+    });
+  </script>
+</body>
+</html>

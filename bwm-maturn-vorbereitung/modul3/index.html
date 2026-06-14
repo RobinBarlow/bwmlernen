@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BWM Maturavorbereitung - Modul 3: Betriebliche Funktionen</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+
+      <!-- Modul 1 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 2 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 3 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="./index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="./marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="./marktforschung.html">Marktforschung</a></li>
+          <li><a href="./produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="./preispolitik.html">Preispolitik</a></li>
+          <li><a href="./distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="./kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="./beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="./lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="./abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 4 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 5 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 6 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content" data-page-id="modul3">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">›</span>
+      <span class="current">Modul 3: Betriebliche Funktionen</span>
+    </div>
+
+    <!-- Module Hero -->
+    <section class="module-hero">
+      <h1>Modul 3: Betriebliche Funktionen</h1>
+      <p class="mod-desc">
+        Grundlagen des Marketings und der Beschaffung &mdash; von der Marktforschung &uuml;ber die 4 Ps des Marketing-Mix
+        bis hin zu Beschaffungsstrategien, Lagerhaltung und der ABC-Analyse.
+      </p>
+      <span class="mod-pool">Themenpool 3 &middot; Betriebliche Funktionen</span>
+    </section>
+
+    <!-- Meta Info Bar -->
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Die 4 S&auml;ulen des Marketing-Mix verstehen und anwenden</li>
+          <li>Methoden der Marktforschung unterscheiden k&ouml;nnen</li>
+          <li>Preis-, Produkt-, Distributions- und Kommunikationsstrategien kennen</li>
+          <li>Beschaffungsprozesse und Lagerkennzahlen berechnen</li>
+          <li>Die ABC-Analyse als Instrument der Materialwirtschaft einsetzen</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128218;</span>
+          9 Themen
+        </span>
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#9200;</span>
+          ca. 415 Min
+        </span>
+      </div>
+    </div>
+
+    <!-- Page Progress -->
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span>Lernfortschritt</span>
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Recommended Learning Order -->
+    <section class="content-section">
+      <h2>Empfohlene Lernreihenfolge</h2>
+      <p>
+        Die Themen bauen logisch aufeinander auf. Beginne mit dem Marketing-Mix als &Uuml;berblick,
+        vertiefe dann die Marktforschung und arbeite dich anschlie&szlig;end durch die vier Instrumente
+        des Marketing-Mix. Danach folgen die beschaffungsorientierten Themen.
+      </p>
+      <ol style="margin-top:0.8rem;">
+        <li><strong>Marketing-Mix</strong> &mdash; Grundverst&auml;ndnis der 4-Ps-Struktur</li>
+        <li><strong>Marktforschung</strong> &mdash; Datenbasis f&uuml;r alle Marketing-Entscheidungen</li>
+        <li><strong>Produktpolitik</strong> &mdash; Das Produkt als Kern jeder Marketing-Strategie</li>
+        <li><strong>Preispolitik</strong> &mdash; Preisstrategien und Preisfindung</li>
+        <li><strong>Distributionspolitik</strong> &mdash; Vertriebswege und Logistik</li>
+        <li><strong>Kommunikationspolitik</strong> &mdash; Werbung, PR und moderne Kan&auml;le</li>
+        <li><strong>Beschaffungspolitik</strong> &mdash; Einkauf und Lieferantenmanagement</li>
+        <li><strong>Lagerhaltung</strong> &mdash; Lagerkennzahlen und Bestelloptimierung</li>
+        <li><strong>ABC-Analyse</strong> &mdash; Klassifikation von Artikeln nach Wertsch&ouml;pfung</li>
+      </ol>
+    </section>
+
+    <!-- Topic Cards -->
+    <section class="content-section">
+      <h2>Themen im &Uuml;berblick</h2>
+
+      <!-- 1. Marketing-Mix -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128230;</div>
+        <div class="tc-info">
+          <div class="tc-title">Marketing-Mix</div>
+          <div class="tc-desc">Die 4 Ps (Product, Price, Place, Promotion) als Grundger&uuml;st des Marketings &mdash; Zusammenspiel der Instrumente, strategische Ausrichtung.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 60 Min</span>
+            <span>Kernbereich</span>
+          </div>
+        </div>
+        <a href="./marketing-mix.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- 2. Marktforschung -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128200;</div>
+        <div class="tc-info">
+          <div class="tc-title">Marktforschung</div>
+          <div class="tc-desc">Prim&auml;r- und Sekund&auml;rforschung, quantitative und qualitative Methoden, Fragebogengestaltung, Marktanalyse.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 40 Min</span>
+            <span>Grundlage</span>
+          </div>
+        </div>
+        <a href="./marktforschung.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- 3. Produktpolitik -->
+      <div class="topic-card">
+        <div class="tc-icon">&#127991;</div>
+        <div class="tc-info">
+          <div class="tc-title">Produktpolitik</div>
+          <div class="tc-desc">Produktgestaltung, Markenpolitik, Produktlebenszyklus, Sortimentspolitik, Produktinnovation und -variation.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 45 Min</span>
+            <span>Marketing-Mix</span>
+          </div>
+        </div>
+        <a href="./produktpolitik.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- 4. Preispolitik -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128176;</div>
+        <div class="tc-info">
+          <div class="tc-title">Preispolitik</div>
+          <div class="tc-desc">Preisstrategien (Skimming, Penetration), Preisdifferenzierung, Preiselastizit&auml;t, Break-Even-Preis.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 50 Min</span>
+            <span>Marketing-Mix</span>
+          </div>
+        </div>
+        <a href="./preispolitik.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- 5. Distributionspolitik -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128666;</div>
+        <div class="tc-info">
+          <div class="tc-title">Distributionspolitik</div>
+          <div class="tc-desc">Direkter und indirekter Vertrieb, Absatzmittler, Vertriebswege, E-Commerce, Logistik und Supply Chain Management.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 40 Min</span>
+            <span>Marketing-Mix</span>
+          </div>
+        </div>
+        <a href="./distributionspolitik.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- 6. Kommunikationspolitik -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128226;</div>
+        <div class="tc-info">
+          <div class="tc-title">Kommunikationspolitik</div>
+          <div class="tc-desc">Werbung, &Ouml;ffentlichkeitsarbeit (PR), Verkaufsf&ouml;rderung, Social Media, Influencer-Marketing, Kommunikationsmix.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 45 Min</span>
+            <span>Marketing-Mix</span>
+          </div>
+        </div>
+        <a href="./kommunikationspolitik.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- 7. Beschaffungspolitik -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128260;</div>
+        <div class="tc-info">
+          <div class="tc-title">Beschaffungspolitik</div>
+          <div class="tc-desc">Einkaufsprozesse, Make or Buy, Lieferantenbewertung, optimale Bestellmenge (Andler-Formel), Beschaffungsstrategien.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 50 Min</span>
+            <span>Beschaffung</span>
+          </div>
+        </div>
+        <a href="./beschaffungspolitik.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- 8. Lagerhaltung -->
+      <div class="topic-card">
+        <div class="tc-icon">&#127963;</div>
+        <div class="tc-info">
+          <div class="tc-title">Lagerhaltung</div>
+          <div class="tc-desc">Lagerarten, Meldebestand, Sicherheitsbestand, Lagerkennzahlen, Just-in-Time, Optimierung der Lagerbest&auml;nde.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 45 Min</span>
+            <span>Beschaffung</span>
+          </div>
+        </div>
+        <a href="./lagerhaltung.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- 9. ABC-Analyse -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128203;</div>
+        <div class="tc-info">
+          <div class="tc-title">ABC-Analyse</div>
+          <div class="tc-desc">Klassifikation von Artikeln nach Wertsch&ouml;pfung, A-/B-/C-Artikel, Konsequenzen f&uuml;r Beschaffung und Lagerhaltung.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 40 Min</span>
+            <span>Beschaffung</span>
+          </div>
+        </div>
+        <a href="./abc-analyse.html" class="tc-btn">Lernen</a>
+      </div>
+    </section>
+
+    <!-- Zusammenfassung -->
+    <section class="summary-section">
+      <h2>Pr&uuml;fungsrelevanz</h2>
+      <p>
+        Modul 3 geh&ouml;rt zu den umfangreichsten Themenpools der Matura. Besonders wichtig sind:
+      </p>
+      <ul>
+        <li>Die vier Instrumente des Marketing-Mix im Detail</li>
+        <li>Unterschied zwischen prim&auml;rer und sekund&auml;rer Marktforschung</li>
+        <li>Preisstrategien (Skimming vs. Penetration) und Preisdifferenzierung</li>
+        <li>Make-or-Buy-Entscheidungen und die optimale Bestellmenge</li>
+        <li>Berechnung von Meldebestand, Sicherheitsbestand und Lagerkennzahlen</li>
+        <li>Durchf&uuml;hrung und Interpretation einer ABC-Analyse</li>
+      </ul>
+      <button class="print-btn" onclick="window.print()">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        &Uuml;bersicht drucken
+      </button>
+    </section>
+
+    <!-- Letzte Aktivit&auml;t -->
+    <section class="recent-activity">
+      <h2 class="section-title">Letzte Aktivit&auml;t</h2>
+      <div class="activity-list" id="activityList">
+        <p class="activity-empty">Noch keine Aktivit&auml;t. Starte ein Quiz oder lerne mit Karteikarten!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../main.js"></script>
+</body>
+</html>

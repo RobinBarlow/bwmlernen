@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul 4: Organisation &amp; Rechtsformen - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+
+      <!-- Modul 1 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 2 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 3 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 4 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 5 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 6 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content" data-page-id="modul4">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">&#9654;</span>
+      <span class="current">Modul 4</span>
+    </div>
+
+    <!-- Module Hero -->
+    <section class="module-hero">
+      <h1>Modul 4: Organisation &amp; Rechtsformen</h1>
+      <p class="mod-desc">
+        Strukturen und Prozesse in Unternehmen verstehen: Von der Aufbauorganisation &uuml;ber
+        Projektmanagement bis hin zu Gesellschaftsformen und Produktionsfaktoren.
+      </p>
+      <span class="mod-pool">Themenpool 4 &mdash; Organisation</span>
+    </section>
+
+    <!-- Meta Info -->
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Organisationsformen unterscheiden und bewerten k&ouml;nnen</li>
+          <li>Aufbau- und Ablauforganisation voneinander abgrenzen</li>
+          <li>Projektmanagement-Methoden anwenden</li>
+          <li>Rechtsformen von Unternehmen vergleichen</li>
+          <li>Produktionsfaktoren und deren Zusammenspiel erkl&auml;ren</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128218;</span>
+          5 Themen
+        </span>
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#9200;</span>
+          ca. 225 Min.
+        </span>
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128221;</span>
+          Themenpool 4
+        </span>
+      </div>
+    </div>
+
+    <!-- Topic List -->
+    <h2>Themen</h2>
+    <p style="color:var(--text-secondary);margin-bottom:1rem;">
+      Klicke auf ein Thema, um mit dem Lernen zu beginnen. Die empfohlene Reihenfolge findest du
+      im Abschnitt &quot;Empfohlene Lernreihenfolge&quot; weiter unten.
+    </p>
+
+    <div class="topic-card">
+      <div class="tc-icon">&#128203;</div>
+      <div class="tc-info">
+        <div class="tc-title">Aufbauorganisation</div>
+        <div class="tc-desc">Organigramm, Leitungssysteme (Linie, Stab, Matrix), Stellenbildung, Spartenorganisation, Gliederungsprinzipien.</div>
+        <div class="tc-meta">
+          <span>&#9200; ca. 55 Min.</span>
+          <span>&#128196; Kernbereich</span>
+        </div>
+      </div>
+      <a href="aufbauorganisation.html" class="tc-btn">Lernen</a>
+    </div>
+
+    <div class="topic-card">
+      <div class="tc-icon">&#128200;</div>
+      <div class="tc-info">
+        <div class="tc-title">Ablauforganisation</div>
+        <div class="tc-desc">Prozessorganisation, Arbeitsabl&auml;ufe, Flussdiagramme, Arbeitsvorbereitung, Schnittstellenmanagement.</div>
+        <div class="tc-meta">
+          <span>&#9200; ca. 45 Min.</span>
+          <span>&#128196; Kernbereich</span>
+        </div>
+      </div>
+      <a href="ablauforganisation.html" class="tc-btn">Lernen</a>
+    </div>
+
+    <div class="topic-card">
+      <div class="tc-icon">&#128202;</div>
+      <div class="tc-info">
+        <div class="tc-title">Projektorganisation</div>
+        <div class="tc-desc">Projektdefinition, Projektphasen, Gantt-Diagramm, Netzplantechnik, Projektteam-Rollen, Meilensteine.</div>
+        <div class="tc-meta">
+          <span>&#9200; ca. 50 Min.</span>
+          <span>&#128196; Kernbereich</span>
+        </div>
+      </div>
+      <a href="projektorganisation.html" class="tc-btn">Lernen</a>
+    </div>
+
+    <div class="topic-card">
+      <div class="tc-icon">&#127970;</div>
+      <div class="tc-info">
+        <div class="tc-title">Gesellschaftsformen</div>
+        <div class="tc-desc">Einzelunternehmen, OG, KG, GmbH, AG, Genossenschaft &mdash; Haftung, Kapitalaufbringung, Gesch&auml;ftsf&uuml;hrung und Rechtsgrundlagen.</div>
+        <div class="tc-meta">
+          <span>&#9200; ca. 40 Min.</span>
+          <span>&#128196; Kernbereich</span>
+        </div>
+      </div>
+      <a href="gesellschaftsformen.html" class="tc-btn">Lernen</a>
+    </div>
+
+    <div class="topic-card">
+      <div class="tc-icon">&#9881;&#65039;</div>
+      <div class="tc-info">
+        <div class="tc-title">Produktionsfaktoren</div>
+        <div class="tc-desc">Elementarfaktoren (Arbeit, Betriebsmittel, Werkstoffe) und dispositive Faktoren, Produktionsfunktionen, Substitutionsm&ouml;glichkeiten.</div>
+        <div class="tc-meta">
+          <span>&#9200; ca. 35 Min.</span>
+          <span>&#128196; Kernbereich</span>
+        </div>
+      </div>
+      <a href="produktionsfaktoren.html" class="tc-btn">Lernen</a>
+    </div>
+
+    <!-- Empfohlene Lernreihenfolge -->
+    <h2>Empfohlene Lernreihenfolge</h2>
+    <p style="color:var(--text-secondary);margin-bottom:1rem;">
+      Die Themen bauen thematisch aufeinander auf. F&uuml;r ein optimales Verst&auml;ndnis empfehlen wir
+      diese Reihenfolge:
+    </p>
+
+    <div class="summary-section">
+      <ol style="margin:0;padding-left:1.5rem;">
+        <li style="padding:0.5rem 0;border-bottom:1px solid var(--border-light);">
+          <strong>Aufbauorganisation</strong> &mdash;
+          Grundlegende Strukturen und Hierarchien verstehen (55 Min.)
+        </li>
+        <li style="padding:0.5rem 0;border-bottom:1px solid var(--border-light);">
+          <strong>Ablauforganisation</strong> &mdash;
+          Prozesse und Arbeitsabl&auml;ufe in die bestehende Struktur einordnen (45 Min.)
+        </li>
+        <li style="padding:0.5rem 0;border-bottom:1px solid var(--border-light);">
+          <strong>Projektorganisation</strong> &mdash;
+          Zeitlich befristete Aufbau- und Ablaufstrukturen f&uuml;r Projekte (50 Min.)
+        </li>
+        <li style="padding:0.5rem 0;border-bottom:1px solid var(--border-light);">
+          <strong>Gesellschaftsformen</strong> &mdash;
+          Rechtliche Rahmenbedingungen f&uuml;r Unternehmen (40 Min.)
+        </li>
+        <li style="padding:0.5rem 0;">
+          <strong>Produktionsfaktoren</strong> &mdash;
+          Einsatz und Kombination von Ressourcen im Unternehmen (35 Min.)
+        </li>
+      </ol>
+      <p style="margin-top:1rem;font-size:0.85rem;color:var(--text-muted);">
+        <strong>Gesamtzeit:</strong> ca. 225 Minuten (ca. 3 Stunden 45 Minuten)
+      </p>
+    </div>
+
+    <!-- Letzte Aktivit&auml;t -->
+    <section class="recent-activity" style="margin-top:2rem;">
+      <h2 class="section-title">Letzte Aktivit&auml;t</h2>
+      <div class="activity-list" id="activityList">
+        <p class="activity-empty">Noch keine Aktivit&auml;t in diesem Modul. Starte ein Thema!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../main.js"></script>
+</body>
+</html>

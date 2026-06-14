@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projektorganisation - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="projektorganisation.html" class="active">Projektorganisation</a></li>
+          <li><a href="gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m4_projektorganisation">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">&#9654;</span>
+      <a href="index.html">Modul 4</a>
+      <span class="sep">&#9654;</span>
+      <span class="current">Projektorganisation</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Projektorganisation</h1>
+      <p style="color:var(--text-secondary);">Zeitlich befristete Aufbau- und Ablaufstrukturen f&uuml;r einmalige, komplexe Vorhaben.</p>
+    </div>
+
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Projekte von Routineaufgaben abgrenzen</li>
+          <li>Die f&uuml;nf Projektphasen beschreiben</li>
+          <li>Die drei Formen der Projektorganisation unterscheiden</li>
+          <li>Projektstrukturplan, Netzplan und Gantt-Diagramm erkl&auml;ren</li>
+          <li>Meilensteine und kritische Pfade identifizieren</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat"><span class="meta-stat-icon">&#9200;</span>ca. 50 Min.</span>
+        <span class="meta-stat"><span class="meta-stat-icon">&#128202;</span>Gantt &amp; Netzplan</span>
+        <span class="meta-stat"><span class="meta-stat-icon">&#128196;</span>Themenpool 4</span>
+      </div>
+    </div>
+
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn" data-tab="theorie">&#128214; Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">&#127775; Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">&#9997;&#65039; &Uuml;bungen</button>
+      <button class="tab-btn" data-tab="quiz">&#128220; Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">&#128161; Flashcards</button>
+    </nav>
+
+    <!-- ======================== THEORIE ======================== -->
+    <div class="tab-content" id="theorie">
+
+      <h2>1. Was ist ein Projekt?</h2>
+
+      <div class="def-box">
+        <strong>Definition (nach DIN 69901):</strong> Ein Projekt ist ein Vorhaben, das im Wesentlichen durch die Einmaligkeit der Bedingungen in ihrer Gesamtheit gekennzeichnet ist, z. B. Zielvorgabe, zeitliche, finanzielle oder personelle Begrenzung sowie Abgrenzung gegen&uuml;ber anderen Vorhaben.
+      </div>
+
+      <p>Die wesentlichen Merkmale eines Projekts sind:</p>
+      <ul>
+        <li><strong>Einmaligkeit:</strong> Jedes Projekt ist in dieser Form einzigartig (kein Routinevorgang)</li>
+        <li><strong>Definierte Ziele:</strong> Das Projekt hat klare, messbare Ziele (Soll-Zustand)</li>
+        <li><strong>Zeitliche Befristung:</strong> Klarer Start- und Endtermin</li>
+        <li><strong>Begrenzte Ressourcen:</strong> Budget, Personal und Material sind limitiert</li>
+        <li><strong>Organisatorische Abgrenzung:</strong> Das Projekt hat einen eigenen Projektleiter und ein eigenes Team</li>
+        <li><strong>Komplexit&auml;t:</strong> Das Vorhaben umfasst mehrere Teilaufgaben und Schnittstellen</li>
+        <li><strong>Risiken:</strong> Aufgrund der Einmaligkeit bestehen Unsicherheiten und Risiken</li>
+      </ul>
+
+      <div class="merksatz-box">
+        <p><strong>Merke:</strong> Ein Projekt unterscheidet sich von Routineaufgaben durch seine Einmaligkeit, Komplexit&auml;t und zeitliche Befristung. Nicht jedes Vorhaben ist ein Projekt &mdash; die t&auml;gliche Auftragsbearbeitung ist es nicht.</p>
+      </div>
+
+      <h2>2. Projektphasen (Projektlebenszyklus)</h2>
+      <p>Projekte durchlaufen typischerweise f&uuml;nf Phasen:</p>
+
+      <h3>Phase 1: Initiierung (Projektstart)</h3>
+      <ul>
+        <li>Definition der Projektziele (SMART: spezifisch, messbar, akzeptiert, realistisch, terminiert)</li>
+        <li>Durchf&uuml;hrbarkeitsstudie (Machbarkeitspr&uuml;fung)</li>
+        <li>Erstellung des Projektauftrags (Project Charter)</li>
+        <li>Bestimmung des Projektleiters und des Kernteams</li>
+      </ul>
+
+      <h3>Phase 2: Planung</h3>
+      <ul>
+        <li>Erstellung des Projektstrukturplans (PSP)</li>
+        <li>Terminplanung (Gantt-Diagramm, Netzplan)</li>
+        <li>Ressourcenplanung (Personal, Budget, Material)</li>
+        <li>Risikoanalyse und -bewertung</li>
+      </ul>
+
+      <h3>Phase 3: Durchf&uuml;hrung (Realisierung)</h3>
+      <ul>
+        <li>Steuerung der Projektaktivit&auml;ten</li>
+        <li>Qualit&auml;tssicherung</li>
+        <li>Statuskontrollen und Reporting</li>
+        <li>Projektteam-Meetings und Kommunikation</li>
+      </ul>
+
+      <h3>Phase 4: &Uuml;berwachung und Steuerung (parallel zur Durchf&uuml;hrung)</h3>
+      <ul>
+        <li>Soll-Ist-Vergleich (Termine, Kosten, Qualit&auml;t)</li>
+        <li>Abweichungsanalyse und Steuerungsma&szlig;nahmen</li>
+        <li>&Auml;nderungsmanagement (Change Requests)</li>
+      </ul>
+
+      <h3>Phase 5: Projektabschluss</h3>
+      <ul>
+        <li>&Uuml;bergabe der Projektergebnisse an den Auftraggeber</li>
+        <li>Abschlussbericht und Dokumentation</li>
+        <li>Projektabschlussfeier und Team-Aufl&ouml;sung</li>
+        <li>Lessons Learned (Wissenstransfer)</li>
+      </ul>
+
+      <h2>3. Formen der Projektorganisation</h2>
+      <p>Je nach Einbindung in die Unternehmensstruktur unterscheidet man drei Grundformen:</p>
+
+      <h3>3.1 Reine Projektorganisation</h3>
+      <p>Das Projektteam wird f&uuml;r die Dauer des Projekts vollst&auml;ndig aus der Linie herausgel&ouml;st. Die Teammitglieder arbeiten ausschlie&szlig;lich an diesem Projekt. Der Projektleiter hat volle Weisungsbefugnis.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vorteile</th><th>Nachteile</th></tr></thead>
+          <tbody>
+            <tr><td>Volle Konzentration auf das Projekt</td><td>Ressourcen werden nur tempor&auml;r genutzt</td></tr>
+            <tr><td>Starke Identifikation mit dem Projekt</td><td>Wiedereingliederung nach Projektende ist schwierig</td></tr>
+            <tr><td>Klare Weisungsbefugnis des Projektleiters</td><td>Hohe Kosten durch parallele Strukturen</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.2 Einfluss-Projektorganisation</h3>
+      <p>Der Projektleiter hat nur koordinierende Aufgaben, aber keine disziplinarische Weisungsbefugnis gegen&uuml;ber den Teammitgliedern. Die Teammitglieder bleiben in ihren Linienabteilungen.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vorteile</th><th>Nachteile</th></tr></thead>
+          <tbody>
+            <tr><td>Geringe zus&auml;tzliche Kosten</td><td>Projektleiter hat keine Macht gegen&uuml;ber der Linie</td></tr>
+            <tr><td>Flexibler Einsatz der Mitarbeiter</td><td>Projektarbeit hat oft geringere Priorit&auml;t als Linient&auml;tigkeit</td></tr>
+            <tr><td>Keine Wiedereingliederungsprobleme</td><td>Langsame Entscheidungswege</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.3 Matrix-Projektorganisation</h3>
+      <p>Kombination aus reiner und Einfluss-Projektorganisation. Der Projektleiter hat budget- und fachliche Verantwortung, der Linienvorgesetzte ist f&uuml;r die personelle Verf&uuml;gbarkeit verantwortlich.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Vorteile</th><th>Nachteile</th></tr></thead>
+          <tbody>
+            <tr><td>Gute Ressourcennutzung</td><td>Doppelunterstellung der Mitarbeiter</td></tr>
+            <tr><td>Flexibel und anpassungsf&auml;hig</td><td>Konflikte zwischen Projekt- und Linienleitung</td></tr>
+            <tr><td>Wissenstransfer zwischen Projekten und Linie</td><td>Hoher Koordinationsaufwand</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Projektstrukturplan (PSP)</h2>
+      <p>Der Projektstrukturplan zerlegt das Projekt in &uuml;berschaubare Teilaufgaben (Arbeitspakete). Er ist die Grundlage f&uuml;r alle weiteren Planungen (Termine, Kosten, Ressourcen).</p>
+      <p>Der PSP folgt dem Prinzip: <strong>Gliedere das Projekt in Teilprojekte, diese in Arbeitspakete und diese ggf. weiter in Aufgaben.</strong> Ein Arbeitspaket ist die kleinste Planungseinheit, die einer verantwortlichen Person zugeordnet werden kann.</p>
+
+      <div class="merksatz-box">
+        <p><strong>100%-Regel:</strong> Die Summe aller Arbeitspakete eines Projektstrukturplans muss 100 % des Projektumfangs abdecken. Nichts darf vergessen werden, nichts darf doppelt vorkommen.</p>
+      </div>
+
+      <h2>5. Netzplantechnik</h2>
+      <p>Die Netzplantechnik (NPT) stellt die logischen Abh&auml;ngigkeiten zwischen den Aktivit&auml;ten eines Projekts grafisch dar. Jede Aktivit&auml;t wird als Kasten dargestellt, die Pfeile zeigen die Abh&auml;ngigkeiten (Vorg&auml;nger/Nachfolger).</p>
+      <p>Wichtige Begriffe der Netzplantechnik:</p>
+      <ul>
+        <li><strong>Fr&uuml;hester Anfangszeitpunkt (FAZ):</strong> Fr&uuml;hester Termin, an dem eine Aktivit&auml;t beginnen kann</li>
+        <li><strong>Fr&uuml;hester Endzeitpunkt (FEZ):</strong> FAZ + Dauer der Aktivit&auml;t</li>
+        <li><strong>Sp&auml;tester Endzeitpunkt (SEZ):</strong> Sp&auml;tester Termin, an dem die Aktivit&auml;t enden darf, ohne den Gesamttermin zu gef&auml;hrden</li>
+        <li><strong>Sp&auml;tester Anfangszeitpunkt (SAZ):</strong> SEZ - Dauer</li>
+        <li><strong>Pufferzeit (GP):</strong> SEZ - FEZ = SAZ - FAZ (Zeitreserve, um die eine Aktivit&auml;t verz&ouml;gert werden darf)</li>
+        <li><strong>Kritischer Pfad:</strong> Die Kette von Aktivit&auml;ten mit der l&auml;ngsten Gesamtdauer und null Pufferzeit. Jede Verz&ouml;gerung auf dem kritischen Pfad verz&ouml;gert das gesamte Projekt.</li>
+      </ul>
+
+      <h2>6. Gantt-Diagramm</h2>
+      <p>Das Gantt-Diagramm (auch Balkenplan) ist die verbreitetste Darstellungsform der Terminplanung. Aktivit&auml;ten werden als horizontale Balken auf einer Zeitachse dargestellt. Die L&auml;nge des Balkens entspricht der Dauer der Aktivit&auml;t. Meilensteine werden als Rauten oder Dreiecke markiert.</p>
+
+      <div class="svg-diagram">
+        <svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" style="font-family:Arial,sans-serif;">
+          <!-- Header -->
+          <rect x="0" y="0" width="240" height="35" fill="#003E7E"/>
+          <text x="120" y="24" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">Arbeitspaket</text>
+          <rect x="240" y="0" width="40" height="35" fill="#003E7E" stroke="#fff" stroke-width="0.5"/>
+          <text x="260" y="22" text-anchor="middle" fill="#fff" font-size="9">KW 1</text>
+          <rect x="280" y="0" width="40" height="35" fill="#003E7E" stroke="#fff" stroke-width="0.5"/>
+          <text x="300" y="22" text-anchor="middle" fill="#fff" font-size="9">KW 2</text>
+          <rect x="320" y="0" width="40" height="35" fill="#003E7E" stroke="#fff" stroke-width="0.5"/>
+          <text x="340" y="22" text-anchor="middle" fill="#fff" font-size="9">KW 3</text>
+          <rect x="360" y="0" width="40" height="35" fill="#003E7E" stroke="#fff" stroke-width="0.5"/>
+          <text x="380" y="22" text-anchor="middle" fill="#fff" font-size="9">KW 4</text>
+          <rect x="400" y="0" width="40" height="35" fill="#003E7E" stroke="#fff" stroke-width="0.5"/>
+          <text x="420" y="22" text-anchor="middle" fill="#fff" font-size="9">KW 5</text>
+          <rect x="440" y="0" width="40" height="35" fill="#003E7E" stroke="#fff" stroke-width="0.5"/>
+          <text x="460" y="22" text-anchor="middle" fill="#fff" font-size="9">KW 6</text>
+          <rect x="480" y="0" width="40" height="35" fill="#003E7E" stroke="#fff" stroke-width="0.5"/>
+          <text x="500" y="22" text-anchor="middle" fill="#fff" font-size="9">KW 7</text>
+          <rect x="520" y="0" width="40" height="35" fill="#003E7E" stroke="#fff" stroke-width="0.5"/>
+          <text x="540" y="22" text-anchor="middle" fill="#fff" font-size="9">KW 8</text>
+          <rect x="560" y="0" width="40" height="35" fill="#003E7E" stroke="#fff" stroke-width="0.5"/>
+          <text x="580" y="22" text-anchor="middle" fill="#fff" font-size="9">KW 9</text>
+          <rect x="600" y="0" width="40" height="35" fill="#003E7E" stroke="#fff" stroke-width="0.5"/>
+          <text x="620" y="22" text-anchor="middle" fill="#fff" font-size="9">KW10</text>
+          <rect x="640" y="0" width="40" height="35" fill="#003E7E" stroke="#fff" stroke-width="0.5"/>
+          <text x="660" y="22" text-anchor="middle" fill="#fff" font-size="9">KW11</text>
+          <rect x="680" y="0" width="40" height="35" fill="#003E7E" stroke="#fff" stroke-width="0.5"/>
+          <text x="700" y="22" text-anchor="middle" fill="#fff" font-size="9">KW12</text>
+
+          <!-- Grid lines -->
+          <line x1="240" y1="35" x2="240" y2="380" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="280" y1="35" x2="280" y2="380" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="320" y1="35" x2="320" y2="380" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="360" y1="35" x2="360" y2="380" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="400" y1="35" x2="400" y2="380" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="440" y1="35" x2="440" y2="380" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="480" y1="35" x2="480" y2="380" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="520" y1="35" x2="520" y2="380" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="560" y1="35" x2="560" y2="380" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="600" y1="35" x2="600" y2="380" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="640" y1="35" x2="640" y2="380" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="680" y1="35" x2="680" y2="380" stroke="#ddd" stroke-width="0.5"/>
+
+          <!-- Task labels -->
+          <text x="10" y="62" fill="#003E7E" font-weight="bold" font-size="10">Planung</text>
+          <text x="20" y="82" fill="#333" font-size="9">Anforderung</text>
+          <text x="20" y="112" fill="#333" font-size="9">Konzept</text>
+          <text x="10" y="142" fill="#003E7E" font-weight="bold" font-size="10">Entwicklung</text>
+          <text x="20" y="162" fill="#333" font-size="9">Design</text>
+          <text x="20" y="192" fill="#333" font-size="9">Implementierung</text>
+          <text x="20" y="222" fill="#333" font-size="9">Test</text>
+          <text x="10" y="252" fill="#003E7E" font-weight="bold" font-size="10">Abschluss</text>
+          <text x="20" y="272" fill="#333" font-size="9">Dokumentation</text>
+          <text x="20" y="302" fill="#333" font-size="9">Rollout</text>
+
+          <!-- Milestone row -->
+          <text x="20" y="340" fill="#D4A017" font-weight="bold" font-size="10">Meilensteine</text>
+          <text x="20" y="365" fill="#666" font-size="8">M1: Start</text>
+          <text x="180" y="365" fill="#666" font-size="8">M2: Konzept OK</text>
+          <text x="400" y="365" fill="#666" font-size="8">M3: Test abgeschl.</text>
+          <text x="570" y="365" fill="#666" font-size="8">M4: Go-Live</text>
+
+          <!-- Bars -->
+          <rect x="250" y="70" width="100" height="14" rx="3" fill="#4A90D9" opacity="0.8"/>
+          <rect x="360" y="100" width="80" height="14" rx="3" fill="#4A90D9" opacity="0.8"/>
+
+          <rect x="450" y="150" width="80" height="14" rx="3" fill="#1D9E75" opacity="0.8"/>
+          <rect x="540" y="180" width="120" height="14" rx="3" fill="#1D9E75" opacity="0.8"/>
+          <rect x="670" y="210" width="40" height="14" rx="3" fill="#D85A30" opacity="0.8"/>
+
+          <rect x="250" y="260" width="140" height="14" rx="3" fill="#D4A017" opacity="0.8"/>
+          <rect x="400" y="290" width="100" height="14" rx="3" fill="#D4A017" opacity="0.8"/>
+
+          <!-- Milestone diamonds -->
+          <polygon points="245,340 255,330 265,340 255,350" fill="#D4A017"/>
+          <polygon points="445,340 455,330 465,340 455,350" fill="#D4A017"/>
+          <polygon points="545,340 555,330 565,340 555,350" fill="#D4A017"/>
+          <polygon points="685,340 695,330 705,340 695,350" fill="#D4A017"/>
+
+          <!-- Dependencies (arrows) -->
+          <line x1="350" y1="77" x2="360" y2="107" stroke="#666" stroke-width="0.8" marker-end="url(#arrow2)"/>
+          <line x1="440" y1="107" x2="450" y2="157" stroke="#666" stroke-width="0.8" marker-end="url(#arrow2)"/>
+          <line x1="530" y1="157" x2="540" y2="187" stroke="#666" stroke-width="0.8" marker-end="url(#arrow2)"/>
+
+          <!-- Critical path highlight -->
+          <line x1="250" y1="77" x2="350" y2="77" stroke="#D85A30" stroke-width="2" stroke-dasharray="3,2"/>
+          <line x1="360" y1="107" x2="440" y2="107" stroke="#D85A30" stroke-width="2" stroke-dasharray="3,2"/>
+          <line x1="450" y1="157" x2="530" y2="157" stroke="#D85A30" stroke-width="2" stroke-dasharray="3,2"/>
+          <line x1="540" y1="187" x2="660" y2="187" stroke="#D85A30" stroke-width="2" stroke-dasharray="3,2"/>
+
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="#666"/>
+            </marker>
+          </defs>
+
+          <text x="250" y="395" fill="#D85A30" font-size="10" font-weight="bold">Kritischer Pfad (gestrichelt): Anforderung &rarr; Konzept &rarr; Design &rarr; Implementierung</text>
+        </svg>
+        <div class="svg-caption">Abbildung: Gantt-Diagramm f&uuml;r ein Softwareentwicklungsprojekt &mdash; Arbeitspakete als Balken, Meilensteine als Rauten, der kritische Pfad ist hervorgehoben.</div>
+      </div>
+
+      <h2>7. Meilensteine</h2>
+      <p>Meilensteine sind bedeutende Ereignisse oder Entscheidungspunkte im Projektverlauf. Sie haben keine Dauer (Dauer = 0). Typische Meilensteine sind:</p>
+      <ul>
+        <li>Projektstart (Kick-off)</li>
+        <li>Abschluss einer Projektphase</li>
+        <li>Freigabe eines Zwischenergebnisses</li>
+        <li>Abschluss eines kritischen Tests</li>
+        <li>Projektabschluss (Go-Live)</li>
+      </ul>
+
+      <h2>8. Projektrollen</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rolle</th><th>Aufgaben</th></tr></thead>
+          <tbody>
+            <tr><td>Auftraggeber</td><td>Legt Ziele fest, stellt Budget bereit, entscheidet &uuml;ber Projektfreigabe</td></tr>
+            <tr><td>Projektleiter</td><td>Plant, steuert und kontrolliert das Projekt; verantwortlich f&uuml;r Zielerreichung</td></tr>
+            <tr><td>Projektteam</td><td>F&uuml;hrt die Arbeitspakete durch; bringt Fachwissen ein</td></tr>
+            <tr><td>Lenkungsausschuss</td><td>&Uuml;berwacht das Projekt auf strategischer Ebene; entscheidet bei Eskalationen</td></tr>
+            <tr><td>Qualit&auml;tsmanager</td><td>Sichert die Qualit&auml;t der Projektergebnisse</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- ======================== BEISPIELE ======================== -->
+    <div class="tab-content" id="beispiele">
+
+      <h2>Praxisbeispiele zur Projektorganisation</h2>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 1: ERP-Einf&uuml;hrung (Reine Projektorganisation)</span>
+          <span class="ex-difficulty"><span class="badge-easy">Einfach</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmen mit 200 Mitarbeitern f&uuml;hrt ein neues ERP-System ein. Es wird eine reine Projektorganisation gew&auml;hlt: Ein Projektleiter (intern) und drei externe Berater bilden das Kernteam. Zus&auml;tzlich werden f&uuml;nf Mitarbeiter aus den Fachabteilungen f&uuml;r 18 Monate vollzeitig freigestellt. Das Team arbeitet in eigenen R&auml;umlichkeiten getrennt von der Linie.</p>
+          <p><strong>Ergebnis:</strong> Das Projekt wird termingerecht abgeschlossen. Allerdings haben drei der f&uuml;nf freigestellten Mitarbeiter nach R&uuml;ckkehr in ihre Linienabteilungen Anpassungsschwierigkeiten, da sich in der Zwischenzeit die Prozesse ver&auml;ndert haben.</p>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 2: Prozessoptimierung (Einfluss-Projektorganisation)</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmen m&ouml;chte seinen Rechnungspr&uuml;fungsprozess optimieren. Der Projektleiter (ein Mitarbeiter aus der Buchhaltung) arbeitet weiterhin zu 50 % in seiner Linienfunktion. Die Teammitglieder aus IT, Einkauf und Vertrieb arbeiten ebenfalls nur projektbezogen, wenn Zeit in der Linie bleibt.</p>
+          <p><strong>Ergebnis:</strong> Nach 6 Monaten sind nur 30 % der geplanten Ma&szlig;nahmen umgesetzt. Die Linienaufgaben hatten stets Priorit&auml;t. Der Projektleiter hatte keine M&ouml;glichkeit, die Teammitglieder zu verbindlichen Terminen zu verpflichten. Das Unternehmen wechselt in der Folge zur Matrix-Projektorganisation.</p>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 3: Produkteinf&uuml;hrung (Matrix-Projektorganisation)</span>
+          <span class="ex-difficulty"><span class="badge-hard">Fortgeschritten</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Technologieunternehmen f&uuml;hrt ein neues Produkt ein. Der Projektleiter berichtet an den Lenkungsausschuss und hat ein Budget von 500.000 EUR. Die Teammitglieder (Entwicklung, Marketing, Vertrieb, Produktion) arbeiten jeweils 30-70 % ihrer Zeit im Projekt. Der Projektleiter stimmt mit den Linienvorgesetzten die Verf&uuml;gbarkeit ab.</p>
+          <p><strong>Ergebnis:</strong> Das Projekt wird in 14 Monaten abgeschlossen. Es gibt zwei Konflikte zwischen dem Projektleiter (der mehr Ressourcen ben&ouml;tigt) und dem Entwicklungsleiter (der das Team f&uuml;r ein anderes Projekt ben&ouml;tigt). Der Lenkungsausschuss entscheidet im Sinne des Projekts, da es strategisch priorit&auml;r ist. Die Matrix erm&ouml;glicht eine effiziente Nutzung der Fachkr&auml;fte &uuml;ber mehrere Projekte hinweg.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================== ÜBUNGEN ======================== -->
+    <div class="tab-content" id="uebungen">
+
+      <h2>&Uuml;bungen zur Projektorganisation</h2>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 1</span>
+          <span class="ex-difficulty"><span class="badge-easy">Einfach</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmen m&ouml;chte eine neue Website erstellen lassen. &Uuml;berpr&uuml;fe anhand der Projektmerkmale, ob es sich um ein Projekt handelt oder nicht.</p>
+          <p><strong>Gegeben:</strong> Die Website soll in 4 Monaten fertig sein. Das Budget betr&auml;gt 30.000 EUR. Ein Team aus 3 Personen (Designer, Entwickler, Redakteur) wird f&uuml;r die Dauer des Vorhabens zusammengestellt. Die Anforderungen sind zu Beginn nicht vollst&auml;ndig bekannt.</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p>Ja, es handelt sich um ein Projekt:</p>
+            <ul>
+              <li>Einmaligkeit: Jede Website ist einzigartig</li>
+              <li>Zeitliche Befristung: 4 Monate</li>
+              <li>Begrenzte Ressourcen: 30.000 EUR Budget, 3 Personen</li>
+              <li>Organisatorische Abgrenzung: Eigenes Team</li>
+              <li>Komplexit&auml;t: Mehrere Gewerke (Design, Entwicklung, Content)</li>
+              <li>Risiko: Anforderungen nicht vollst&auml;ndig bekannt</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 2</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Projekt besteht aus f&uuml;nf Aktivit&auml;ten mit folgenden Abh&auml;ngigkeiten: A (3 Tage), B (2 Tage, nach A), C (4 Tage, nach A), D (1 Tag, nach B und C), E (3 Tage, nach D).</p>
+          <p><strong>Fragen:</strong> a) Zeichne den Netzplan (in Worten). b) Wie lange dauert das Projekt mindestens? c) Welcher Pfad ist der kritische?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>a) Netzplan:</strong> A &rarr; B &rarr; D &rarr; E (paralleler Zweig: C parallel zu B)</p>
+            <p><strong>b) Projektdauer:</strong></p>
+            <ul>
+              <li>Pfad 1: A(3) + B(2) + D(1) + E(3) = 9 Tage</li>
+              <li>Pfad 2: A(3) + C(4) + D(1) + E(3) = 11 Tage</li>
+            </ul>
+            <p><strong>c) Kritischer Pfad:</strong> A &rarr; C &rarr; D &rarr; E (11 Tage, die l&auml;ngste Kette). Der Pfad A &rarr; B &rarr; D &rarr; E hat 2 Tage Puffer.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 3</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmen plant ein Projekt. Der Projektleiter hat bei der Erstellung des PSP versehentlich die Schulung der Mitarbeiter vergessen. Die Schulung w&uuml;rde 5 Tage dauern und nach dem Test und vor dem Go-Live stattfinden.</p>
+          <p><strong>Frage:</strong> Welche Regel des PSP wurde verletzt? Was sind die Konsequenzen? Wie k&ouml;nnte man das Verhindern?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Verletzte Regel:</strong> Die 100%-Regel &mdash; der PSP muss 100 % des Projektumfangs abdecken. Fehlende Arbeitspakete f&uuml;hren zu ungeplantem Zusatzaufwand.</p>
+            <p><strong>Konsequenzen:</strong> Zeitverzug (5 Tage), Kosten&uuml;berschreitung, m&ouml;glicherweise schlechtere Schulungsqualit&auml;t wegen Zeitdrucks.</p>
+            <p><strong>Pr&auml;vention:</strong> Strukturierte PSP-Erstellung mit Checklisten, Einbeziehung aller Stakeholder, Review des PSP durch Dritte.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 4</span>
+          <span class="ex-difficulty"><span class="badge-hard">Schwierig</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Projekt hat drei Arbeitspakete: AP1 (10 Tage), AP2 (8 Tage nach AP1), AP3 (5 Tage parallel zu AP2, nach AP1).</p>
+          <p><strong>Fragen:</strong> a) Berechne den fr&uuml;hesten und sp&auml;testen Endtermin. b) Welche Pufferzeit hat AP3? c) Was passiert, wenn AP1 sich um 2 Tage verz&ouml;gert?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>a) Termine (Start = Tag 0):</strong></p>
+            <ul>
+              <li>AP1: FAZ=0, FEZ=10, SAZ=0, SEZ=10</li>
+              <li>AP2: FAZ=10, FEZ=18, SAZ=10, SEZ=18</li>
+              <li>AP3: FAZ=10, FEZ=15, SAZ=13, SEZ=18</li>
+              <li>Projektende: Tag 18</li>
+            </ul>
+            <p><strong>b) Pufferzeit von AP3:</strong> SEZ - FEZ = 18 - 15 = 3 Tage. AP3 kann sich um bis zu 3 Tage verz&ouml;gern, ohne das Projektende zu gef&auml;hrden.</p>
+            <p><strong>c) Verz&ouml;gerung AP1 um 2 Tage:</strong> Da AP1 auf dem kritischen Pfad liegt (0 Puffer), verschiebt sich das gesamte Projekt um 2 Tage nach hinten. AP3 hat dann nur noch 1 Tag Puffer.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 5</span>
+          <span class="ex-difficulty"><span class="badge-hard">Schwierig</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Gro&szlig;projekt mit 50 Teammitgliedern wird in reiner Projektorganisation durchgef&uuml;hrt. Nach 6 Monaten gibt es folgende Probleme: Die Teammitglieder f&uuml;hlen sich isoliert von der Linie, der Wissenstransfer in die Linie funktioniert nicht, und die Stimmung im Team sinkt.</p>
+          <p><strong>Frage:</strong> Welche Form der Projektorganisation w&auml;re besser geeignet? Begr&uuml;nde mit mindestens drei Argumenten.</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Empfehlung:</strong> Matrix-Projektorganisation.</p>
+            <p><strong>Begr&uuml;ndung:</strong></p>
+            <ol>
+              <li><strong>Wissenstransfer:</strong> Durch die teilweise Einbindung in die Linie bleibt der Kontakt zu den Fachabteilungen erhalten, und das Wissen aus dem Projekt flie&szlig;t zur&uuml;ck in die Linie.</li>
+              <li><strong>Wiedereingliederung:</strong> Die Mitarbeiter bleiben in ihrer Linienabteilung verankert und haben nach Projektende einen nahtlosen &Uuml;bergang.</li>
+              <li><strong>Ressourceneffizienz:</strong> Die Mitarbeiter k&ouml;nnen ihre Zeit flexibel zwischen Projekt- und Linient&auml;tigkeiten aufteilen, was zu einer besseren Auslastung f&uuml;hrt.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+    </div>
+
+    <!-- ======================== QUIZ ======================== -->
+    <div class="tab-content" id="quiz">
+      <div class="quiz-section">
+        <h2>Quiz: Projektorganisation</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </div>
+    </div>
+
+    <!-- ======================== FLASHCARDS ======================== -->
+    <div class="tab-content" id="flashcards">
+      <div class="flashcards-section">
+        <h2>Flashcards: Projektorganisation</h2>
+        <p>Wiederhole die wichtigsten Begriffe mit Karteikarten.</p>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zur&uuml;ck</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const quizData = [
+      {
+        question: "Welches ist KEIN Merkmal eines Projekts?",
+        options: ["Einmaligkeit", "Zeitliche Befristung", "Wiederholung gleicher Abläufe", "Begrenzte Ressourcen"],
+        answer: 2,
+        explanation: "Wiederholung gleicher Abläufe ist ein Merkmal von Routineprozessen, nicht von Projekten. Projekte sind durch Einmaligkeit gekennzeichnet."
+      },
+      {
+        question: "Wie viele Projektphasen umfasst der typische Projektlebenszyklus?",
+        options: ["3", "4", "5", "6"],
+        answer: 2,
+        explanation: "Die fünf Phasen sind: Initiierung, Planung, Durchführung, Überwachung/Steuerung (parallel) und Projektabschluss."
+      },
+      {
+        question: "Welche Form der Projektorganisation hat den stärksten Projektleiter?",
+        options: ["Einfluss-Projektorganisation", "Matrix-Projektorganisation", "Reine Projektorganisation", "Stab-Projektorganisation"],
+        answer: 2,
+        explanation: "In der reinen Projektorganisation hat der Projektleiter volle Weisungsbefugnis über das Team."
+      },
+      {
+        question: "Was zeigt der kritische Pfad in einem Netzplan?",
+        options: [
+          "Die kostengünstigste Vorgehensweise",
+          "Die längste Kette von Aktivitäten mit null Pufferzeit",
+          "Die Aktivitäten mit dem geringsten Risiko",
+          "Die bevorzugte Reihenfolge der Aktivitäten"
+        ],
+        answer: 1,
+        explanation: "Der kritische Pfad ist die Kette von Aktivitäten mit der längsten Gesamtdauer und null Pufferzeit. Jede Verzögerung auf diesem Pfad verschiebt das gesamte Projekt."
+      },
+      {
+        question: "Was ist ein Meilenstein?",
+        options: [
+          "Ein besonders schwieriges Arbeitspaket",
+          "Ein bedeutendes Ereignis oder Entscheidungspunkt mit Dauer = 0",
+          "Das Projektende",
+          "Der Start der Durchführungsphase"
+        ],
+        answer: 1,
+        explanation: "Meilensteine sind bedeutende Ereignisse mit der Dauer 0. Sie zeigen den Abschluss wichtiger Zwischenschritte an."
+      },
+      {
+        question: "Was ist die kleinste Planungseinheit im Projektstrukturplan (PSP)?",
+        options: ["Teilprojekt", "Arbeitspaket", "Meilenstein", "Projektphase"],
+        answer: 1,
+        explanation: "Das Arbeitspaket ist die kleinste Planungseinheit im PSP. Es kann einer verantwortlichen Person zugeordnet werden."
+      },
+      {
+        question: "Welches Diagramm stellt Aktivitäten als horizontale Balken auf einer Zeitachse dar?",
+        options: ["Netzplan", "Organigramm", "Gantt-Diagramm", "Swimlane-Diagramm"],
+        answer: 2,
+        explanation: "Das Gantt-Diagramm (Balkenplan) zeigt Aktivitäten als horizontale Balken auf einer Zeitachse. Die Länge entspricht der Dauer."
+      },
+      {
+        question: "In welcher Projektform bleibt der Mitarbeiter voll in der Linie und der Projektleiter hat keine Weisungsbefugnis?",
+        options: ["Reine Projektorganisation", "Einfluss-Projektorganisation", "Matrix-Projektorganisation", "Sparten-Projektorganisation"],
+        answer: 1,
+        explanation: "In der Einfluss-Projektorganisation hat der Projektleiter nur koordinierende Aufgaben ohne Weisungsbefugnis. Die Mitarbeiter bleiben voll in der Linie."
+      },
+      {
+        question: "Was bedeutet die 100%-Regel im Projektstrukturplan?",
+        options: [
+          "Das Budget muss zu 100% ausgenutzt werden",
+          "Der PSP muss 100% des Projektumfangs abdecken, nichts darf fehlen oder doppelt sein",
+          "Das Team muss zu 100% ausgelastet sein",
+          "100% der Meilensteine müssen erreicht werden"
+        ],
+        answer: 1,
+        explanation: "Die 100%-Regel besagt, dass die Summe aller Arbeitspakete 100% des Projektumfangs abdecken muss. Es darf nichts vergessen werden und nichts doppelt vorkommen."
+      },
+      {
+        question: "Welche Phase kommt nach der Planung im Projektlebenszyklus?",
+        options: ["Initiierung", "Durchführung", "Abschluss", "Überwachung"],
+        answer: 1,
+        explanation: "Nach der Planung folgt die Durchführung (Realisierung). Die Überwachung und Steuerung läuft parallel zur Durchführung."
+      }
+    ];
+
+    const flashcards = [
+      {
+        term: "Projekt (Definition)",
+        definition: "Einmaliges Vorhaben mit definierten Zielen, zeitlicher Befristung, begrenzten Ressourcen und organisatorischer Abgrenzung.",
+        example: "Einführung eines neuen ERP-Systems (18 Monate, 500.000 EUR Budget)."
+      },
+      {
+        term: "Projektstrukturplan (PSP)",
+        definition: "Hierarchische Zerlegung eines Projekts in Teilprojekte, Arbeitspakete und Aufgaben. 100%-Regel beachten.",
+        example: "Projekt 'Website' -> Teilprojekte: Design, Entwicklung, Content -> Arbeitspakete: Homepage, Kontaktformular."
+      },
+      {
+        term: "Kritischer Pfad",
+        definition: "Längste Kette von Aktivitäten im Netzplan mit null Pufferzeit. Jede Verzögerung verschiebt das gesamte Projekt.",
+        example: "A(3d) -> C(4d) -> D(1d) -> E(3d) = 11 Tage (kritisch), parallel B(2d) hat 2 Tage Puffer."
+      },
+      {
+        term: "Gantt-Diagramm",
+        definition: "Balkenplan zur Terminplanung: Aktivitäten als horizontale Balken auf einer Zeitachse, Meilensteine als Rauten.",
+        example: "KW1-3: Anforderung, KW4-5: Konzept, KW6-8: Entwicklung, KW9-10: Test."
+      },
+      {
+        term: "Reine Projektorganisation",
+        definition: "Team wird vollständig aus der Linie gelöst. Projektleiter hat volle Weisungsbefugnis. Hohe Identifikation, aber Wiedereingliederung schwierig.",
+        example: "Team arbeitet 18 Monate ausschließlich am Projekt in separaten Räumen."
+      },
+      {
+        term: "Einfluss-Projektorganisation",
+        definition: "Projektleiter hat nur koordinierende Aufgaben, keine Weisungsbefugnis. Teammitglieder bleiben voll in der Linie.",
+        example: "Projektleiter aus Buchhaltung, Team aus IT/Einkauf arbeitet nur bei Zeit in der Linie mit."
+      },
+      {
+        term: "Matrix-Projektorganisation",
+        definition: "Kombination: Projektleiter hat Budget- und Fachverantwortung, Linienvorgesetzter steuert personelle Verfügbarkeit.",
+        example: "Entwickler arbeitet zu 60% im Projekt (fachlich Projektleiter) und zu 40% in der Linie (disziplinarisch Linienchef)."
+      },
+      {
+        term: "Meilenstein",
+        definition: "Bedeutendes Ereignis oder Entscheidungspunkt im Projekt mit der Dauer 0. Markiert Abschluss wichtiger Zwischenschritte.",
+        example: "Kick-off, Konzeptfreigabe, Testabschluss, Go-Live."
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof initQuiz !== 'undefined' && document.getElementById('quiz-container')) {
+        initQuiz(quizData);
+      }
+      if (typeof initFlashcards !== 'undefined' && document.getElementById('flashcard-container')) {
+        initFlashcards(flashcards);
+      }
+    });
+  </script>
+</body>
+</html>

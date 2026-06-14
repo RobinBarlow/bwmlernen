@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Managementprozess - BWM Modul 5</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .regelkreis { display: flex; justify-content: center; margin: 2rem 0; }
+        .regelkreis svg { max-width: 600px; height: auto; }
+        .kompetenz-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+        .kompetenz-card { background: #1a1a2e; border: 1px solid #e94560; border-radius: 8px; padding: 1.2rem; text-align: center; }
+        .kompetenz-card h4 { color: #e94560; margin-bottom: 0.5rem; }
+        .ebenen-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .ebenen-table th, .ebenen-table td { border: 1px solid #333; padding: 0.8rem; text-align: left; }
+        .ebenen-table th { background: #16213e; color: #e94560; }
+        .ebenen-table tr:nth-child(even) { background: #1a1a2e; }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#003E7E" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#003E7E" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#003E7E" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#003E7E"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+      <a href="../index.html" style="color:#C8D8E8;font-size:0.75rem;display:block;margin-top:4px;">&larr; Dashboard</a>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 1: Externe UR</span></button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 2: Interne UR</span></button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 3: Betriebl. Funktionen</span></button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distribution</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikation</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffung</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 4: Organisation</span></button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 5: Management</span></button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="index.html">&Uuml;bersicht</a></li>
+          <li><a href="managementprozess.html" class="active">Managementprozess</a></li>
+          <li><a href="planung.html">Planung</a></li>
+          <li><a href="bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="finanzierung.html">Finanzierung</a></li>
+          <li><a href="investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="unternehmenszusammen-schluesse.html">Zusammenschl&uuml;sse</a></li>
+          <li><a href="businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 6: Recht</span></button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" onclick="toggleDarkMode()">&#9790; Dark Mode</button>
+    </div>
+    </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men� �ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="content" id="mainContent" data-page-id="m5_managementprozess">
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="theorie">Theorie</button>
+            <button class="tab-btn" data-tab="bsp">Beispiele</button>
+            <button class="tab-btn" data-tab="uebungen">Übungen</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+        </div>
+
+        <!-- Theorie -->
+        <section class="tab-content active" id="theorie">
+            <h1>Managementprozess</h1>
+            <p class="subtitle">Die fünf Phasen der Unternehmensführung – ein Regelkreis</p>
+
+            <div class="card">
+                <h2>Was ist der Managementprozess?</h2>
+                <p>Der Managementprozess beschreibt die systematische Abfolge von Führungsaufgaben, die in jedem Unternehmen zyklisch durchlaufen werden. Er ist ein Regelkreis, bei dem die Kontrollphase wieder in die Planungsphase mündet.</p>
+                <p>Ziel ist es, Unternehmensressourcen effizient einzusetzen und strategische sowie operative Ziele zu erreichen. Der Prozess gilt für alle Führungsebenen – von der Geschäftsführung bis zur Teamleitung.</p>
+            </div>
+
+            <div class="card">
+                <h2>Die fünf Phasen im Überblick</h2>
+                <div class="regelkreis">
+                    <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Hintergrund -->
+                        <rect x="0" y="0" width="600" height="400" fill="#0f0f23" rx="10"/>
+                        <!-- Pfeile für Regelkreis -->
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#e94560"/>
+                            </marker>
+                            <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f3460"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Kreisverbindungen -->
+                        <path d="M 300 90 Q 450 90 480 200" stroke="#e94560" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+                        <path d="M 480 200 Q 510 310 400 340" stroke="#0f3460" stroke-width="3" fill="none" marker-end="url(#arrow2)"/>
+                        <path d="M 400 340 Q 250 370 120 320" stroke="#533483" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+                        <path d="M 120 320 Q 80 250 120 200" stroke="#e94560" stroke-width="3" fill="none" marker-end="url(#arrow2)"/>
+                        <path d="M 120 200 Q 150 120 300 90" stroke="#0f3460" stroke-width="3" fill="none" marker-end="url(#arrow2)"/>
+
+                        <!-- Planung -->
+                        <circle cx="300" cy="90" r="45" fill="#e94560" opacity="0.9"/>
+                        <text x="300" y="85" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Planung</text>
+                        <text x="300" y="103" text-anchor="middle" fill="white" font-size="10">1.</text>
+
+                        <!-- Organisation -->
+                        <circle cx="480" cy="200" r="45" fill="#0f3460" opacity="0.9"/>
+                        <text x="480" y="195" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Organi-</text>
+                        <text x="480" y="213" text-anchor="middle" fill="white" font-weight="bold" font-size="13">sation</text>
+                        <text x="480" y="228" text-anchor="middle" fill="white" font-size="10">2.</text>
+
+                        <!-- Personaleinsatz -->
+                        <circle cx="400" cy="340" r="45" fill="#533483" opacity="0.9"/>
+                        <text x="400" y="333" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Personal-</text>
+                        <text x="400" y="351" text-anchor="middle" fill="white" font-weight="bold" font-size="12">einsatz</text>
+                        <text x="400" y="366" text-anchor="middle" fill="white" font-size="10">3.</text>
+
+                        <!-- Führung -->
+                        <circle cx="120" cy="320" r="45" fill="#e94560" opacity="0.7"/>
+                        <text x="120" y="313" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Führung</text>
+                        <text x="120" y="331" text-anchor="middle" fill="white" font-size="10">4.</text>
+
+                        <!-- Kontrolle -->
+                        <circle cx="120" cy="200" r="45" fill="#0f3460" opacity="0.7"/>
+                        <text x="120" y="193" text-anchor="middle" fill="white" font-weight="bold" font-size="12">Kontrolle</text>
+                        <text x="120" y="211" text-anchor="middle" fill="white" font-size="10">5.</text>
+
+                        <!-- Zentrum -->
+                        <circle cx="300" cy="215" r="55" fill="#1a1a2e" stroke="#e94560" stroke-width="2"/>
+                        <text x="300" y="208" text-anchor="middle" fill="#e94560" font-weight="bold" font-size="13">Management-</text>
+                        <text x="300" y="226" text-anchor="middle" fill="#e94560" font-weight="bold" font-size="13">prozess</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>1. Planung</h2>
+                <p>Die Planungsphase legt den Grundstein für alle weiteren Schritte. Hier werden Ziele definiert, Strategien entwickelt und Maßnahmen geplant.</p>
+                <ul>
+                    <li><strong>Strategische Planung:</strong> Langfristige Ausrichtung (3–5 Jahre), Vision, Mission</li>
+                    <li><strong>Taktische Planung:</strong> Mittelfristige Umsetzung (1–2 Jahre), Ressourcenplanung</li>
+                    <li><strong>Operative Planung:</strong> Kurzfristige Maßnahmen (Tage–Monate), Budgets, Termine</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>2. Organisation</h2>
+                <p>In der Organisationsphase wird die Aufbau- und Ablauforganisation festgelegt. Es werden Strukturen geschaffen, um die geplanten Maßnahmen umsetzen zu können.</p>
+                <ul>
+                    <li><strong>Aufbauorganisation:</strong> Hierarchien, Abteilungen, Stellenbeschreibungen</li>
+                    <li><strong>Ablauforganisation:</strong> Prozesse, Arbeitsabläufe, Zuständigkeiten</li>
+                    <li><strong>Ressourcenzuteilung:</strong> Budgets, Maschinen, Materialien</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>3. Personaleinsatz</h2>
+                <p>Der Personaleinsatz (Staffing) stellt sicher, dass die richtigen Mitarbeiter mit den richtigen Qualifikationen zur richtigen Zeit am richtigen Ort sind.</p>
+                <ul>
+                    <li><strong>Personalbedarfsermittlung:</strong> Quantitativ und qualitativ</li>
+                    <li><strong>Personalauswahl:</strong> Recruiting, Assessment, Einstellung</li>
+                    <li><strong>Personaleinsatzplanung:</strong> Schichtpläne, Projektteams, Vertretungen</li>
+                    <li><strong>Personalentwicklung:</strong> Schulungen, Karriereplanung</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>4. Führung</h2>
+                <p>Führung umfasst die Motivation, Steuerung und Koordination der Mitarbeiter zur Zielerreichung.</p>
+                <ul>
+                    <li><strong>Zielvereinbarung:</strong> Gemeinsame Festlegung von Zielen (MbO)</li>
+                    <li><strong>Motivation:</strong> Anreizsysteme, Anerkennung, Entwicklungsmöglichkeiten</li>
+                    <li><strong>Kommunikation:</strong> Informationsfluss, Meetings, Feedback</li>
+                    <li><strong>Entscheidungen:</strong> Treffen und Durchsetzen von Entscheidungen</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>5. Kontrolle</h2>
+                <p>Die Kontrollphase überprüft die Zielerreichung und leitet bei Abweichungen Korrekturmaßnahmen ein. Damit schließt sich der Regelkreis.</p>
+                <ul>
+                    <li><strong>Soll-Ist-Vergleich:</strong> Abgleich von geplanten und tatsächlichen Ergebnissen</li>
+                    <li><strong>Kennzahlen:</strong> ROI, Umsatz, Produktivität, Qualität</li>
+                    <li><strong>Abweichungsanalyse:</strong> Ursachenforschung bei Zielverfehlung</li>
+                    <li><strong>Korrekturmaßnahmen:</strong> Anpassung von Plänen oder Maßnahmen</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Managementebenen</h2>
+                <table class="ebenen-table">
+                    <thead>
+                        <tr>
+                            <th>Ebene</th>
+                            <th>Positionen</th>
+                            <th>Zeithorizont</th>
+                            <th>Aufgaben</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Top-Management</td>
+                            <td>CEO, CFO, Vorstand</td>
+                            <td>3–5 Jahre</td>
+                            <td>Strategie, Vision, Unternehmenspolitik</td>
+                        </tr>
+                        <tr>
+                            <td>Middle-Management</td>
+                            <td>Abteilungsleiter, Bereichsleiter</td>
+                            <td>1–2 Jahre</td>
+                            <td>Umsetzung, Koordination, Berichtswesen</td>
+                        </tr>
+                        <tr>
+                            <td>Lower-Management</td>
+                            <td>Teamleiter, Gruppenleiter</td>
+                            <td>Tage–Monate</td>
+                            <td>operative Steuerung, Anleitung, Kontrolle</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Managementkompetenzen</h2>
+                <div class="kompetenz-grid">
+                    <div class="kompetenz-card">
+                        <h4>Fachkompetenz</h4>
+                        <p>Fachwissen, Methodenkenntnisse, Branchenerfahrung</p>
+                    </div>
+                    <div class="kompetenz-card">
+                        <h4>Sozialkompetenz</h4>
+                        <p>Kommunikation, Teamfähigkeit, Empathie, Konfliktlösung</p>
+                    </div>
+                    <div class="kompetenz-card">
+                        <h4>Methodenkompetenz</h4>
+                        <p>Projektmanagement, Problemlösung, Entscheidungsfindung</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Managementrollen nach Mintzberg</h2>
+                <p>Henry Mintzberg unterscheidet drei Kategorien von Managementrollen:</p>
+                <ul>
+                    <li><strong>Interpersonelle Rollen:</strong> Repräsentant, Führungskraft, Verbindungsperson</li>
+                    <li><strong>Informationelle Rollen:</strong> Informationssammler, Informationsverteiler, Sprecher</li>
+                    <li><strong>Entscheidungsrollen:</strong> Unternehmer, Störungsmanager, Ressourcenverteiler, Verhandler</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Beispiele -->
+        <section class="tab-content" id="bsp">
+            <h2>Beispiele</h2>
+
+            <div class="card">
+                <h3>Bsp. 1: TechAustria GmbH – Strategischer Managementprozess</h3>
+                <p><strong>Situation:</strong> TechAustria, ein mittelständisches Softwareunternehmen mit 150 Mitarbeitern, möchte ein neues KI-Produkt entwickeln.</p>
+                <ul>
+                    <li><strong>Planung:</strong> Marktanalyse ergibt Bedarf an KI-gestützter Buchhaltungssoftware. Strategie: Nischenführer werden.</li>
+                    <li><strong>Organisation:</strong> Gründung einer eigenständigen KI-Abteilung mit 15 Entwicklern, Agile/Scrum-Prozesse.</li>
+                    <li><strong>Personaleinsatz:</strong> Interne Umschulung von 5 Entwicklern + Einstellung von 2 KI-Spezialisten.</li>
+                    <li><strong>Führung:</strong> Wöchentliche Sprint-Reviews, transparente Kommunikation, Zielvereinbarungen.</li>
+                    <li><strong>Kontrolle:</strong> Monatliche Meilenstein-Reviews, Umsatzprognose vs. Ist, Anpassung des Release-Plans.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 2: Gastronomiebetrieb – Management in der Krise</h3>
+                <p><strong>Situation:</strong> Ein Restaurant kämpft nach der Pandemie mit Umsatzrückgängen und Personalmangel.</p>
+                <ul>
+                    <li><strong>Planung:</strong> Kostenreduktion um 20%, Fokus auf Mittagsgeschäft und Lieferservice.</li>
+                    <li><strong>Organisation:</strong> Straffung der Speisekarte, neue Küchenprozesse für Lieferungen.</li>
+                    <li><strong>Personaleinsatz:</strong> Flexible Teilzeitmodelle, Einstellung von Aushilfen für Stoßzeiten.</li>
+                    <li><strong>Führung:</strong> Monatliche Team-Meetings, transparente Umsatzzahlen, Prämien bei Zielerreichung.</li>
+                    <li><strong>Kontrolle:</strong> Täglicher Umsatzreport, Wareneinsatzquote, Gästezufriedenheit (Online-Bewertungen).</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 3: Produktionsunternehmen – Internationale Expansion</h3>
+                <p><strong>Situation:</strong> Ein Maschinenbauunternehmen will nach Asien expandieren.</p>
+                <ul>
+                    <li><strong>Planung:</strong> 5-Jahres-Plan: Markteintritt in China und Vietnam, Joint Venture mit lokalen Partnern.</li>
+                    <li><strong>Organisation:</strong> Aufbau einer Tochtergesellschaft in Shanghai, Matrixorganisation.</li>
+                    <li><strong>Personaleinsatz:</strong> Expatriates für Schlüsselpositionen, lokale Fachkräfte für Produktion.</li>
+                    <li><strong>Führung:</strong> Interkulturelles Training, regelmäßige Videokonferenzen, einheitliche Unternehmenskultur.</li>
+                    <li><strong>Kontrolle:</strong> Monatliche Kennzahlen (Umsatz, Auftragseingang, Produktivität), quartalsweise Audits.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Übungen -->
+        <section class="tab-content" id="uebungen">
+            <h2>Übungen</h2>
+
+            <div class="card exercise" data-exercise="1">
+                <h3>Übung 1: Phasen zuordnen</h3>
+                <p>Ordne die folgenden Tätigkeiten den fünf Phasen des Managementprozesses zu:</p>
+                <ol>
+                    <li>Mitarbeitergespräch führen</li>
+                    <li>Jahresbudget erstellen</li>
+                    <li>Stellenbeschreibung verfassen</li>
+                    <li>Soll-Ist-Vergleich durchführen</li>
+                    <li>Bewerbungsgespräch führen</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol1_1')">Lösung anzeigen</button>
+                <div id="sol1_1" class="solution" style="display:none;">
+                    <p>1. Führung | 2. Planung | 3. Organisation | 4. Kontrolle | 5. Personaleinsatz</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="2">
+                <h3>Übung 2: Managementebenen</h3>
+                <p>Welche Managementebene ist für folgende Aufgaben zuständig? (Top / Middle / Lower)</p>
+                <ol>
+                    <li>Festlegung der Unternehmensvision</li>
+                    <li>Erstellung eines Abteilungsbudgets</li>
+                    <li>Tägliche Arbeitsanweisungen an das Team</li>
+                    <li>Entscheidung über eine Akquisition</li>
+                    <li>Koordination zwischen zwei Abteilungen</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol1_2')">Lösung anzeigen</button>
+                <div id="sol1_2" class="solution" style="display:none;">
+                    <p>1. Top | 2. Middle | 3. Lower | 4. Top | 5. Middle</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="3">
+                <h3>Übung 3: Regelkreis zeichnen</h3>
+                <p>Skizziere den Management-Regelkreis. Beschreibe in eigenen Worten, warum es sich um einen Kreislauf handelt und nicht um eine lineare Abfolge.</p>
+                <p><em>Hinweis: Die Kontrollphase führt zurück zur Planung – dadurch entsteht ein kontinuierlicher Verbesserungsprozess.</em></p>
+                <button class="solution-btn" onclick="toggleSolution('sol1_3')">Lösung anzeigen</button>
+                <div id="sol1_3" class="solution" style="display:none;">
+                    <p>Der Regelkreis: Planung → Organisation → Personaleinsatz → Führung → Kontrolle → (zurück zu) Planung. Es ist ein Kreislauf, weil die Ergebnisse der Kontrolle in die nächste Planungsphase einfließen. Dadurch wird der Managementprozess zu einem lernenden System.</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="4">
+                <h3>Übung 4: Mintzberg-Rollen</h3>
+                <p>Ein Manager verbringt einen Tag mit folgenden Aktivitäten. Welche Mintzberg-Rolle übt er jeweils aus?</p>
+                <ol>
+                    <li>Er hält eine Rede bei der Firmenfeier</li>
+                    <li>Er analysiert einen Quartalsbericht</li>
+                    <li>Er vermittelt im Konflikt zwischen zwei Teammitgliedern</li>
+                    <li>Er verhandelt mit einem Lieferanten über einen neuen Vertrag</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol1_4')">Lösung anzeigen</button>
+                <div id="sol1_4" class="solution" style="display:none;">
+                    <p>1. Repräsentant (interpersonell) | 2. Informationssammler (informationell) | 3. Störungsmanager (Entscheidungsrolle) | 4. Verhandler (Entscheidungsrolle)</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="5">
+                <h3>Übung 5: Fallstudie Neugründung</h3>
+                <p>Du gründest ein Start-up mit 5 Mitarbeitern. Beschreibe für jede Phase des Managementprozesses, welche konkreten Schritte du in den ersten 6 Monaten setzen würdest.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol1_5')">Lösung anzeigen</button>
+                <div id="sol1_5" class="solution" style="display:none;">
+                    <p>Mögliche Antwort: Planung → Businessplan, Finanzplan, Meilensteine; Organisation → Aufgabenteilung, Tools, Büro; Personaleinsatz → Rollen verteilen, ggf. weitere Einstellungen; Führung → regelmäßige Team-Meetings, transparente Kommunikation; Kontrolle → wöchentliche Fortschrittskontrolle, Budget-Review.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz -->
+        <section class="tab-content" id="quiz">
+            <h2>Quiz</h2>
+            <div id="quiz-container">
+                <div class="card quiz-card" data-question="0">
+                    <p class="quiz-question">1. Wie viele Phasen umfasst der Managementprozess?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">3</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">4</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">5</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">6</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="1">
+                    <p class="quiz-question">2. Welche Phase folgt auf die Organisation im Managementprozess?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Planung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Personaleinsatz</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Führung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kontrolle</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="2">
+                    <p class="quiz-question">3. Was ist die Hauptaufgabe der Kontrollphase?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Mitarbeiter einstellen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Budget erstellen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Soll-Ist-Vergleich durchführen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Team-Meeting abhalten</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="3">
+                    <p class="quiz-question">4. Welcher Zeithorizont gilt für das Top-Management?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Tage–Monate</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">1–2 Jahre</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">3–5 Jahre</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">5–10 Jahre</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="4">
+                    <p class="quiz-question">5. Welche Managementebene ist für die operative Steuerung zuständig?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Top-Management</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Middle-Management</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Lower-Management</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Alle Ebenen</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="5">
+                    <p class="quiz-question">6. Wer unterscheidet interpersonelle, informationelle und Entscheidungsrollen?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Peter Drucker</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Fredmund Malik</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Henry Mintzberg</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Harold Koontz</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="6">
+                    <p class="quiz-question">7. Was versteht man unter Aufbauorganisation?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Arbeitsabläufe und Prozesse</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Hierarchien und Stellenbeschreibungen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Mitarbeitermotivation</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Finanzplanung</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="7">
+                    <p class="quiz-question">8. Welche Kompetenz umfasst Kommunikationsfähigkeit und Empathie?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Fachkompetenz</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Sozialkompetenz</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Methodenkompetenz</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Führungskompetenz</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="8">
+                    <p class="quiz-question">9. Was ist das Ziel des Managementprozesses?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Gewinn maximieren</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Mitarbeiter kontrollieren</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Ressourcen effizient einsetzen und Ziele erreichen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Hierarchien aufbauen</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="9">
+                    <p class="quiz-question">10. Wie heißt die Phase zwischen Führung und Planung im Regelkreis?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Personaleinsatz</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Organisation</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Kontrolle</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Planung</button>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-result" id="quizResult"></div>
+        </section>
+
+        <!-- Flashcards -->
+        <section class="tab-content" id="flashcards">
+            <h2>Flashcards</h2>
+            <div class="flashcard-container" id="flashcardContainer">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <p>Was sind die fünf Phasen des Managementprozesses?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <p>Planung → Organisation → Personaleinsatz → Führung → Kontrolle</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <p>Welche drei Managementebenen gibt es?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <p>Top-Management (strategisch), Middle-Management (taktisch), Lower-Management (operativ)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <p>Was sind die drei Managementkompetenzen?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <p>Fachkompetenz, Sozialkompetenz, Methodenkompetenz</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <p>Welche Rollenkategorien nennt Mintzberg?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <p>Interpersonelle Rollen, Informationelle Rollen, Entscheidungsrollen</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <p>Was ist ein Regelkreis im Management?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <p>Ein zyklischer Prozess, bei dem die Kontrollphase wieder in die Planungsphase mündet – kontinuierliche Verbesserung</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <p>Womit befasst sich die Aufbauorganisation?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <p>Hierarchien, Abteilungen, Stellenbeschreibungen und Zuständigkeiten</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <p>Was ist der Zeithorizont des Middle-Managements?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <p>1–2 Jahre (taktischer Zeithorizont)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <p>Was versteht man unter Ablauforganisation?</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <p>Prozesse, Arbeitsabläufe und die Festlegung von Zuständigkeiten für konkrete Aufgaben</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-nav">
+                <button onclick="prevFlashcard()">Zurück</button>
+                <span id="flashcardCounter">1 / 8</span>
+                <button onclick="nextFlashcard()">Weiter</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../main.js"></script>
+    <script>
+        const quizData = [
+            {
+                question: "Welche Phase des Managementprozesses folgt auf den Personaleinsatz?",
+                options: ["Planung", "Organisation", "Führung", "Kontrolle"],
+                answer: 2
+            },
+            {
+                question: "Welche Managementebene ist für die strategische Ausrichtung des Unternehmens verantwortlich?",
+                options: ["Lower-Management", "Middle-Management", "Top-Management", "Operatives Management"],
+                answer: 2
+            },
+            {
+                question: "Was ist die zentrale Aufgabe der Organisation im Managementprozess?",
+                options: ["Mitarbeiter motivieren", "Strukturen und Prozesse festlegen", "Ziele definieren", "Ergebnisse kontrollieren"],
+                answer: 1
+            },
+            {
+                question: "Welche Kompetenz befähigt eine Führungskraft zur Anwendung von Projektmanagement-Methoden?",
+                options: ["Fachkompetenz", "Sozialkompetenz", "Methodenkompetenz", "Führungskompetenz"],
+                answer: 2
+            },
+            {
+                question: "Welche Mintzberg-Rolle gehört zu den informationellen Rollen?",
+                options: ["Repräsentant", "Störungsmanager", "Informationsverteiler", "Verhandler"],
+                answer: 2
+            },
+            {
+                question: "Was versteht man unter dem Regelkreis im Managementprozess?",
+                options: ["Einmalige Abfolge aller Phasen", "Zyklischer Prozess, Kontrolle mündet in Planung", "Nur Planung und Kontrolle wiederholen sich", "Führung ist der Ausgangspunkt"],
+                answer: 1
+            },
+            {
+                question: "Welche Aufgabe gehört typischerweise zum Middle-Management?",
+                options: ["Festlegung der Unternehmensvision", "Tägliche Arbeitsanweisungen", "Koordination zwischen Abteilungen", "Konkrete Maschinenbedienung"],
+                answer: 2
+            },
+            {
+                question: "Welche Phase ist im Managementprozess für den Soll-Ist-Vergleich zuständig?",
+                options: ["Planung", "Organisation", "Führung", "Kontrolle"],
+                answer: 3
+            },
+            {
+                question: "Welche der folgenden Aussagen zur Sozialkompetenz ist richtig?",
+                options: ["Sie umfasst ausschließlich Fachwissen", "Sie beinhaltet Kommunikationsfähigkeit und Empathie", "Sie beschreibt nur Methodenkenntnisse", "Sie ist für Top-Manager irrelevant"],
+                answer: 1
+            },
+            {
+                question: "Warum ist der Managementprozess als Regelkreis konzipiert?",
+                options: ["Weil jede Phase nur einmal durchlaufen wird", "Weil Kontrollergebnisse in die nächste Planung einfliessen", "Weil Unternehmen lineare Strukturen bevorzugen", "Weil Führung die wichtigste Phase ist"],
+                answer: 1
+            }
+        ];
+
+        const flashcards = [
+            {
+                front: "Nenne die fünf Phasen des Managementprozesses in der richtigen Reihenfolge.",
+                back: "Planung → Organisation → Personaleinsatz → Führung → Kontrolle"
+            },
+            {
+                front: "Welche drei Managementebenen unterscheidet man und welcher Zeithorizont gehört zu welcher?",
+                back: "Top-Management (3-5 Jahre), Middle-Management (1-2 Jahre), Lower-Management (Tage-Monate)"
+            },
+            {
+                front: "Was sind die drei Kategorien von Managementrollen nach Mintzberg?",
+                back: "Interpersonelle Rollen, Informationelle Rollen, Entscheidungsrollen"
+            },
+            {
+                front: "Worin unterscheiden sich Aufbauorganisation und Ablauforganisation?",
+                back: "Aufbauorganisation: Hierarchien, Abteilungen, Stellen. Ablauforganisation: Prozesse, Arbeitsabläufe, Zuständigkeiten."
+            },
+            {
+                front: "Welche drei Managementkompetenzen sollte eine Führungskraft mitbringen?",
+                back: "Fachkompetenz (Wissen), Sozialkompetenz (Kommunikation, Empathie), Methodenkompetenz (Projektmanagement, Problemlösung)"
+            },
+            {
+                front: "Warum spricht man beim Managementprozess von einem Regelkreis?",
+                back: "Weil die Kontrollphase wieder in die Planungsphase mündet. Abweichungen werden analysiert und fliessen in die nächste Planungsrunde ein."
+            },
+            {
+                front: "Welche Aufgaben hat das Top-Management?",
+                back: "Strategische Ausrichtung, Festlegung von Vision und Mission, Unternehmenspolitik, Entscheidungen über Akquisitionen und grosse Investitionen"
+            },
+            {
+                front: "Was umfasst die Phase Personaleinsatz (Staffing)?",
+                back: "Personalbedarfsermittlung, Personalauswahl, Personaleinsatzplanung sowie Personalentwicklung"
+            }
+        ];
+    </script>
+</body>
+</html>

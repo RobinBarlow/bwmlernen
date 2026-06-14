@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preispolitik | BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <svg class="sidebar-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/><path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/><rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/><path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/></svg>
+      <div class="sidebar-title">BWM Maturavorbereitung</div>
+      <div class="sidebar-subtitle">HTL Donaustadt</div>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label"><span>Gesamtfortschritt</span><span class="global-progress-text">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill global-progress-fill" style="width:0%"></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="module-group" data-module="m1"><button class="module-toggle">Modul 1: Rechnungswesen</button><div class="module-topics"><a href="../modul1/index.html">Modul 1 Übersicht</a><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a><a href="../modul1/buchungen.html">Buchungen</a><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a><a href="../modul1/abschreibungen.html">Abschreibungen</a><a href="../modul1/rueckstellungen.html">Rückstellungen</a><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a><a href="../modul1/kennzahlen.html">Kennzahlen</a></div></div>
+      <div class="module-group" data-module="m2"><button class="module-toggle">Modul 2: Kostenrechnung</button><div class="module-topics"><a href="../modul2/index.html">Modul 2 Übersicht</a><a href="../modul2/kostenrechnung.html">Kostenrechnung</a><a href="../modul2/break-even.html">Break-Even-Analyse</a><a href="../modul2/make-or-buy.html">Make or Buy</a><a href="../modul2/direct-costing.html">Direct Costing</a><a href="../modul2/engpaesse.html">Engpässe</a></div></div>
+      <div class="module-group" data-module="m3"><button class="module-toggle">Modul 3: Betriebliche Funktionen</button><div class="module-topics"><a href="./index.html">Modul 3 Übersicht</a><a href="./marketing-mix.html">Marketing-Mix</a><a href="./marktforschung.html">Marktforschung</a><a href="./produktpolitik.html">Produktpolitik</a><a href="./preispolitik.html" class="active">Preispolitik</a><a href="./distributionspolitik.html">Distributionspolitik</a><a href="./kommunikationspolitik.html">Kommunikationspolitik</a><a href="./beschaffungspolitik.html">Beschaffungspolitik</a><a href="./lagerhaltung.html">Lagerhaltung</a><a href="./abc-analyse.html">ABC-Analyse</a></div></div>
+      <div class="module-group" data-module="m4"><button class="module-toggle">Modul 4: Organisation</button><div class="module-topics"><a href="../modul4/index.html">Modul 4 Übersicht</a><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a><a href="../modul4/ablauforganisation.html">Ablauforganisation</a><a href="../modul4/projektorganisation.html">Projektorganisation</a><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></div></div>
+      <div class="module-group" data-module="m5"><button class="module-toggle">Modul 5: Unternehmensführung</button><div class="module-topics"><a href="../modul5/index.html">Modul 5 Übersicht</a><a href="../modul5/managementprozess.html">Managementprozess</a><a href="../modul5/planung.html">Planung</a><a href="../modul5/bcg-matrix.html">BCG-Matrix</a><a href="../modul5/unternehmensziele.html">Unternehmensziele</a><a href="../modul5/fuehrungsstile.html">Führungsstile</a><a href="../modul5/risikomanagement.html">Risikomanagement</a><a href="../modul5/krisenmanagement.html">Krisenmanagement</a><a href="../modul5/finanzierung.html">Finanzierung</a><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a><a href="../modul5/businessplan.html">Businessplan</a></div></div>
+      <div class="module-group" data-module="m6"><button class="module-toggle">Modul 6: Recht</button><div class="module-topics"><a href="../modul6/index.html">Modul 6 Übersicht</a><a href="../modul6/recht-staat.html">Recht &amp; Staat</a><a href="../modul6/sachenrecht.html">Sachenrecht</a><a href="../modul6/schadenersatz.html">Schadenersatz</a><a href="../modul6/kaufvertrag.html">Kaufvertrag</a><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></div></div>
+    </nav>
+    <div class="sidebar-footer"><button class="dark-toggle" onclick="toggleDarkMode()">🌙 Dunkles Design</button></div>
+  </aside>
+
+  <header class="mobile-header"><button class="sidebar-toggle" id="sidebarToggle">☰</button><span class="mh-title">Preispolitik</span></header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m3_preispolitik">
+
+    <div class="breadcrumb"><a href="../index.html">Dashboard</a><span class="sep">›</span><a href="./index.html">Modul 3</a><span class="sep">›</span><span class="current">Preispolitik</span></div>
+
+    <div class="page-header">
+      <h1>Preispolitik</h1>
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Preisstrategien und ihre Anwendungsbereiche kennen</li>
+            <li>Die Preiselastizität der Nachfrage berechnen und interpretieren können</li>
+            <li>Rabattsysteme und Preisdifferenzierung verstehen</li>
+            <li>Den optimalen Preis aus Unternehmens- und Kundensicht bestimmen können</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 50 Min</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 5 Übungen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">❓</span> 10 Quiz</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Karteikarten</span>
+        </div>
+      </div>
+      <div class="page-progress">
+        <div class="page-progress-label"><span>Seitenfortschritt</span><span id="pageProgressText">Noch nicht bearbeitet</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="pageProgressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">📖 Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">🏢 Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">✏️ Übungen</button>
+      <button class="tab-btn" data-tab="quiz">❓ Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Karteikarten</button>
+    </nav>
+
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Grundlagen der Preispolitik</h2>
+        <p>Die Preispolitik (Price) ist das zweite Instrument des Marketing-Mix und hat einen direkten Einfluss auf Umsatz und Gewinn eines Unternehmens. Der Preis ist das einzige Instrument, das direkt Einnahmen generiert – alle anderen Instrumente verursachen zunächst Kosten. Gleichzeitig ist der Preis ein starkes Signal für die Positionierung eines Produkts. Ein zu niedriger Preis kann Misstrauen wecken, ein zu hoher Preis kann Kunden abschrecken.</p>
+
+        <div class="merksatz-box">
+          <p>Die Preispolitik umfasst alle Entscheidungen über den Preis eines Produkts oder einer Dienstleistung. Der Preis beeinflusst sowohl die Absatzmenge als auch die Wahrnehmung der Qualität und Positionierung.</p>
+        </div>
+
+        <h2>Preisfindung</h2>
+        <p>Bei der Preisfindung können Unternehmen verschiedene Ansätze wählen:</p>
+        <ul>
+          <li><strong>Kostenorientierte Preisfindung:</strong> Der Preis wird auf Basis der Selbstkosten zuzüglich eines Gewinnaufschlags berechnet. Formel: Preis = Selbstkosten × (1 + Gewinnaufschlag). Vorteil: Einfach und sicher. Nachteil: Markt- und Kundensicht werden ignoriert.</li>
+          <li><strong>Nachfrageorientierte Preisfindung:</strong> Der Preis orientiert sich an der Zahlungsbereitschaft der Kunden. Methoden sind die Conjoint-Analyse, Preisexperimente oder die Preisbereitschaftsbefragung.</li>
+          <li><strong>Konkurrenzorientierte Preisfindung:</strong> Der Preis wird in Relation zu den Wettbewerbern gesetzt. Strategien: Preisübernahme (Orientierung am Marktführer), Niedrigpreisstrategie (Unterbieten) oder Hochpreisstrategie (Abheben).</li>
+        </ul>
+
+        <h2>Preisstrategien</h2>
+        <h3>Skimming-Strategie (Abschöpfungsstrategie)</h3>
+        <p>Bei der Skimming-Strategie wird ein Produkt zu einem hohen Einstiegspreis eingeführt, der im Laufe der Zeit gesenkt wird. Ziel ist es, zunächst die Kundensegmente mit hoher Zahlungsbereitschaft abzuschöpfen. Diese Strategie eignet sich besonders für:</p>
+        <ul>
+          <li>Innovative Produkte mit hohem Neuheitsgrad</li>
+          <li>Märkte mit geringer Preiselastizität</li>
+          <li>Produkte mit hohem Prestige- oder Imagewert</li>
+        </ul>
+        <p>Die Skimming-Strategie ermöglicht hohe Anfangsgewinne und eine schnelle Amortisation der Entwicklungskosten. Der Nachteil ist, dass sie Wettbewerber anlockt, die mit günstigeren Alternativen in den Markt drängen.</p>
+
+        <h3>Penetrationsstrategie</h3>
+        <p>Bei der Penetrationsstrategie wird ein Produkt zu einem niedrigen Einstiegspreis eingeführt, um schnell Marktanteile zu gewinnen. Später kann der Preis erhöht werden. Diese Strategie eignet sich für:</p>
+        <ul>
+          <li>Massenmärkte mit hoher Preiselastizität</li>
+          <li>Produkte mit hohen Skaleneffekten (je mehr produziert wird, desto günstiger)</li>
+          <li>Situationen mit starkem Wettbewerb</li>
+        </ul>
+        <p>Die Penetrationsstrategie ermöglicht eine schnelle Marktdurchdringung und schafft Markteintrittsbarrieren für Wettbewerber. Der Nachteil sind geringe Anfangsgewinne.</p>
+
+        <h3>Premiumstrategie und Niedrigpreisstrategie</h3>
+        <p>Die <strong>Premiumstrategie</strong> setzt auf dauerhaft hohe Preise bei gleichzeitig hoher Qualität und starkem Markenimage. Beispiele sind Apple, Mercedes oder Rolex. Die <strong>Niedrigpreisstrategie</strong> (auch Discountstrategie) setzt auf dauerhaft niedrige Preise bei standardisierter Qualität. Beispiele sind Hofer, Lidl oder Ryanair.</p>
+
+        <h2>Preisdifferenzierung</h2>
+        <p>Preisdifferenzierung bedeutet, dass ein Produkt verschiedenen Kunden zu unterschiedlichen Preisen angeboten wird. Voraussetzung ist, dass die Märkte trennbar sind und keine Weiterverkäufe möglich sind. Formen der Preisdifferenzierung:</p>
+        <ul>
+          <li><strong>Räumlich:</strong> Unterschiedliche Preise in verschiedenen Ländern oder Regionen.</li>
+          <li><strong>Zeitlich:</strong> Unterschiedliche Preise zu verschiedenen Zeiten (Frühbucherrabatt, Happy Hour, Saisonpreise).</li>
+          <li><strong>Mengenmäßig:</strong> Mengenrabatte, Staffelpreise.</li>
+          <li><strong>Personell:</strong> Studenten-, Senioren- oder Firmenrabatte.</li>
+        </ul>
+
+        <h2>Rabattsysteme</h2>
+        <p>Rabatte sind Preisnachlässe, die aus verschiedenen Gründen gewährt werden:</p>
+        <ul>
+          <li><strong>Mengenrabatt:</strong> Bei Abnahme großer Mengen. Fördert große Bestellungen und Kundenbindung.</li>
+          <li><strong>Treuerabatt:</strong> Für Stammkunden, z. B. durch Kundenkarten.</li>
+          <li><strong>Saisonrabatt:</strong> Außerhalb der Hauptsaison zur gleichmäßigeren Auslastung.</li>
+          <li><strong>Skonto:</strong> Preisnachlass bei Zahlung innerhalb einer bestimmten Frist (z. B. 2% Skonto bei Zahlung innerhalb von 14 Tagen).</li>
+          <li><strong>Aktionsrabatt:</strong> Zeitlich begrenzte Sonderangebote zur kurzfristigen Absatzsteigerung.</li>
+          <li><strong>Funktionsrabatt:</strong> Für Handelspartner, die bestimmte Funktionen übernehmen (z. B. Lagerhaltung, Kundendienst).</li>
+        </ul>
+
+        <h2>Preiselastizität der Nachfrage</h2>
+        <p>Die Preiselastizität ist das zentrale Konzept der preispolitischen Analyse. Sie misst, wie stark die Nachfrage auf eine Preisänderung reagiert.</p>
+        <div class="formel-box">
+          e = (ΔQ / Q) / (ΔP / P)
+          <br><br>
+          e = Preiselastizität | ΔQ = Änderung der Nachfragemenge | Q = ursprüngliche Menge | ΔP = Preisänderung | P = ursprünglicher Preis
+        </div>
+        <p><strong>Interpretation:</strong></p>
+        <ul>
+          <li>|e| &gt; 1: <strong>elastische Nachfrage</strong> – Die Nachfrage reagiert überproportional auf Preisänderungen. Eine Preissenkung führt zu einem Umsatzanstieg.</li>
+          <li>|e| = 1: <strong>proportionale Nachfrage</strong> – Preisänderung und Mengenänderung sind proportional. Der Umsatz bleibt gleich.</li>
+          <li>|e| &lt; 1: <strong>unelastische Nachfrage</strong> – Die Nachfrage reagiert unterproportional. Eine Preiserhöhung führt zu einem Umsatzanstieg.</li>
+        </ul>
+        <p>Die Preiselastizität wird von mehreren Faktoren beeinflusst: Verfügbarkeit von Substituten, Anteil des Produkts am Haushaltsbudget, Notwendigkeit des Produkts, Markentreue und zeitlicher Horizont.</p>
+
+        <div class="merksatz-box">
+          <p>Faustregel: Je mehr Substitute es gibt, desto elastischer ist die Nachfrage. Je notwendiger ein Produkt ist, desto unelastischer ist die Nachfrage. Luxusgüter sind meist elastisch, Grundnahrungsmittel unelastisch.</p>
+        </div>
+
+        <h2>Preis-Absatz-Funktion</h2>
+        <p>Die Preis-Absatz-Funktion (PAF) beschreibt den Zusammenhang zwischen dem Preis eines Produkts und der abgesetzten Menge. Sie ist die Grundlage für preispolitische Entscheidungen. In der Regel verläuft die PAF fallend: Je höher der Preis, desto geringer die Nachfrage. Es gibt verschiedene Formen:</p>
+        <ul>
+          <li><strong>Lineare PAF:</strong> Geradliniger Zusammenhang. Einfach, aber in der Praxis selten.</li>
+          <li><strong>Konvexe PAF:</strong> Die Nachfrage reagiert bei niedrigen Preisen stärker als bei hohen.</li>
+          <li><strong>Degressive PAF:</strong> Die Nachfrage reagiert bei hohen Preisen stärker.</li>
+          <li><strong>S-förmige PAF:</strong> Für viele Konsumgüter typisch.</li>
+        </ul>
+
+        <div class="svg-diagram">
+          <svg viewBox="0 0 550 350" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;font-family:Arial,sans-serif;">
+            <defs>
+              <marker id="arrowDown" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#666"/></marker>
+              <marker id="arrowRight" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#666"/></marker>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="80" y1="30" x2="80" y2="310" stroke="#666" stroke-width="1.5" marker-end="url(#arrowDown)"/>
+            <line x1="60" y1="290" x2="510" y2="290" stroke="#666" stroke-width="1.5" marker-end="url(#arrowRight)"/>
+            <!-- Price-Absatz curve (linear falling) -->
+            <line x1="100" y1="50" x2="480" y2="270" stroke="#003E7E" stroke-width="3" stroke-linecap="round"/>
+            <!-- Points -->
+            <circle cx="190" cy="180" r="6" fill="#D4A017" stroke="#fff" stroke-width="2"/>
+            <circle cx="340" cy="120" r="6" fill="#D85A30" stroke="#fff" stroke-width="2"/>
+            <!-- Labels -->
+            <text x="50" y="160" text-anchor="middle" font-size="14" font-weight="bold" fill="#666" transform="rotate(-90, 50, 160)">Preis (P)</text>
+            <text x="295" y="320" text-anchor="middle" font-size="14" font-weight="bold" fill="#666">Menge (Q)</text>
+            <text x="80" y="25" text-anchor="middle" font-size="12" fill="#666">P</text>
+            <text x="515" y="290" text-anchor="middle" font-size="12" fill="#666">Q</text>
+            <!-- P1, Q1 label on first point -->
+            <text x="170" y="170" font-size="11" fill="#D4A017" font-weight="bold">P₁</text>
+            <text x="195" y="200" font-size="11" fill="#D4A017" font-weight="bold">Q₁</text>
+            <!-- Dashed lines from first point -->
+            <line x1="190" y1="180" x2="80" y2="180" stroke="#D4A017" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="190" y1="290" x2="190" y2="180" stroke="#D4A017" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- P2, Q2 label on second point -->
+            <text x="320" y="110" font-size="11" fill="#D85A30" font-weight="bold">P₂</text>
+            <text x="345" y="140" font-size="11" fill="#D85A30" font-weight="bold">Q₂</text>
+            <!-- Dashed lines from second point -->
+            <line x1="340" y1="120" x2="80" y2="120" stroke="#D85A30" stroke-width="1" stroke-dasharray="4,3"/>
+            <line x1="340" y1="290" x2="340" y2="120" stroke="#D85A30" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- Label for the curve -->
+            <text x="420" y="165" font-size="12" fill="#003E7E" font-weight="bold" font-style="italic">PAF</text>
+            <!-- Arrows between P1/P2 and Q1/Q2 -->
+            <line x1="140" y1="120" x2="140" y2="180" stroke="#666" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <rect x="130" y="140" width="40" height="20" rx="2" fill="white" opacity="0.8"/>
+            <text x="150" y="153" text-anchor="middle" font-size="9" fill="#666">ΔP</text>
+            <line x1="190" y1="240" x2="340" y2="240" stroke="#666" stroke-width="1" marker-end="url(#arrowRight)"/>
+            <rect x="245" y="230" width="60" height="18" rx="2" fill="white" opacity="0.8"/>
+            <text x="275" y="243" text-anchor="middle" font-size="9" fill="#666">ΔQ</text>
+            <text x="300" y="280" font-size="10" fill="#999" font-style="italic">Eine Preiserhöhung von P₁ auf P₂</text>
+            <text x="300" y="294" font-size="10" fill="#999" font-style="italic">führt zu einem Rückgang von Q₁ auf Q₂</text>
+          </svg>
+          <div class="svg-caption">Abbildung: Preis-Absatz-Funktion (linear fallend). Bei einer Preiserhöhung von P₁ auf P₂ sinkt die nachgefragte Menge von Q₁ auf Q₂.</div>
+        </div>
+
+        <h2>Break-Even-Preis</h2>
+        <p>Der Break-Even-Preis ist der Preis, bei dem ein Produkt weder Gewinn noch Verlust macht. Er liegt genau auf der Höhe der Stückkosten. Der Break-Even-Preis ist die absolute Preisuntergrenze für die langfristige Preisgestaltung. Die kurzfristige Preisuntergrenze liegt bei den variablen Stückkosten (bei freien Kapazitäten kann auch darunter verkauft werden, solange der Deckungsbeitrag positiv ist).</p>
+
+        <div class="praxis-box">
+          <p>In der Praxis kombinieren Unternehmen oft mehrere Preisfindungsmethoden. Ein Pharmaunternehmen kalkuliert kostenorientiert, berücksichtigt aber auch die Zahlungsbereitschaft der Patienten und die Preise der Konkurrenzprodukte. Der endgültige Preis ist das Ergebnis eines Abwägungsprozesses.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Praxisbeispiele: Preispolitik</h2>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 1: TechGadget AG – Skimming-Strategie für Smartwatch Pro</strong></p>
+          <p>Die TechGadget AG bringt eine revolutionäre Smartwatch mit integrierter KI-Gesundheitsanalyse auf den Markt. Das Unternehmen wählt die Skimming-Strategie:</p>
+          <ul>
+            <li><strong>Monat 1-6:</strong> Preis bei 799 €. Zielgruppe sind Technik-Enthusiasten und Gesundheitsbewusste mit hoher Zahlungsbereitschaft.</li>
+            <li><strong>Monat 7-12:</strong> Preis sinkt auf 599 €. Nun werden auch kaufzögerlichere Kunden angesprochen.</li>
+            <li><strong>Ab Monat 13:</strong> Preis fällt auf 449 €. Der Massenmarkt wird erschlossen, während die Konkurrenz ihre ersten Produkte auf den Markt bringt.</li>
+          </ul>
+          <p><strong>Ergebnis:</strong> Die Skimming-Strategie ermöglicht eine schnelle Amortisation der Entwicklungskosten von 2 Mio. € und schöpft die Konsumentenrente ab. Gleichzeitig wird der Preis später gesenkt, um breitere Käuferschichten zu erreichen.</p>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 2: DiscountAir – Penetrationsstrategie im Flugverkehr</strong></p>
+          <p>DiscountAir startet als neue Fluglinie auf der Strecke Wien–Berlin. Der Markt ist bereits von Austrian Airlines, Ryanair und EasyJet besetzt. DiscountAir wählt die Penetrationsstrategie:</p>
+          <ul>
+            <li><strong>Einführungspreis:</strong> 19,99 € pro Strecke (massiv unter dem Marktpreis von ca. 60-80 €).</li>
+            <li><strong>Ziel:</strong> Schnelle Gewinnung von Marktanteilen und Bekanntmachung der Marke.</li>
+            <li><strong>Nach 6 Monaten:</strong> Preisanhebung auf 39,99 € Basistarif, aber immer noch unter dem Niveau der etablierten Anbieter.</li>
+          </ul>
+          <p><strong>Ergebnis:</strong> DiscountAir erreicht innerhalb von 3 Monaten einen Marktanteil von 15%. Die anfänglichen Verluste werden durch steigende Auslastung und Skaleneffekte ausgeglichen.</p>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 3: Hotel Sonnenblick – Preisdifferenzierung</strong></p>
+          <p>Das Hotel Sonnenblick in Salzburg betreibt eine ausgefeilte Preisdifferenzierung:</p>
+          <ul>
+            <li><strong>Zeitlich:</strong> Hauptsaison (Sommer, Weihnachten): 180 €/Nacht. Nebensaison (Frühjahr, Herbst): 120 €/Nacht. Winter (außer Feiertage): 90 €/Nacht.</li>
+            <li><strong>Personell:</strong> Frühbucherrabatt 15% bei Buchung 3 Monate vor Anreise. Last-Minute-Rabatt 20% bei Buchung innerhalb von 3 Tagen.</li>
+            <li><strong>Mengenmäßig:</strong> Ab 5 Nächten: 10% Rabatt. Ab 10 Nächten: 20% Rabatt.</li>
+            <li><strong>Räumlich:</strong> Preis für österreichische Gäste: 150 €/Nacht. Preis für internationale Gäste (über Online-Reisebüro): 175 €/Nacht.</li>
+          </ul>
+          <p><strong>Ergebnis:</strong> Durch die Preisdifferenzierung kann das Hotel eine Auslastung von durchschnittlich 78% erreichen (Branchenschnitt: 65%).</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen zur Preispolitik</h2>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 1</span><span class="badge-easy">Leicht</span></div>
+          <p class="ex-text">Ein Produkt kostet derzeit 50 €, die Nachfrage beträgt 1.000 Stück. Der Preis wird auf 40 € gesenkt, worauf die Nachfrage auf 1.300 Stück steigt. Berechne die Preiselastizität der Nachfrage (Bogenelastizität) und interpretiere das Ergebnis.</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>ΔQ = 1.300 - 1.000 = 300 | Durchschnittsmenge = (1.000 + 1.300)/2 = 1.150</p>
+            <p>ΔP = 40 - 50 = -10 | Durchschnittspreis = (50 + 40)/2 = 45</p>
+            <p>e = (300/1.150) / (-10/45) = 0,2609 / (-0,2222) = -1,17</p>
+            <p>|e| = 1,17 &gt; 1 → Die Nachfrage ist <strong>elastisch</strong>. Die Preissenkung führt zu einem Umsatzanstieg.</p>
+            <p>Umsatz vorher: 50 € × 1.000 = 50.000 € | Umsatz nachher: 40 € × 1.300 = 52.000 €</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 2</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Ein Softwareunternehmen bietet ein Projektmanagement-Tool an. Die Selbstkosten betragen 8 € pro User/Monat. Das Unternehmen möchte einen Gewinnaufschlag von 60%. Berechne den kostenorientierten Preis. Ist dieser Preis sinnvoll, wenn die Konkurrenz ähnliche Produkte für 10-12 € anbietet? Welche Preisfindungsmethode würdest du empfehlen?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>Preis = Selbstkosten × (1 + Gewinnaufschlag) = 8 € × 1,6 = <strong>12,80 € pro User/Monat</strong></p>
+            <p><strong>Kritik:</strong> Der kostenorientierte Preis liegt mit 12,80 € über dem Konkurrenzniveau (10-12 €). Das könnte die Wettbewerbsfähigkeit beeinträchtigen, besonders wenn das Produkt keine klaren Differenzierungsmerkmale bietet.</p>
+            <p><strong>Empfehlung:</strong> Eine Kombination aus konkurrenz- und nachfrageorientierter Preisfindung. Ein Preis von 11,99 € liegt im Mittelfeld der Konkurrenz und könnte durch eine klare Unique Selling Proposition gerechtfertigt werden. Alternativ eine Penetrationsstrategie mit 9,99 € für die ersten 6 Monate.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 3</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Eine Kinokette möchte ihre Preisdifferenzierung optimieren. Der reguläre Preis beträgt 12 €. Derzeit gibt es folgende Rabatte: Studenten zahlen 8 €, Senioren zahlen 9 €, Kinder zahlen 6 €. Analysiere: Welche Formen der Preisdifferenzierung werden angewandt? Welche Voraussetzungen müssen erfüllt sein, damit Preisdifferenzierung funktioniert?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>Angewandte Formen:</strong></p>
+            <ul>
+              <li><strong>Personelle Preisdifferenzierung:</strong> Unterschiedliche Preise nach Personengruppe (Studenten, Senioren, Kinder).</li>
+            </ul>
+            <p><strong>Voraussetzungen für funktionierende Preisdifferenzierung:</strong></p>
+            <ul>
+              <li>Die Märkte müssen trennbar sein (Studentenausweis, Alterskontrolle).</li>
+              <li>Keine oder nur begrenzte Weiterverkaufsmöglichkeiten (ein Student kann sein günstiges Ticket nicht teuer weiterverkaufen, da personengebunden).</li>
+              <li>Unterschiedliche Preiselastizitäten der Segmente (Studenten haben geringere Zahlungsbereitschaft, Senioren ebenfalls).</li>
+              <li>Keine negativen Reaktionen der höherpreisigen Kunden (Reguläre Kunden akzeptieren Studentenrabatte meist).</li>
+            </ul>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 4</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein Unternehmen verkauft 10.000 Einheiten eines Produkts zu je 25 €. Die variablen Stückkosten betragen 15 €, die Fixkosten liegen bei 50.000 €. Das Unternehmen überlegt eine Preissenkung auf 22 €, wodurch eine Steigerung der Absatzmenge auf 14.000 Einheiten erwartet wird. a) Berechne den Gewinn vor und nach der Preissenkung. b) Berechne die Preiselastizität. c) Sollte das Unternehmen den Preis senken?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>a) Gewinn vorher:</strong></p>
+            <p>Umsatz = 10.000 × 25 € = 250.000 €</p>
+            <p>Variable Kosten = 10.000 × 15 € = 150.000 €</p>
+            <p>Fixkosten = 50.000 €</p>
+            <p>Gewinn = 250.000 - 150.000 - 50.000 = <strong>50.000 €</strong></p>
+            <p><strong>Gewinn nachher:</strong></p>
+            <p>Umsatz = 14.000 × 22 € = 308.000 €</p>
+            <p>Variable Kosten = 14.000 × 15 € = 210.000 €</p>
+            <p>Fixkosten = 50.000 €</p>
+            <p>Gewinn = 308.000 - 210.000 - 50.000 = <strong>48.000 €</strong></p>
+            <p><strong>b) Preiselastizität:</strong> ΔQ = 4.000; ØQ = 12.000; ΔP = -3; ØP = 23,5</p>
+            <p>e = (4.000/12.000) / (-3/23,5) = 0,333 / (-0,128) = <strong>-2,61</strong></p>
+            <p><strong>c) Entscheidung:</strong> Obwohl die Elastizität elastisch ist (|-2,61| > 1) und der Umsatz steigt, sinkt der Gewinn von 50.000 € auf 48.000 €. Der Grund: Die zusätzlichen variablen Kosten durch die Mehrproduktion sind höher als der zusätzliche Deckungsbeitrag aus der Preissenkung. Das Unternehmen sollte den Preis <strong>nicht senken</strong>.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 5</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein Hersteller von Bio-Lebensmitteln hat ein neues Müsli entwickelt. Die Fixkosten betragen 80.000 € (Produktionsanlage, Marketing). Die variablen Stückkosten betragen 2,50 €. Der mögliche Verkaufspreis liegt bei 4,90 €. a) Berechne die Break-Even-Menge. b) Die Marktforschung zeigt: Bei 4,90 € werden ca. 35.000 Packungen verkauft, bei 3,90 € wären es 55.000 Packungen. Welcher Preis maximiert den Gewinn? c) Welche Preisstrategie würdest du wählen?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p><strong>a) Break-Even-Menge:</strong> DB pro Stück = 4,90 € - 2,50 € = 2,40 €. BE-Menge = 80.000 € / 2,40 € = 33.334 Packungen.</p>
+            <p><strong>b) Gewinnvergleich:</strong></p>
+            <p>Bei 4,90 €: Gewinn = (4,90 - 2,50) × 35.000 - 80.000 = 2,40 × 35.000 - 80.000 = 84.000 - 80.000 = <strong>4.000 €</strong></p>
+            <p>Bei 3,90 €: Gewinn = (3,90 - 2,50) × 55.000 - 80.000 = 1,40 × 55.000 - 80.000 = 77.000 - 80.000 = <strong>-3.000 €</strong></p>
+            <p>Der höhere Preis (4,90 €) maximiert den Gewinn trotz geringerer Menge.</p>
+            <p><strong>c) Strategie:</strong> Der Preis von 4,90 € liegt im Premium-Segment und positioniert das Müsli als Qualitätsprodukt. Der niedrigere Deckungsbeitrag bei 3,90 € (1,40 € statt 2,40 €) reicht nicht, um die Fixkosten zu decken. <strong>Empfehlung: Preis bei 4,90 € halten.</strong></p>
+          </div></details>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="quiz">
+      <section class="content-section">
+        <h2>Quiz: Preispolitik</h2>
+        <p>Teste dein Wissen mit 10 Fragen zur Preispolitik.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="flashcards">
+      <section class="content-section flashcards-section">
+        <h2>Karteikarten: Preispolitik</h2>
+        <div class="flashcard-controls">
+          <button onclick="shuffleCards()">🔀 Durchmischen</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+          <button onclick="prevCard()">◀ Zurück</button>
+          <button onclick="nextCard()">Weiter ▶</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: "Was ist die Preiselastizität der Nachfrage?", definition: "Sie misst die relative Änderung der Nachfragemenge bei einer relativen Preisänderung: e = (ΔQ/Q) / (ΔP/P). |e| > 1 = elastisch, |e| < 1 = unelastisch.", example: "Preissenkung um 10% führt zu 30% mehr Nachfrage → e = -3,0 (elastisch)" },
+      { term: "Skimming-Strategie vs. Penetrationsstrategie?", definition: "Skimming: hoher Einstiegspreis, dann senken. Geeignet für innovative Produkte. Penetration: niedriger Einstiegspreis, dann erhöhen. Geeignet für Massenmärkte.", example: "Apple = Skimming (iPhone), Netflix = Penetration (Einstieg in neue Märkte)" },
+      { term: "Welche Preisfindungsmethoden gibt es?", definition: "1) Kostenorientiert (Selbstkosten + Aufschlag), 2) Nachfrageorientiert (Zahlungsbereitschaft der Kunden), 3) Konkurrenzorientiert (Preise der Wettbewerber).", example: "Bäcker: kostenorientiert. Luxusuhr: nachfrageorientiert. Supermarkt: konkurrenzorientiert." },
+      { term: "Was bedeutet |e| < 1 (unelastische Nachfrage)?", definition: "Die Nachfrage reagiert unterproportional auf Preisänderungen. Eine Preiserhöhung führt zu einem Umsatzanstieg.", example: "Benzin: Eine Preiserhöhung um 10% führt nur zu 2% weniger Nachfrage (e ≈ -0,2)." },
+      { term: "Nenne fünf Formen von Rabatten.", definition: "1) Mengenrabatt (große Mengen), 2) Treuerabatt (Stammkunden), 3) Saisonrabatt (Nebensaison), 4) Skonto (frühe Zahlung), 5) Aktionsrabatt (zeitlich begrenzt).", example: "2% Skonto bei Zahlung innerhalb von 14 Tagen." },
+      { term: "Was versteht man unter Preisdifferenzierung?", definition: "Ein Produkt wird verschiedenen Kunden zu unterschiedlichen Preisen angeboten. Formen: räumlich, zeitlich, mengenmäßig, personell.", example: "Kino: Studenten zahlen weniger. Hotel: Hauptsaison teurer als Nebensaison." },
+      { term: "Welche vier Formen der Preisdifferenzierung gibt es?", definition: "1) Räumlich (verschiedene Länder), 2) Zeitlich (Frühbucher, Happy Hour), 3) Mengenmäßig (Staffelpreise), 4) Personell (Studenten, Senioren).", example: "Hotel: Frühbucher 15% Rabatt, Last Minute 20% Rabatt – zeitliche Differenzierung." },
+      { term: "Was ist die Preis-Absatz-Funktion (PAF)?", definition: "Sie beschreibt den Zusammenhang zwischen Preis und abgesetzter Menge. In der Regel fallend: Höherer Preis → geringere Nachfrage.", example: "Eine lineare PAF zeigt: Eine Preiserhöhung von 50 auf 60 € senkt die Nachfrage von 1.000 auf 800 Stück." }
+    ];
+
+    const quizData = [
+      {
+        question: "Eine Preissenkung von 20 € auf 16 € führt zu einer Nachfragesteigerung von 500 auf 700 Stück. Wie hoch ist die Preiselastizität (Bogenelastizität)?",
+        options: ["-0,80", "-1,50", "-2,0", "-0,50"],
+        answer: [1],
+        type: "single",
+        explanation: "e = (200/600) / (-4/18) = 0,333 / -0,222 = -1,50. Die Nachfrage ist elastisch."
+      },
+      {
+        question: "Für welche Produkte eignet sich die Skimming-Strategie am besten?",
+        options: ["Alltagsprodukte mit vielen Wettbewerbern", "Innovative Produkte mit hohem Neuheitsgrad", "Grundnahrungsmittel", "Dienstleistungen mit niedrigen Fixkosten"],
+        answer: [1],
+        type: "single",
+        explanation: "Skimming eignet sich für innovative Produkte, bei denen Kunden eine hohe Zahlungsbereitschaft haben und der Preis zunächst hoch sein kann."
+      },
+      {
+        question: "Welche Preisfindungsmethode berücksichtigt die Kundenperspektive am stärksten?",
+        options: ["Kostenorientierte Preisfindung", "Nachfrageorientierte Preisfindung", "Konkurrenzorientierte Preisfindung", "Break-Even-Analyse"],
+        answer: [1],
+        type: "single",
+        explanation: "Die nachfrageorientierte Preisfindung orientiert sich an der Zahlungsbereitschaft der Kunden."
+      },
+      {
+        question: "Was bedeutet eine unelastische Nachfrage (|e| < 1)?",
+        options: ["Die Nachfrage reagiert stark auf Preisänderungen", "Die Nachfrage reagiert schwach auf Preisänderungen", "Die Nachfrage steigt bei Preiserhöhungen", "Die Nachfrage ist unabhängig vom Preis"],
+        answer: [1],
+        type: "single",
+        explanation: "Bei unelastischer Nachfrage (|e| < 1) reagiert die Nachfrage unterproportional auf Preisänderungen."
+      },
+      {
+        question: "Welcher Rabatt wird für die Zahlung innerhalb einer bestimmten Frist gewährt?",
+        options: ["Mengenrabatt", "Treuerabatt", "Skonto", "Funktionsrabatt"],
+        answer: [2],
+        type: "single",
+        explanation: "Skonto ist ein Preisnachlass bei Zahlung innerhalb einer bestimmten Frist (z. B. 2% bei Zahlung innerhalb von 14 Tagen)."
+      },
+      {
+        question: "Welche Aussage zur Preisdifferenzierung ist richtig?",
+        options: ["Alle Kunden zahlen denselben Preis", "Verschiedene Kunden zahlen unterschiedliche Preise", "Preisdifferenzierung ist in Österreich verboten", "Preisdifferenzierung funktioniert nur online"],
+        answer: [1],
+        type: "single",
+        explanation: "Bei der Preisdifferenzierung wird ein Produkt verschiedenen Kunden zu unterschiedlichen Preisen angeboten."
+      },
+      {
+        question: "Ein Unternehmen hat Fixkosten von 100.000 €, variable Stückkosten von 20 € und einen Verkaufspreis von 40 €. Wie hoch ist die Break-Even-Menge?",
+        options: ["2.500 Stück", "5.000 Stück", "10.000 Stück", "20.000 Stück"],
+        answer: [1],
+        type: "single",
+        explanation: "DB = 40 - 20 = 20 €. BE-Menge = 100.000 / 20 = 5.000 Stück."
+      },
+      {
+        question: "Welche Form der Preisdifferenzierung liegt bei Frühbucherrabatten vor?",
+        options: ["Räumlich", "Zeitlich", "Mengenmäßig", "Personell"],
+        answer: [1],
+        type: "single",
+        explanation: "Frühbucherrabatte sind zeitliche Preisdifferenzierung: Der Preis unterscheidet sich nach dem Zeitpunkt der Buchung."
+      },
+      {
+        question: "Welche Nachfrageelastizität haben typische Luxusgüter?",
+        options: ["Stark unelastisch (|e| nahe 0)", "Unelastisch (|e| < 1)", "Elastisch (|e| > 1)", "Perfekt elastisch (|e| = ∞)"],
+        answer: [2],
+        type: "single",
+        explanation: "Luxusgüter haben meist eine elastische Nachfrage (|e| > 1), da sie leicht durch Alternativen ersetzt werden können."
+      },
+      {
+        question: "Was ist die kurzfristige Preisuntergrenze?",
+        options: ["Der Break-Even-Preis", "Die variablen Stückkosten", "Die Fixkosten", "Der Marktpreis"],
+        answer: [1],
+        type: "single",
+        explanation: "Die kurzfristige Preisuntergrenze liegt bei den variablen Stückkosten. Solange der Preis die variablen Kosten deckt, trägt jedes Produkt zur Deckung der Fixkosten bei."
+      }
+    ];
+  </script>
+</body>
+</html>

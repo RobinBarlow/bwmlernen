@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzierung - BWM Modul 5</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .fin-matrix { display: flex; justify-content: center; margin: 2rem 0; }
+        .fin-matrix svg { max-width: 550px; height: auto; }
+        .fin-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .fin-table th, .fin-table td { border: 1px solid #333; padding: 0.7rem; text-align: left; }
+        .fin-table th { background: #16213e; color: #e94560; }
+        .fin-table tr:nth-child(even) { background: #1a1a2e; }
+        .fin-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+        .fin-card { background: #1a1a2e; border: 1px solid #e94560; border-radius: 8px; padding: 1.2rem; text-align: center; }
+        .fin-card h4 { color: #e94560; margin-bottom: 0.3rem; }
+    </style>
+</head>
+<body>
+    
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#003E7E" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#003E7E" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#003E7E" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#003E7E"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+      <a href="../index.html" style="color:#C8D8E8;font-size:0.75rem;display:block;margin-top:4px;">&larr; Dashboard</a>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 1: Externe UR</span></button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 2: Interne UR</span></button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 3: Betriebl. Funktionen</span></button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distribution</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikation</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffung</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 4: Organisation</span></button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 5: Management</span></button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="index.html">&Uuml;bersicht</a></li>
+          <li><a href="managementprozess.html">Managementprozess</a></li>
+          <li><a href="planung.html">Planung</a></li>
+          <li><a href="bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="finanzierung.html" class="active">Finanzierung</a></li>
+          <li><a href="investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="unternehmenszusammen-schluesse.html">Zusammenschl&uuml;sse</a></li>
+          <li><a href="businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 6: Recht</span></button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" onclick="toggleDarkMode()">&#9790; Dark Mode</button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content" id="mainContent" data-page-id="m5_finanzierung">
+        <button class="sidebar-toggle" id="mobileMenuBtn">&#9776;</button>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="theorie">Theorie</button>
+            <button class="tab-btn" data-tab="bsp">Beispiele</button>
+            <button class="tab-btn" data-tab="uebungen">Übungen</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+        </div>
+
+        <section class="tab-content active" id="theorie">
+            <h1>Finanzierung</h1>
+            <p class="subtitle">Finanzierungsarten, -quellen und die Finanzierungsmatrix</p>
+
+            <div class="card">
+                <h2>Was ist Finanzierung?</h2>
+                <p>Finanzierung umfasst alle Maßnahmen zur Beschaffung von Kapital (Kapitalbeschaffung) und zur Bereitstellung von finanziellen Mitteln für Investitionen und den laufenden Betrieb. Die Finanzierung ist das Fundament jeder unternehmerischen Tätigkeit.</p>
+                <p>Ziel der Finanzierung ist es, jederzeit die Zahlungsfähigkeit (Liquidität) des Unternehmens sicherzustellen und die Kapitalkosten zu minimieren.</p>
+            </div>
+
+            <div class="card">
+                <h2>Finanzierungsmatrix</h2>
+                <p>Die Finanzierungsmatrix ordnet Finanzierungsarten nach zwei Kriterien: <strong>Mittelherkunft</strong> (Außenfinanzierung vs. Innenfinanzierung) und <strong>Rechtsstellung</strong> (Eigenkapital vs. Fremdkapital).</p>
+                <div class="fin-matrix">
+                    <svg viewBox="0 0 550 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="550" height="400" fill="#0f0f23" rx="10"/>
+
+                        <!-- Titel -->
+                        <text x="275" y="35" text-anchor="middle" fill="white" font-weight="bold" font-size="16">Finanzierungsmatrix</text>
+
+                        <!-- Matrix -->
+                        <rect x="60" y="60" width="440" height="300" fill="none" stroke="#e94560" stroke-width="2"/>
+                        <line x1="280" y1="60" x2="280" y2="360" stroke="#e94560" stroke-width="2"/>
+                        <line x1="60" y1="210" x2="500" y2="210" stroke="#e94560" stroke-width="2"/>
+
+                        <!-- Quadrant 1: Außenfinanzierung + EK -->
+                        <rect x="60" y="60" width="220" height="150" fill="#e94560" opacity="0.15"/>
+                        <text x="170" y="105" text-anchor="middle" fill="#e94560" font-weight="bold" font-size="12">Außenfinanzierung EK</text>
+                        <text x="170" y="125" text-anchor="middle" fill="#aaa" font-size="10">Beteiligungsfinanzierung</text>
+                        <text x="170" y="145" text-anchor="middle" fill="#aaa" font-size="10">Aktienemission</text>
+                        <text x="170" y="165" text-anchor="middle" fill="#aaa" font-size="10">Einlagen (Gesellschafter)</text>
+                        <text x="170" y="185" text-anchor="middle" fill="#aaa" font-size="10">Venture Capital</text>
+
+                        <!-- Quadrant 2: Außenfinanzierung + FK -->
+                        <rect x="280" y="60" width="220" height="150" fill="#0f3460" opacity="0.3"/>
+                        <text x="390" y="105" text-anchor="middle" fill="#4ecca3" font-weight="bold" font-size="12">Außenfinanzierung FK</text>
+                        <text x="390" y="125" text-anchor="middle" fill="#aaa" font-size="10">Bankdarlehen</text>
+                        <text x="390" y="145" text-anchor="middle" fill="#aaa" font-size="10">Anleihen / Schuldschein</text>
+                        <text x="390" y="165" text-anchor="middle" fill="#aaa" font-size="10">Lieferantenkredit</text>
+                        <text x="390" y="185" text-anchor="middle" fill="#aaa" font-size="10">Leasing</text>
+
+                        <!-- Quadrant 3: Innenfinanzierung + EK -->
+                        <rect x="60" y="210" width="220" height="150" fill="#533483" opacity="0.2"/>
+                        <text x="170" y="255" text-anchor="middle" fill="#f0a500" font-weight="bold" font-size="12">Innenfinanzierung EK</text>
+                        <text x="170" y="275" text-anchor="middle" fill="#aaa" font-size="10">Selbstfinanzierung</text>
+                        <text x="170" y="295" text-anchor="middle" fill="#aaa" font-size="10">Gewinnthesaurierung</text>
+                        <text x="170" y="315" text-anchor="middle" fill="#aaa" font-size="10">Rückstellungen</text>
+                        <text x="170" y="335" text-anchor="middle" fill="#aaa" font-size="10">Abschreibungen</text>
+
+                        <!-- Quadrant 4: Innenfinanzierung + FK -->
+                        <rect x="280" y="210" width="220" height="150" fill="#666" opacity="0.15"/>
+                        <text x="390" y="255" text-anchor="middle" fill="#aaa" font-weight="bold" font-size="12">Innenfinanzierung FK</text>
+                        <text x="390" y="275" text-anchor="middle" fill="#aaa" font-size="10">Rückstellungsfinanzierung</text>
+                        <text x="390" y="295" text-anchor="middle" fill="#aaa" font-size="10">(Pensionsrückstellungen)</text>
+                        <text x="390" y="315" text-anchor="middle" fill="#aaa" font-size="10">Kapitalfreisetzung</text>
+                        <text x="390" y="335" text-anchor="middle" fill="#aaa" font-size="10">Vermögensumschichtung</text>
+
+                        <!-- Achsen -->
+                        <text x="20" y="140" text-anchor="middle" fill="white" font-weight="bold" font-size="10" transform="rotate(-90,20,140)">Außenfinanzierung</text>
+                        <text x="20" y="290" text-anchor="middle" fill="white" font-weight="bold" font-size="10" transform="rotate(-90,20,290)">Innenfinanzierung</text>
+                        <text x="170" y="380" text-anchor="middle" fill="white" font-weight="bold" font-size="10">Eigenkapital</text>
+                        <text x="390" y="380" text-anchor="middle" fill="white" font-weight="bold" font-size="10">Fremdkapital</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Außenfinanzierung – Eigenkapital</h2>
+                <table class="fin-table">
+                    <thead>
+                        <tr><th>Art</th><th>Beschreibung</th><th>Vorteile</th><th>Nachteile</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Beteiligungsfinanzierung</td><td>Neue Gesellschafter bringen Kapital ein</td><td>Keine Zinsen, Stärkung Bonität</td><td>Stimmrechtsabgabe, Gewinnbeteiligung</td></tr>
+                        <tr><td>Aktienemission</td><td>Ausgabe neuer Aktien an Kapitalmarkt</td><td>Große Kapitalmengen, kein Fremdkapital</td><td>Hohe Kosten, Publizitätspflicht, Verwässerung</td></tr>
+                        <tr><td>Venture Capital</td><td>Risikokapital für Start-ups</td><td>Know-how-Transfer, Netzwerk</td><td>Hohe Renditeerwartung, Exit-Druck</td></tr>
+                        <tr><td>Private Equity</td><td>Beteiligung an etablierten Unternehmen</td><td>Kapital für Wachstum</td><td>Kontrollverlust, Restrukturierungsdruck</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Außenfinanzierung – Fremdkapital</h2>
+                <table class="fin-table">
+                    <thead>
+                        <tr><th>Art</th><th>Beschreibung</th><th>Vorteile</th><th>Nachteile</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Bankdarlehen</td><td>Klassischer Kredit von Bank</td><td>Flexibel, langfristig planbar</td><td>Zinskosten, Sicherheiten erforderlich</td></tr>
+                        <tr><td>Kontokorrentkredit</td><td>Überziehungsrahmen am Girokonto</td><td>Flexibel, kurzfristig</td><td>Hohe Zinsen (ca. 8–12%)</td></tr>
+                        <tr><td>Anleihen</td><td>Anleihenemission am Kapitalmarkt</td><td>Große Kapitalmengen</td><td>Rating nötig, hohe Fixkosten</td></tr>
+                        <tr><td>Lieferantenkredit</td><td>Zahlungsziel beim Lieferanten</td><td>Einfach, automatisch</td><td>Oft teuer (Skontoverlust)</td></tr>
+                        <tr><td>Factoring</td><td>Verkauf von Forderungen</td><td>Sofort liquide, Risikotransfer</td><td>Kosten 1–5% vom Forderungswert</td></tr>
+                        <tr><td>Leasing</td><td>Nutzung statt Eigentum</td><td>Liquiditätsschonend, Bilanzneutral</td><td>Teurer als Kauf (langfristig)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Innenfinanzierung</h2>
+                <table class="fin-table">
+                    <thead>
+                        <tr><th>Art</th><th>Beschreibung</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Selbstfinanzierung (Gewinnthesaurierung)</td><td>Einbehaltung von Gewinnen statt Ausschüttung. Stärkung des Eigenkapitals.</td></tr>
+                        <tr><td>Abschreibungsfinanzierung</td><td>Abschreibungsgegenwerte bleiben im Unternehmen und stehen für Reinvestitionen zur Verfügung.</td></tr>
+                        <tr><td>Rückstellungsfinanzierung</td><td>Bildung von Rückstellungen (z.B. Pensionsrückstellungen). Kapital bleibt vorerst im Unternehmen.</td></tr>
+                        <tr><td>Kapitalfreisetzung</td><td>Verkauf von Anlagevermögen (Asset-Deal, Sale-and-Lease-Back).</td></tr>
+                        <tr><td>Working-Capital-Optimierung</td><td>Reduktion von Lagerbeständen, schnellere Forderungseinziehung.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Finanzierungsregeln (Goldene Bilanzregeln)</h2>
+                <div class="fin-card-grid">
+                    <div class="fin-card">
+                        <h4>Goldene Finanzierungsregel</h4>
+                        <p>Langfristiges Vermögen sollte langfristig finanziert sein. Kurzfristiges Vermögen kurzfristig.</p>
+                    </div>
+                    <div class="fin-card">
+                        <h4>Goldene Bilanzregel</h4>
+                        <p>Der Deckungsgrad I (EK/AV) sollte mindestens 100% betragen. Deckungsgrad II (EK+LFK/AV) mindestens 100%.</p>
+                    </div>
+                    <div class="fin-card">
+                        <h4>Leverage-Effekt</h4>
+                        <p>Verschuldung kann die Eigenkapitalrentabilität erhöhen – aber nur wenn die Gesamtkapitalrentabilität über dem Fremdkapitalzins liegt.</p>
+                    </div>
+                    <div class="fin-card">
+                        <h4>Liquiditätsgrade</h4>
+                        <p>1. Grad (Barmittel/kfr. FK) > 20% | 2. Grad (monetäres UV/kfr. FK) > 100% | 3. Grad (UV/kfr. FK) > 200%</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Finanzierungsquellen im Lebenszyklus</h2>
+                <ul>
+                    <li><strong>Gründung:</strong> Eigenkapital von Gründern, Fördermittel, Business Angels, Venture Capital</li>
+                    <li><strong>Wachstum:</strong> Gewinnthesaurierung, Bankdarlehen, Private Equity, Börsengang</li>
+                    <li><strong>Reife:</strong> Selbstfinanzierung, Anleihen, Factoring, Leasing</li>
+                    <li><strong>Krise:</strong> Sanierungskredit, Kapitalherabsetzung, Forderungsverkauf, Staatliche Hilfen</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tab-content" id="bsp">
+            <h2>Beispiele</h2>
+
+            <div class="card">
+                <h3>Bsp. 1: TechAustria – Finanzierungsrunde</h3>
+                <p><strong>Situation:</strong> TechAustria braucht 5 Mio. Euro für die KI-Produktentwicklung und sucht die optimale Finanzierung.</p>
+                <ul>
+                    <li><strong>Eigenkapital:</strong> Gesellschafter bringen 1 Mio. Euro ein (Beteiligungsfinanzierung). Aufnahme eines Venture-Capital-Investors mit 2 Mio. Euro für 20% der Anteile.</li>
+                    <li><strong>Fremdkapital:</strong> Bankdarlehen über 1,5 Mio. Euro zu 5% p.a., Laufzeit 7 Jahre. Leasing für Server-Infrastruktur (0,5 Mio. Euro über 3 Jahre).</li>
+                    <li><strong>Innenfinanzierung:</strong> Gewinnthesaurierung aus dem laufenden Geschäft (200.000 Euro). Sale-and-Lease-Back von Bestands-Gebäuden (300.000 Euro).</li>
+                    <li><strong>Gesamt:</strong> 5 Mio. Euro – Mix aus EK (3 Mio./60%) und FK (2 Mio./40%).</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 2: Leverage-Effekt</h3>
+                <p><strong>Situation:</strong> Ein Unternehmen hat 1 Mio. Euro Eigenkapital. Die Gesamtkapitalrentabilität beträgt 12%, der Fremdkapitalzins 6%.</p>
+                <ul>
+                    <li><strong>Ohne FK:</strong> EK-Rentabilität = 12% (1 Mio. EK)</li>
+                    <li><strong>Mit FK = 1 Mio. Euro:</strong> GK = 2 Mio. Gewinn = 240.000 - 60.000 Zinsen = 180.000 → EK-Rentabilität = 18%</li>
+                    <li><strong>Mit FK = 2 Mio. Euro:</strong> GK = 3 Mio. Gewinn = 360.000 - 120.000 Zinsen = 240.000 → EK-Rentabilität = 24%</li>
+                </ul>
+                <p>Fazit: Solange die Gesamtkapitalrentabilität über dem Fremdkapitalzins liegt, steigt die EK-Rentabilität mit zunehmender Verschuldung (positiver Leverage-Effekt).</p>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 3: Factoring für Liquidität</h3>
+                <p><strong>Situation:</strong> Ein Produktionsunternehmen hat 500.000 Euro offene Forderungen mit 30 Tagen Zahlungsziel. Es braucht aber sofort Liquidität für eine neue Maschine.</p>
+                <ul>
+                    <li><strong>Factoring-Lösung:</strong> Verkauf der Forderungen an Factoring-Institut zu 98% (2% Kosten = 10.000 Euro)</li>
+                    <li><strong>Ergebnis:</strong> 490.000 Euro sofort verfügbar statt in 30 Tagen. Kosten = 10.000 Euro</li>
+                    <li><strong>Alternative:</strong> Kontokorrentkredit über 500.000 Euro zu 10% p.a. für 30 Tage = 4.167 Euro Zinsen</li>
+                    <li><strong>Vorteil Factoring:</strong> Zusätzlich Risikotransfer (Ausfallrisiko beim Factor) und keine Bilanzverlängerung</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tab-content" id="uebungen">
+            <h2>Übungen</h2>
+
+            <div class="card exercise" data-exercise="1">
+                <h3>Übung 1: Finanzierungsmatrix</h3>
+                <p>Ordne folgende Finanzierungsarten den vier Feldern der Finanzierungsmatrix zu:</p>
+                <ol>
+                    <li>Aktienemission</li>
+                    <li>Bankdarlehen</li>
+                    <li>Selbstfinanzierung (Gewinnthesaurierung)</li>
+                    <li>Abschreibungsfinanzierung</li>
+                    <li>Lieferantenkredit</li>
+                    <li>Leasing</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol8_1')">Lösung anzeigen</button>
+                <div id="sol8_1" class="solution" style="display:none;">
+                    <p>1. Außenfinanzierung EK | 2. Außenfinanzierung FK | 3. Innenfinanzierung EK | 4. Innenfinanzierung EK | 5. Außenfinanzierung FK | 6. Außenfinanzierung FK</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="2">
+                <h3>Übung 2: Leverage-Effekt berechnen</h3>
+                <p>Ein Unternehmen hat 500.000 Euro Eigenkapital, Gesamtkapitalrentabilität 15%, Fremdkapitalzins 7%.</p>
+                <ol>
+                    <li>Berechne die EK-Rentabilität ohne Fremdkapital.</li>
+                    <li>Berechne die EK-Rentabilität mit 500.000 Euro FK.</li>
+                    <li>Berechne die EK-Rentabilität mit 1 Mio. Euro FK.</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol8_2')">Lösung anzeigen</button>
+                <div id="sol8_2" class="solution" style="display:none;">
+                    <p>1. EK-Rent. = 15% (0 FK). | 2. GK=1Mio, Gewinn=150.000 - 35.000=115.000, EK-Rent.=115.000/500.000=23%. | 3. GK=1,5Mio, Gewinn=225.000 - 70.000=155.000, EK-Rent.=155.000/500.000=31%.</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="3">
+                <h3>Übung 3: Vor- und Nachteile</h3>
+                <p>Nenne je einen Vor- und Nachteil von:</p>
+                <ol>
+                    <li>Beteiligungsfinanzierung</li>
+                    <li>Bankdarlehen</li>
+                    <li>Factoring</li>
+                    <li>Leasing</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol8_3')">Lösung anzeigen</button>
+                <div id="sol8_3" class="solution" style="display:none;">
+                    <p>1. Vorteil: kein Zinsaufwand | Nachteil: Stimmrechtsabgabe. | 2. Vorteil: langfristig planbar | Nachteil: Sicherheiten. | 3. Vorteil: sofort liquide | Nachteil: Kosten 1-5%. | 4. Vorteil: liquiditätsschonend | Nachteil: langfristig teurer.</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="4">
+                <h3>Übung 4: Finanzierungsbedarf</h3>
+                <p>Ein Start-up benötigt 2 Mio. Euro. Die Gründer haben 200.000 Euro eigenes Kapital. Welche Finanzierungsmöglichkeiten stehen zur Verfügung? Bewerte die Optionen.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol8_4')">Lösung anzeigen</button>
+                <div id="sol8_4" class="solution" style="display:none;">
+                    <p>Optionen: 1. VC-Investor (EK, aber Anteilsverlust) | 2. Bankdarlehen (schwer ohne Sicherheiten) | 3. Business Angel (EK + Know-how) | 4. Förderdarlehen (z.B. aws, ERP) | 5. Crowdfunding | 6. Mix aus mehreren. Meist sinnvoll: 200.000 eigene + 500.000 von Business Angels + 800.000 Förderdarlehen + 500.000 VC.</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="5">
+                <h3>Übung 5: Bilanzregeln prüfen</h3>
+                <p>Ein Unternehmen hat: Anlagevermögen 800.000 Euro, Eigenkapital 350.000 Euro, langfristiges FK 300.000 Euro, kurzfristiges FK 150.000 Euro. Prüfe die goldenen Bilanzregeln.</p>
+                <button class="solution-btn" onclick="toggleSolution('sol8_5')">Lösung anzeigen</button>
+                <div id="sol8_5" class="solution" style="display:none;">
+                    <p>Deckungsgrad I = EK/AV = 350.000/800.000 = 43,75% (soll > 100% – verletzt). Deckungsgrad II = (EK+LFK)/AV = (350.000+300.000)/800.000 = 81,25% (soll > 100% – verletzt). Das Unternehmen ist unterkapitalisiert.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="quiz">
+            <h2>Quiz</h2>
+            <div id="quiz-container">
+                <div class="card quiz-card" data-question="0">
+                    <p class="quiz-question">1. Welche zwei Dimensionen hat die Finanzierungsmatrix?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kurzfristig / Langfristig</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Mittelherkunft (Außen/Innen) und Rechtsstellung (EK/FK)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Sicherheit und Rendite</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Liquidität und Rentabilität</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="1">
+                    <p class="quiz-question">2. Was ist ein Beispiel für Innenfinanzierung?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Bankdarlehen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Selbstfinanzierung (Gewinnthesaurierung)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Aktienemission</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Lieferantenkredit</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="2">
+                    <p class="quiz-question">3. Was ist der Leverage-Effekt?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">FK senkt immer die EK-Rentabilität</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">FK kann EK-Rentabilität erhöhen, wenn GK-Rentabilität > FK-Zins</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">FK ist immer günstiger als EK</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">EK senkt das Risiko</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="3">
+                    <p class="quiz-question">4. Was versteht man unter Factoring?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kredit gegen Sicherheit</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Verkauf von Forderungen an ein Finanzinstitut</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Emission von Anleihen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Vermietung von Maschinen</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="4">
+                    <p class="quiz-question">5. Welcher Vorteil hat Leasing gegenüber einem Kauf?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Leasing ist immer billiger</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Liquiditätsschonend, kein großer Einmalbetrag</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Keine Vertragsbindung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Leasingnehmer wird Eigentümer</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="5">
+                    <p class="quiz-question">6. Was sagt Deckungsgrad I aus?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">UV / kfr. FK</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">(EK+LFK) / AV</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">EK / AV (soll > 100%)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">FK / EK</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="6">
+                    <p class="quiz-question">7. Wofür steht Venture Capital?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kredit für etablierte Firmen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Risikokapital für Start-ups/ Wachstumsfirmen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Staatliche Förderung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Form des Leasings</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="7">
+                    <p class="quiz-question">8. Was ist ein Nachteil der Aktienemission?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Günstigste Finanzierungsform</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Hohe Kosten, Publizitätspflicht, Verwässerung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Keine Eigenkapitalstärkung</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Nur kurzfristig verfügbar</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="8">
+                    <p class="quiz-question">9. Wodurch entsteht ein Lieferantenkredit?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Durch einen Kreditvertrag mit der Bank</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Durch Zahlungsziel beim Lieferanten</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Durch Factoring</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Durch die Emission von Anleihen</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="9">
+                    <p class="quiz-question">10. Was ist der dritte Liquiditätsgrad?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Barmittel / kfr. FK</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Monetäres UV / kfr. FK</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">UV / kfr. FK (soll > 200%)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">(UV + AV) / kfr. FK</button>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-result" id="quizResult"></div>
+        </section>
+
+        <section class="tab-content" id="flashcards">
+            <h2>Flashcards</h2>
+            <div class="flashcard-container" id="flashcard-container">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche vier Felder hat die Finanzierungsmatrix?</p></div>
+                        <div class="flashcard-back"><p>Außenfinanzierung EK, Außenfinanzierung FK, Innenfinanzierung EK, Innenfinanzierung FK</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Nenne vier Formen der Außenfinanzierung (FK).</p></div>
+                        <div class="flashcard-back"><p>Bankdarlehen, Anleihen, Lieferantenkredit, Factoring, Leasing, Kontokorrentkredit</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was bedeutet Selbstfinanzierung?</p></div>
+                        <div class="flashcard-back"><p>Einbehaltung von Gewinnen im Unternehmen (Gewinnthesaurierung) statt Ausschüttung</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was besagt der Leverage-Effekt?</p></div>
+                        <div class="flashcard-back"><p>Fremdkapital erhöht die EK-Rentabilität, wenn die Gesamtkapitalrentabilität über dem FK-Zins liegt.</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist der erste Liquiditätsgrad?</p></div>
+                        <div class="flashcard-back"><p>Barmittel / kurzfristiges FK (soll > 20% bzw. > 0,2)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist der Vorteil von Venture Capital?</p></div>
+                        <div class="flashcard-back"><p>Risikokapital ohne Zinsbelastung, oft mit Know-how-Transfer und Netzwerk</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist Factoring?</p></div>
+                        <div class="flashcard-back"><p>Verkauf offener Forderungen an ein Factoring-Institut gegen sofortige Zahlung (mit Abschlag)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was besagt die goldene Finanzierungsregel?</p></div>
+                        <div class="flashcard-back"><p>Langfristiges Vermögen langfristig finanzieren, kurzfristiges Vermögen kurzfristig.</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Nenne einen Nachteil der Beteiligungsfinanzierung.</p></div>
+                        <div class="flashcard-back"><p>Stimmrechtsabgabe, Gewinnbeteiligung, möglicher Kontrollverlust</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist der Unterschied zwischen EK und FK?</p></div>
+                        <div class="flashcard-back"><p>EK = Haftungskapital, unbefristet, gewinnabhängige Vergütung. FK = befristet, feste Zinsen, Sicherheiten.</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-nav">
+                <button onclick="prevFlashcard()">Zurück</button>
+                <span id="flashcard-counter">1 / 10</span>
+                <button onclick="nextFlashcard()">Weiter</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../main.js"></script>
+    <script>
+    // === quizData — 10 Fragen zur Finanzierung ===
+    const quizData = [
+        {
+            question: 'Was besagt der Leverage-Effekt?',
+            options: [
+                'Fremdkapital senkt immer die Eigenkapitalrentabilität',
+                'Fremdkapital kann die Eigenkapitalrentabilität steigern, wenn die Gesamtkapitalrentabilität über dem Fremdkapitalzins liegt',
+                'Eigenkapital ist immer günstiger als Fremdkapital',
+                'Fremdkapital ist risikofrei'
+            ],
+            answer: 1,
+            explanation: 'Der Leverage-Effekt wirkt positiv, wenn die Gesamtkapitalrentabilität > FK-Zins. Dann steigt die EK-Rentabilität überproportional.'
+        },
+        {
+            question: 'Welche Aussage zum Factoring ist richtig?',
+            options: [
+                'Factoring ist ein Kredit gegen Grundbucheintrag',
+                'Beim Factoring verkauft ein Unternehmen seine Forderungen an ein Finanzinstitut',
+                'Factoring ist eine Form der Innenfinanzierung',
+                'Factoring ist eine Beteiligungsform'
+            ],
+            answer: 1,
+            explanation: 'Factoring = Verkauf offener Forderungen an eine Factoring-Gesellschaft. Vorteil: sofortige Liquidität, Risikotransfer. Kosten: 1-5% vom Forderungswert.'
+        },
+        {
+            question: 'Welcher Vorteil ist typisch für Leasing gegenüber einem Barkauf?',
+            options: [
+                'Der Leasingnehmer wird sofort Eigentümer',
+                'Leasing ist immer günstiger als ein Kredit',
+                'Leasing schont die Liquidität, da keine hohe Einmalzahlung nötig ist',
+                'Beim Leasing gibt es keine vertraglichen Bindungen'
+            ],
+            answer: 2,
+            explanation: 'Leasing = Nutzung statt Eigentum. Die Raten werden aus laufenden Einnahmen bezahlt. Nachteil: langfristig oft teurer als Kauf.'
+        },
+        {
+            question: 'Welche Formen des Crowdfunding gibt es? (Multiple Choice)',
+            options: [
+                'Donation-based (Spenden)',
+                'Reward-based (gegen Gegenleistung)',
+                'Lending-based (Crowdlending)',
+                'Equity-based (Crowdinvesting)'
+            ],
+            answer: [0, 1, 2, 3],
+            type: 'multiple',
+            explanation: 'Crowdfunding hat vier Hauptformen: Spenden, Belohnungen, Crowdlending und Crowdinvesting (Beteiligung).'
+        },
+        {
+            question: 'Was versteht man unter Mezzanine-Kapital?',
+            options: [
+                'Ein staatliches Förderdarlehen',
+                'Eine Mischform zwischen Eigen- und Fremdkapital (z. B. nachrangiges Darlehen, Genussrecht)',
+                'Ein kurzfristiger Kontokorrentkredit',
+                'Eine Form des Leasings'
+            ],
+            answer: 1,
+            explanation: 'Mezzanine-Kapital steht in der Haftungsreihenfolge zwischen EK und FK. Es wird wie FK verzinst, aber oft wie EK behandelt (z. B. Rating).'
+        },
+        {
+            question: 'Welche Nachteile hat eine Aktienemission? (Multiple Choice)',
+            options: [
+                'Keine Eigenkapitalstärkung',
+                'Hohe Kosten (Prospekt, Börse, Rechtsberatung)',
+                'Publizitätspflicht (Offenlegung von Geschäftszahlen)',
+                'Verwässerung der Anteile bestehender Aktionäre'
+            ],
+            answer: [1, 2, 3],
+            type: 'multiple',
+            explanation: 'Aktienemission stärkt das EK, ist aber teuer, erfordert Transparenz und verwässert bestehende Anteile.'
+        },
+        {
+            question: 'Was versteht man unter Selbstfinanzierung?',
+            options: [
+                'Aufnahme eines Bankdarlehens',
+                'Einbehaltung von Gewinnen im Unternehmen (Gewinnthesaurierung)',
+                'Verkauf von Unternehmensanteilen',
+                'Factoring von Forderungen'
+            ],
+            answer: 1,
+            explanation: 'Selbstfinanzierung = einbehaltene Gewinne werden wieder investiert. Zählt zur Innenfinanzierung und stärkt das Eigenkapital.'
+        },
+        {
+            question: 'Wodurch entsteht ein Lieferantenkredit?',
+            options: [
+                'Durch Kreditkarte',
+                'Durch ein explizites Darlehen der Bank',
+                'Durch Zahlungsziel beim Lieferanten (Rechnungsstellung mit spätem Fälligkeitsdatum)',
+                'Durch Verkauf von Forderungen'
+            ],
+            answer: 2,
+            explanation: 'Der Lieferantenkredit entsteht automatisch durch gestundete Zahlungsziele. Nachteil: oft teuer durch Skontoverlust (z. B. 2% Skonto = ca. 36% p.a.).'
+        },
+        {
+            question: 'Was versteht man unter dem ersten Liquiditätsgrad?',
+            options: [
+                'Umlaufvermögen / kurzfristiges Fremdkapital (soll > 200%)',
+                'Monetäres Umlaufvermögen / kurzfristiges FK (soll > 100%)',
+                'Barmittel / kurzfristiges Fremdkapital (soll > 20%)',
+                'Eigenkapital / Anlagevermögen (soll > 100%)'
+            ],
+            answer: 2,
+            explanation: 'Liquidität 1. Grades = Barmittel / kfr. FK. Zeigt, ob ein Unternehmen seine sofort fälligen Verbindlichkeiten decken kann. Richtwert: > 20% (> 0,2).'
+        },
+        {
+            question: 'Was versteht man unter Sale-and-Lease-Back?',
+            options: [
+                'Ein Unternehmen kauft eine Maschine und least sie weiter',
+                'Ein Unternehmen verkauft ein Anlagegut an eine Leasinggesellschaft und least es zurück',
+                'Ein Unternehmen tauscht alte Maschinen gegen neue',
+                'Ein Unternehmen verkauft Forderungen an eine Bank'
+            ],
+            answer: 1,
+            explanation: 'Sale-and-Lease-Back: Das Unternehmen verkauft eigene Anlagen, nutzt sie aber gegen Leasing-Raten weiter. Vorteil: Liquidität wird freigesetzt. Zählt zur Innenfinanzierung.'
+        }
+    ];
+
+    // === flashcardData — 8 Karten zur Finanzierung ===
+    const flashcardData = [
+        {
+            term: 'Crowdfunding',
+            definition: 'Finanzierung durch eine große Anzahl von Personen (der "Crowd") über Online-Plattformen. Vier Formen: Donation-based, Reward-based, Lending-based, Equity-based.',
+            example: 'Ein Start-up sammelt 50.000 Euro über Kickstarter, indem es das Produkt als Belohnung anbietet (Reward-based).'
+        },
+        {
+            term: 'Mezzanine-Kapital',
+            definition: 'Mischform zwischen Eigen- und Fremdkapital. Nachrangiges Darlehen, Genussrechte oder stille Beteiligungen. Im Insolvenzfall wird es erst nach anderen Gläubigern bedient.',
+            example: 'Ein mittelständisches Unternehmen gibt Genussrechte aus, die jährlich 8% Zinsen zahlen. Im Rating wird das Kapital wie EK gewertet.'
+        },
+        {
+            term: 'Kontokorrentkredit',
+            definition: 'Überziehungsrahmen auf dem Girokonto. Kurzfristige Finanzierung mit hohen Zinsen (ca. 8–12% p.a.). Flexibel abrufbar, aber teuer.',
+            example: 'Ein Unternehmen überzieht das Konto um 50.000 Euro für 14 Tage, um eine dringende Lieferung zu bezahlen.'
+        },
+        {
+            term: 'Anleihe (Unternehmensanleihe)',
+            definition: 'Schuldverschreibung, die von Unternehmen am Kapitalmarkt emittiert wird. Der Anleger leiht dem Unternehmen Geld und erhält Zinsen (Kupon) plus Rückzahlung zum Nennwert.',
+            example: 'Ein Großunternehmen emittiert eine 5-jährige Anleihe über 100 Mio. Euro mit 3,5% Kupon pro Jahr.'
+        },
+        {
+            term: 'Goldene Bilanzregel (Deckungsgrad I)',
+            definition: 'Das Anlagevermögen sollte mindestens zu 100% durch Eigenkapital gedeckt sein (Deckungsgrad I = EK / AV > 100%). Deckungsgrad II = (EK + langfr. FK) / AV > 100%.',
+            example: 'Ein Unternehmen mit 800.000 AV und 350.000 EK hat DG I = 43,75% – zu wenig. 450.000 langfr. FK ergeben DG II = 100% – knapp erfüllt.'
+        },
+        {
+            term: 'Fördermittel / Förderdarlehen',
+            definition: 'Zinsgünstige Darlehen oder Zuschüsse von staatlichen Förderbanken (z. B. aws, ERP-Fonds, KfW). Oft mit längeren Laufzeiten und tilgungsfreien Jahren.',
+            example: 'Ein Jungunternehmen erhält ein aws-Darlehen über 200.000 Euro zu 2% Zinsen, 5 Jahre Laufzeit, 1 Jahr tilgungsfrei.'
+        },
+        {
+            term: 'Bürgschaft / Garantie',
+            definition: 'Ein Dritter (Bürge) übernimmt die Haftung für einen Kredit. Ermöglicht dem Unternehmen Zugang zu Fremdkapital auch ohne ausreichende Sicherheiten.',
+            example: 'Der Staat übernimmt eine Haftung von 80% für einen Gründungskredit über 500.000 Euro. Die Bank gewährt den Kredit daraufhin.'
+        },
+        {
+            term: 'Kapitalerhöhung',
+            definition: 'Das Unternehmen erhöht sein Eigenkapital durch Ausgabe neuer Anteile (z. B. neue Aktien oder Gesellschaftereinlagen). Erfolgt gegen Bareinlage oder Sacheinlage.',
+            example: 'Eine GmbH erhöht das Stammkapital von 50.000 auf 100.000 Euro. Die Gesellschafter zahlen die neuen Anteile ein (Bareinlage).'
+        }
+    ];
+
+    // Initialisierung
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof initQuiz === 'function') {
+            initQuiz(quizData);
+        }
+        if (typeof initFlashcards === 'function') {
+            initFlashcards(flashcardData);
+        }
+    });
+    </script>
+</body>
+</html>

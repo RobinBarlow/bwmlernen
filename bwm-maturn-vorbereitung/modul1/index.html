@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul 1: Externe Unternehmensrechnung - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+
+      <!-- Modul 1 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="./modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="./modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="./modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="./modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="./modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="./modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="./modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="./modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="./modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 2 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="./modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="./modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="./modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="./modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="./modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="./modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 3 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="./modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="./modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="./modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="./modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="./modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="./modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="./modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="./modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="./modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="./modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 4 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="./modul4/index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="./modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="./modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="./modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="./modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="./modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 5 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="./modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="./modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="./modul5/planung.html">Planung</a></li>
+          <li><a href="./modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="./modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="./modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="./modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="./modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="./modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="./modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="./modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="./modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 6 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="./modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="./modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="./modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="./modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="./modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="./modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="./modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content" data-page-id="modul1">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">/</span>
+      <span class="current">Modul 1</span>
+    </div>
+
+    <!-- Module Hero -->
+    <section class="module-hero">
+      <h1>Modul 1: Externe Unternehmensrechnung</h1>
+      <p class="mod-desc">
+        Grundlagen des betrieblichen Rechnungswesens: Von der Bilanzierung und Buchhaltung &uuml;ber die Bewertung von Verm&ouml;gensgegenst&auml;nden und Schulden bis hin zur Analyse von Jahresabschl&uuml;ssen mit Kennzahlen.
+      </p>
+      <span class="mod-pool">Themenpool 1: Externe Unternehmensrechnung</span>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value" id="modul1-quizzes-done">0</span>
+          <span class="stat-label">Quizzes bestanden</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V10"/>
+            <path d="M18 20V4"/>
+            <path d="M6 20v-4"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value" id="modul1-progress-pct">0%</span>
+          <span class="stat-label">Modul-Fortschritt</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value" id="modul1-zeit">6:10 h</span>
+          <span class="stat-label">Gesch&auml;tzte Lernzeit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic Cards -->
+    <section class="topic-section">
+      <h2>Lerninhalte</h2>
+
+      <div class="topic-card">
+        <div class="tc-icon">📊</div>
+        <div class="tc-info">
+          <div class="tc-title">Bilanz und Gewinn- und Verlustrechnung</div>
+          <div class="tc-desc">Aufbau und Struktur der Bilanz (Aktiva/Passiva), Gliederung der GuV nach dem Gesamtkosten- und Umsatzkostenverfahren, Jahres&uuml;berschuss und -fehlbetrag.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 60 Min</span>
+            <span class="quiz-score-badge" id="quiz-badge-bilanz-guv">&#9679; Quiz: --</span>
+          </div>
+        </div>
+        <a href="bilanz-guv.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <div class="topic-card">
+        <div class="tc-icon">🧾</div>
+        <div class="tc-info">
+          <div class="tc-title">Rechnungen und Belege</div>
+          <div class="tc-desc">Arten von Rechnungen und Belegen, Rechnungslegungsvorschriften, Pflichtbestandteile einer Rechnung, Aufbewahrungsfristen.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 45 Min</span>
+            <span class="quiz-score-badge" id="quiz-badge-rechnungen-belege">&#9679; Quiz: --</span>
+          </div>
+        </div>
+        <a href="rechnungen-belege.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <div class="topic-card">
+        <div class="tc-icon">&#128221;</div>
+        <div class="tc-info">
+          <div class="tc-title">Buchungen</div>
+          <div class="tc-desc">Grundlagen der Doppik, Buchungss&auml;tze, Kontenrahmen, Bestands- und Erfolgskonten, Buchung typischer Gesch&auml;ftsf&auml;lle.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 50 Min</span>
+            <span class="quiz-score-badge" id="quiz-badge-buchungen">&#9679; Quiz: --</span>
+          </div>
+        </div>
+        <a href="buchungen.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <div class="topic-card">
+        <div class="tc-icon">&#128176;</div>
+        <div class="tc-info">
+          <div class="tc-title">Forderungsbewertung</div>
+          <div class="tc-desc">Einzelwertberichtigung (EWB), Pauschalwertberichtigung (PWB), uneinbringliche und zweifelhafte Forderungen, Direktabschreibung.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 40 Min</span>
+            <span class="quiz-score-badge" id="quiz-badge-forderungsbewertung">&#9679; Quiz: --</span>
+          </div>
+        </div>
+        <a href="forderungsbewertung.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <div class="topic-card">
+        <div class="tc-icon">&#128200;</div>
+        <div class="tc-info">
+          <div class="tc-title">Abschreibungen</div>
+          <div class="tc-desc">Lineare, degressive und leistungsbezogene Abschreibung, AfA-S&auml;tze, Teilwertabschreibung, au&szlig;erplanm&auml;&szlig;ige Abschreibung.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 45 Min</span>
+            <span class="quiz-score-badge" id="quiz-badge-abschreibungen">&#9679; Quiz: --</span>
+          </div>
+        </div>
+        <a href="abschreibungen.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <div class="topic-card">
+        <div class="tc-icon">&#128195;</div>
+        <div class="tc-info">
+          <div class="tc-title">R&uuml;ckstellungen</div>
+          <div class="tc-desc">Bildung und Aufl&ouml;sung von R&uuml;ckstellungen, Unterschied zu Verbindlichkeiten, Arten: Pensions-, Steuer-, Garantie- und Prozessr&uuml;ckstellungen.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 40 Min</span>
+            <span class="quiz-score-badge" id="quiz-badge-rueckstellungen">&#9679; Quiz: --</span>
+          </div>
+        </div>
+        <a href="rueckstellungen.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <div class="topic-card">
+        <div class="tc-icon">&#128202;</div>
+        <div class="tc-info">
+          <div class="tc-title">Bilanzanalyse</div>
+          <div class="tc-desc">Horizontale und vertikale Bilanzanalyse, Strukturbilanz, Verm&ouml;gens- und Kapitalstruktur, Benchmarking und Zeitvergleiche.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 50 Min</span>
+            <span class="quiz-score-badge" id="quiz-badge-bilanzanalyse">&#9679; Quiz: --</span>
+          </div>
+        </div>
+        <a href="bilanzanalyse.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <div class="topic-card">
+        <div class="tc-icon">&#128290;</div>
+        <div class="tc-info">
+          <div class="tc-title">Kennzahlen</div>
+          <div class="tc-desc">Eigenkapitalquote, Fremdkapitalquote, Verschuldungsgrad, Anlagendeckung, Liquidit&auml;t, Rentabilit&auml;t, Umschlagsh&auml;ufigkeit.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 60 Min</span>
+            <span class="quiz-score-badge" id="quiz-badge-kennzahlen">&#9679; Quiz: --</span>
+          </div>
+        </div>
+        <a href="kennzahlen.html" class="tc-btn">Lernen</a>
+      </div>
+
+    </section>
+
+    <!-- Recommended Learning Order -->
+    <section class="recommended-order">
+      <h2>Empfohlene Lernreihenfolge</h2>
+      <p>Die Themen bauen aufeinander auf. Diese Reihenfolge wird empfohlen:</p>
+      <ol class="order-list">
+        <li>
+          <strong>Rechnungen und Belege</strong>
+          <span class="order-desc">Grundlage f&uuml;r alle Buchungsvorg&auml;nge</span>
+        </li>
+        <li>
+          <strong>Buchungen</strong>
+          <span class="order-desc">Doppelte Buchhaltung als Fundament</span>
+        </li>
+        <li>
+          <strong>Bilanz und Gewinn- und Verlustrechnung</strong>
+          <span class="order-desc">Jahresabschluss verstehen und gliedern</span>
+        </li>
+        <li>
+          <strong>Abschreibungen</strong>
+          <span class="order-desc">Wertminderung von Anlageverm&ouml;gen</span>
+        </li>
+        <li>
+          <strong>Forderungsbewertung</strong>
+          <span class="order-desc">Bewertung von Forderungen und Risiken</span>
+        </li>
+        <li>
+          <strong>R&uuml;ckstellungen</strong>
+          <span class="order-desc">R&uuml;ckstellungen vs. Verbindlichkeiten</span>
+        </li>
+        <li>
+          <strong>Bilanzanalyse</strong>
+          <span class="order-desc">Analyse der Verm&ouml;gens- und Kapitalstruktur</span>
+        </li>
+        <li>
+          <strong>Kennzahlen</strong>
+          <span class="order-desc">Berechnung und Interpretation von Kennzahlen</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Activity Section -->
+    <section class="recent-activity">
+      <h2 class="section-title">Letzte Aktivit&auml;t in Modul 1</h2>
+      <div class="activity-list" id="activityList">
+        <p class="activity-empty">Noch keine Aktivit&auml;t in diesem Modul. Starte ein Quiz oder lerne mit Karteikarten!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    /********************************************
+     * Modul 1 Overview-specific initializations
+     ********************************************/
+    document.addEventListener('DOMContentLoaded', function() {
+      var pageId = 'modul1';
+
+      // --- Load quiz scores for each topic ---
+      var topics = [
+        { key: 'm1_bilanz_guv', badgeId: 'quiz-badge-bilanz-guv' },
+        { key: 'm1_rechnungen_belege', badgeId: 'quiz-badge-rechnungen-belege' },
+        { key: 'm1_buchungen', badgeId: 'quiz-badge-buchungen' },
+        { key: 'm1_forderungsbewertung', badgeId: 'quiz-badge-forderungsbewertung' },
+        { key: 'm1_abschreibungen', badgeId: 'quiz-badge-abschreibungen' },
+        { key: 'm1_rueckstellungen', badgeId: 'quiz-badge-rueckstellungen' },
+        { key: 'm1_bilanzanalyse', badgeId: 'quiz-badge-bilanzanalyse' },
+        { key: 'm1_kennzahlen', badgeId: 'quiz-badge-kennzahlen' }
+      ];
+
+      var totalCompleted = 0;
+      var totalTopics = topics.length;
+
+      topics.forEach(function(topic) {
+        var badge = document.getElementById(topic.badgeId);
+        if (!badge) return;
+        try {
+          var stored = localStorage.getItem('htl_bwm_quiz_' + topic.key);
+          if (stored) {
+            var data = JSON.parse(stored);
+            if (data && data.score !== undefined && data.max > 0) {
+              badge.textContent = '&#9679; Quiz: ' + data.score + '/' + data.max;
+              totalCompleted++;
+            }
+          }
+        } catch(e) {}
+      });
+
+      // --- Update modul stats ---
+      var quizzesDoneEl = document.getElementById('modul1-quizzes-done');
+      if (quizzesDoneEl) quizzesDoneEl.textContent = totalCompleted;
+
+      var progressPct = totalTopics > 0 ? Math.round((totalCompleted / totalTopics) * 100) : 0;
+      var progressEl = document.getElementById('modul1-progress-pct');
+      if (progressEl) progressEl.textContent = progressPct + '%';
+
+      // --- Filter activity for this module ---
+      var activityList = document.getElementById('activityList');
+      if (activityList) {
+        try {
+          var allActivities = JSON.parse(localStorage.getItem('htl_bwm_activity') || '[]');
+          var moduleActivities = allActivities.filter(function(a) {
+            return a.id && (a.id.indexOf('m1_') === 0 || a.id === 'modul1');
+          });
+          if (moduleActivities.length > 0) {
+            activityList.innerHTML = '';
+            moduleActivities.slice(0, 5).forEach(function(act) {
+              var div = document.createElement('div');
+              div.className = 'activity-item';
+              var timeAgo = '';
+              try {
+                var diff = Date.now() - new Date(act.time).getTime();
+                var mins = Math.floor(diff / 60000);
+                if (mins < 60) timeAgo = 'vor ' + mins + ' Min';
+                else if (mins < 1440) timeAgo = 'vor ' + Math.floor(mins/60) + ' Std';
+                else timeAgo = 'vor ' + Math.floor(mins/1440) + ' Tagen';
+              } catch(e) { timeAgo = ''; }
+              div.innerHTML = '<div class="act-info"><div class="act-title">' + (act.name || '') + '</div><div class="act-time">' + timeAgo + '</div></div>';
+              activityList.appendChild(div);
+            });
+          }
+        } catch(e) {}
+      }
+    });
+  </script>
+</body>
+</html>

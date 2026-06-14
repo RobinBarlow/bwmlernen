@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BWM Maturavorbereitung - Modul 2: Kostenrechnung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+
+      <!-- Modul 1 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 2 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="./index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="./kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="./break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="./make-or-buy.html">Make or Buy</a></li>
+          <li><a href="./direct-costing.html">Direct Costing</a></li>
+          <li><a href="./engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 3 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 4 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 5 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 6 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content" data-page-id="modul2">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">›</span>
+      <span class="current">Modul 2</span>
+    </div>
+
+    <!-- Module Hero -->
+    <section class="module-hero">
+      <h1>Modul 2: Interne Unternehmensrechnung</h1>
+      <p class="mod-desc">
+        Die interne Unternehmensrechnung (auch Kosten- und Leistungsrechnung genannt) dient der
+        unternehmensinternen Planung, Steuerung und Kontrolle. Im Gegensatz zur externen
+        Unternehmensrechnung unterliegt sie keinen gesetzlichen Vorschriften und kann frei gestaltet werden.
+      </p>
+      <span class="mod-pool">Themenpool 2</span>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value">5</span>
+          <span class="stat-label">Themen</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20V10"/>
+            <path d="M18 20V4"/>
+            <path d="M6 20v-4"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value" id="stat-progress">0%</span>
+          <span class="stat-label">Fortschritt</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="stat-content">
+          <span class="stat-value">235 Min</span>
+          <span class="stat-label">Gesamtzeit</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic Cards -->
+    <section class="content-section">
+      <h2>Themen im Modul 2</h2>
+      <p>Jedes Thema enth&auml;lt Lerninhalte, interaktive &Uuml;bungen, Quizfragen und Karteikarten zum Lernen.</p>
+
+      <div class="topic-card">
+        <div class="tc-icon">&#128202;</div>
+        <div class="tc-info">
+          <div class="tc-title">Kostenrechnung</div>
+          <div class="tc-desc">
+            Kostenarten-, Kostenstellen- und Kostentr&auml;gerrechnung. Grundlagen des
+            Betriebsabrechnungsbogens (BAB), Zuschlagskalkulation und &Auml;quivalenzziffernrechnung.
+          </div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 60 Min</span>
+            <span>&#128218; Kernbereich</span>
+          </div>
+        </div>
+        <div>
+          <div class="tc-status" id="status-kostenrechnung">Offen</div>
+          <br>
+          <a href="./kostenrechnung.html" class="tc-btn">Lernen</a>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="tc-icon">&#128200;</div>
+        <div class="tc-info">
+          <div class="tc-title">Break-Even-Analyse</div>
+          <div class="tc-desc">
+            Berechnung des Break-Even-Points, grafische Darstellung, Sicherheitskoeffizient
+            und Deckungsbeitragsrechnung als Entscheidungsgrundlage.
+          </div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 45 Min</span>
+            <span>&#128218; Kernbereich</span>
+          </div>
+        </div>
+        <div>
+          <div class="tc-status" id="status-break-even">Offen</div>
+          <br>
+          <a href="./break-even.html" class="tc-btn">Lernen</a>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="tc-icon">&#128297;</div>
+        <div class="tc-info">
+          <div class="tc-title">Make or Buy</div>
+          <div class="tc-desc">
+            Entscheidungsgrundlagen zwischen Eigenfertigung und Fremdbezug. Kostenvergleiche,
+            Break-Even-Betrachtungen und strategische &Uuml;berlegungen.
+          </div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 35 Min</span>
+            <span>&#128218; Erg&auml;nzung</span>
+          </div>
+        </div>
+        <div>
+          <div class="tc-status" id="status-make-or-buy">Offen</div>
+          <br>
+          <a href="./make-or-buy.html" class="tc-btn">Lernen</a>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="tc-icon">&#128203;</div>
+        <div class="tc-info">
+          <div class="tc-title">Direct Costing</div>
+          <div class="tc-desc">
+            Teilkostenrechnungssysteme, einstufiges und mehrstufiges Direct Costing,
+            Fixkostendeckungsrechnung und Anwendungsbereiche.
+          </div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 50 Min</span>
+            <span>&#128218; Vertiefung</span>
+          </div>
+        </div>
+        <div>
+          <div class="tc-status" id="status-direct-costing">Offen</div>
+          <br>
+          <a href="./direct-costing.html" class="tc-btn">Lernen</a>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="tc-icon">&#128737;</div>
+        <div class="tc-info">
+          <div class="tc-title">Engp&auml;sse</div>
+          <div class="tc-desc">
+            Produktionsprogrammplanung bei Engp&auml;ssen, relativer Deckungsbeitrag pro
+            Engpasseinheit, Optimierung des Produktionsprogramms.
+          </div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 45 Min</span>
+            <span>&#128218; Vertiefung</span>
+          </div>
+        </div>
+        <div>
+          <div class="tc-status" id="status-engpaesse">Offen</div>
+          <br>
+          <a href="./engpaesse.html" class="tc-btn">Lernen</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empfohlene Lernreihenfolge -->
+    <section class="content-section">
+      <h2>Empfohlene Lernreihenfolge</h2>
+      <p>Die Themen bauen teilweise aufeinander auf. Folgende Reihenfolge wird empfohlen:</p>
+
+      <ol style="margin: 1.2rem 0 1.2rem 1.8rem; font-size: 0.95rem;">
+        <li style="margin-bottom: 0.6rem;">
+          <strong>Kostenrechnung</strong> &mdash; Grundlegende Kostenarten- und Kostenstellenrechnung
+          verstehen. Dies ist die Basis f&uuml;r alle weiteren Themen.
+        </li>
+        <li style="margin-bottom: 0.6rem;">
+          <strong>Break-Even-Analyse</strong> &mdash; Aufbauend auf den Kostenbegriffen die
+          Gewinnschwellenberechnung und den Deckungsbeitrag kennenlernen.
+        </li>
+        <li style="margin-bottom: 0.6rem;">
+          <strong>Direct Costing</strong> &mdash; Vertiefung der Deckungsbeitragsrechnung und
+          Einf&uuml;hrung in Teilkostensysteme.
+        </li>
+        <li style="margin-bottom: 0.6rem;">
+          <strong>Engp&auml;sse</strong> &mdash; Optimierung des Produktionsprogramms unter
+          Nutzung der Deckungsbeitragsrechnung.
+        </li>
+        <li style="margin-bottom: 0.6rem;">
+          <strong>Make or Buy</strong> &mdash; Entscheidungsrechnung zwischen Eigenfertigung und
+          Fremdbezug als Anwendung der Kostenvergleichsrechnung.
+        </li>
+      </ol>
+
+      <div class="merksatz-box">
+        <p>
+          <strong>Tipp:</strong> Die <strong>Kostenrechnung</strong> bildet die Grundlage f&uuml;r das gesamte Modul.
+          Nimm dir ausreichend Zeit, die Begriffe Kostenarten, Kostenstellen und Kostentr&auml;ger sowie den
+          Betriebsabrechnungsbogen zu verstehen. Die &uuml;brigen Themen bauen auf diesem Wissen auf.
+        </p>
+      </div>
+    </section>
+
+    <!-- Modul-Lernziele -->
+    <section class="content-section">
+      <h2>Lernziele</h2>
+      <p>Nach Abschluss dieses Moduls kannst du:</p>
+      <ul>
+        <li>Kostenarten, Kostenstellen und Kostentr&auml;ger unterscheiden und den Betriebsabrechnungsbogen (BAB) erstellen</li>
+        <li>Den Break-Even-Point berechnen und grafisch darstellen</li>
+        <li>Make-or-Buy-Entscheidungen auf Basis von Kostenvergleichen treffen</li>
+        <li>Direct-Costing-Verfahren anwenden und die Fixkostendeckungsrechnung durchf&uuml;hren</li>
+        <li>Bei Engp&auml;ssen das optimale Produktionsprogramm mit dem relativen Deckungsbeitrag ermitteln</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <script src="../main.js"></script>
+</body>
+</html>

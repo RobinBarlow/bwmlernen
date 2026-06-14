@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Break-Even-Analyse - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<!-- Sidebar (identical) -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+        <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+        <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+        <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+      </svg>
+    </div>
+    <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+  </div>
+  <div class="sidebar-progress">
+    <div class="sidebar-progress-label">
+      <span>Gesamtfortschritt</span>
+      <span class="global-progress-text">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill global-progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="module-group" data-module="m1">
+      <button class="module-toggle"><span>Modul 1: Externe Unternehmensrechnung</span></button>
+      <div class="module-topics">
+        <a href="../modul1/index.html">Ubersicht</a>
+        <a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a>
+        <a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a>
+        <a href="../modul1/buchungen.html">Buchungen</a>
+        <a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a>
+        <a href="../modul1/abschreibungen.html">Abschreibungen</a>
+        <a href="../modul1/rueckstellungen.html">Ruckstellungen</a>
+        <a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a>
+        <a href="../modul1/kennzahlen.html">Kennzahlen</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m2">
+      <button class="module-toggle"><span>Modul 2: Kostenrechnung</span></button>
+      <div class="module-topics">
+        <a href="../modul2/index.html">Ubersicht</a>
+        <a href="../modul2/kostenrechnung.html">Kostenrechnung</a>
+        <a href="../modul2/break-even.html">Break-Even-Analyse</a>
+        <a href="../modul2/make-or-buy.html">Make or Buy</a>
+        <a href="../modul2/direct-costing.html">Direct Costing</a>
+        <a href="../modul2/engpaesse.html">Engpasse</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m3">
+      <button class="module-toggle"><span>Modul 3: Marketing &amp; Beschaffung</span></button>
+      <div class="module-topics">
+        <a href="../modul3/index.html">Ubersicht</a>
+        <a href="../modul3/marketing-mix.html">Marketing-Mix</a>
+        <a href="../modul3/marktforschung.html">Marktforschung</a>
+        <a href="../modul3/produktpolitik.html">Produktpolitik</a>
+        <a href="../modul3/preispolitik.html">Preispolitik</a>
+        <a href="../modul3/distributionspolitik.html">Distributionspolitik</a>
+        <a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a>
+        <a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a>
+        <a href="../modul3/lagerhaltung.html">Lagerhaltung</a>
+        <a href="../modul3/abc-analyse.html">ABC-Analyse</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m4">
+      <button class="module-toggle"><span>Modul 4: Organisation &amp; Rechtsformen</span></button>
+      <div class="module-topics">
+        <a href="../modul4/index.html">Ubersicht</a>
+        <a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a>
+        <a href="../modul4/ablauforganisation.html">Ablauforganisation</a>
+        <a href="../modul4/projektorganisation.html">Projektorganisation</a>
+        <a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a>
+        <a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m5">
+      <button class="module-toggle"><span>Modul 5: Unternehmensfuhrung</span></button>
+      <div class="module-topics">
+        <a href="../modul5/index.html">Ubersicht</a>
+        <a href="../modul5/managementprozess.html">Managementprozess</a>
+        <a href="../modul5/planung.html">Planung</a>
+        <a href="../modul5/bcg-matrix.html">BCG-Matrix</a>
+        <a href="../modul5/unternehmensziele.html">Unternehmensziele</a>
+        <a href="../modul5/fuehrungsstile.html">Fuhrungsstile</a>
+        <a href="../modul5/risikomanagement.html">Risikomanagement</a>
+        <a href="../modul5/krisenmanagement.html">Krisenmanagement</a>
+        <a href="../modul5/finanzierung.html">Finanzierung</a>
+        <a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a>
+        <a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlusse</a>
+        <a href="../modul5/businessplan.html">Businessplan</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m6">
+      <button class="module-toggle"><span>Modul 6: Recht</span></button>
+      <div class="module-topics">
+        <a href="../modul6/index.html">Ubersicht</a>
+        <a href="../modul6/recht-staat.html">Recht &amp; Staat</a>
+        <a href="../modul6/sachenrecht.html">Sachenrecht</a>
+        <a href="../modul6/schadenersatz.html">Schadenersatz</a>
+        <a href="../modul6/kaufvertrag.html">Kaufvertrag</a>
+        <a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a>
+        <a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a>
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="dark-toggle" onclick="toggleDarkMode()"><span>Dark Mode</span></button>
+  </div>
+</aside>
+<header class="mobile-header">
+  <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+  <span class="mh-title">BWM Maturavorbereitung</span>
+</header>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Main Content -->
+<main class="main-content" data-page-id="m2_break_even">
+
+  <div class="breadcrumb">
+    <a href="../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    <a href="../modul2/index.html">Modul 2</a>
+    <span class="sep">/</span>
+    <span class="current">Break-Even-Analyse</span>
+  </div>
+
+  <div class="page-header">
+    <h1>Break-Even-Analyse</h1>
+    <p>Ermittlung der Gewinnschwelle, Sicherheitskoeffizient und grafische Darstellung des Break-Even-Points.</p>
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Den Break-Even-Point (BEP) berechnen und interpretieren konnen</li>
+          <li>Den Sicherheitskoeffizienten ermitteln und bewerten</li>
+          <li>Ein Break-Even-Diagramm erstellen und analysieren</li>
+          <li>Deckungsbeitrag und Deckungsbeitragssatz verstehen und anwenden</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 45 Min</span>
+        <span class="meta-stat"><span class="meta-stat-icon">📊</span> Mit interaktivem Rechner</span>
+        <span class="meta-stat"><span class="meta-stat-icon">🎯</span> Kernbereich</span>
+      </div>
+    </div>
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span>Seitenfortschritt</span>
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="theorie">Theorie</button>
+    <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+    <button class="tab-btn" data-tab="uebungen">Ubungen</button>
+    <button class="tab-btn" data-tab="quiz">Quiz</button>
+    <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+  </nav>
+
+  <!-- TAB: Theorie -->
+  <section id="theorie" class="tab-content active">
+
+    <div class="content-section">
+      <h2>Was ist die Break-Even-Analyse?</h2>
+      <p>Die Break-Even-Analyse (auch Gewinnschwellenanalyse, Nutzenschwellenanalyse oder Cost-Volume-Profit-Analyse genannt) ist ein Instrument der Kostenrechnung, das den Punkt ermittelt, an dem ein Unternehmen mit einem Produkt weder Gewinn noch Verlust macht. An diesem Punkt, dem Break-Even-Point (BEP), sind die Erlose genau so hoch wie die Gesamtkosten.</p>
+
+      <p>Die Break-Even-Analyse ist eine der wichtigsten Entscheidungshilfen im Unternehmen. Sie hilft bei der Preisbildung, der Produktionsprogrammplanung, der Make-or-Buy-Entscheidung und der Bestimmung von Preisuntergrenzen. Sie zeigt, wie viele Einheiten eines Produkts mindestens verkauft werden mussen, um alle Kosten zu decken.</p>
+
+      <div class="merksatz-box">
+        <p><strong>Break-Even-Point:</strong> Der Punkt, an dem Erlose = Gesamtkosten. Unterhalb des BEP macht das Unternehmen Verlust, oberhalb des BEP erwirtschaftet es Gewinn.</p>
+      </div>
+
+      <h2>Die Grundformel</h2>
+      <p>Die zentrale Grose der Break-Even-Analyse ist der <strong>Deckungsbeitrag (DB)</strong>. Er gibt an, wie viel ein Produkt zur Deckung der Fixkosten beitragt.</p>
+
+      <div class="formel-box">
+        <strong>Deckungsbeitrag pro Stuck:</strong> db = p - k<sub>v</sub><br>
+        <strong>Deckungsbeitragssatz:</strong> db% = (db / p) x 100<br><br>
+        <strong>Break-Even-Menge:</strong> x<sub>BEP</sub> = K<sub>fix</sub> / db<br><br>
+        <strong>Break-Even-Umsatz:</strong> U<sub>BEP</sub> = x<sub>BEP</sub> x p = K<sub>fix</sub> / db%
+      </div>
+
+      <p>Wobei:<br>
+      p = Verkaufspreis pro Stuck<br>
+      k<sub>v</sub> = variable Kosten pro Stuck<br>
+      db = Deckungsbeitrag pro Stuck<br>
+      K<sub>fix</sub> = Fixkosten (gesamt)</p>
+
+      <h2>Sicherheitskoeffizient</h2>
+      <p>Der Sicherheitskoeffizient (auch Sicherheitsmarge oder Safety Margin) gibt an, um wie viel Prozent die tatsachliche oder geplante Absatzmenge sinken darf, bevor der Break-Even-Point unterschritten wird. Je hoher der Sicherheitskoeffizient, desto sicherer ist die Position des Unternehmens.</p>
+
+      <div class="formel-box">
+        <strong>Sicherheitskoeffizient:</strong> SK = ((x<sub>ist</sub> - x<sub>BEP</sub>) / x<sub>ist</sub>) x 100
+      </div>
+
+      <p>Ein Sicherheitskoeffizient von 20% bedeutet, dass der Absatz um bis zu 20% sinken kann, bevor Verluste entstehen. Werte unter 10% gelten als kritisch, Werte uber 30% als sehr sicher.</p>
+
+      <h2>Formeln auf einen Blick</h2>
+      <div class="formel-box">
+        <strong>1. Deckungsbeitrag pro Stuck:</strong> db = p - k<sub>v</sub><br>
+        <strong>2. Gesamtdeckungsbeitrag:</strong> DB = db x x<sub>ist</sub><br>
+        <strong>3. Betriebsergebnis:</strong> G = DB - K<sub>fix</sub> = (p - k<sub>v</sub>) x x - K<sub>fix</sub><br>
+        <strong>4. Break-Even-Menge:</strong> x<sub>BEP</sub> = K<sub>fix</sub> / (p - k<sub>v</sub>)<br>
+        <strong>5. Break-Even-Umsatz:</strong> U<sub>BEP</sub> = (K<sub>fix</sub> x p) / (p - k<sub>v</sub>) = K<sub>fix</sub> / db%<br>
+        <strong>6. Sicherheitskoeffizient:</strong> SK = ((x<sub>ist</sub> - x<sub>BEP</sub>) / x<sub>ist</sub>) x 100<br>
+        <strong>7. Gewinn bei Menge x:</strong> G = (p - k<sub>v</sub>) x x - K<sub>fix</sub><br>
+        <strong>8. Menge bei Zielgewinn:</strong> x = (K<sub>fix</sub> + G<sub>ziel</sub>) / (p - k<sub>v</sub>)
+      </div>
+
+      <h2>Interaktiver BEP-Rechner</h2>
+      <p>Gib deine Werte ein und berechne sofort den Break-Even-Point sowie den Sicherheitskoeffizienten.</p>
+      <div id="bep-rechner"></div>
+
+      <h2>Break-Even-Diagramm (grafische Darstellung)</h2>
+      <p>Das Break-Even-Diagramm veranschaulicht den Zusammenhang zwischen Kosten, Erlosen und Gewinn. Die x-Achse zeigt die Menge, die y-Achse die Euro-Werte. Die Fixkosten sind als horizontale Linie dargestellt. Die Gesamtkostenlinie beginnt bei den Fixkosten und steigt mit den variablen Kosten pro Stuck. Die Erloslinie beginnt im Ursprung und steigt mit dem Verkaufspreis pro Stuck.</p>
+
+      <p>Der Schnittpunkt der Erloslinie mit der Gesamtkostenlinie ist der Break-Even-Point. Links davon liegt die Verlustzone (Kosten > Erlose), rechts davon die Gewinnzone (Erlose > Kosten).</p>
+
+      <div class="svg-diagram">
+        <svg viewBox="0 0 650 400" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:Arial,sans-serif;">
+          <rect x="10" y="10" width="630" height="380" fill="none" stroke="#003E7E" stroke-width="2" rx="4"/>
+          <text x="325" y="32" text-anchor="middle" font-size="14" font-weight="bold" fill="#003E7E">Break-Even-Diagramm</text>
+
+          <!-- Achsen -->
+          <line x1="70" y1="50" x2="70" y2="340" stroke="#333" stroke-width="1.5"/>
+          <line x1="70" y1="340" x2="600" y2="340" stroke="#333" stroke-width="1.5"/>
+
+          <!-- Fixkosten-Linie bei y=150 (angenommen: Fixkosten = 80.000, Skala 0-250.000) -->
+          <line x1="70" y1="260" x2="600" y2="260" stroke="#D85A30" stroke-width="2" stroke-dasharray="6,3"/>
+          <text x="605" y="264" font-size="10" fill="#D85A30">Fixkosten</text>
+
+          <!-- Gesamtkosten (Fix + var) -->
+          <line x1="70" y1="260" x2="600" y2="100" stroke="#003E7E" stroke-width="2.5"/>
+          <text x="605" y="104" font-size="10" fill="#003E7E">Gesamtkosten</text>
+
+          <!-- Erlose -->
+          <line x1="70" y1="340" x2="600" y2="40" stroke="#1D9E75" stroke-width="2.5"/>
+          <text x="605" y="44" font-size="10" fill="#1D9E75">Erlose</text>
+
+          <!-- BEP Punkt -->
+          <circle cx="260" cy="200" r="7" fill="#D4A017" stroke="#fff" stroke-width="2"/>
+          <text x="260" y="190" text-anchor="middle" font-size="11" font-weight="bold" fill="#D4A017">BEP</text>
+
+          <!-- Verlustzone (links) -->
+          <rect x="70" y="200" width="190" height="140" fill="#D85A30" opacity="0.06"/>
+          <text x="165" y="330" text-anchor="middle" font-size="10" fill="#D85A30" font-weight="bold">VERLUSTZONE</text>
+
+          <!-- Gewinnzone (rechts) -->
+          <rect x="260" y="50" width="340" height="150" fill="#1D9E75" opacity="0.06"/>
+          <text x="430" y="62" text-anchor="middle" font-size="10" fill="#1D9E75" font-weight="bold">GEWINNZONE</text>
+
+          <!-- Achsenbeschriftungen -->
+          <text x="325" y="375" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">Menge (Stuck)</text>
+          <text x="-195" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#333" transform="rotate(-90)">Euro (Euro)</text>
+
+          <!-- Gitterlinien und Skala -->
+          <line x1="70" y1="96" x2="600" y2="96" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="70" y1="178" x2="600" y2="178" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="70" y1="260" x2="600" y2="260" stroke="#ddd" stroke-width="0.5"/>
+          <line x1="70" y1="340" x2="600" y2="340" stroke="#ddd" stroke-width="0.5"/>
+
+          <text x="62" y="100" text-anchor="end" font-size="9" fill="#666">200.000</text>
+          <text x="62" y="182" text-anchor="end" font-size="9" fill="#666">120.000</text>
+          <text x="62" y="264" text-anchor="end" font-size="9" fill="#666">80.000</text>
+          <text x="62" y="344" text-anchor="end" font-size="9" fill="#666">0</text>
+
+          <text x="176" y="355" text-anchor="middle" font-size="9" fill="#666">1.000</text>
+          <text x="335" y="355" text-anchor="middle" font-size="9" fill="#666">2.000</text>
+          <text x="495" y="355" text-anchor="middle" font-size="9" fill="#666">3.000</text>
+        </svg>
+        <div class="svg-caption">Abbildung: Break-Even-Diagramm mit Kennzeichnung der Verlust- und Gewinnzone</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TAB: Beispiele -->
+  <section id="beispiele" class="tab-content">
+
+    <div class="content-section">
+      <h2>Beispiel 1: Einfache Break-Even-Berechnung</h2>
+      <p>Ein Unternehmen produziert Taschen. Fixkosten: 60.000 Euro pro Monat. Verkaufspreis pro Tasche: 45 Euro. Variable Kosten pro Tasche: 25 Euro. Berechne die Break-Even-Menge, den Break-Even-Umsatz und den Deckungsbeitrag pro Stuck.</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Deckungsbeitrag pro Stuck:</strong> db = 45 - 25 = <strong>20,00 Euro</strong></p>
+          <p><strong>Deckungsbeitragssatz:</strong> 20 / 45 x 100 = <strong>44,44%</strong></p>
+          <p><strong>Break-Even-Menge:</strong> 60.000 / 20 = <strong>3.000 Stuck</strong></p>
+          <p><strong>Break-Even-Umsatz:</strong> 3.000 x 45 = <strong>135.000 Euro</strong></p>
+          <p><em>Interpretation:</em> Das Unternehmen muss mindestens 3.000 Taschen pro Monat verkaufen, um alle Kosten zu decken.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="content-section">
+      <h2>Beispiel 2: Mit Sicherheitskoeffizient</h2>
+      <p>Ein Softwareunternehmen verkauft Lizenzen zu 120 Euro/Stuck. Fixkosten: 180.000 Euro pro Jahr. Variable Kosten: 30 Euro pro Lizenz. Die erwartete Absatzmenge betragt 3.000 Lizenzen. Berechne den BEP und den Sicherheitskoeffizienten.</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>db:</strong> 120 - 30 = <strong>90 Euro</strong></p>
+          <p><strong>BEP-Menge:</strong> 180.000 / 90 = <strong>2.000 Stuck</strong></p>
+          <p><strong>BEP-Umsatz:</strong> 2.000 x 120 = <strong>240.000 Euro</strong></p>
+          <p><strong>Sicherheitskoeffizient:</strong> (3.000 - 2.000) / 3.000 x 100 = <strong>33,33%</strong></p>
+          <p>Der Absatz konnte um bis zu 33,33% (1.000 Stuck) zuruckgehen, bevor Verluste entstehen. Das ist ein sehr guter Wert.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="content-section">
+      <h2>Beispiel 3: Zielgewinnberechnung</h2>
+      <p>Ein Handelsunternehmen mochte mit einem Produkt einen monatlichen Gewinn von 25.000 Euro erzielen. Fixkosten: 40.000 Euro, Verkaufspreis: 85 Euro, variable Kosten: 52 Euro. Welche Menge muss verkauft werden, um den Zielgewinn zu erreichen?</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>db:</strong> 85 - 52 = <strong>33 Euro</strong></p>
+          <p><strong>Menge fur Zielgewinn:</strong> (40.000 + 25.000) / 33 = 65.000 / 33 = <strong>1.969,70</strong> (aufgerundet <strong>1.970 Stuck</strong>)</p>
+          <p><strong>Probe:</strong> Erlose: 1.970 x 85 = 167.450 Euro<br>
+          Kosten: 40.000 + 1.970 x 52 = 40.000 + 102.440 = 142.440 Euro<br>
+          Gewinn: 167.450 - 142.440 = <strong>25.010 Euro</strong> (naherungsweise)</p>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- TAB: Ubungen -->
+  <section id="uebungen" class="tab-content">
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 1</span>
+        <span class="badge-easy">Leicht</span>
+      </div>
+      <p class="ex-text">Fixkosten: 25.000 Euro, Preis: 30 Euro/Stuck, variable Kosten: 18 Euro/Stuck. Berechne die Break-Even-Menge und den Break-Even-Umsatz.</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content"><strong>db = 12 Euro.</strong> BEP-Menge = 25.000 / 12 = 2.083,33 (2.084 Stuck). BEP-Umsatz = 2.084 x 30 = 62.520 Euro.</div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 2</span>
+        <span class="badge-medium">Mittel</span>
+      </div>
+      <p class="ex-text">Ein Unternehmen hat Fixkosten von 95.000 Euro. Der Verkaufspreis betragt 75 Euro, die variablen Kosten 42 Euro. Die Planmenge liegt bei 4.000 Stuck. Berechne den Sicherheitskoeffizienten.</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content"><strong>db = 33 Euro.</strong> BEP = 95.000 / 33 = 2.879 Stuck. SK = (4.000 - 2.879) / 4.000 x 100 = 28,03%.</div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 3</span>
+        <span class="badge-medium">Mittel</span>
+      </div>
+      <p class="ex-text">Ein Produkt wird zu 120 Euro verkauft. Die variablen Kosten betragen 72 Euro/Stuck, die Fixkosten 55.000 Euro. Welche Menge muss verkauft werden, um einen Gewinn von 20.000 Euro zu erzielen? Wie hoch ist der BEP?</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content"><strong>db = 48 Euro.</strong> BEP = 55.000 / 48 = 1.146 Stuck. BEP-Umsatz = 137.520 Euro. Menge fur Zielgewinn: (55.000 + 20.000) / 48 = 1.563 Stuck.</div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 4</span>
+        <span class="badge-hard">Schwer</span>
+      </div>
+      <p class="ex-text">Ein Unternehmen hat Fixkosten von 150.000 Euro. Produkt A: p = 80 Euro, kv = 45 Euro, max. 3.000 Stuck. Produkt B: p = 120 Euro, kv = 70 Euro, max. 2.500 Stuck. Das Unternehmen kann beide Produkte im Verhaltnis 2:1 (A:B) verkaufen. Berechne den Break-Even-Point fur den gesamten Produkt-Mix.</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p>Da der Absatzmix fest ist, berechnet man den gewichteten DB:</p>
+          <p>db<sub>A</sub> = 35 Euro, db<sub>B</sub> = 50 Euro<br>
+          Gewichtung: 2/3 A, 1/3 B<br>
+          Gewichteter DB = (2/3 x 35) + (1/3 x 50) = 23,33 + 16,67 = <strong>40 Euro</strong></p>
+          <p>BEP-Menge (gesamte Einheiten) = 150.000 / 40 = <strong>3.750 Einheiten</strong><br>
+          Davon: A = 3.750 x 2/3 = 2.500 Stuck, B = 3.750 x 1/3 = 1.250 Stuck</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 5</span>
+        <span class="badge-hard">Schwer</span>
+      </div>
+      <p class="ex-text">Ein Unternehmen plant die Einfuhrung eines neuen Produkts. Die Fixkosten betragen 200.000 Euro pro Jahr. Die variablen Kosten werden auf 25 Euro/Stuck geschatzt. Eine Marktstudie ergibt, dass bei einem Preis von 60 Euro etwa 6.000 Stuck pro Jahr verkauft werden konnen. Lohnt sich die Einfuhrung? Welche Menge ist fur einen Gewinn von 50.000 Euro notig?</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>db = 60 - 25 = 35 Euro</strong></p>
+          <p><strong>BEP = 200.000 / 35 = 5.714 Stuck</strong></p>
+          <p>Bei 6.000 Stuck: Gewinn = 6.000 x 35 - 200.000 = 210.000 - 200.000 = <strong>10.000 Euro</strong></p>
+          <p>Die Einfuhrung lohnt sich knapp (10.000 Euro Gewinn). Der Sicherheitskoeffizient betragt (6.000 - 5.714) / 6.000 x 100 = <strong>4,77%</strong> - sehr gering!</p>
+          <p>Menge fur 50.000 Euro Gewinn: (200.000 + 50.000) / 35 = <strong>7.143 Stuck</strong></p>
+          <p>Da 7.143 Stuck uber der Marktstudie von 6.000 Stuck liegt, sollte das Unternehmen alternative Strategien prufen (Kostensenkung oder Preiserhohung).</p>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- TAB: Quiz -->
+  <section id="quiz" class="tab-content">
+    <div class="quiz-section">
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB: Flashcards -->
+  <section id="flashcards" class="tab-content">
+    <div class="flashcards-section">
+      <div class="flashcard-controls">
+        <button onclick="prevCard()">Zuruck</button>
+        <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+        <button onclick="nextCard()">Weiter</button>
+        <button onclick="shuffleCards()">Mischen</button>
+      </div>
+      <div class="flashcard-container" id="flashcard-container"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="../main.js"></script>
+<script>
+const quizData = [
+  {
+    question: 'Was versteht man unter dem Break-Even-Point (BEP)?',
+    options: ['Den Punkt, an dem der Umsatz maximal ist', 'Den Punkt, an dem Erlose und Gesamtkosten gleich sind', 'Den Punkt, an dem die Fixkosten gedeckt sind', 'Den Punkt, an dem der Gewinn maximal ist'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Am BEP gilt: Erlose = Gesamtkosten. Das Unternehmen macht weder Gewinn noch Verlust.'
+  },
+  {
+    question: 'Wie lautet die Formel fur den Deckungsbeitrag pro Stuck?',
+    options: ['p + kv', 'p - kv', 'p x kv', 'p / kv'],
+    answer: 1,
+    type: 'single',
+    explanation: 'db = Verkaufspreis - variable Kosten pro Stuck.'
+  },
+  {
+    question: 'Der Deckungsbeitragssatz gibt an, wie viel Prozent vom Umsatz zur Deckung der Fixkosten zur Verfugung stehen.',
+    options: ['Richtig', 'Falsch'],
+    answer: 0,
+    type: 'truefalse',
+    explanation: 'Ja, db% = (p - kv) / p x 100 zeigt den Anteil des Verkaufspreises, der nach Abzug der variablen Kosten ubrig bleibt.'
+  },
+  {
+    question: 'Ein Sicherheitskoeffizient von 40% bedeutet, dass...',
+    options: ['...der Absatz um 40% steigen muss, um Gewinn zu machen', '...der Absatz um 40% sinken darf, bevor Verluste entstehen', '...40% des Umsatzes Gewinn ist', '...die Fixkosten 40% des Umsatzes betragen'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Der Sicherheitskoeffizient zeigt den Puffer zwischen aktueller Menge und BEP-Menge.'
+  },
+  {
+    question: 'Welche Grossen werden fur die Break-Even-Berechnung benotigt?',
+    options: ['Umsatz, Kosten, Gewinn', 'Fixkosten, variable Kosten pro Stuck, Verkaufspreis', 'Einzahlungen, Auszahlungen, Abschreibung', 'Bilanzsumme, Eigenkapital, Fremdkapital'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Man benotigt Kfix, kv und p, um den BEP zu berechnen.'
+  },
+  {
+    question: 'Die Break-Even-Menge berechnet sich aus Fixkosten geteilt durch Deckungsbeitrag pro Stuck.',
+    options: ['Richtig', 'Falsch'],
+    answer: 0,
+    type: 'truefalse',
+    explanation: 'xBEP = Kfix / db. Das ist die grundlegende BEP-Formel.'
+  },
+  {
+    question: 'Was passiert, wenn die Fixkosten steigen, wahrend alle anderen Werte gleich bleiben?',
+    options: ['Der BEP sinkt', 'Der BEP steigt', 'Der BEP bleibt gleich', 'Der DB pro Stuck steigt'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Wenn Fixkosten steigen, mussen mehr Einheiten verkauft werden, um sie zu decken. Der BEP steigt.'
+  },
+  {
+    question: 'Ein Unternehmen hat db = 25 Euro und Kfix = 100.000 Euro. Wie hoch ist die BEP-Menge?',
+    options: ['2.000 Stuck', '4.000 Stuck', '5.000 Stuck', '25.000 Stuck'],
+    answer: 1,
+    type: 'single',
+    explanation: 'xBEP = 100.000 / 25 = 4.000 Stuck.'
+  },
+  {
+    question: 'Welche Aussage zum Sicherheitskoeffizienten ist richtig?',
+    options: ['Ein hoher SK bedeutet hohes Risiko', 'Ein niedriger SK bedeutet hohe Sicherheit', 'Ein hoher SK bedeutet niedriges Risiko', 'Der SK hat nichts mit dem Risiko zu tun'],
+    answer: 2,
+    type: 'single',
+    explanation: 'Je hoher der SK, desto weiter ist das Unternehmen vom BEP entfernt und desto geringer ist das Risiko.'
+  },
+  {
+    question: 'Die Formel fur den Break-Even-Umsatz lautet:',
+    options: ['Kfix x p / (p - kv)', 'Kfix / (p - kv) x p', 'Beide Formeln sind richtig', 'Keine der Formeln ist richtig'],
+    answer: 2,
+    type: 'single',
+    explanation: 'UBEP = Kfix x p / (p - kv) ist gleich Kfix / db%. Beide Formeln sind aquivalent.'
+  }
+];
+
+const flashcards = [
+  { term: 'Break-Even-Point (BEP)', definition: 'Der Punkt, an dem Erlose = Gesamtkosten. Kein Gewinn, kein Verlust.', example: 'BEP-Menge = Fixkosten / (Preis - variable Kosten)' },
+  { term: 'Deckungsbeitrag (DB)', definition: 'Betrag, der zur Deckung der Fixkosten und zur Erzielung von Gewinn beitragt', example: 'DB = Umsatz - variable Kosten = p x x - kv x x' },
+  { term: 'Deckungsbeitrag pro Stuck', definition: 'Differenz zwischen Verkaufspreis und variablen Kosten pro Stuck', example: 'db = p - kv, z.B. 80 - 50 = 30 Euro' },
+  { term: 'Deckungsbeitragssatz', definition: 'Anteil des Deckungsbeitrags am Verkaufspreis in Prozent', example: 'db% = db / p x 100, z.B. 30/80 x 100 = 37,5%' },
+  { term: 'Break-Even-Menge', definition: 'Die Mindestabsatzmenge, um alle Kosten zu decken', example: 'xBEP = Kfix / db' },
+  { term: 'Break-Even-Umsatz', definition: 'Der Umsatz, der erzielt werden muss, um alle Kosten zu decken', example: 'UBEP = Kfix / db% = xBEP x p' },
+  { term: 'Sicherheitskoeffizient', definition: 'Gibt an, um wie viel Prozent der Absatz sinken darf, bevor Verluste entstehen', example: 'SK = (xIst - xBEP) / xIst x 100' },
+  { term: 'Zielgewinnmenge', definition: 'Die Absatzmenge, die benotigt wird, um einen bestimmten Gewinn zu erreichen', example: 'x = (Kfix + Gziel) / db' }
+];
+</script>
+</body>
+</html>

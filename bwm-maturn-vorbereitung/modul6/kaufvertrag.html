@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaufvertrag – BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m6_kaufvertrag">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">&#8250;</span>
+      <a href="../modul6/index.html">Modul 6: Recht</a>
+      <span class="sep">&#8250;</span>
+      <span class="current">Kaufvertrag</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Kaufvertrag</h1>
+    </div>
+
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Das Zustandekommen eines Kaufvertrags erkl&auml;ren</li>
+          <li>Gesetzliche Grundlagen (ABGB, UGB, KSchG, ECG) zuordnen</li>
+          <li>Lieferklauseln und Zahlungsarten unterscheiden</li>
+          <li>St&ouml;rungen im Kaufvertrag (Verzug, Schlechtlieferung) beurteilen</li>
+          <li>Gew&auml;hrleistung und Garantie voneinander abgrenzen</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128218;</span>
+          Theorie
+        </span>
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128337;</span>
+          ca. 60 Min
+        </span>
+      </div>
+    </div>
+
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span>Lernfortschritt</span>
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">&Uuml;bungen</button>
+      <button class="tab-btn" data-tab="quiz">Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">Lernkarten</button>
+    </div>
+
+    <!-- ==================== THEORIE ==================== -->
+    <div class="tab-content active" id="theorie">
+
+      <section class="content-section">
+        <h2>Der Kaufvertrag im &ouml;sterreichischen Recht</h2>
+        <p>Der Kaufvertrag ist der wichtigste Vertragstyp des Wirtschaftslebens. Er ist im ABGB (&sect;&sect; 1053&ndash;1089) geregelt. Ein Kaufvertrag ist ein <strong>Konsensualvertrag</strong>, der durch &uuml;bereinstimmende Willenserkl&auml;rungen (&squo;Angebot&lsquo; und &squo;Annahme&lsquo;) zustande kommt. F&uuml;r Unternehmer gelten zus&auml;tzlich die Regeln des <strong>UGB (&sect;&sect; 343&ndash;380)</strong>, f&uuml;r Verbraucher das <strong>KSchG</strong> und f&uuml;r den elektronischen Gesch&auml;ftsverkehr das <strong>ECG (E-Commerce-Gesetz)</strong>.</p>
+
+        <h3>Zustandekommen eines Kaufvertrags</h3>
+        <p>Ein Kaufvertrag kommt durch Angebot und Annahme zustande (&sect; 861 ABGB). Voraussetzungen sind:</p>
+        <ul>
+          <li><strong>Einigung</strong> &uuml;ber Ware und Preis (essentialia negotii)</li>
+          <li><strong>Gesch&auml;ftsf&auml;higkeit</strong> der Vertragsparteien</li>
+          <li><strong>Rechtm&auml;&szlig;igkeit</strong> des Vertragsinhalts</li>
+          <li><strong>Form</strong> &ndash; grunds&auml;tzlich formfrei (&sect; 883 ABGB), au&szlig;er bei besonderen Formvorschriften (z. B. Grundst&uuml;ckskauf: Notariatsaktspflicht)</li>
+        </ul>
+
+        <div class="svg-diagram">
+          <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:Arial,sans-serif;">
+            <!-- Start -->
+            <rect x="250" y="10" width="200" height="40" rx="20" fill="#003E7E"/>
+            <text x="350" y="35" text-anchor="middle" font-weight="bold" font-size="14" fill="#fff">Angebot (Offerte)</text>
+
+            <!-- Pfeil -->
+            <line x1="350" y1="50" x2="350" y2="75" stroke="#003E7E" stroke-width="2" marker-end="url(#arrowK)"/>
+
+            <!-- Entscheidung: Annahme? -->
+            <polygon points="350,75 470,115 350,155 230,115" fill="#D4A017"/>
+            <text x="350" y="108" text-anchor="middle" font-weight="bold" font-size="11" fill="#333">Annahme</text>
+            <text x="350" y="122" text-anchor="middle" font-weight="bold" font-size="11" fill="#333">erkl&auml;rt?</text>
+
+            <!-- Nein -->
+            <text x="210" y="108" text-anchor="end" font-size="12" fill="#D85A30">Nein</text>
+            <line x1="230" y1="115" x2="120" y2="115" stroke="#D85A30" stroke-width="2"/>
+            <rect x="20" y="95" width="100" height="40" rx="5" fill="#D85A30"/>
+            <text x="70" y="120" text-anchor="middle" font-weight="bold" font-size="10" fill="#fff">Kein Vertrag</text>
+
+            <!-- Ja -->
+            <text x="490" y="108" text-anchor="start" font-size="12" fill="#1D9E75">Ja</text>
+            <line x1="470" y1="115" x2="540" y2="115" stroke="#1D9E75" stroke-width="2"/>
+
+            <!-- Annahme -->
+            <rect x="540" y="95" width="140" height="40" rx="20" fill="#1D9E75"/>
+            <text x="610" y="120" text-anchor="middle" font-weight="bold" font-size="13" fill="#fff">Annahme</text>
+
+            <!-- Verbindung zur&uuml;ck -->
+            <path d="M610,135 L610,200 L350,200" stroke="#1D9E75" stroke-width="2" fill="none" marker-end="url(#arrowK)"/>
+
+            <!-- Vertrag -->
+            <rect x="250" y="200" width="200" height="50" rx="10" fill="#003E7E"/>
+            <text x="350" y="222" text-anchor="middle" font-weight="bold" font-size="14" fill="#fff">Kaufvertrag</text>
+            <text x="350" y="238" text-anchor="middle" font-size="11" fill="#E8F0FE">(&sect; 861 ABGB)</text>
+
+            <defs>
+              <marker id="arrowK" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#003E7E"/>
+              </marker>
+            </defs>
+          </svg>
+          <div class="svg-caption">Abbildung: Zustandekommen eines Kaufvertrags durch Angebot und Annahme</div>
+        </div>
+
+        <h3>Gesetzliche Grundlagen</h3>
+        <p>F&uuml;r den Kaufvertrag gelten mehrere Gesetze nebeneinander:</p>
+        <ul>
+          <li><strong>ABGB</strong> (&sect;&sect; 1053&ndash;1089) &ndash; allgemeines Kaufrecht f&uuml;r alle B&uuml;rger</li>
+          <li><strong>UGB</strong> (&sect;&sect; 343&ndash;380) &ndash; besondere Regeln f&uuml;r Unternehmer (z. B. R&uuml;gepflicht, k&uuml;rzere Verj&auml;hrungsfristen)</li>
+          <li><strong>KSchG</strong> &ndash; Schutz des Verbrauchers bei Gesch&auml;ften mit Unternehmern</li>
+          <li><strong>ECG</strong> &ndash; Regeln f&uuml;r Vertragsabschl&uuml;sse im elektronischen Gesch&auml;ftsverkehr</li>
+        </ul>
+
+        <h3>Bestandteile eines Kaufvertrags</h3>
+        <p>Ein Kaufvertrag sollte folgende Bestandteile enthalten:</p>
+        <ul>
+          <li><strong>Essentialia negotii:</strong> Kaufgegenstand (Ware/Dienstleistung) und Kaufpreis</li>
+          <li><strong>Nebenabreden (accidentalia negotii):</strong> Zahlungsbedingungen, Liefertermin, Eigentumsvorbehalt, Gew&auml;hrleistung, Gerichtsstand</li>
+          <li><strong>&Uuml;bliche Bestandteile (naturalia negotii):</strong> gesetzlich vorgesehen, wenn nicht abbedungen (z. B. Gew&auml;hrleistung)</li>
+        </ul>
+
+        <h3>Liefertermine und Klauseln</h3>
+        <p>Im Gesch&auml;ftsverkehr werden h&auml;ufig folgende Lieferklauseln verwendet:</p>
+        <ul>
+          <li><strong>"ab Werk" (ex works)</strong> &ndash; K&auml;ufer tr&auml;gt Transportkosten und Gefahr ab Werkstor</li>
+          <li><strong>"frei Haus" (Delivered Duty Paid)</strong> &ndash; Verk&auml;ufer tr&auml;gt Transportkosten und Gefahr bis zum K&auml;ufer</li>
+          <li><strong>"frachtfrei" (Carriage Paid To)</strong> &ndash; Verk&auml;ufer tr&auml;gt die Frachtkosten bis zum Bestimmungsort</li>
+          <li><strong>"fob" (Free On Board)</strong> &ndash; bei Seehandel: Verk&auml;ufer bringt Ware an Bord, ab dann tr&auml;gt K&auml;ufer die Gefahr</li>
+        </ul>
+
+        <h3>Zahlungsarten</h3>
+        <p>Die wichtigsten Zahlungsarten im Kaufvertrag sind:</p>
+        <ul>
+          <li><strong>Barzahlung</strong> &ndash; sofortige Zahlung bei &Uuml;bergabe</li>
+          <li><strong>Vorauszahlung / Anzahlung</strong> &ndash; Zahlung vor Lieferung</li>
+          <li><strong>Zahlung auf Rechnung (Zielkauf)</strong> &ndash; Zahlung nach Erhalt der Ware</li>
+          <li><strong>Ratenzahlung</strong> &ndash; gestaffelte Zahlung &uuml;ber einen Zeitraum</li>
+          <li><strong>Akreditiv (Letter of Credit)</strong> &ndash; im Aussenhandel &uuml;blich, Bank sichert Zahlung</li>
+          <li><strong>Nachnahme</strong> &ndash; Zahlung bei Lieferung</li>
+        </ul>
+
+        <h3>St&ouml;rungen im Kaufvertrag</h3>
+        <p>H&auml;ufige St&ouml;rungen und ihre Rechtsfolgen:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>St&ouml;rung</th><th>Definition</th><th>Rechtsfolge f&uuml;r K&auml;ufer</th><th>Rechtsfolge f&uuml;r Verk&auml;ufer</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lieferverzug</strong></td>
+                <td>Verk&auml;ufer liefert nicht zum vereinbarten Termin</td>
+                <td>Nachfristsetzung, R&uuml;cktritt, Schadenersatz (&sect; 918 ABGB)</td>
+                <td>Verzugszinsen, Schadenersatzpflicht, evtl. Vertragsstrafe</td>
+              </tr>
+              <tr>
+                <td><strong>Zahlungsverzug</strong></td>
+                <td>K&auml;ufer zahlt nicht zum vereinbarten Termin</td>
+                <td>Verzugszinsen, Mahnspesen, evtl. Vertragsstrafe</td>
+                <td>Nachfristsetzung, R&uuml;cktritt, Schadenersatz (&sect; 918 ABGB)</td>
+              </tr>
+              <tr>
+                <td><strong>Schlechtlieferung / Mangel</strong></td>
+                <td>Gelieferte Ware entspricht nicht der Vereinbarung</td>
+                <td>Gew&auml;hrleistungsrechte (Preisminderung, Wandelung, Besserung, Austausch)</td>
+                <td>Nachbesserung, Austausch, Preisminderung, R&uuml;cknahme</td>
+              </tr>
+              <tr>
+                <td><strong>Nichtlieferung</strong></td>
+                <td>Verk&auml;ufer liefert gar nicht</td>
+                <td>R&uuml;cktritt, Schadenersatz (auch Deckungskauf)</td>
+                <td>Schadenersatzpflicht</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Gew&auml;hrleistung vs. Garantie</h3>
+        <p>Die Begriffe werden h&auml;ufig verwechselt, sind aber rechtlich klar zu trennen:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kriterium</th><th>Gew&auml;hrleistung</th><th>Garantie</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Rechtsgrundlage</td><td>Gesetz (&sect;&sect; 922&ndash;933b ABGB)</td><td>Freiwillige vertragliche Zusatzvereinbarung</td></tr>
+              <tr><td>Wer haftet?</td><td>Der Verk&auml;ufer (Verk&auml;uferhaftung)</td><td>Der Garantiegeber (meist Hersteller oder Verk&auml;ufer)</td></tr>
+              <tr><td>Voraussetzung</td><td>Mangel bei Gefahren&uuml;bergang (&Uuml;bergabe)</td><td>Mangel tritt innerhalb der Garantiezeit auf (unabh&auml;ngig vom Zeitpunkt)</td></tr>
+              <tr><td>Dauer (allgemein)</td><td>2 Jahre bei beweglichen Sachen (&sect; 933 ABGB)</td><td>Frei vereinbarbar (oft 1&ndash;5 Jahre)</td></tr>
+              <tr><td>Dauer (Unternehmer)</td><td>1 Jahr bei beidseitigem Unternehmergesch&auml;ft (UGB)</td><td>Frei vereinbarbar</td></tr>
+              <tr><td>Rechtsfolge</td><td>Verbesserung, Austausch, Preisminderung, Wandelung (&sect; 932 ABGB)</td><td>Nach Garantiebedingungen (meist Reparatur oder Austausch)</td></tr>
+              <tr><td>Beweislast</td><td>In den ersten 6 Monaten: Verk&auml;ufer (Vermutung, Mangel lag bei &Uuml;bergabe vor); danach: K&auml;ufer</td><td>Garantienehmer (nach Garantiebedingungen)</td></tr>
+              <tr><td>Unentgeltlichkeit</td><td>Ja (im Kaufpreis enthalten)</td><td>Ja (freiwillig); kostenpflichtige Garantieverl&auml;ngerung m&ouml;glich</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="merksatz-box">
+          <p><strong>Wichtigster Unterschied:</strong> Die Gew&auml;hrleistung besteht <strong>gesetzlich</strong> f&uuml;r M&auml;ngel, die bei &Uuml;bergabe bereits vorhanden sind. Die Garantie ist eine <strong>freiwillige</strong> vertragliche Zusage, die auch M&auml;ngel abdeckt, die erst nach &Uuml;bergabe auftreten.</p>
+        </div>
+
+      </section>
+
+      <section class="summary-section">
+        <h2>Zusammenfassung</h2>
+        <ul>
+          <li>Zustandekommen durch Angebot und Annahme (&sect; 861 ABGB)</li>
+          <li>Gesetzliche Grundlagen: ABGB (Kaufrecht), UGB (Unternehmer), KSchG (Verbraucher), ECG (E-Commerce)</li>
+          <li>Lieferklauseln: ab Werk, frei Haus, frachtfrei, fob</li>
+          <li>St&ouml;rungen: Lieferverzug, Zahlungsverzug, Schlechtlieferung</li>
+          <li>Gew&auml;hrleistung = gesetzlich (2 Jahre), Garantie = freiwillig (Dauer frei)</li>
+        </ul>
+        <button class="print-btn" onclick="printSummary()">&#128424; Zusammenfassung drucken</button>
+      </section>
+
+    </div>
+
+    <!-- ==================== BEISPIELE ==================== -->
+    <div class="tab-content" id="beispiele">
+
+      <section class="content-section">
+        <h2>Praxisbeispiele</h2>
+
+        <div class="praxis-box">
+          <h4>Beispiel 1: Lieferverzug bei Maschinenkauf</h4>
+          <p>Unternehmen A bestellt eine Produktionsmaschine bei Unternehmen B, Liefertermin 1. M&auml;rz. B liefert erst am 1. Mai. A kann in der Zwischenzeit nicht produzieren und verliert einen Grossauftrag. <strong>L&ouml;sung:</strong> A kann B zun&auml;chst eine Nachfrist setzen (&sect; 918 ABGB). Nach erfolglosem Ablauf kann A vom Vertrag zur&uuml;cktreten und Schadenersatz fordern. Der entgangene Gewinn aus dem Grossauftrag ist als ad&auml;quater Schadenersatz zu ersetzen, wenn B den Auftrag vorhersehbar kannte. Alternativ kann A auf Lieferung bestehen und Verzugszinsen verlangen.</p>
+        </div>
+
+        <div class="praxis-box">
+          <h4>Beispiel 2: Schlechtlieferung und Gew&auml;hrleistung</h4>
+          <p>K kauft im Elektronikmarkt einen Fernseher. Nach 8 Monaten zeigt der Bildschirm senkrechte Streifen. Der Markt verweist auf die abgelaufene Garantie. <strong>L&ouml;sung:</strong> Die Garantie (freiwillig) mag abgelaufen sein, aber die gesetzliche Gew&auml;hrleistung betr&auml;gt 2 Jahre ab &Uuml;bergabe (&sect; 933 ABGB). Da der Mangel innerhalb der ersten 6 Monate aufgetreten w&auml;re (Beweislastumkehr zugunsten des K&auml;ufers, &sect; 924 ABGB), m&uuml;sste der Verk&auml;ufer beweisen, dass der Mangel erst nach &Uuml;bergabe entstanden ist. Da hier 8 Monate vergangen sind, liegt die Beweislast bei K. K kann aber ein Sachverst&auml;ndigengutachten beauftragen, um zu belegen, dass es sich um einen Produktionsfehler handelt. K kann Verbesserung, Austausch, Preisminderung oder Wandelung verlangen.</p>
+        </div>
+
+        <div class="praxis-box">
+          <h4>Beispiel 3: Zahlungsverzug und Verzugszinsen</h4>
+          <p>Lieferant L liefert Waren an Einzelh&auml;ndler E im Wert von 50.000 EUR, Zahlungsziel 30 Tage. E zahlt erst nach 90 Tagen. <strong>L&ouml;sung:</strong> E befindet sich im Zahlungsverzug. L kann Verzugszinsen verlangen (der gesetzliche Zinssatz betr&auml;gt 4 % p. a. f&uuml;r Nicht-Unternehmer, 9,2 % p. a. f&uuml;r Unternehmer nach &sect; 456 UGB). Zus&auml;tzlich kann L Mahnspesen und Betreibungskosten verlangen. Bei &Uuml;berschreitung einer angemessenen Nachfrist kann L vom Vertrag zur&uuml;cktreten und Schadenersatz fordern.</p>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- ==================== ÜBUNGEN ==================== -->
+    <div class="tab-content" id="uebungen">
+
+      <section class="content-section">
+        <h2>&Uuml;bungen</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <p class="ex-text">Welche zwei Willenserkl&auml;rungen sind f&uuml;r das Zustandekommen eines Kaufvertrags notwendig?</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>Angebot (Offerte) und Annahme. Das Angebot muss die essentialia negotii enthalten (Ware und Preis), die Annahme muss ausdr&uuml;cklich oder schl&uuml;ssig erfolgen.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <p class="ex-text">Ordnen Sie die folgenden Klauseln der richtigen Bedeutung zu: 1) "ab Werk" &ndash; 2) "frei Haus" &ndash; 3) "frachtfrei"<br>a) Verk&auml;ufer tr&auml;gt Frachtkosten bis Bestimmungsort<br>b) K&auml;ufer tr&auml;gt Transportkosten ab Werkstor<br>c) Verk&auml;ufer tr&auml;gt Kosten und Gefahr bis zum K&auml;ufer</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>1) "ab Werk" = b) K&auml;ufer tr&auml;gt Transportkosten ab Werkstor<br>2) "frei Haus" = c) Verk&auml;ufer tr&auml;gt Kosten und Gefahr bis zum K&auml;ufer<br>3) "frachtfrei" = a) Verk&auml;ufer tr&auml;gt Frachtkosten bis Bestimmungsort</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <p class="ex-text">Was ist der Unterschied zwischen Gew&auml;hrleistung und Garantie? Nennen Sie drei Unterschiede.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>1) <strong>Rechtsgrundlage:</strong> Gew&auml;hrleistung ist gesetzlich (&sect;&sect; 922&ndash;933b ABGB), Garantie ist freiwillig vertraglich.<br>2) <strong>Dauer:</strong> Gew&auml;hrleistung 2 Jahre bei beweglichen Sachen (B2C), Garantie frei vereinbarbar.<br>3) <strong>Haftung f&uuml;r:</strong> Gew&auml;hrleistung = M&auml;ngel bei &Uuml;bergabe, Garantie = M&auml;ngel innerhalb Garantiezeit (auch sp&auml;ter entstanden).</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <p class="ex-text">Ein Unternehmer bestellt Ware, die nie ankommt. Welche Rechte hat er? Pr&uuml;fen Sie nach ABGB/UGB.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>Bei Nichtlieferung durch einen Unternehmer:<br>1) <strong>Nachfristsetzung</strong> (&sect; 918 ABGB) &ndash; dem Verk&auml;ufer eine angemessene Frist zur Lieferung setzen<br>2) <strong>R&uuml;cktritt vom Vertrag</strong> nach erfolglosem Fristablauf<br>3) <strong>Schadenersatz</strong> wegen Nichterf&uuml;llung (inkl. Deckungskauf zu h&ouml;heren Preisen)<br>4) Nach &sect; 376 UGB kann bei Fixgesch&auml;ft sofortiger R&uuml;cktritt erkl&auml;rt werden.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <p class="ex-text">Ein Privatkunde (Verbraucher) kauft ein Notebook um 1.500 EUR. Nach 14 Monaten f&auml;llt die Festplatte aus. Der Verk&auml;ufer verweigert die Reparatur mit Verweis auf die abgelaufene Garantie (12 Monate). Pr&uuml;fen Sie die Rechtslage.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Rechtslage:</strong> Die gesetzliche Gew&auml;hrleistung betr&auml;gt 2 Jahre (&sect; 933 ABGB f&uuml;r Verbraucher). Die Garantie &uuml;ber 12 Monate ist eine freiwillige Zusatzleistung. Da 14 Monate seit Kauf vergangen sind:<br><br><strong>Beweislast:</strong> Nach 6 Monaten liegt die Beweislast beim K&auml;ufer (&sect; 924 ABGB). Der Kunde muss also nachweisen, dass der Defekt bereits bei &Uuml;bergabe angelegt war (z. B. Produktionsfehler).<br><br><strong>Gew&auml;hrleistungsrechte (&sect; 932 ABGB):</strong> 1. Verbesserung (Reparatur), 2. Austausch, 3. Preisminderung, 4. Wandelung (R&uuml;ckabwicklung). Der Verk&auml;ufer kann die Verbesserung verweigern, wenn sie unm&ouml;glich oder unverh&auml;ltnism&auml;ssig ist. Hier ist eine Festplattenreparatur &uuml;blich und verh&auml;ltnism&auml;ssig.<br><br><strong>Ergebnis:</strong> Der Verk&auml;ufer kann sich nicht auf die abgelaufene Garantie berufen. Er muss die Gew&auml;hrleistung erbringen, wenn der Kunde beweisen kann, dass es sich um einen bei &Uuml;bergabe bereits vorhandenen Mangel handelt (z. B. durch ein Sachverst&auml;ndigengutachten).</p>
+            </div>
+          </details>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- ==================== QUIZ ==================== -->
+    <div class="tab-content" id="quiz">
+
+      <section class="content-section">
+        <h2>Quiz: Kaufvertrag</h2>
+        <div id="quiz-container"></div>
+      </section>
+
+    </div>
+
+    <!-- ==================== FLASHCARDS ==================== -->
+    <div class="tab-content" id="flashcards">
+
+      <section class="content-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcards-section">
+          <div class="flashcard-controls">
+            <button onclick="prevCard()">&#9664; Zur&uuml;ck</button>
+            <span class="flashcard-counter" id="flashcard-counter">1 / 10</span>
+            <button onclick="nextCard()">Weiter &#9654;</button>
+            <button onclick="shuffleCards()">&#128256; Mischen</button>
+          </div>
+          <div class="flashcard-container" id="flashcard-container"></div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+    const quizData = [
+      {
+        question: 'Durch welchen Mechanismus kommt ein Kaufvertrag zustande?',
+        options: ['Durch schriftliche Vereinbarung', 'Durch Angebot und Annahme', 'Durch notarielle Beurkundung', 'Durch Zahlung des Kaufpreises'],
+        answer: 1,
+        explanation: 'Ein Kaufvertrag kommt durch &uuml;bereinstimmende Willenserkl&auml;rungen (Angebot + Annahme) zustande (&sect; 861 ABGB).'
+      },
+      {
+        question: 'Wie lange betr&auml;gt die gesetzliche Gew&auml;hrleistungsfrist f&uuml;r bewegliche Sachen bei einem Verbraucherkauf?',
+        options: ['6 Monate', '1 Jahr', '2 Jahre', '3 Jahre'],
+        answer: 2,
+        explanation: 'F&uuml;r bewegliche Sachen im Verbraucherkauf betr&auml;gt die Gew&auml;hrleistungsfrist 2 Jahre (&sect; 933 ABGB).'
+      },
+      {
+        question: 'Was ist der Unterschied zwischen Gew&auml;hrleistung und Garantie?',
+        options: ['Es gibt keinen Unterschied', 'Gew&auml;hrleistung ist gesetzlich, Garantie ist freiwillig', 'Garantie ist gesetzlich, Gew&auml;hrleistung freiwillig', 'Gew&auml;hrleistung gilt nur f&uuml;r Unternehmen'],
+        answer: 1,
+        explanation: 'Die Gew&auml;hrleistung ist gesetzlich vorgeschrieben, die Garantie ist eine freiwillige vertragliche Zusatzleistung.'
+      },
+      {
+        question: 'Welches Gesetz gilt speziell f&uuml;r Unternehmer beim Kaufvertrag?',
+        options: ['KSchG', 'UGB (&sect;&sect; 343&ndash;380)', 'ECG', 'GewO'],
+        answer: 1,
+        explanation: 'Das UGB (&sect;&sect; 343&ndash;380) enth&auml;lt besondere Regeln f&uuml;r Unternehmer (z. B. R&uuml;gepflicht).'
+      },
+      {
+        question: 'Welche Rechte hat der K&auml;ufer bei einem mangelhaften Produkt?',
+        options: ['Nur R&uuml;ckgabe', 'Verbesserung, Austausch, Preisminderung, Wandelung', 'Nur Schadenersatz', 'Nur Preisminderung'],
+        answer: 1,
+        explanation: 'Der K&auml;ufer hat nach &sect; 932 ABGB das Recht auf Verbesserung, Austausch, Preisminderung oder Wandelung.'
+      },
+      {
+        question: 'Was bedeutet die Lieferklausel "ab Werk"?',
+        options: ['Verk&auml;ufer liefert zum K&auml;ufer', 'K&auml;ufer tr&auml;gt Transportkosten und Gefahr ab Werkstor', 'Verk&auml;ufer zahlt alle Transportkosten', 'Die Ware bleibt bis zur Zahlung im Werk'],
+        answer: 1,
+        explanation: '"Ab Werk" bedeutet, der K&auml;ufer tr&auml;gt alle Transportkosten und die Gefahr ab dem Werkstor des Verk&auml;ufers.'
+      },
+      {
+        question: 'Was sind die "essentialia negotii" eines Kaufvertrags?',
+        options: ['Zahlungsbedingungen und Liefertermin', 'Ware (Kaufgegenstand) und Preis', 'Gew&auml;hrleistung und Garantie', 'Name und Anschrift der Parteien'],
+        answer: 1,
+        explanation: 'Die essentialia negotii sind die wesentlichen Vertragsbestandteile: Kaufgegenstand und Kaufpreis.'
+      },
+      {
+        question: 'Welche Rechtsfolge hat der Lieferverzug f&uuml;r den K&auml;ufer?',
+        options: ['Keine Rechte', 'Nachfristsetzung, dann R&uuml;cktritt und Schadenersatz', 'Nur Schadenersatz', 'Automatische Vertragsaufhebung'],
+        answer: 1,
+        explanation: 'Bei Lieferverzug kann der K&auml;ufer eine Nachfrist setzen und dann bei Erfolglosigkeit vom Vertrag zur&uuml;cktreten und Schadenersatz verlangen (&sect; 918 ABGB).'
+      },
+      {
+        question: 'Welcher Verzugszinssatz gilt f&uuml;r Unternehmer in &Ouml;sterreich?',
+        options: ['4 % p.a.', '9,2 % p.a.', '5 % p.a.', '12 % p.a.'],
+        answer: 1,
+        explanation: 'Der gesetzliche Verzugszinssatz f&uuml;r Unternehmer betr&auml;gt 9,2 % p.a. (&sect; 456 UGB).'
+      },
+      {
+        question: 'Das ECG (E-Commerce-Gesetz) regelt ...',
+        options: ['den Kauf von Elektroger&auml;ten', 'Vertragsabschl&uuml;sse im elektronischen Gesch&auml;ftsverkehr', 'die Gew&auml;hrleistung bei Online-K&auml;ufen', 'das Wettbewerbsrecht im Internet'],
+        answer: 1,
+        explanation: 'Das ECG regelt den elektronischen Gesch&auml;ftsverkehr, insbesondere Informationspflichten und Vertragsabschluss im Internet.'
+      }
+    ];
+
+    const flashcards = [
+      { term: 'Zustandekommen Kaufvertrag', definition: 'Durch &uuml;bereinstimmende Willenserkl&auml;rungen: Angebot und Annahme (&sect; 861 ABGB)', example: 'Kunde legt Ware an Kassa (= Angebot), Kassier verlangt Zahlung (= Annahme).' },
+      { term: 'Essentialia negotii', definition: 'Die wesentlichen Vertragsbestandteile: Kaufgegenstand (Ware) und Kaufpreis', example: 'Ein Notebook um 1.200 EUR &rarr; Ware + Preis = essentialia negotii.' },
+      { term: 'Gew&auml;hrleistung', definition: 'Gesetzliche Haftung des Verk&auml;ufers f&uuml;r M&auml;ngel, die bei &Uuml;bergabe vorliegen; 2 Jahre bei beweglichen Sachen', example: 'Fernseher hat nach 3 Monaten Pixelfehler &rarr; Gew&auml;hrleistung greift.' },
+      { term: 'Garantie', definition: 'Freiwillige vertragliche Zusatzleistung, die M&auml;ngel innerhalb der Garantiezeit abdeckt', example: 'Hersteller gew&auml;hrt 3 Jahre Garantie auf das Notebook.' },
+      { term: 'Lieferverzug', definition: 'Verk&auml;ufer liefert nicht zum vereinbarten Termin. Rechtsfolge: Nachfrist, R&uuml;cktritt, Schadenersatz', example: 'Maschine sollte am 1. M&auml;rz geliefert werden, kommt erst im Mai.' },
+      { term: 'Gew&auml;hrleistungsrechte (&sect; 932 ABGB)', definition: 'Verbesserung, Austausch, Preisminderung, Wandelung (in dieser Reihenfolge)', example: 'Defektes Handy: K&auml;ufer verlangt zuerst Reparatur, dann Austausch.' },
+      { term: 'Beweislastumkehr', definition: 'In den ersten 6 Monaten wird vermutet, dass der Mangel bei &Uuml;bergabe bereits vorlag (&sect; 924 ABGB)', example: 'Defekt nach 2 Monaten &rarr; Verk&auml;ufer muss beweisen, dass Mangel nicht vorlag.' },
+      { term: 'Konsensualvertrag', definition: 'Vertrag, der bereits durch die &uuml;bereinstimmende Willenserkl&auml;rung zustande kommt (keine Form oder &Uuml;bergabe n&ouml;tig)', example: 'Ein Kaufvertrag ist bereits bei Einigung &uuml;ber Ware und Preis g&uuml;ltig.' },
+      { term: 'St&ouml;rungen im Kaufvertrag', definition: 'Lieferverzug, Zahlungsverzug, Schlechtlieferung/Nichtlieferung je mit eigenen Rechtsfolgen', example: 'Zahlungsverzug = Verzugszinsen; Schlechtlieferung = Gew&auml;hrleistung.' },
+      { term: 'R&uuml;gepflicht (UGB)', definition: 'Unternehmer m&uuml;ssen offensichtliche M&auml;ngel unverz&uuml;glich nach Erhalt r&uuml;gen, sonst verlieren sie Gew&auml;hrleistungsrechte', example: 'Falsche Farbe bei Lieferung: sofort reklamieren, nicht erst nach Wochen.' }
+    ];
+  </script>
+  <script src="../main.js"></script>
+</body>
+</html>

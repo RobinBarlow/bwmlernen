@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beschaffungspolitik | BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <svg class="sidebar-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/><path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/><rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/><path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/></svg>
+      <div class="sidebar-title">BWM Maturavorbereitung</div>
+      <div class="sidebar-subtitle">HTL Donaustadt</div>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label"><span>Gesamtfortschritt</span><span class="global-progress-text">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill global-progress-fill" style="width:0%"></div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="module-group" data-module="m1"><button class="module-toggle">Modul 1: Rechnungswesen</button><div class="module-topics"><a href="../modul1/index.html">Modul 1 Übersicht</a><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a><a href="../modul1/buchungen.html">Buchungen</a><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a><a href="../modul1/abschreibungen.html">Abschreibungen</a><a href="../modul1/rueckstellungen.html">Rückstellungen</a><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a><a href="../modul1/kennzahlen.html">Kennzahlen</a></div></div>
+      <div class="module-group" data-module="m2"><button class="module-toggle">Modul 2: Kostenrechnung</button><div class="module-topics"><a href="../modul2/index.html">Modul 2 Übersicht</a><a href="../modul2/kostenrechnung.html">Kostenrechnung</a><a href="../modul2/break-even.html">Break-Even-Analyse</a><a href="../modul2/make-or-buy.html">Make or Buy</a><a href="../modul2/direct-costing.html">Direct Costing</a><a href="../modul2/engpaesse.html">Engpässe</a></div></div>
+      <div class="module-group" data-module="m3"><button class="module-toggle">Modul 3: Betriebliche Funktionen</button><div class="module-topics"><a href="./index.html">Modul 3 Übersicht</a><a href="./marketing-mix.html">Marketing-Mix</a><a href="./marktforschung.html">Marktforschung</a><a href="./produktpolitik.html">Produktpolitik</a><a href="./preispolitik.html">Preispolitik</a><a href="./distributionspolitik.html">Distributionspolitik</a><a href="./kommunikationspolitik.html">Kommunikationspolitik</a><a href="./beschaffungspolitik.html" class="active">Beschaffungspolitik</a><a href="./lagerhaltung.html">Lagerhaltung</a><a href="./abc-analyse.html">ABC-Analyse</a></div></div>
+      <div class="module-group" data-module="m4"><button class="module-toggle">Modul 4: Organisation</button><div class="module-topics"><a href="../modul4/index.html">Modul 4 Übersicht</a><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a><a href="../modul4/ablauforganisation.html">Ablauforganisation</a><a href="../modul4/projektorganisation.html">Projektorganisation</a><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></div></div>
+      <div class="module-group" data-module="m5"><button class="module-toggle">Modul 5: Unternehmensführung</button><div class="module-topics"><a href="../modul5/index.html">Modul 5 Übersicht</a><a href="../modul5/managementprozess.html">Managementprozess</a><a href="../modul5/planung.html">Planung</a><a href="../modul5/bcg-matrix.html">BCG-Matrix</a><a href="../modul5/unternehmensziele.html">Unternehmensziele</a><a href="../modul5/fuehrungsstile.html">Führungsstile</a><a href="../modul5/risikomanagement.html">Risikomanagement</a><a href="../modul5/krisenmanagement.html">Krisenmanagement</a><a href="../modul5/finanzierung.html">Finanzierung</a><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a><a href="../modul5/businessplan.html">Businessplan</a></div></div>
+      <div class="module-group" data-module="m6"><button class="module-toggle">Modul 6: Recht</button><div class="module-topics"><a href="../modul6/index.html">Modul 6 Übersicht</a><a href="../modul6/recht-staat.html">Recht &amp; Staat</a><a href="../modul6/sachenrecht.html">Sachenrecht</a><a href="../modul6/schadenersatz.html">Schadenersatz</a><a href="../modul6/kaufvertrag.html">Kaufvertrag</a><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></div></div>
+    </nav>
+    <div class="sidebar-footer"><button class="dark-toggle" onclick="toggleDarkMode()">🌙 Dunkles Design</button></div>
+  </aside>
+
+  <header class="mobile-header"><button class="sidebar-toggle" id="sidebarToggle">☰</button><span class="mh-title">Beschaffungspolitik</span></header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m3_beschaffungspolitik">
+
+    <div class="breadcrumb"><a href="../index.html">Dashboard</a><span class="sep">›</span><a href="./index.html">Modul 3</a><span class="sep">›</span><span class="current">Beschaffungspolitik</span></div>
+
+    <div class="page-header">
+      <h1>Beschaffungspolitik</h1>
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Den Beschaffungsprozess von der Bedarfsermittlung bis zur Zahlung verstehen</li>
+            <li>Methoden der Lieferantenauswahl (Scoring-Modell) anwenden können</li>
+            <li>Die optimale Bestellmenge mit der Andler-Formel berechnen können</li>
+            <li>Make-or-Buy-Entscheidungen treffen und begründen können</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 50 Min</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 5 Übungen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">❓</span> 10 Quiz</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Karteikarten</span>
+        </div>
+      </div>
+      <div class="page-progress">
+        <div class="page-progress-label"><span>Seitenfortschritt</span><span id="pageProgressText">Noch nicht bearbeitet</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="pageProgressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">📖 Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">🏢 Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">✏️ Übungen</button>
+      <button class="tab-btn" data-tab="quiz">❓ Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">🃏 Karteikarten</button>
+      <button class="tab-btn" data-tab="tools">🧮 Tools</button>
+    </nav>
+
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Grundlagen der Beschaffungspolitik</h2>
+        <p>Die Beschaffungspolitik (auch Einkauf oder Materialwirtschaft genannt) umfasst alle Entscheidungen und Maßnahmen, die darauf abzielen, einem Unternehmen die benötigten Rohstoffe, Materialien, Betriebsmittel und Dienstleistungen in der richtigen Qualität, zur richtigen Zeit, am richtigen Ort und zu den günstigsten Konditionen zu sichern. Die Beschaffung ist eine klassische betriebliche Funktion und nimmt eine Schlüsselposition ein, da sie die Produktion erst ermöglicht.</p>
+
+        <div class="merksatz-box">
+          <p>Die sechs richtigen der Beschaffung: Der richtige Lieferant liefert das richtige Material in der richtigen Qualität und Menge zur richtigen Zeit am richtigen Ort zu den richtigen Kosten.</p>
+        </div>
+
+        <h2>Der Beschaffungsprozess</h2>
+        <p>Der Beschaffungsprozess durchläuft mehrere Schritte:</p>
+        <ol>
+          <li><strong>Bedarfsermittlung:</strong> Feststellung, welche Materialien in welcher Menge benötigt werden. Man unterscheidet zwischen programmorientierter (aus dem Produktionsprogramm abgeleitet) und verbrauchsorientierter (basierend auf historischen Verbräuchen) Bedarfsermittlung.</li>
+          <li><strong>Make-or-Buy-Entscheidung:</strong> Eigenfertigung vs. Fremdbezug. Entscheidungskriterien sind Kosten, Kapazitäten, Kernkompetenzen und Qualität.</li>
+          <li><strong>Lieferantensuche und -auswahl:</strong> Identifikation potenzieller Lieferanten durch Markterkundung, Messen, Branchenverzeichnisse, Online-Plattformen.</li>
+          <li><strong>Angebotseinholung und -vergleich:</strong> Einholung von Angeboten, Prüfung nach Preis, Qualität, Lieferbedingungen, Zahlungsbedingungen.</li>
+          <li><strong>Bestellung:</strong> Rechtsverbindliche Auftragserteilung, oft in schriftlicher Form oder über elektronische Systeme (EDI).</li>
+          <li><strong>Bestellüberwachung:</strong> Verfolgung des Auftragsstatus, Terminverfolgung, Mahnung bei Verzug.</li>
+          <li><strong>Wareneingang und -prüfung:</strong> Kontrolle von Menge, Qualität und Termintreue.</li>
+          <li><strong>Rechnungsprüfung und Zahlung:</strong> Prüfung der Rechnung gegen Bestellung und Wareneingang.</li>
+        </ol>
+
+        <h2>Make or Buy</h2>
+        <p>Die Make-or-Buy-Entscheidung ist eine der strategisch wichtigsten Entscheidungen in der Beschaffung. Sie betrifft die Frage, ob ein Unternehmen ein Produkt oder eine Dienstleistung selbst herstellt (Eigenfertigung) oder von externen Lieferanten bezieht (Fremdbezug).</p>
+        <p><strong>Gründe für Eigenfertigung (Make):</strong></p>
+        <ul>
+          <li>Schutz von Kernkompetenzen und Know-how</li>
+          <li>Bessere Qualitätskontrolle</li>
+          <li>Niedrigere Kosten bei hoher Auslastung</li>
+          <li>Unabhängigkeit von Lieferanten</li>
+          <li>Kürzere Lieferzeiten</li>
+        </ul>
+        <p><strong>Gründe für Fremdbezug (Buy):</strong></p>
+        <ul>
+          <li>Geringere Kosten bei spezialisierten Lieferanten</li>
+          <li>Keine Investitionen in eigene Produktionsanlagen</li>
+          <li>Flexibilität bei Nachfrageschwankungen</li>
+          <li>Zugang zu spezialisiertem Wissen und Technologie</li>
+          <li>Konzentration auf Kernkompetenzen</li>
+        </ul>
+        <p>Die Entscheidung lässt sich durch einen Kostenvergleich unterstützen: Break-Even-Menge = (Fixkosten Eigenfertigung - Fixkosten Fremdbezug) / (variable Stückkosten Fremdbezug - variable Stückkosten Eigenfertigung)</p>
+
+        <h2>Lieferantenauswahl (Scoring-Modell)</h2>
+        <p>Die systematische Bewertung und Auswahl von Lieferanten erfolgt häufig mittels eines Scoring-Modells (auch Punktbewertungsverfahren oder Nutzwertanalyse). Dabei werden verschiedene Kriterien gewichtet und mit Punkten bewertet:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kriterium</th><th>Gewichtung</th><th>Lieferant A</th><th>Lieferant B</th><th>Lieferant C</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Preisniveau</td><td>30%</td><td>4 (1,20)</td><td>3 (0,90)</td><td>5 (1,50)</td></tr>
+              <tr><td>Qualität</td><td>25%</td><td>5 (1,25)</td><td>4 (1,00)</td><td>3 (0,75)</td></tr>
+              <tr><td>Liefertreue</td><td>20%</td><td>3 (0,60)</td><td>5 (1,00)</td><td>4 (0,80)</td></tr>
+              <tr><td>Service/Kommunikation</td><td>15%</td><td>4 (0,60)</td><td>3 (0,45)</td><td>4 (0,60)</td></tr>
+              <tr><td>Nachhaltigkeit</td><td>10%</td><td>3 (0,30)</td><td>4 (0,40)</td><td>5 (0,50)</td></tr>
+              <tr><td><strong>Gesamt</strong></td><td><strong>100%</strong></td><td><strong>3,95</strong></td><td><strong>3,75</strong></td><td><strong>4,15</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Im Beispiel schneidet Lieferant C mit 4,15 Punkten am besten ab und würde ausgewählt werden.</p>
+
+        <h2>Optimale Bestellmenge (Andler-Formel)</h2>
+        <p>Die optimale Bestellmenge (oder Losgröße) minimiert die Gesamtkosten der Beschaffung. Diese setzen sich aus Bestellkosten (fallen pro Bestellung an) und Lagerkosten (fallen pro Lagereinheit und Zeit an) zusammen.</p>
+        <div class="formel-box">
+          <strong>Andler-Formel (Klassische Losgrößenformel):</strong>
+          <br><br>
+          x<sub>opt</sub> = √(2 × B × K / L)
+          <br><br>
+          x<sub>opt</sub> = optimale Bestellmenge (Stück)<br>
+          B = Jahresbedarf (Stück/Jahr)<br>
+          K = Bestellkosten pro Bestellung (€)<br>
+          L = Lagerkostensatz pro Stück und Jahr (€/Stück × Jahr)
+        </div>
+        <p>Die Formel geht davon aus, dass Bestellkosten und Lagerkosten die wesentlichen Einflussgrößen sind. Mit zunehmender Bestellmenge sinken die Bestellkosten (weniger Bestellungen), aber die Lagerkosten steigen (mehr Lagerbestand). Das Optimum liegt dort, wo sich Bestell- und Lagerkosten die Waage halten.</p>
+
+        <h2>Beschaffungsstrategien</h2>
+        <p>Je nach Art der zu beschaffenden Güter können unterschiedliche Strategien gewählt werden:</p>
+        <ul>
+          <li><strong>Einzelbeschaffung:</strong> Jeder Bedarf wird einzeln beschafft. Geeignet für geringe Bedarfsmengen oder Einmalbedarfe.</li>
+          <li><strong>Vorratsbeschaffung:</strong> Material wird auf Vorrat bestellt und gelagert. Geeignet für regelmäßig benötigte Standardmaterialien.</li>
+          <li><strong>Just-in-Time (JIT):</strong> Material wird genau dann geliefert, wenn es in der Produktion benötigt wird. Minimiert Lagerbestände, erfordert aber hochzuverlässige Lieferanten.</li>
+          <li><strong>Global Sourcing vs. Local Sourcing:</strong> Beschaffung auf dem Weltmarkt (günstiger, aber komplexer) vs. Beschaffung in der Region (teurer, aber flexibler).</li>
+          <li><strong>Single Sourcing vs. Multiple Sourcing:</strong> Beschaffung von einem Lieferanten (enge Partnerschaft, aber Abhängigkeit) vs. von mehreren Lieferanten (Wettbewerb, aber höherer Aufwand).</li>
+        </ul>
+
+        <div class="praxis-box">
+          <p>Die Beschaffung hat in den letzten Jahren stark an strategischer Bedeutung gewonnen. Lieferkettenstörungen (z. B. durch die COVID-19-Pandemie oder geopolitische Ereignisse) haben gezeigt, wie verletzlich globalisierte Lieferketten sind. Viele Unternehmen setzen daher zunehmend auf Diversifizierung und Regionalisierung der Beschaffung.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Praxisbeispiele: Beschaffungspolitik</h2>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 1: Möbelwerk GmbH – Make-or-Buy-Entscheidung</strong></p>
+          <p>Die Möbelwerk GmbH stellt hochwertige Holzmöbel her und überlegt, ob sie die Holzplatten weiterhin selbst zuschneiden und lackieren oder diese Leistung an einen Spezialisten auslagern soll.</p>
+          <ul>
+            <li><strong>Eigenfertigung (Make):</strong> Fixkosten 120.000 €/Jahr (Maschinen, Halle, Personal), variable Kosten 18 €/Platte.</li>
+            <li><strong>Fremdbezug (Buy):</strong> Variabler Preis 28 €/Platte, keine Fixkosten.</li>
+            <li><strong>Break-Even-Menge:</strong> 120.000 / (28 - 18) = 12.000 Platten/Jahr</li>
+          </ul>
+          <p>Da der aktuelle Bedarf bei 18.000 Platten liegt (über dem Break-Even), ist Eigenfertigung günstiger. Das Unternehmen entscheidet sich für Make.</p>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 2: AutoParts AG – Lieferantenauswahl mit Scoring-Modell</strong></p>
+          <p>Die AutoParts AG sucht einen neuen Lieferanten für Bremsbeläge. Drei Anbieter haben Angebote gelegt. Die Bewertung ergibt:</p>
+          <ul>
+            <li><strong>Lieferant A</strong> (Gesamtnote 3,95): Beste Qualität, aber höherer Preis und durchschnittliche Liefertreue.</li>
+            <li><strong>Lieferant B</strong> (Gesamtnote 3,75): Günstigster Preis, aber geringere Qualität und bester Service.</li>
+            <li><strong>Lieferant C</strong> (Gesamtnote 4,15): Mittel bei Preis und Qualität, beste Nachhaltigkeitsbewertung.</li>
+          </ul>
+          <p>AutoParts wählt Lieferant C (beste Gesamtnote). Zusätzlich wird mit Lieferant A ein Entwicklungsvertrag für eine neue Bremsengeneration geschlossen – Multiple Sourcing als Risikostreuung.</p>
+        </div>
+
+        <div class="praxis-box">
+          <p><strong>Beispiel 3: BioLaden-Kette – Optimale Bestellmenge für Bio-Äpfel</strong></p>
+          <p>Eine BioLaden-Kette mit 30 Filialen bestellt wöchentlich Bio-Äpfel von einem regionalen Lieferanten. Der Jahresbedarf beträgt 120.000 kg. Die Bestellkosten betragen 45 € pro Bestellung (Kosten für Bestellabwicklung, Transportkoordination). Der Lagerkostensatz beträgt 0,30 € pro kg und Jahr.</p>
+          <p>Optimale Bestellmenge: x<sub>opt</sub> = √(2 × 120.000 × 45 / 0,30) = √(10.800.000 / 0,30) = √36.000.000 = 6.000 kg</p>
+          <p>Bisher wurde wöchentlich bestellt (52 Bestellungen à 2.308 kg). Mit der optimalen Bestellmenge werden nur noch 120.000 / 6.000 = 20 Bestellungen pro Jahr (etwa alle 2,6 Wochen) benötigt. Die Lagerkosten steigen zwar, aber die Bestellkosten sinken überproportional.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen zur Beschaffungspolitik</h2>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 1</span><span class="badge-easy">Leicht</span></div>
+          <p class="ex-text">Berechne die optimale Bestellmenge mit der Andler-Formel: Jahresbedarf = 24.000 Stück, Bestellkosten pro Bestellung = 60 €, Lagerkostensatz pro Stück/Jahr = 0,50 €. Wie viele Bestellungen pro Jahr sind erforderlich? Wie hoch ist der durchschnittliche Lagerbestand?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>x<sub>opt</sub> = √(2 × 24.000 × 60 / 0,50) = √(2.880.000 / 0,50) = √5.760.000 = <strong>2.400 Stück</strong></p>
+            <p><strong>Bestellungen pro Jahr:</strong> 24.000 / 2.400 = <strong>10 Bestellungen</strong> (alle 36,5 Tage)</p>
+            <p><strong>Durchschnittlicher Lagerbestand:</strong> 2.400 / 2 = <strong>1.200 Stück</strong></p>
+            <p><strong>Gesamtkosten:</strong> Bestellkosten = 10 × 60 = 600 €. Lagerkosten = 1.200 × 0,50 = 600 €. Gesamt = 1.200 € (Bestell- und Lagerkosten sind im Optimum gleich!)</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 2</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Ein Unternehmen hat die Wahl zwischen Eigenfertigung und Fremdbezug für eine Komponente. Eigenfertigung: Fixkosten 150.000 €, variable Kosten 12 €/Stück. Fremdbezug: 22 €/Stück. a) Berechne die Break-Even-Menge. b) Bei welcher Menge ist Eigenfertigung günstiger? c) Der Bedarf liegt bei 20.000 Stück. Soll das Unternehmen make or buy wählen? Wie hoch ist die Ersparnis?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>a) Break-Even-Menge = 150.000 / (22 - 12) = <strong>15.000 Stück</strong></p>
+            <p>b) Bei einer Menge über 15.000 Stück ist Eigenfertigung günstiger (die Fixkosten verteilen sich auf mehr Stücke).</p>
+            <p>c) Bei 20.000 Stück: <strong>Eigenfertigung (Make)</strong></p>
+            <p>Make-Kosten = 150.000 + (20.000 × 12) = 390.000 €</p>
+            <p>Buy-Kosten = 20.000 × 22 = 440.000 €</p>
+            <p><strong>Ersparnis:</strong> 440.000 - 390.000 = <strong>50.000 €</strong> durch Eigenfertigung.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 3</span><span class="badge-medium">Mittel</span></div>
+          <p class="ex-text">Ein Unternehmen bewertet vier Lieferanten (A, B, C, D) anhand von drei Kriterien. Preis (Gewicht 40%), Qualität (35%), Liefertreue (25%). Bewertung (Schulnoten 1-5): A: Preis 2, Qualität 3, Liefertreue 4. B: Preis 3, Qualität 2, Liefertreue 2. C: Preis 1, Qualität 4, Liefertreue 5. D: Preis 4, Qualität 2, Liefertreue 3. Berechne die gewichteten Gesamtnoten. Welcher Lieferant gewinnt?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>Da Schulnoten (1 = beste) verwendet werden, müssen die Werte invertiert oder die Gewichtung umgekehrt betrachtet werden. Alternativ können wir 6 - Note als Punkte verwenden (5 = beste).</p>
+            <p>Alternativ: Je niedriger die Note, desto besser. Wir berechnen gewichtete Noten:</p>
+            <p><strong>A:</strong> 2×0,40 + 3×0,35 + 4×0,25 = 0,80 + 1,05 + 1,00 = <strong>2,85</strong></p>
+            <p><strong>B:</strong> 3×0,40 + 2×0,35 + 2×0,25 = 1,20 + 0,70 + 0,50 = <strong>2,40</strong></p>
+            <p><strong>C:</strong> 1×0,40 + 4×0,35 + 5×0,25 = 0,40 + 1,40 + 1,25 = <strong>3,05</strong></p>
+            <p><strong>D:</strong> 4×0,40 + 2×0,35 + 3×0,25 = 1,60 + 0,70 + 0,75 = <strong>3,05</strong></p>
+            <p><strong>Gewinner: Lieferant B (2,40)</strong> – beste Kombination aus Qualität und Liefertreue bei akzeptablem Preis.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 4</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Ein Unternehmen benötigt 50.000 Einheiten eines Materials pro Jahr. Die Bestellkosten betragen 75 € pro Bestellung, der Lagerkostensatz beträgt 1,20 € pro Stück und Jahr. Der Lieferant gewährt einen Mengenrabatt: Bei Bestellmengen ab 5.000 Stück sinkt der Einzelpreis von 10,00 € auf 9,50 €. Lohnt sich die Nutzung des Mengenrabatts im Vergleich zur optimalen Bestellmenge ohne Rabatt? Berechne beide Varianten.</p>
+          <details class="solution"><summary>Solution</summary><div class="solution-content">
+            <p><strong>Optimale Bestellmenge ohne Rabatt:</strong></p>
+            <p>x<sub>opt</sub> = √(2 × 50.000 × 75 / 1,20) = √7.500.000 / 1,20 = √6.250.000 = <strong>2.500 Stück</strong></p>
+            <p>Bestellungen = 50.000 / 2.500 = 20 Bestellungen</p>
+            <p>Bestellkosten = 20 × 75 = 1.500 €</p>
+            <p>Lagerkosten = (2.500/2) × 1,20 = 1.500 €</p>
+            <p>Materialkosten = 50.000 × 10,00 = 500.000 €</p>
+            <p><strong>Gesamtkosten ohne Rabatt:</strong> 1.500 + 1.500 + 500.000 = <strong>503.000 €</strong></p>
+            <p><strong>Mit Mengenrabatt (5.000 Stück/Bestellung):</strong></p>
+            <p>Bestellungen = 50.000 / 5.000 = 10 Bestellungen</p>
+            <p>Bestellkosten = 10 × 75 = 750 €</p>
+            <p>Lagerkosten = (5.000/2) × 1,20 = 3.000 €</p>
+            <p>Materialkosten = 50.000 × 9,50 = 475.000 €</p>
+            <p><strong>Gesamtkosten mit Rabatt:</strong> 750 + 3.000 + 475.000 = <strong>478.750 €</strong></p>
+            <p><strong>Ersparnis:</strong> 503.000 - 478.750 = <strong>24.250 €</strong> → Der Mengenrabatt lohnt sich trotz höherer Lagerkosten.</p>
+          </div></details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header"><span class="ex-number">Übung 5</span><span class="badge-hard">Schwer</span></div>
+          <p class="ex-text">Eine Bäckerei mit 10 Filialen verbraucht jährlich 36.000 kg Mehl. Aktuell bestellt der Inhaber jede Woche 700 kg (52 Bestellungen/Jahr). Die Bestellkosten betragen 30 €. Der Lagerkostensatz beträgt 0,12 €/kg/Jahr. a) Berechne die aktuelle Bestellmenge. b) Berechne die optimale Bestellmenge nach Andler. c) Wie viel kann die Bäckerei durch die Umstellung auf die optimale Bestellmenge pro Jahr sparen? d) Welche nicht-monetären Faktoren sprechen für oder gegen die Umstellung?</p>
+          <details class="solution"><summary>Lösung anzeigen</summary><div class="solution-content">
+            <p>a) Aktuelle Bestellmenge: 36.000 / 52 = <strong>692 kg</strong> (gerundet 700 kg)</p>
+            <p>b) Optimale Bestellmenge: x<sub>opt</sub> = √(2 × 36.000 × 30 / 0,12) = √2.160.000 / 0,12 = √18.000.000 = <strong>4.243 kg</strong></p>
+            <p>c) Kostenvergleich:</p>
+            <p><strong>Aktuell (700 kg):</strong><br>Bestellungen = 36.000/700 = 51,4 ≈ 52<br>Bestellkosten = 52 × 30 = 1.560 €<br>Lagerkosten = (700/2) × 0,12 = 42 €<br>Gesamt = 1.602 €</p>
+            <p><strong>Optimal (4.243 kg):</strong><br>Bestellungen = 36.000/4.243 = 8,5 ≈ 9<br>Bestellkosten = 9 × 30 = 270 €<br>Lagerkosten = (4.243/2) × 0,12 = 255 €<br>Gesamt = 525 €</p>
+            <p><strong>Ersparnis:</strong> 1.602 - 525 = <strong>1.077 €/Jahr</strong></p>
+            <p>d) Nicht-monetäre Faktoren: Größerer Lagerbedarf (Platz), längere Lagerdauer (frischeres Mehl bei häufigerer Bestellung), Risiko von Mehlverderb bei längerer Lagerung, höhere Kapitalbindung, geringerer Bestellaufwand.</p>
+          </div></details>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="tools">
+      <section class="content-section">
+        <h2>Interaktive Tools</h2>
+
+        <!-- Bestellmengenrechner id="bestellmengen-rechner" -->
+        <div id="bestellmengen-rechner"></div>
+
+        <!-- Lieferanten-Scoring Tool -->
+        <div class="interactive-calc" id="lieferanten-scoring">
+          <h3>📊 Lieferanten-Scoring Tool</h3>
+          <p style="font-size:0.85rem;color:var(--text-secondary);">Bewerte bis zu 4 Lieferanten anhand von 5 Kriterien.</p>
+          <div class="table-wrap">
+            <table id="scoring-table">
+              <thead>
+                <tr><th>Kriterium</th><th>Gewichtung (%)</th><th>Lieferant A</th><th>Lieferant B</th><th>Lieferant C</th><th>Lieferant D</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Preisniveau</td>
+                  <td><input type="number" class="scoring-weight" value="30" min="0" max="100" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="0" value="4" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="1" value="3" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="2" value="5" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="3" value="2" min="1" max="5" style="width:60px;"></td>
+                </tr>
+                <tr>
+                  <td>Qualität</td>
+                  <td><input type="number" class="scoring-weight" value="25" min="0" max="100" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="0" value="5" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="1" value="4" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="2" value="3" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="3" value="4" min="1" max="5" style="width:60px;"></td>
+                </tr>
+                <tr>
+                  <td>Liefertreue</td>
+                  <td><input type="number" class="scoring-weight" value="20" min="0" max="100" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="0" value="3" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="1" value="5" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="2" value="4" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="3" value="3" min="1" max="5" style="width:60px;"></td>
+                </tr>
+                <tr>
+                  <td>Service</td>
+                  <td><input type="number" class="scoring-weight" value="15" min="0" max="100" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="0" value="4" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="1" value="3" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="2" value="4" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="3" value="5" min="1" max="5" style="width:60px;"></td>
+                </tr>
+                <tr>
+                  <td>Nachhaltigkeit</td>
+                  <td><input type="number" class="scoring-weight" value="10" min="0" max="100" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="0" value="3" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="1" value="4" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="2" value="5" min="1" max="5" style="width:60px;"></td>
+                  <td><input type="number" class="scoring-val" data-l="3" value="2" min="1" max="5" style="width:60px;"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="quiz-retry-btn" id="scoring-berechnen" style="margin:0;display:inline-block;">Berechnen</button>
+          <div id="scoring-ergebnis" class="calc-result"></div>
+        </div>
+
+      </section>
+    </div>
+
+    <div class="tab-content" id="quiz">
+      <section class="content-section">
+        <h2>Quiz: Beschaffungspolitik</h2>
+        <p>Teste dein Wissen mit 10 Fragen zur Beschaffungspolitik.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <div class="tab-content" id="flashcards">
+      <section class="content-section flashcards-section">
+        <h2>Karteikarten: Beschaffungspolitik</h2>
+        <div class="flashcard-controls">
+          <button onclick="shuffleCards()">🔀 Durchmischen</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+          <button onclick="prevCard()">◀ Zurück</button>
+          <button onclick="nextCard()">Weiter ▶</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    // Interactive Scoring Tool
+    document.addEventListener('DOMContentLoaded', function() {
+      const calcBtn = document.getElementById('scoring-berechnen');
+      if (calcBtn) {
+        calcBtn.addEventListener('click', function() {
+          const names = ['Lieferant A', 'Lieferant B', 'Lieferant C', 'Lieferant D'];
+          const weights = document.querySelectorAll('.scoring-weight');
+          let weightVals = [];
+          weights.forEach(w => weightVals.push(parseFloat(w.value) || 0));
+
+          // Normalize weights to 100%
+          const totalWeight = weightVals.reduce((a, b) => a + b, 0);
+          if (totalWeight <= 0) {
+            document.getElementById('scoring-ergebnis').innerHTML = '<p style="color:var(--error);">Bitte gültige Gewichtungen eingeben.</p>';
+            return;
+          }
+          const normWeights = weightVals.map(w => w / totalWeight);
+
+          // Per supplier scores
+          const supplierRows = document.querySelectorAll('.scoring-val');
+          let supplierScores = [0, 0, 0, 0];
+          supplierRows.forEach(input => {
+            const supplierIdx = parseInt(input.dataset.l);
+            const rowIdx = parseInt(input.closest('tr').rowIndex) - 1; // 0-based
+            const val = parseFloat(input.value) || 0;
+            supplierScores[supplierIdx] += val * normWeights[rowIdx];
+          });
+
+          let html = '<table class="calc-output-table"><thead><tr><th>Lieferant</th><th>Gesamtpunktzahl</th><th>Rang</th></tr></thead><tbody>';
+          const sorted = supplierScores.map((s, i) => ({ name: names[i], score: s, idx: i })).sort((a, b) => b.score - a.score);
+          sorted.forEach((s, rank) => {
+            const color = rank === 0 ? 'var(--success)' : rank === 1 ? 'var(--warning)' : 'var(--text-secondary)';
+            html += `<tr><td><strong>${s.name}</strong></td><td style="font-weight:bold;color:${color};">${s.score.toFixed(2)}</td><td>${rank + 1}. Platz ${rank === 0 ? '🥇' : ''}</td></tr>`;
+          });
+          html += '</tbody></table>';
+
+          const best = sorted[0];
+          html += `<p><strong>Empfehlung:</strong> ${best.name} (${best.score.toFixed(2)} Punkte) ist der beste Lieferant.</p>`;
+          document.getElementById('scoring-ergebnis').innerHTML = html;
+        });
+      }
+    });
+
+    const flashcards = [
+      { term: "Welche Schritte umfasst der Beschaffungsprozess?", definition: "1) Bedarfsermittlung, 2) Make-or-Buy, 3) Lieferantensuche, 4) Angebotsvergleich, 5) Bestellung, 6) Bestellüberwachung, 7) Wareneingang, 8) Rechnungsprüfung/Zahlung.", example: "Die Bestellung ist der rechtlich bindende Schritt im Beschaffungsprozess." },
+      { term: "Was ist die Andler-Formel?", definition: "Die optimale Bestellmenge: x_opt = √(2 × B × K / L). B = Jahresbedarf, K = Bestellkosten pro Bestellung, L = Lagerkostensatz pro Stück/Jahr.", example: "B=12.000, K=50, L=0,60 → x_opt = √(2×12.000×50/0,60) = √2.000.000 = 1.414 Stück." },
+      { term: "Was ist ein Make-or-Buy-Entscheidung?", definition: "Die Frage, ob ein Unternehmen ein Produkt selbst herstellt (Make) oder von externen Lieferanten bezieht (Buy). Die Entscheidung hängt von Kosten, Kernkompetenzen und Kapazitäten ab.", example: "Ein Autohersteller macht den Motor selbst (Kernkompetenz) und kauft die Reifen zu (Spezialist ist günstiger)." },
+      { term: "Was ist ein Scoring-Modell in der Lieferantenauswahl?", definition: "Eine systematische Bewertung von Lieferanten nach gewichteten Kriterien (Preis, Qualität, Liefertreue etc.). Der Lieferant mit der höchsten Gesamtpunktzahl gewinnt.", example: "Preis 30%, Qualität 25%, Liefertreue 20%, Service 15%, Nachhaltigkeit 10% – gewichtet verrechnet." },
+      { term: "Nenne vier Beschaffungsstrategien.", definition: "1) Einzelbeschaffung (pro Bedarf), 2) Vorratsbeschaffung (auf Lager), 3) Just-in-Time (bedarfssynchron), 4) Global Sourcing (Weltmarkt) vs. Local Sourcing (regional).", example: "JIT: Komponenten treffen genau zur Produktion ein – minimiert Lager." },
+      { term: "Was ist der Unterschied zwischen Single und Multiple Sourcing?", definition: "Single Sourcing: nur ein Lieferant (enge Partnerschaft, Abhängigkeit). Multiple Sourcing: mehrere Lieferanten (Wettbewerb, Risikostreuung).", example: "Ein Autobauer hat oft Single Sourcing für spezielle Komponenten, aber Multiple Sourcing für Standardteile." },
+      { term: "Break-Even-Menge bei Make-or-Buy?", definition: "BE-Menge = (Fixkosten Make - Fixkosten Buy) / (variable Stückkosten Buy - variable Stückkosten Make). Über der BE-Menge ist Make günstiger.", example: "Make: 100.000 € Fix + 10 €/Stück. Buy: 0 € Fix + 18 €/Stück. BE = 100.000/(18-10) = 12.500 Stück." },
+      { term: "Welche Kriterien sind bei der Lieferantenauswahl wichtig?", definition: "1) Preis/Kosten, 2) Qualität der Produkte, 3) Liefertreue/Termintreue, 4) Service und Kommunikation, 5) Nachhaltigkeit und Umweltaspekte.", example: "Ein Scoring-Modell gewichtet diese Kriterien nach ihrer strategischen Bedeutung." }
+    ];
+
+    const quizData = [
+      {
+        question: "Welche Formel berechnet die optimale Bestellmenge?",
+        options: ["x_opt = B × K / L", "x_opt = √(2 × B × K / L)", "x_opt = √(B × K × L)", "x_opt = 2 × B × K / L"],
+        answer: [1],
+        type: "single",
+        explanation: "Die Andler-Formel lautet x_opt = √(2 × B × K / L) – die Wurzel aus dem doppelten Produkt von Jahresbedarf und Bestellkosten geteilt durch den Lagerkostensatz."
+      },
+      {
+        question: "Ab welcher Menge ist Eigenfertigung günstiger bei Make: Fix 100.000 €, var. 8 €; Buy: 15 €/Stück?",
+        options: ["10.000 Stück", "14.286 Stück", "20.000 Stück", "12.500 Stück"],
+        answer: [1],
+        type: "single",
+        explanation: "BE-Menge = 100.000 / (15 - 8) = 14.286 Stück. Über dieser Menge ist Make günstiger."
+      },
+      {
+        question: "Was ist der achte Schritt im Beschaffungsprozess?",
+        options: ["Bestellung", "Lieferantensuche", "Rechnungsprüfung und Zahlung", "Bedarfsermittlung"],
+        answer: [2],
+        type: "single",
+        explanation: "Der letzte Schritt im Beschaffungsprozess ist die Rechnungsprüfung und Zahlung."
+      },
+      {
+        question: "Was bedeutet Global Sourcing?",
+        options: ["Beschaffung von einem Lieferanten", "Beschaffung auf dem Weltmarkt", "Beschaffung in der Region", "Beschaffung per Auktion"],
+        answer: [1],
+        type: "single",
+        explanation: "Global Sourcing bedeutet Beschaffung auf dem Weltmarkt, oft günstiger aber mit höherer Komplexität."
+      },
+      {
+        question: "Welche Kosten fallen bei der Beschaffung nicht an?",
+        options: ["Bestellkosten", "Lagerkosten", "Marketingkosten", "Transportkosten"],
+        answer: [2],
+        type: "single",
+        explanation: "Marketingkosten sind kein Bestandteil der Beschaffungskosten. Diese umfassen Bestell-, Lager- und Transportkosten."
+      },
+      {
+        question: "Was ist ein Vorteil von Multiple Sourcing?",
+        options: ["Geringerer administrativer Aufwand", "Risikostreuung und Wettbewerb zwischen Lieferanten", "Engere Partnerschaft", "Höhere Abhängigkeit"],
+        answer: [1],
+        type: "single",
+        explanation: "Multiple Sourcing (mehrere Lieferanten) bietet Risikostreuung und hält die Lieferanten durch Wettbewerb effizient."
+      },
+      {
+        question: "Die Bestellkosten betragen 80 €, der Jahresbedarf 40.000 Stück, der Lagerkostensatz 0,40 €. Berechne die optimale Bestellmenge.",
+        options: ["2.000 Stück", "4.000 Stück", "8.000 Stück", "1.000 Stück"],
+        answer: [1],
+        type: "single",
+        explanation: "x_opt = √(2 × 40.000 × 80 / 0,40) = √6.400.000 / 0,40 = √16.000.000 = 4.000 Stück."
+      },
+      {
+        question: "Was ist die richtige Aussage zur Andler-Formel?",
+        options: ["Im Optimum sind Bestell- und Lagerkosten gleich", "Im Optimum sind Bestellkosten minimal", "Im Optimum sind Lagerkosten minimal", "Im Optimum sind Gesamtkosten maximal"],
+        answer: [0],
+        type: "single",
+        explanation: "In der Andler-Formel ist das Optimum erreicht, wenn Bestellkosten und Lagerkosten gleich groß sind."
+      },
+      {
+        question: "Wann ist Just-in-Time (JIT) besonders geeignet?",
+        options: ["Bei unzuverlässigen Lieferanten", "Bei hohen Lagerkosten und zuverlässigen Lieferanten", "Bei geringem Bestellaufwand", "Bei saisonaler Nachfrage"],
+        answer: [1],
+        type: "single",
+        explanation: "JIT ist ideal bei hohen Lagerkosten und zuverlässigen Lieferanten. Es minimiert die Lagerbestände."
+      },
+      {
+        question: "Was ist ein Vorteil der Eigenfertigung (Make)?",
+        options: ["Geringere Fixkosten", "Schutz von Know-how und Kernkompetenzen", "Höhere Flexibilität bei Nachfrageschwankungen", "Keine Investitionen nötig"],
+        answer: [1],
+        type: "single",
+        explanation: "Eigenfertigung schützt das unternehmenseigene Know-how und die Kernkompetenzen vor dem Zugriff von Wettbewerbern."
+      }
+    ];
+  </script>
+</body>
+</html>

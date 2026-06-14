@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produktionsfaktoren - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="produktionsfaktoren.html" class="active">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m4_produktionsfaktoren">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">&#9654;</span>
+      <a href="index.html">Modul 4</a>
+      <span class="sep">&#9654;</span>
+      <span class="current">Produktionsfaktoren</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Produktionsfaktoren im Unternehmen</h1>
+      <p style="color:var(--text-secondary);">Elementarfaktoren, dispositive Faktoren und der Kombinationsprozess der betrieblichen Leistungserstellung.</p>
+    </div>
+
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Die Elementarfaktoren (Arbeit, Betriebsmittel, Werkstoffe) im Detail beschreiben</li>
+          <li>Den dispositiven Faktor und seine Aufgaben erkl&auml;ren</li>
+          <li>Den Kombinationsprozess der Produktionsfaktoren verstehen</li>
+          <li>Minimalkostenkombination und Produktionsfunktion anwenden</li>
+          <li>Die Bedeutung der Faktorsubstitution beurteilen</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat"><span class="meta-stat-icon">&#9200;</span>ca. 35 Min.</span>
+        <span class="meta-stat"><span class="meta-stat-icon">&#9881;&#65039;</span>Faktoren</span>
+        <span class="meta-stat"><span class="meta-stat-icon">&#128196;</span>Themenpool 4</span>
+      </div>
+    </div>
+
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="tab-nav">
+      <button class="tab-btn" data-tab="theorie">&#128214; Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">&#127775; Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">&#9997;&#65039; &Uuml;bungen</button>
+      <button class="tab-btn" data-tab="quiz">&#128220; Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">&#128161; Flashcards</button>
+    </nav>
+
+    <!-- ======================== THEORIE ======================== -->
+    <div class="tab-content" id="theorie">
+
+      <h2>1. Das System der Produktionsfaktoren nach Gutenberg</h2>
+      <p>Erich Gutenberg, einer der bedeutendsten deutschen Betriebswirte, hat ein System der Produktionsfaktoren entwickelt, das die betriebliche Leistungserstellung systematisch beschreibt. Er unterscheidet <strong>Elementarfaktoren</strong> und <strong>dispositive Faktoren</strong>.</p>
+
+      <div class="svg-diagram">
+        <svg viewBox="0 0 620 280" xmlns="http://www.w3.org/2000/svg" style="font-family:Arial,sans-serif;">
+          <rect x="200" y="10" width="220" height="45" rx="8" fill="#003E7E"/>
+          <text x="310" y="38" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">Produktionsfaktoren</text>
+          <line x1="310" y1="55" x2="310" y2="80" stroke="#003E7E" stroke-width="2"/>
+          <line x1="100" y1="80" x2="520" y2="80" stroke="#003E7E" stroke-width="2"/>
+          <line x1="100" y1="80" x2="100" y2="110" stroke="#003E7E" stroke-width="2"/>
+          <line x1="310" y1="80" x2="310" y2="110" stroke="#003E7E" stroke-width="2"/>
+          <line x1="520" y1="80" x2="520" y2="110" stroke="#003E7E" stroke-width="2"/>
+
+          <rect x="20" y="110" width="160" height="45" rx="8" fill="#4A90D9"/>
+          <text x="100" y="138" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">Elementarfaktoren</text>
+          <rect x="230" y="110" width="160" height="45" rx="8" fill="#D4A017"/>
+          <text x="310" y="138" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">Dispositive Faktoren</text>
+          <rect x="440" y="110" width="160" height="45" rx="8" fill="#1D9E75"/>
+          <text x="520" y="138" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">Zusatzfaktoren</text>
+
+          <line x1="100" y1="155" x2="100" y2="185" stroke="#4A90D9" stroke-width="2"/>
+          <line x1="30" y1="185" x2="170" y2="185" stroke="#4A90D9" stroke-width="2"/>
+          <line x1="30" y1="185" x2="30" y2="215" stroke="#4A90D9" stroke-width="2"/>
+          <line x1="100" y1="185" x2="100" y2="215" stroke="#4A90D9" stroke-width="2"/>
+          <line x1="170" y1="185" x2="170" y2="215" stroke="#4A90D9" stroke-width="2"/>
+
+          <rect x="5" y="215" width="50" height="45" rx="4" fill="#fff" stroke="#4A90D9" stroke-width="1.5"/>
+          <text x="30" y="237" text-anchor="middle" fill="#003E7E" font-size="9" font-weight="bold">Arbeit</text>
+          <text x="30" y="250" text-anchor="middle" fill="#666" font-size="8">(ausf&uuml;hrend)</text>
+          <rect x="75" y="215" width="50" height="45" rx="4" fill="#fff" stroke="#4A90D9" stroke-width="1.5"/>
+          <text x="100" y="237" text-anchor="middle" fill="#003E7E" font-size="9" font-weight="bold">Betriebs-</text>
+          <text x="100" y="250" text-anchor="middle" fill="#003E7E" font-size="9" font-weight="bold">mittel</text>
+          <rect x="145" y="215" width="50" height="45" rx="4" fill="#fff" stroke="#4A90D9" stroke-width="1.5"/>
+          <text x="170" y="237" text-anchor="middle" fill="#003E7E" font-size="9" font-weight="bold">Werk-</text>
+          <text x="170" y="250" text-anchor="middle" fill="#003E7E" font-size="9" font-weight="bold">stoffe</text>
+
+          <line x1="310" y1="155" x2="310" y2="185" stroke="#D4A017" stroke-width="2"/>
+          <rect x="250" y="190" width="120" height="45" rx="4" fill="#fff" stroke="#D4A017" stroke-width="1.5"/>
+          <text x="310" y="212" text-anchor="middle" fill="#003E7E" font-size="9" font-weight="bold">Planung, Organisation,</text>
+          <text x="310" y="226" text-anchor="middle" fill="#003E7E" font-size="9" font-weight="bold">F&uuml;hrung, Kontrolle</text>
+
+          <line x1="520" y1="155" x2="520" y2="215" stroke="#1D9E75" stroke-width="2"/>
+          <rect x="470" y="215" width="100" height="45" rx="4" fill="#fff" stroke="#1D9E75" stroke-width="1.5"/>
+          <text x="520" y="235" text-anchor="middle" fill="#003E7E" font-size="9" font-weight="bold">Zusatzfaktoren</text>
+          <text x="520" y="250" text-anchor="middle" fill="#666" font-size="8">(Staat, Umwelt)</text>
+        </svg>
+        <div class="svg-caption">Abbildung: Das System der Produktionsfaktoren nach Erich Gutenberg.</div>
+      </div>
+
+      <h2>2. Elementarfaktoren</h2>
+      <p>Die Elementarfaktoren sind die unmittelbar an der Leistungserstellung beteiligten Produktionsfaktoren. Sie werden vom dispositiven Faktor kombiniert und gesteuert.</p>
+
+      <h3>2.1 Menschliche Arbeitsleistung (Ausf&uuml;hrende Arbeit)</h3>
+      <p>Die menschliche Arbeitsleistung umfasst alle ausf&uuml;hrenden T&auml;tigkeiten, die direkt oder indirekt der Leistungserstellung dienen:</p>
+      <ul>
+        <li><strong>Direkte Arbeit:</strong> T&auml;tigkeiten, die unmittelbar am Produkt ausgef&uuml;hrt werden (z. B. Montage, Bedienen einer Maschine, Verkauf)</li>
+        <li><strong>Indirekte Arbeit:</strong> Unterst&uuml;tzende T&auml;tigkeiten (z. B. Reinigung, Wartung, Administration)</li>
+      </ul>
+      <p>Die menschliche Arbeit unterscheidet sich von Maschinen durch ihre <strong>Kreativit&auml;t</strong>, <strong>Flexibilit&auml;t</strong> und die F&auml;higkeit zu <strong>Lernen und Improvisieren</strong>. Sie kann nicht unbegrenzt durch Maschinen ersetzt werden.</p>
+
+      <div class="merksatz-box">
+        <p><strong>Arbeitsproduktivit&auml;t</strong> = Output / Arbeitseinsatz. Sie kann gesteigert werden durch: bessere Qualifikation, geeignetere Technologie, verbesserte Arbeitsorganisation und h&ouml;here Motivation der Mitarbeiter.</p>
+      </div>
+
+      <h3>2.2 Betriebsmittel</h3>
+      <p>Betriebsmittel sind die s&auml;mtlichen Einrichtungen, die zur Durchf&uuml;hrung des Betriebsprozesses erforderlich sind:</p>
+      <ul>
+        <li><strong>Maschinen und Anlagen:</strong> Produktionsmaschinen, Werkzeugmaschinen, F&ouml;rderanlagen</li>
+        <li><strong>Geb&auml;ude und Grundst&uuml;cke:</strong> Produktionshallen, Lagerh&auml;user, B&uuml;rogeb&auml;ude</li>
+        <li><strong>Betriebliche Einrichtungen:</strong> B&uuml;roausstattung, IT-Infrastruktur, Fahrzeuge</li>
+        <li><strong>Werkzeuge und Vorrichtungen:</strong> Spezialwerkzeuge, Messger&auml;te, Pr&uuml;fvorrichtungen</li>
+      </ul>
+      <p>Betriebsmittel werden im Produktionsprozess <strong>genutzt, aber nicht verbraucht</strong>. Sie nutzen sich ab (Verschlei&szlig;) und werden im Rahmen der Abschreibung auf die Produkte umgelegt.</p>
+
+      <h3>2.3 Werkstoffe</h3>
+      <p>Werkstoffe sind die Stoffe, die in die Produktion eingehen. Sie werden in drei Kategorien unterteilt:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Art</th><th>Definition</th><th>Beispiele</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Rohstoffe</strong></td><td>Stoffe, die in das Produkt eingehen und dessen Hauptbestandteil bilden</td><td>Holz f&uuml;r M&ouml;bel, Stahl f&uuml;r Maschinen, Mehl f&uuml;r Brot</td></tr>
+            <tr><td><strong>Hilfsstoffe</strong></td><td>Stoffe, die in das Produkt eingehen, aber nur einen untergeordneten Bestandteil bilden</td><td>Leim, Farbe, Schrauben, Verpackungsmaterial</td></tr>
+            <tr><td><strong>Betriebsstoffe</strong></td><td>Stoffe, die zur Durchf&uuml;hrung der Produktion ben&ouml;tigt werden, aber nicht in das Produkt eingehen</td><td>Schmier&ouml;le, Reinigungsmittel, B&uuml;robedarf, Treibstoff</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="warning-box">
+        <p><strong>Wichtig f&uuml;r die Kostenrechnung:</strong> Rohstoffe sind Einzelkosten (direkt dem Produkt zurechenbar). Hilfs- und Betriebsstoffe sind meist Gemeinkosten (werden &uuml;ber Gemeinkostenzuschl&auml;ge verrechnet).</p>
+      </div>
+
+      <h2>3. Dispositive Faktoren</h2>
+      <p>Der dispositive Faktor ist nach Gutenberg der <strong>eigentlich produktive Faktor</strong>. Er lenkt und steuert den Einsatz der Elementarfaktoren. Er umfasst vier Teilfunktionen:</p>
+
+      <h3>3.1 Planung</h3>
+      <p>Die Planung umfasst die gedankliche Vorwegnahme zuk&uuml;nftigen Handelns:</p>
+      <ul>
+        <li>Festlegung von Zielen (Was soll erreicht werden?)</li>
+        <li>Analyse der Ausgangssituation (Wo stehen wir heute?)</li>
+        <li>Entwicklung von Handlungsalternativen (Welche Wege f&uuml;hren zum Ziel?)</li>
+        <li>Auswahl der optimalen Alternative (Welcher Weg ist der beste?)</li>
+      </ul>
+
+      <h3>3.2 Organisation</h3>
+      <p>Die Organisation schafft die strukturellen Voraussetzungen f&uuml;r die Leistungserstellung:</p>
+      <ul>
+        <li>Gestaltung der Aufbauorganisation (Stellen, Abteilungen, Hierarchien)</li>
+        <li>Gestaltung der Ablauforganisation (Prozesse, Arbeitsabl&auml;ufe)</li>
+        <li>Festlegung von Kompetenzen und Verantwortlichkeiten</li>
+      </ul>
+
+      <h3>3.3 F&uuml;hrung</h3>
+      <p>Die F&uuml;hrung umfasst alle Aktivit&auml;ten zur Steuerung und Motivation der Mitarbeiter:</p>
+      <ul>
+        <li>Personaleinsatz (Der richtige Mitarbeiter am richtigen Platz)</li>
+        <li>Motivation und Anreizsysteme (Gehalt, Pr&auml;mien, Anerkennung)</li>
+        <li>Kommunikation und Information</li>
+        <li>Konfliktmanagement und Teamentwicklung</li>
+      </ul>
+
+      <h3>3.4 &Uuml;berwachung (Kontrolle)</h3>
+      <p>Die &Uuml;berwachungsfunktion stellt sicher, dass die gesetzten Ziele erreicht werden:</p>
+      <ul>
+        <li>Soll-Ist-Vergleiche (Termine, Kosten, Qualit&auml;t)</li>
+        <li>Abweichungsanalyse (Warum gibt es Abweichungen?)</li>
+        <li>Einleitung von Korrekturma&szlig;nahmen</li>
+      </ul>
+
+      <h2>4. Der Kombinationsprozess</h2>
+      <p>Der Kombinationsprozess beschreibt, wie die Produktionsfaktoren im Unternehmen zusammengef&uuml;hrt werden, um G&uuml;ter und Dienstleistungen zu erzeugen.</p>
+
+      <h3>4.1 Ablauf des Kombinationsprozesses</h3>
+      <ol>
+        <li><strong>F&uuml;hrung (dispositiver Faktor)</strong> trifft die grundlegenden Entscheidungen &uuml;ber das Produktionsprogramm (Was wird produziert?)</li>
+        <li><strong>Planung und Organisation</strong> legen die Produktionsmethode fest (Wie wird produziert?)</li>
+        <li><strong>Bereitstellung</strong> der Elementarfaktoren: Arbeitskr&auml;fte werden eingeteilt, Betriebsmittel werden vorbereitet, Werkstoffe werden bereitgestellt</li>
+        <li><strong>Durchf&uuml;hrung</strong> der Produktion: Die Elementarfaktoren werden kombiniert (Mensch bedient Maschine, Maschine bearbeitet Werkstoff)</li>
+        <li><strong>&Uuml;berwachung</strong> des Prozesses: Qualit&auml;tskontrolle, Mengen- und Terminkontrolle</li>
+      </ol>
+
+      <div class="merksatz-box">
+        <p><strong>Die betriebliche Produktionsfunktion:</strong> x = f (Arbeit, Betriebsmittel, Werkstoffe). Der Output x ist eine Funktion der eingesetzten Elementarfaktoren. Die Gestalt der Funktion h&auml;ngt vom dispositiven Faktor ab (Technologie, Organisation, F&uuml;hrungsqualit&auml;t).</p>
+      </div>
+
+      <h3>4.2 Minimalkostenkombination</h3>
+      <p>Die Minimalkostenkombination ist die kosteng&uuml;nstigste Kombination der Produktionsfaktoren f&uuml;r eine gegebene Ausbringungsmenge. Sie wird erreicht, wenn die Grenzproduktivit&auml;ten der Faktoren proportional zu ihren Preisen sind:</p>
+      <div class="formel-box">
+        <p>MP<sub>1</sub> / p<sub>1</sub> = MP<sub>2</sub> / p<sub>2</sub> = ... = MP<sub>n</sub> / p<sub>n</sub></p>
+        <p style="font-family:var(--font-sans);font-size:0.8rem;margin-top:0.5rem;">MP<sub>i</sub> = Grenzproduktivit&auml;t des Faktors i | p<sub>i</sub> = Preis des Faktors i</p>
+      </div>
+      <p>Wenn die Grenzproduktivit&auml;t pro Geldeinheit eines Faktors h&ouml;her ist als die eines anderen, lohnt es sich, mehr von diesem Faktor einzusetzen. Die Minimalkostenkombination ist der Punkt, an dem die letzte Geldeinheit, die f&uuml;r jeden Faktor ausgegeben wird, den gleichen Produktionsbeitrag liefert.</p>
+
+      <h3>4.3 Faktorsubstitution</h3>
+      <p>Die Faktorsubstitution beschreibt die M&ouml;glichkeit, einen Produktionsfaktor (teilweise) durch einen anderen zu ersetzen:</p>
+      <ul>
+        <li><strong>Arbeit &harr; Kapital:</strong> Automatisierung (Roboter ersetzt Arbeiter) oder Handarbeit (statt Maschine)</li>
+        <li><strong>Arbeit &harr; Werkstoffe:</strong> Einsatz von qualitativ h&ouml;herwertigen Materialien reduziert den Arbeitsaufwand</li>
+        <li><strong>Kapital &harr; Werkstoffe:</strong> Modernere Maschinen erm&ouml;glichen bessere Materialausnutzung</li>
+      </ul>
+      <p>Die <strong>Grenzrate der Substitution</strong> gibt an, wie viele Einheiten eines Faktors durch eine Einheit eines anderen Faktors ersetzt werden k&ouml;nnen, ohne dass sich die Produktionsmenge &auml;ndert.</p>
+
+      <h3>4.4 Wirtschaftlichkeit und Produktivit&auml;t</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Kennzahl</th><th>Formel</th><th>Bedeutung</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Produktivit&auml;t</strong></td><td>Output / Input (Mengenger&uuml;st)</td><td>Wie viel Output wird pro eingesetzter Einheit erzielt?</td></tr>
+            <tr><td><strong>Wirtschaftlichkeit</strong></td><td>Ertrag / Aufwand (Wertger&uuml;st)</td><td>Verh&auml;ltnis von erzieltem Ertrag zu eingesetzten Kosten</td></tr>
+            <tr><td><strong>Arbeitsproduktivit&auml;t</strong></td><td>Output / Arbeitsstunden</td><td>Leistung pro Arbeitseinheit</td></tr>
+            <tr><td><strong>Kapitalproduktivit&auml;t</strong></td><td>Output / Kapitaleinsatz</td><td>Leistung pro Kapitaleinheit</td></tr>
+            <tr><td><strong>Materialproduktivit&auml;t</strong></td><td>Output / Materialeinsatz</td><td>Materialeffizienz</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- ======================== BEISPIELE ======================== -->
+    <div class="tab-content" id="beispiele">
+
+      <h2>Praxisbeispiele</h2>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 1: Kombination in einer Autofabrik</span>
+          <span class="ex-difficulty"><span class="badge-easy">Einfach</span></span>
+        </div>
+        <div class="ex-text">
+          <p>In einer Autofabrik werden die Elementarfaktoren wie folgt kombiniert: <strong>Arbeit:</strong> 500 Mitarbeiter an der Montagelinie. <strong>Betriebsmittel:</strong> 200 Schwei&szlig;roboter, Montageb&auml;nder, Lackierstra&szlig;e. <strong>Werkstoffe:</strong> Stahlbleche (Rohstoff), Schrauben und Kabelb&auml;ume (Hilfsstoffe), Schmier&ouml;le f&uuml;r die Roboter (Betriebsstoff). Der <strong>dispositive Faktor</strong> plant die Produktion, organisiert die Schichtpl&auml;ne und &uuml;berwacht die Qualit&auml;t. Pro Schicht werden 300 Fahrzeuge produziert.</p>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 2: Faktorsubstitution in der Logistik</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Logistikunternehmen setzt in seinem Hochregallager zun&auml;chst 20 Gabelstapler-Fahrer ein (Faktor Arbeit). Nach der Automatisierung &uuml;bernehmen fahrerlose Transportsysteme (FTS) und automatisierte Regalbedienger&auml;te (Faktor Kapital) die Arbeit von 18 der 20 Fahrer. Die Kosten f&uuml;r die Automatisierung betragen 1,5 Mio. EUR; die j&auml;hrlichen Personalkosten f&uuml;r 20 Fahrer betrugen 800.000 EUR.</p>
+          <p><strong>Analyse:</strong> Arbeit wurde durch Kapital substituiert. Der dispositive Faktor (Gesch&auml;ftsf&uuml;hrung) musste die Entscheidung treffen, ob die Investition wirtschaftlich ist. Bei einer Nutzungsdauer des FTS von 8 Jahren betragen die j&auml;hrlichen Kosten der Automatisierung 187.500 EUR (Abschreibung) plus 50.000 EUR (Wartung/Strom) = 237.500 EUR, was deutlich unter den 640.000 EUR f&uuml;r 16 Fahrer liegt (2 Fahrer bleiben f&uuml;r Restt&auml;tigkeiten).</p>
+        </div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">Beispiel 3: Werkstoffe in der M&ouml;belproduktion</span>
+          <span class="ex-difficulty"><span class="badge-hard">Fortgeschritten</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Eine M&ouml;belfabrik verwendet folgende Werkstoffe: <strong>Rohstoff:</strong> Massivholz (Eiche, Buche) - geht vollst&auml;ndig in das Endprodukt ein. <strong>Hilfsstoffe:</strong> Leim, Schrauben, Scharniere, &Ouml;le, Lacke - gehen in das Produkt ein, machen aber nur einen geringen Wert- und Mengenanteil aus. <strong>Betriebsstoffe:</strong> Schmier&ouml;le f&uuml;r die S&auml;gen, Schleifpapier, Reinigungsmittel - werden f&uuml;r die Produktion ben&ouml;tigt, sind aber sp&auml;ter nicht mehr im Produkt nachweisbar.</p>
+          <p>Der dispositive Faktor (Gesch&auml;ftsf&uuml;hrung &amp; Produktionsplanung) entscheidet, ob h&ouml;herwertiges Holz (teurer, aber weniger Verschnitt) oder g&uuml;nstigeres Holz (niedrigerer Preis, h&ouml;herer Ausschuss) eingesetzt wird. Dies ist eine Faktorsubstitution zwischen Werkstoffqualit&auml;t und Arbeit (Nachbearbeitungsaufwand).</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================== ÜBUNGEN ======================== -->
+    <div class="tab-content" id="uebungen">
+
+      <h2>&Uuml;bungen</h2>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 1</span>
+          <span class="ex-difficulty"><span class="badge-easy">Einfach</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ordne die folgenden Begriffe den Kategorien Arbeit, Betriebsmittel, Werkstoff oder dispositiver Faktor zu: <strong>a)</strong> Produktionshalle, <strong>b)</strong> Buchhalter, <strong>c)</strong> Schmier&ouml;l, <strong>d)</strong> Gesch&auml;ftsf&uuml;hrer, <strong>e)</strong> Papier in einer Druckerei, <strong>f)</strong> CNC-Fr&auml;smaschine.</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <ul>
+              <li>a) Produktionshalle &rarr; <strong>Betriebsmittel</strong></li>
+              <li>b) Buchhalter &rarr; <strong>Arbeit</strong> (ausf&uuml;hrende Arbeit)</li>
+              <li>c) Schmier&ouml;l &rarr; <strong>Werkstoff</strong> (Betriebsstoff)</li>
+              <li>d) Gesch&auml;ftsf&uuml;hrer &rarr; <strong>dispositiver Faktor</strong></li>
+              <li>e) Papier &rarr; <strong>Werkstoff</strong> (Rohstoff)</li>
+              <li>f) CNC-Fr&auml;smaschine &rarr; <strong>Betriebsmittel</strong></li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 2</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Betrieb produziert 10.000 St&uuml;ck pro Monat mit 20 Mitarbeitern (je 160 Arbeitsstunden/Monat) und 5 Maschinen. Nach einer Modernisierung wird mit 18 Mitarbeitern (gleiche Arbeitszeit) und 6 Maschinen eine Produktion von 13.000 St&uuml;ck erreicht.</p>
+          <p><strong>Fragen:</strong> a) Berechne die Arbeitsproduktivit&auml;t vor und nach der Modernisierung. b) Um wie viel Prozent ist sie gestiegen? c) Welche Art der Faktorsubstitution liegt vor?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>a) Arbeitsproduktivit&auml;t vorher:</strong> 10.000 Stk / (20 MA x 160 h) = 10.000 / 3.200 = <strong>3,13 Stk/Arbeitsstunde</strong></p>
+            <p><strong>Arbeitsproduktivit&auml;t nachher:</strong> 13.000 Stk / (18 MA x 160 h) = 13.000 / 2.880 = <strong>4,51 Stk/Arbeitsstunde</strong></p>
+            <p><strong>b) Steigerung:</strong> (4,51 - 3,13) / 3,13 x 100 = <strong>44,1 %</strong></p>
+            <p><strong>c) Substitution:</strong> Arbeit (2 MA weniger) wird durch Kapital (+1 Maschine) substituiert.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 3</span>
+          <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmen gibt j&auml;hrlich 200.000 EUR f&uuml;r Rohstoffe aus. Durch den Einsatz einer neuen Maschine (Investition 150.000 EUR, Nutzungsdauer 5 Jahre) kann der Materialverbrauch um 15 % gesenkt werden. Die Betriebskosten der Maschine betragen 8.000 EUR pro Jahr.</p>
+          <p><strong>Frage:</strong> Lohnt sich die Investition? Welche Faktoren werden hier substituiert?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>J&auml;hrliche Materialeinsparung:</strong> 200.000 x 0,15 = 30.000 EUR</p>
+            <p><strong>J&auml;hrliche Maschinenkosten:</strong> AfA (150.000/5 = 30.000 EUR) + Betriebskosten (8.000 EUR) = 38.000 EUR</p>
+            <p><strong>Ergebnis:</strong> 30.000 EUR (Einsparung) &lt; 38.000 EUR (Kosten) &rarr; Die Investition lohnt sich <strong>nicht</strong> in dieser einfachen Rechnung.</p>
+            <p><strong>Substitution:</strong> Kapital (neue Maschine) substituiert Werkstoffe (weniger Materialverbrauch).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 4</span>
+          <span class="ex-difficulty"><span class="badge-hard">Schwierig</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmen produziert Tische. Jeder Tisch erfordert 2 Stunden Arbeit (Lohn: 25 EUR/h) und Material im Wert von 40 EUR. Ein neues Verfahren erfordert nur 1,5 Stunden Arbeit, aber Material im Wert von 52 EUR.</p>
+          <p><strong>Frage:</strong> a) Berechne die St&uuml;ckkosten f&uuml;r beide Verfahren. b) Welches Verfahren ist g&uuml;nstiger? c) Welche Faktorsubstitution liegt vor? d) Ab welchem Lohnsatz w&auml;re das andere Verfahren g&uuml;nstiger?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>a) St&uuml;ckkosten Verfahren 1:</strong> Arbeit (2h x 25 EUR) + Material (40 EUR) = 50 + 40 = <strong>90 EUR</strong></p>
+            <p><strong>St&uuml;ckkosten Verfahren 2:</strong> Arbeit (1,5h x 25 EUR) + Material (52 EUR) = 37,50 + 52 = <strong>89,50 EUR</strong></p>
+            <p><strong>b) Ergebnis:</strong> Verfahren 2 ist minimal g&uuml;nstiger (89,50 EUR &lt; 90 EUR).</p>
+            <p><strong>c) Substitution:</strong> Arbeit wird durch Werkstoffe substituiert (weniger Arbeitszeit, aber h&ouml;herwertiges/teureres Material).</p>
+            <p><strong>d) Grenzlohnsatz:</strong> 2x + 40 = 1,5x + 52 &rarr; 0,5x = 12 &rarr; x = 24 EUR/h. Bei einem Lohnsatz unter 24 EUR/h w&auml;re Verfahren 1 (arbeitsintensiver) g&uuml;nstiger.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-header">
+          <span class="ex-number">&Uuml;bung 5</span>
+          <span class="ex-difficulty"><span class="badge-hard">Schwierig</span></span>
+        </div>
+        <div class="ex-text">
+          <p>Ein Unternehmen hat folgende Produktionsdaten: Es k&ouml;nnen 100 Einheiten pro Tag mit 10 Mitarbeitern und 4 Maschinen produziert werden. Die Produktivit&auml;t soll um 25 % gesteigert werden. Zwei Optionen stehen zur Verf&uuml;gung:</p>
+          <p><strong>Option A:</strong> Neue Maschine (+50.000 EUR, +2.000 EUR Jahreskosten, +5 % Kapazit&auml;t)</p>
+          <p><strong>Option B:</strong> Schulung der Mitarbeiter (20.000 EUR einmalig, erwartete Produktivit&auml;tssteigerung 15 %)</p>
+          <p><strong>Frage:</strong> Bewerte beide Optionen aus Sicht des dispositiven Faktors. Welche langfristigen Auswirkungen sind zu bedenken?</p>
+        </div>
+        <details class="solution">
+          <summary>L&ouml;sung anzeigen</summary>
+          <div class="solution-content">
+            <p><strong>Bewertung Option A (Maschine):</strong> +5 % Produktivit&auml;t, aber 25 % Ziel nicht erreichbar. Zus&auml;tzliche Maschine erh&ouml;ht die Kapitalbindung. Kurzfristiger Effekt, aber kein nachhaltiger Wettbewerbsvorteil, da Maschinen von Konkurrenz ebenso k&auml;uflich sind.</p>
+            <p><strong>Bewertung Option B (Schulung):</strong> +15 %, ebenfalls unter dem Ziel von 25 %. Aber: Qualifiziertere Mitarbeiter arbeiten effizienter, machen weniger Fehler, entwickeln Verbesserungsvorschl&auml;ge (dauerhafter Effekt). Die 20.000 EUR sind eine einmalige Investition.</p>
+            <p><strong>Empfehlung:</strong> Beide Optionen kombinieren (ca. 20 % Steigerung) und zus&auml;tzlich Prozessoptimierung (dispositiver Faktor) durchf&uuml;hren, um die restlichen 5 % zu erreichen.</p>
+            <p><strong>Langfristige Aspekte:</strong> Schulung erh&ouml;ht Humankapital und Innovationsf&auml;higkeit. Maschinen nutzen sich ab. Der dispositive Faktor muss hier eine strategische Entscheidung treffen.</p>
+          </div>
+        </details>
+      </div>
+
+    </div>
+
+    <!-- ======================== QUIZ ======================== -->
+    <div class="tab-content" id="quiz">
+      <div class="quiz-section">
+        <h2>Quiz: Produktionsfaktoren</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </div>
+    </div>
+
+    <!-- ======================== FLASHCARDS ======================== -->
+    <div class="tab-content" id="flashcards">
+      <div class="flashcards-section">
+        <h2>Flashcards: Produktionsfaktoren</h2>
+        <p>Wiederhole die wichtigsten Begriffe mit Karteikarten.</p>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zur&uuml;ck</button>
+          <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+        </div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const quizData = [
+      {
+        question: "In welche zwei Hauptkategorien teilt Gutenberg die Produktionsfaktoren ein?",
+        options: [
+          "Boden und Kapital",
+          "Elementarfaktoren und dispositive Faktoren",
+          "Arbeit und Betriebsmittel",
+          "Rohstoffe und Hilfsstoffe"
+        ],
+        answer: 1,
+        explanation: "Gutenberg unterscheidet Elementarfaktoren (Arbeit, Betriebsmittel, Werkstoffe) und dispositive Faktoren (Planung, Organisation, Führung, Kontrolle)."
+      },
+      {
+        question: "Welche drei Arten von Werkstoffen unterscheidet die Betriebswirtschaftslehre?",
+        options: [
+          "Rohstoffe, Hilfsstoffe, Betriebsstoffe",
+          "Primärstoffe, Sekundärstoffe, Tertiärstoffe",
+          "Grundstoffe, Zusatzstoffe, Verbrauchsstoffe",
+          "Direkte, indirekte, dispositive Stoffe"
+        ],
+        answer: 0,
+        explanation: "Werkstoffe werden unterteilt in Rohstoffe (Hauptbestandteil), Hilfsstoffe (untergeordneter Bestandteil) und Betriebsstoffe (gehen nicht ins Produkt ein)."
+      },
+      {
+        question: "Was ist ein Betriebsstoff?",
+        options: [
+          "Ein Stoff, der den Hauptbestandteil des Produkts bildet",
+          "Ein Stoff, der zur Durchführung der Produktion benötigt wird, aber nicht in das Produkt eingeht",
+          "Ein Stoff, der nur einen geringen Anteil am Produkt hat",
+          "Ein Stoff, der aus der Produktion ausgestoßen wird"
+        ],
+        answer: 1,
+        explanation: "Betriebsstoffe werden zur Durchführung der Produktion benötigt (z.B. Schmieröl, Reinigungsmittel), gehen aber nicht in das Endprodukt ein."
+      },
+      {
+        question: "Welche Funktion gehört NICHT zum dispositiven Faktor?",
+        options: ["Planung", "Ausführende Arbeit", "Organisation", "Überwachung"],
+        answer: 1,
+        explanation: "Die ausführende Arbeit gehört zu den Elementarfaktoren. Der dispositive Faktor umfasst nur Planung, Organisation, Führung und Überwachung."
+      },
+      {
+        question: "Was versteht man unter Minimalkostenkombination?",
+        options: [
+          "Die Kombination mit dem geringsten Materialeinsatz",
+          "Die kostengünstigste Kombination der Produktionsfaktoren für eine gegebene Ausbringungsmenge",
+          "Die Kombination mit den wenigsten Mitarbeitern",
+          "Die günstigste Finanzierungsform"
+        ],
+        answer: 1,
+        explanation: "Die Minimalkostenkombination ist die kostengünstigste Faktorkombination für eine gegebene Produktionsmenge."
+      },
+      {
+        question: "Ein Unternehmen produziert 5.000 Stück mit 20 Mitarbeitern. Die Arbeitsproduktivität beträgt...",
+        options: [
+          "5.000 Stück",
+          "250 Stück pro Mitarbeiter",
+          "20 Mitarbeiter pro 5.000 Stück",
+          "1 %"
+        ],
+        answer: 1,
+        explanation: "Arbeitsproduktivität = Output / Arbeitseinsatz = 5.000 Stück / 20 MA = 250 Stück pro Mitarbeiter."
+      },
+      {
+        question: "Wenn ein Roboter einen Fließbandarbeiter ersetzt, liegt folgende Substitution vor:",
+        options: [
+          "Werkstoffe durch Arbeit",
+          "Arbeit durch Kapital",
+          "Kapital durch Arbeit",
+          "Arbeit durch Werkstoffe"
+        ],
+        answer: 1,
+        explanation: "Ein Roboter ist Kapital (produziertes Produktionsmittel), der Arbeiter ist Arbeit. Die Substitution ist Arbeit durch Kapital (Automatisierung)."
+      },
+      {
+        question: "Schmieröl für eine Produktionsmaschine ist...",
+        options: [
+          "Ein Rohstoff",
+          "Ein Hilfsstoff",
+          "Ein Betriebsstoff",
+          "Ein Betriebsmittel"
+        ],
+        answer: 2,
+        explanation: "Schmieröl wird für den Betrieb der Maschine benötigt, geht aber nicht in das Produkt ein. Es ist ein Betriebsstoff."
+      },
+      {
+        question: "Der dispositive Faktor wird auch als...",
+        options: [
+          "Ausführende Arbeit bezeichnet",
+          "Führungsfunktion des Unternehmens bezeichnet",
+          "Dritter Produktionsfaktor bezeichnet",
+          "Werkstoff bezeichnet"
+        ],
+        answer: 1,
+        explanation: "Der dispositive Faktor wird als Führungsfunktion des Unternehmens bezeichnet. Er umfasst Planung, Organisation, Führung und Überwachung."
+      },
+      {
+        question: "Was ist der Unterschied zwischen Produktivität und Wirtschaftlichkeit?",
+        options: [
+          "Produktivität ist mengenmäßig, Wirtschaftlichkeit ist wertmäßig",
+          "Produktivität ist wertmäßig, Wirtschaftlichkeit ist mengenmäßig",
+          "Es gibt keinen Unterschied",
+          "Produktivität betrifft nur die Arbeit"
+        ],
+        answer: 0,
+        explanation: "Produktivität ist ein Mengengerüst (Output/Input in Mengeneinheiten). Wirtschaftlichkeit ist ein Wertgerüst (Ertrag/Aufwand in Geldeinheiten)."
+      }
+    ];
+
+    const flashcards = [
+      {
+        term: "Elementarfaktoren",
+        definition: "Die drei direkt an der Leistungserstellung beteiligten Faktoren: ausführende Arbeit, Betriebsmittel und Werkstoffe.",
+        example: "Mitarbeiter + Maschine + Rohmaterial = Produkt."
+      },
+      {
+        term: "Dispositiver Faktor",
+        definition: "Die Führungsfunktion des Unternehmens: Planung, Organisation, Führung und Überwachung. Steuert die Kombination der Elementarfaktoren.",
+        example: "Der Geschäftsführer plant die Produktion, organisiert Abläufe und kontrolliert die Ergebnisse."
+      },
+      {
+        term: "Rohstoffe",
+        definition: "Werkstoffe, die in das Produkt eingehen und dessen Hauptbestandteil bilden. Sind Einzelkosten.",
+        example: "Holz für Möbel, Stahl für Maschinen, Mehl für Brot."
+      },
+      {
+        term: "Betriebsstoffe",
+        definition: "Werkstoffe, die zur Durchführung der Produktion benötigt werden, aber nicht in das Produkt eingehen. Sind Gemeinkosten.",
+        example: "Schmieröle, Reinigungsmittel, Bürobedarf, Treibstoff."
+      },
+      {
+        term: "Minimalkostenkombination",
+        definition: "Die kostengünstigste Kombination der Produktionsfaktoren für eine gegebene Ausbringungsmenge.",
+        example: "Ein Unternehmen wählt zwischen arbeitsintensiver und kapitalintensiver Produktion die günstigere Variante."
+      },
+      {
+        term: "Faktorsubstitution",
+        definition: "Ersetzung eines Produktionsfaktors durch einen anderen, ohne dass sich die Produktionsmenge ändert.",
+        example: "Roboter (Kapital) ersetzt Fließbandarbeiter (Arbeit)."
+      },
+      {
+        term: "Arbeitsproduktivität",
+        definition: "Output pro Arbeitseinheit (z. B. Stück pro Arbeitsstunde). Kennzahl für die Effizienz des Faktors Arbeit.",
+        example: "10.000 Stk / (20 MA × 160 h) = 3,13 Stk/h."
+      },
+      {
+        term: "Kombinationsprozess",
+        definition: "Der Prozess der Zusammenführung der Produktionsfaktoren: dispositiver Faktor plant und steuert → Elementarfaktoren werden eingesetzt → Produkt entsteht.",
+        example: "Planung → Arbeitskräfte einteilen → Maschinen vorbereiten → Material bereitstellen → Produzieren → Kontrollieren."
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof initQuiz !== 'undefined' && document.getElementById('quiz-container')) {
+        initQuiz(quizData);
+      }
+      if (typeof initFlashcards !== 'undefined' && document.getElementById('flashcard-container')) {
+        initFlashcards(flashcards);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make or Buy - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+        <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+        <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+        <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+      </svg>
+    </div>
+    <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+  </div>
+  <div class="sidebar-progress">
+    <div class="sidebar-progress-label">
+      <span>Gesamtfortschritt</span>
+      <span class="global-progress-text">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill global-progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="module-group" data-module="m1">
+      <button class="module-toggle"><span>Modul 1: Externe Unternehmensrechnung</span></button>
+      <div class="module-topics">
+        <a href="../modul1/index.html">Ubersicht</a>
+        <a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a>
+        <a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a>
+        <a href="../modul1/buchungen.html">Buchungen</a>
+        <a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a>
+        <a href="../modul1/abschreibungen.html">Abschreibungen</a>
+        <a href="../modul1/rueckstellungen.html">Ruckstellungen</a>
+        <a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a>
+        <a href="../modul1/kennzahlen.html">Kennzahlen</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m2">
+      <button class="module-toggle"><span>Modul 2: Kostenrechnung</span></button>
+      <div class="module-topics">
+        <a href="../modul2/index.html">Ubersicht</a>
+        <a href="../modul2/kostenrechnung.html">Kostenrechnung</a>
+        <a href="../modul2/break-even.html">Break-Even-Analyse</a>
+        <a href="../modul2/make-or-buy.html">Make or Buy</a>
+        <a href="../modul2/direct-costing.html">Direct Costing</a>
+        <a href="../modul2/engpaesse.html">Engpasse</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m3">
+      <button class="module-toggle"><span>Modul 3: Marketing &amp; Beschaffung</span></button>
+      <div class="module-topics">
+        <a href="../modul3/index.html">Ubersicht</a>
+        <a href="../modul3/marketing-mix.html">Marketing-Mix</a>
+        <a href="../modul3/marktforschung.html">Marktforschung</a>
+        <a href="../modul3/produktpolitik.html">Produktpolitik</a>
+        <a href="../modul3/preispolitik.html">Preispolitik</a>
+        <a href="../modul3/distributionspolitik.html">Distributionspolitik</a>
+        <a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a>
+        <a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a>
+        <a href="../modul3/lagerhaltung.html">Lagerhaltung</a>
+        <a href="../modul3/abc-analyse.html">ABC-Analyse</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m4">
+      <button class="module-toggle"><span>Modul 4: Organisation &amp; Rechtsformen</span></button>
+      <div class="module-topics">
+        <a href="../modul4/index.html">Ubersicht</a>
+        <a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a>
+        <a href="../modul4/ablauforganisation.html">Ablauforganisation</a>
+        <a href="../modul4/projektorganisation.html">Projektorganisation</a>
+        <a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a>
+        <a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m5">
+      <button class="module-toggle"><span>Modul 5: Unternehmensfuhrung</span></button>
+      <div class="module-topics">
+        <a href="../modul5/index.html">Ubersicht</a>
+        <a href="../modul5/managementprozess.html">Managementprozess</a>
+        <a href="../modul5/planung.html">Planung</a>
+        <a href="../modul5/bcg-matrix.html">BCG-Matrix</a>
+        <a href="../modul5/unternehmensziele.html">Unternehmensziele</a>
+        <a href="../modul5/fuehrungsstile.html">Fuhrungsstile</a>
+        <a href="../modul5/risikomanagement.html">Risikomanagement</a>
+        <a href="../modul5/krisenmanagement.html">Krisenmanagement</a>
+        <a href="../modul5/finanzierung.html">Finanzierung</a>
+        <a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a>
+        <a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlusse</a>
+        <a href="../modul5/businessplan.html">Businessplan</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m6">
+      <button class="module-toggle"><span>Modul 6: Recht</span></button>
+      <div class="module-topics">
+        <a href="../modul6/index.html">Ubersicht</a>
+        <a href="../modul6/recht-staat.html">Recht &amp; Staat</a>
+        <a href="../modul6/sachenrecht.html">Sachenrecht</a>
+        <a href="../modul6/schadenersatz.html">Schadenersatz</a>
+        <a href="../modul6/kaufvertrag.html">Kaufvertrag</a>
+        <a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a>
+        <a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a>
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="dark-toggle" onclick="toggleDarkMode()"><span>Dark Mode</span></button>
+  </div>
+</aside>
+<header class="mobile-header">
+  <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+  <span class="mh-title">BWM Maturavorbereitung</span>
+</header>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="main-content" data-page-id="m2_make_or_buy">
+
+  <div class="breadcrumb">
+    <a href="../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    <a href="../modul2/index.html">Modul 2</a>
+    <span class="sep">/</span>
+    <span class="current">Make or Buy</span>
+  </div>
+
+  <div class="page-header">
+    <h1>Make or Buy</h1>
+    <p>Entscheidungsgrundlagen zwischen Eigenfertigung und Fremdbezug: Kostenvergleiche, Break-Even-Betrachtungen und strategische Uberlegungen.</p>
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Make-or-Buy-Entscheidungen auf Basis von Kostenvergleichen treffen</li>
+          <li>Die kritische Menge (Grenzmenge) berechnen konnen</li>
+          <li>Qualitative Faktoren bei Make-or-Buy-Entscheidungen berucksichtigen</li>
+          <li>Vor- und Nachteile von Eigenfertigung und Fremdbezug abwagen</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 35 Min</span>
+        <span class="meta-stat"><span class="meta-stat-icon">🔧</span> Entscheidungsrechnung</span>
+        <span class="meta-stat"><span class="meta-stat-icon">🎯</span> Erganzung</span>
+      </div>
+    </div>
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span>Seitenfortschritt</span>
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="theorie">Theorie</button>
+    <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+    <button class="tab-btn" data-tab="uebungen">Ubungen</button>
+    <button class="tab-btn" data-tab="quiz">Quiz</button>
+    <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+  </nav>
+
+  <!-- TAB: Theorie -->
+  <section id="theorie" class="tab-content active">
+
+    <div class="content-section">
+      <h2>Was ist Make or Buy?</h2>
+      <p>Die Make-or-Buy-Entscheidung (auch Eigenfertigung vs. Fremdbezug) ist eine der grundlegenden strategischen Entscheidungen in Unternehmen. Sie betrifft die Frage, ob ein Unternehmen bestimmte Leistungen, Komponenten oder Produkte <strong>selbst herstellt</strong> (Make) oder <strong>von externen Lieferanten zukauft</strong> (Buy).</p>
+
+      <p>Make-or-Buy-Entscheidungen konnen verschiedene Bereiche betreffen:</p>
+      <ul>
+        <li><strong>Fertigungstiefe:</strong> Welche Komponenten werden selbst gefertigt, welche zugekauft?</li>
+        <li><strong>Dienstleistungen:</strong> Werden IT, Reinigung, Buchhaltung, Logistik selbst erbracht oder outgesourct?</li>
+        <li><strong>Entwicklung:</strong> Wird Forschung und Entwicklung intern durchgefuhrt oder extern vergeben?</li>
+      </ul>
+
+      <h2>Kostenvergleich als Entscheidungsbasis</h2>
+      <p>Der einfachste Ansatz fur eine Make-or-Buy-Entscheidung ist der Kostenvergleich. Dabei werden die Kosten der Eigenfertigung den Kosten des Fremdbezugs gegenubergestellt.</p>
+
+      <div class="formel-box">
+        <strong>Kosten der Eigenfertigung:</strong> K<sub>Make</sub> = K<sub>fix</sub> + k<sub>v</sub> x x<br>
+        <strong>Kosten des Fremdbezugs:</strong> K<sub>Buy</sub> = k<sub>Bezug</sub> x x<br><br>
+        wobei:<br>
+        K<sub>fix</sub> = fixe Kosten der Eigenfertigung (Maschinen, Werkzeuge, etc.)<br>
+        k<sub>v</sub> = variable Kosten pro Stuck bei Eigenfertigung<br>
+        k<sub>Bezug</sub> = Bezugspreis pro Stuck inkl. Bezugskosten<br>
+        x = Menge
+      </div>
+
+      <h3>Kritische Menge (Grenzmenge)</h3>
+      <p>Die kritische Menge (auch Grenzmenge oder Indifferenzmenge) ist die Menge, bei der die Kosten der Eigenfertigung genau so hoch sind wie die Kosten des Fremdbezugs. Unterhalb dieser Menge ist der Fremdbezug gunstiger, oberhalb die Eigenfertigung.</p>
+
+      <div class="formel-box">
+        <strong>Kritische Menge:</strong> x<sub>krit</sub> = K<sub>fix</sub> / (k<sub>Bezug</sub> - k<sub>v</sub>)
+      </div>
+
+      <p><strong>Voraussetzung:</strong> k<sub>Bezug</sub> > k<sub>v</sub> (der Bezugspreis ist hoher als die variablen Stuckkosten der Eigenfertigung). Sonst ist Fremdbezug immer gunstiger.</p>
+
+      <div class="merksatz-box">
+        <p><strong>Make-or-Buy-Entscheidungsregel:</strong><br>
+        - Ist die erwartete Menge <strong>kleiner</strong> als die kritische Menge: <strong>Buy</strong> (Fremdbezug ist gunstiger)<br>
+        - Ist die erwartete Menge <strong>groser</strong> als die kritische Menge: <strong>Make</strong> (Eigenfertigung ist gunstiger)<br>
+        - Bei exakter Ubereinstimmung: Kosten sind gleich (Indifferenz)</p>
+      </div>
+
+      <h2>Qualitative Faktoren</h2>
+      <p>Neben den reinen Kosten mussen auch qualitative Faktoren berucksichtigt werden. Diese sind oft schwer zu quantifizieren, aber fur die langfristige Entscheidung ebenso wichtig:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Faktor</th><th>Fur Eigenfertigung (Make)</th><th>Fur Fremdbezug (Buy)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Qualitatskontrolle</strong></td><td>Direkte Kontrolle uber die Qualitat</td><td>Qualitat des Lieferanten muss uberwacht werden</td></tr>
+            <tr><td><strong>Know-how-Schutz</strong></td><td>Betriebsgeheimnisse bleiben im Unternehmen</td><td>Risiko des Wissenstransfers an Externe</td></tr>
+            <tr><td><strong>Flexibilitat</strong></td><td>Kann an eigene Bedurfnisse angepasst werden</td><td>Leichterer Lieferantenwechsel bei besseren Konditionen</td></tr>
+            <tr><td><strong>Kapitalbindung</strong></td><td>Hohe Investitionen in Maschinen und Anlagen</td><td>Keine Investitionen, Schonung der Liquiditat</td></tr>
+            <tr><td><strong>Kapazitatsauslastung</strong></td><td>Eigene Kapazitaten werden ausgelastet</td><td>Kein Kapazitatsrisiko</td></tr>
+            <tr><td><strong>Abhangigkeit</strong></td><td>Unabhangigkeit von Lieferanten</td><td>Abhangigkeit von Lieferanten (Lieferrisiko)</td></tr>
+            <tr><td><strong>Skaleneffekte</strong></td><td>Nur bei grossen Mengen wirtschaftlich</td><td>Lieferant kann Economies of Scale nutzen</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Weitere Kostenaspekte</h2>
+      <p>Bei der Make-or-Buy-Entscheidung mussen folgende Kostenaspekte beachtet werden:</p>
+      <ul>
+        <li><strong>Einmalige Kosten:</strong> Anschaffung von Maschinen, Werkzeugen, Einarbeitung</li>
+        <li><strong>Laufende fixe Kosten:</strong> Wartung, Instandhaltung, Versicherung der Maschinen</li>
+        <li><strong>Variable Kosten:</strong> Material, Lohne, Energie pro Stuck</li>
+        <li><strong>Bezugskosten:</strong> Kaufpreis, Fracht, Zoll, Versicherung, Verpackung</li>
+        <li><strong>Opportunitatskosten:</strong> Was konnte mit dem gebundenen Kapital sonst erwirtschaftet werden?</li>
+        <li><strong>Transaktionskosten:</strong> Vertragsverhandlungen, Qualitatsprufungen, Lieferantenmanagement</li>
+      </ul>
+
+      <h2>Outsourcing als Sonderform</h2>
+      <p>Outsourcing ist die Auslagerung von bisher intern erbrachten Leistungen an externe Dienstleister. Dies betrifft haufig Bereiche wie IT, Personalverwaltung, Buchhaltung, Logistik oder Reinigung. Beim Outsourcing mussen besonders die qualitativen Faktoren und die langfristige Vertragsbindung beachtet werden.</p>
+
+      <div class="praxis-box">
+        <p><strong>Praxisbeispiel:</strong> Viele Unternehmen outsourcen ihre IT-Abteilung an spezialisierte Dienstleister. Dadurch sparen sie Kosten fur teure Fachkrafte und IT-Infrastruktur, mussen aber sicherstellen, dass die Dienstleistungsqualitat den Anforderungen entspricht und Betriebsgeheimnisse geschutzt bleiben.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TAB: Beispiele -->
+  <section id="beispiele" class="tab-content">
+
+    <div class="content-section">
+      <h2>Beispiel 1: Kritische Menge berechnen</h2>
+      <p>Ein Maschinenbauunternehmen uberlegt, ob es eine Komponente selbst fertigen oder zukaufen soll. Fur die Eigenfertigung musste eine Maschine um 80.000 Euro angeschafft werden. Die variablen Kosten der Eigenfertigung betragen 45 Euro/Stuck. Der Bezugspreis inklusive Fracht liegt bei 65 Euro/Stuck. Berechne die kritische Menge.</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p>Kfix = 80.000 Euro (Maschinenanschaffung, auf ein Jahr gerechnet)</p>
+          <p>k<sub>v</sub> = 45 Euro | k<sub>Bezug</sub> = 65 Euro</p>
+          <p><strong>Kritische Menge:</strong> x<sub>krit</sub> = 80.000 / (65 - 45) = 80.000 / 20 = <strong>4.000 Stuck</strong></p>
+          <p>Werden mehr als 4.000 Stuck pro Jahr benotigt, lohnt sich die Eigenfertigung. Bei weniger als 4.000 Stuck ist der Zukauf gunstiger.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="content-section">
+      <h2>Beispiel 2: Komplette Kostenrechnung</h2>
+      <p>Ein Betrieb benotigt jahrlich 2.500 Einheiten einer Baugruppe. Fur die Eigenfertigung musste eine Maschine um 120.000 Euro angeschafft werden (Nutzungsdauer 5 Jahre, lineare AfA). Zusatzliche Fixkosten: Wartung 4.000 Euro/Jahr, Versicherung 1.500 Euro/Jahr. Variable Kosten pro Stuck: Material 38 Euro, Lohn 22 Euro, Energie 5 Euro. Alternativ kann die Baugruppe um 78 Euro/Stuck zugekauft werden. Sollte das Unternehmen make or buy?</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Fixkosten der Eigenfertigung pro Jahr:</strong></p>
+          <p>Abschreibung: 120.000 / 5 = 24.000 Euro<br>
+          Wartung: 4.000 Euro<br>
+          Versicherung: 1.500 Euro<br>
+          <strong>Kfix gesamt: 29.500 Euro</strong></p>
+
+          <p><strong>Variable Kosten Eigenfertigung pro Stuck:</strong><br>
+          38 + 22 + 5 = <strong>65 Euro/Stuck</strong></p>
+
+          <p><strong>Kostenvergleich bei 2.500 Stuck:</strong></p>
+          <p>Kosten Eigenfertigung = 29.500 + 2.500 x 65 = 29.500 + 162.500 = <strong>192.000 Euro</strong><br>
+          Kosten Fremdbezug = 2.500 x 78 = <strong>195.000 Euro</strong></p>
+
+          <p><strong>Entscheidung: MAKE</strong> (Eigenfertigung ist um 3.000 Euro gunstiger)</p>
+
+          <p><strong>Kritische Menge:</strong> 29.500 / (78 - 65) = 29.500 / 13 = <strong>2.269 Stuck</strong></p>
+          <p>Da der Bedarf von 2.500 Stuck uber der kritischen Menge liegt, ist Eigenfertigung die richtige Wahl.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="content-section">
+      <h2>Beispiel 3: Qualitative Faktoren (Fallstudie)</h2>
+      <p>Ein Pharmaunternehmen uberlegt, die Produktion eines Wirkstoffs auszulagern. Ein spezialisierter Hersteller bietet den Wirkstoff um 85 Euro/kg an. Die Eigenfertigungskosten betragen 72 Euro/kg (variabel) plus 240.000 Euro Fixkosten pro Jahr. Der Jahresbedarf betragt 18.000 kg. Rechnerisch ist der Fremdbezug teurer. Welche qualitativen Faktoren konnten dennoch fur Buy sprechen?</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Kostenvergleich:</strong><br>
+          Make: 240.000 + 18.000 x 72 = 240.000 + 1.296.000 = 1.536.000 Euro<br>
+          Buy: 18.000 x 85 = 1.530.000 Euro<br>
+          Der Unterschied ist minimal (6.000 Euro).</p>
+
+          <p><strong>Qualitative Faktoren, die fur Buy (Outsourcing) sprechen konnten:</strong></p>
+          <ul>
+            <li><strong>Regulatorische Anforderungen:</strong> Der Lieferant verfugt bereits uber alle notwendigen Zulassungen und GMP-Zertifizierungen (Good Manufacturing Practice).</li>
+            <li><strong>Flexibilitat:</strong> Bei Nachfrageschwankungen kann flexibel die Bestellmenge angepasst werden, ohne dass eigene Kapazitaten brachliegen.</li>
+            <li><strong>F&E-Fokus:</strong> Das Unternehmen kann sich auf die Forschung und Entwicklung neuer Wirkstoffe konzentrieren, statt Produktionskapazitaten zu betreiben.</li>
+            <li><strong>Risikominimierung:</strong> Produktionsrisiken (Maschinenausfalle, Qualitatsprobleme) werden auf den Lieferanten ubertragen.</li>
+            <li><strong>Kapitalfreisetzung:</strong> Das fur die Produktionsanlage gebundene Kapital kann in Forschung investiert werden.</li>
+          </ul>
+
+          <p>In diesem Fall konnte eine Buy-Entscheidung trotz geringfugig hoherer Kosten strategisch sinnvoll sein.</p>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- TAB: Ubungen -->
+  <section id="uebungen" class="tab-content">
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 1</span>
+        <span class="badge-easy">Leicht</span>
+      </div>
+      <p class="ex-text">Fixkosten Eigenfertigung: 15.000 Euro, variable Kosten: 22 Euro/Stuck, Bezugspreis: 34 Euro/Stuck. Berechne die kritische Menge.</p>
+      <details class="summary">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content"><strong>Kritische Menge:</strong> 15.000 / (34 - 22) = 15.000 / 12 = <strong>1.250 Stuck</strong></div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 2</span>
+        <span class="badge-medium">Mittel</span>
+      </div>
+      <p class="ex-text">Ein Unternehmen braucht jahrlich 8.000 Stuck einer Komponente. Make: Kfix = 50.000 Euro, kv = 18 Euro. Buy: kBezug = 24 Euro. Treffe eine Entscheidung basierend auf dem Kostenvergleich.</p>
+      <details class="summary">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <strong>Kritische Menge:</strong> 50.000 / (24 - 18) = 8.333 Stuck. Bedarf (8.000) < kritische Menge (8.333) → <strong>BUY</strong> ist gunstiger.<br>
+          <strong>Kosten:</strong> Make = 50.000 + 8.000x18 = 194.000. Buy = 8.000x24 = 192.000. Buy ist um 2.000 Euro gunstiger.
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 3</span>
+        <span class="badge-medium">Mittel</span>
+      </div>
+      <p class="ex-text">Bei Eigenfertigung fallen einmalige Kosten von 250.000 Euro fur eine Maschine (ND 5 Jahre) an. Variable Kosten: 30 Euro/Stuck. Fremdbezug: 48 Euro/Stuck. Wartungskosten: 8.000 Euro/Jahr. Benotigt werden 6.000 Stuck/Jahr. Lohnt sich die Eigenfertigung?</p>
+      <details class="summary">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <strong>Jahrliche Fixkosten:</strong> AfA = 250.000/5 = 50.000 + Wartung 8.000 = 58.000 Euro.<br>
+          <strong>Kritische Menge:</strong> 58.000 / (48-30) = 3.222 Stuck.<br>
+          Bedarf (6.000) > kritische Menge (3.222) → <strong>MAKE lohnt sich.</strong><br>
+          Kosten: Make = 58.000 + 6.000x30 = 238.000. Buy = 6.000x48 = 288.000.<br>
+          Ersparnis: 50.000 Euro/Jahr.
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 4</span>
+        <span class="badge-hard">Schwer</span>
+      </div>
+      <p class="ex-text">Ein Unternehmen pruft den Fremdbezug einer Baugruppe. Der Lieferant bietet einen Stuckpreis von 55 Euro bei Abnahme von mindestens 2.000 Stuck an. Die Eigenfertigung verursacht Fixkosten von 95.000 Euro/Jahr und variable Kosten von 32 Euro/Stuck. Zusatzlich musste ein neues Werkzeug um 30.000 Euro (einmalig, ND 3 Jahre) angeschafft werden. Der Jahresbedarf betragt 4.500 Stuck. Was ist gunstiger?</p>
+      <details class="summary">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <strong>Jahrliche Fixkosten Make:</strong> 95.000 + 30.000/3 = 105.000 Euro.<br>
+          <strong>Make-Kosten pro Jahr:</strong> 105.000 + 4.500x32 = 105.000 + 144.000 = 249.000 Euro.<br>
+          <strong>Buy-Kosten pro Jahr:</strong> 4.500x55 = 247.500 Euro.<br>
+          <strong>Entscheidung: BUY</strong> (um 1.500 Euro/Jahr gunstiger).<br>
+          <strong>Kritische Menge:</strong> 105.000 / (55-32) = 4.565 Stuck. Bei 4.500 Stuck ist Buy knapp gunstiger.
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 5</span>
+        <span class="badge-hard">Schwer</span>
+      </div>
+      <p class="ex-text">Ein IT-Dienstleister uberlegt, ob er ein Modul selbst entwickeln (Make) oder eine Standardsoftware zukaufen (Buy) soll. Make: Entwicklerkosten 120.000 Euro (einmalig), jahrliche Wartung 15.000 Euro, interne Betriebskosten 2 Euro/User/Monat. Buy: Lizenz 18 Euro/User/Monat, keine zusatzlichen Kosten. Das Modul soll 3 Jahre genutzt werden. Wie viele User sind erforderlich, damit sich die Eigenentwicklung lohnt?</p>
+      <details class="summary">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <strong>Fixkosten Make (3 Jahre):</strong> 120.000 + 3x15.000 = 165.000 Euro.<br>
+          <strong>Variable Kosten Make:</strong> 2 Euro/User/Monat x 36 Monate = 72 Euro/User.<br>
+          <strong>Buy-Kosten:</strong> 18 Euro/User/Monat x 36 Monate = 648 Euro/User.<br>
+          <strong>Kritische Userzahl:</strong> 165.000 / (648 - 72) = 165.000 / 576 = 286,5 ≈ <strong>287 User</strong>.<br>
+          Ab 287 Usern lohnt sich die Eigenentwicklung.
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- TAB: Quiz -->
+  <section id="quiz" class="tab-content">
+    <div class="quiz-section">
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB: Flashcards -->
+  <section id="flashcards" class="tab-content">
+    <div class="flashcards-section">
+      <div class="flashcard-controls">
+        <button onclick="prevCard()">Zuruck</button>
+        <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+        <button onclick="nextCard()">Weiter</button>
+        <button onclick="shuffleCards()">Mischen</button>
+      </div>
+      <div class="flashcard-container" id="flashcard-container"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="../main.js"></script>
+<script>
+const quizData = [
+  {
+    question: 'Was bedeutet "Make or Buy"?',
+    options: ['Entscheidung zwischen Eigenproduktion und Fremdbezug', 'Entscheidung zwischen zwei Lieferanten', 'Entscheidung zwischen zwei Produktionsstandorten', 'Entscheidung uber die Produktpalette'],
+    answer: 0,
+    type: 'single',
+    explanation: 'Make or Buy ist die Entscheidung zwischen Eigenfertigung und Fremdbezug (Outsourcing).'
+  },
+  {
+    question: 'Wie lautet die Formel fur die kritische Menge (Grenzmenge)?',
+    options: ['Kfix / (kv + kBezug)', 'Kfix / (kBezug - kv)', 'Kfix x (kBezug - kv)', 'Kfix x kBezug / kv'],
+    answer: 1,
+    type: 'single',
+    explanation: 'xkrit = Kfix / (kBezug - kv). Sie gibt die Menge an, bei der Make und Buy gleich teuer sind.'
+  },
+  {
+    question: 'Die kritische Menge betragt 2.000 Stuck. Der Bedarf liegt bei 1.500 Stuck. Was ist gunstiger?',
+    options: ['Eigenfertigung (Make)', 'Fremdbezug (Buy)', 'Beide sind gleich teuer', 'Keine Aussage moglich'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Unterhalb der kritischen Menge ist Buy gunstiger (geringere Fixkostenbelastung).'
+  },
+  {
+    question: 'Welcher Faktor spricht FUR Eigenfertigung (Make)?',
+    options: ['Geringere Kapitalbindung', 'Schutz von Betriebsgeheimnissen', 'Flexiblere Kapazitatsanpassung', 'Kein Lieferantenrisiko beim Lieferanten'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Bei Eigenfertigung bleiben Know-how und Betriebsgeheimnisse im Unternehmen.'
+  },
+  {
+    question: 'Welcher Faktor spricht FUR Fremdbezug (Buy)?',
+    options: ['Direkte Qualitatskontrolle', 'Geringere Abhangigkeit', 'Keine Investitionen in Maschinen', 'Hessere Kapazitatsauslastung'],
+    answer: 2,
+    type: 'single',
+    explanation: 'Beim Fremdbezug fallen keine Investitionen in Maschinen und Anlagen an, was die Liquiditat schont.'
+  },
+  {
+    question: 'Outsourcing ist ein Synonym fur Fremdbezug (Buy).',
+    options: ['Richtig', 'Falsch'],
+    answer: 0,
+    type: 'truefalse',
+    explanation: 'Outsourcing ist die Auslagerung von bisher intern erbrachten Leistungen an externe Dienstleister = Fremdbezug.'
+  },
+  {
+    question: 'Bei der Make-or-Buy-Entscheidung sollten nur die Kosten betrachtet werden.',
+    options: ['Richtig', 'Falsch'],
+    answer: 1,
+    type: 'truefalse',
+    explanation: 'Auch qualitative Faktoren wie Know-how-Schutz, Qualitat, Flexibilitat und Abhangigkeit mussen berucksichtigt werden.'
+  },
+  {
+    question: 'Ein Unternehmen hat Kfix = 60.000 Euro, kv = 25 Euro und kBezug = 40 Euro. Wie hoch ist die kritische Menge?',
+    options: ['1.500 Stuck', '2.400 Stuck', '4.000 Stuck', '6.000 Stuck'],
+    answer: 2,
+    type: 'single',
+    explanation: 'xkrit = 60.000 / (40 - 25) = 60.000 / 15 = 4.000 Stuck.'
+  },
+  {
+    question: 'Welche Kostenart fallt NUR bei Eigenfertigung an?',
+    options: ['Einkaufspreis', 'Frachtkosten', 'Abschreibung auf Produktionsanlagen', 'Lagerkosten'],
+    answer: 2,
+    type: 'single',
+    explanation: 'Abschreibungen auf Produktionsanlagen entstehen nur bei Eigenfertigung, da fur den Fremdbezug keine eigenen Maschinen benotigt werden.'
+  },
+  {
+    question: 'Was sind Opportunitatskosten bei einer Make-or-Buy-Entscheidung?',
+    options: ['Die Kosten fur den Lieferantenwechsel', 'Der entgangene Gewinn aus alternativer Verwendung des Kapitals', 'Die Kosten der Qualitatsprufung beim Lieferanten', 'Die Anschaffungskosten der Maschine'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Opportunitatskosten sind der entgangene Nutzen der nachstbesten Alternative. Wenn Kapital in Maschinen gebunden wird, kann es nicht anderweitig investiert werden.'
+  }
+];
+
+const flashcards = [
+  { term: 'Make or Buy', definition: 'Entscheidung zwischen Eigenfertigung (Make) und Fremdbezug (Buy) von Leistungen oder Komponenten', example: 'Ein Autohersteller entscheidet, ob er Bremsen selbst baut oder zukauft' },
+  { term: 'Kritische Menge (Grenzmenge)', definition: 'Menge, bei der die Kosten der Eigenfertigung gleich hoch sind wie die Kosten des Fremdbezugs', example: 'xkrit = Kfix / (kBezug - kv). Bei x > xkrit ist Make gunstiger.' },
+  { term: 'Fixkosten der Eigenfertigung', definition: 'Kosten, die unabhangig von der Produktionsmenge bei Eigenfertigung anfallen', example: 'Abschreibungen auf Maschinen, Wartung, Versicherung, Werkzeugkosten' },
+  { term: 'Bezugspreis', definition: 'Preis pro Stuck, der an den Lieferanten zu zahlen ist (inkl. Fracht, Zoll, etc.)', example: 'kBezug = 55 Euro/Stuck inklusive Lieferung und Verpackung' },
+  { term: 'Outsourcing', definition: 'Auslagerung von bisher intern erbrachten Leistungen an externe Dienstleister', example: 'Auslagerung der IT-Abteilung, Buchhaltung oder Reinigung an Drittanbieter' },
+  { term: 'Fertigungstiefe', definition: 'Anteil der Wertschopfung, der im Unternehmen selbst erbracht wird', example: 'Ein Unternehmen mit hoher Fertigungstiefe fertigt viele Komponenten selbst' },
+  { term: 'Transaktionskosten', definition: 'Kosten, die durch die Anbahnung, Vereinbarung und Kontrolle von Austauschbeziehungen entstehen', example: 'Vertragsverhandlungen, Lieferantenaudits, Qualitatskontrollen' },
+  { term: 'Indifferenzmenge', definition: 'Synonym fur kritische Menge - die Menge, bei der beide Alternativen gleich teuer sind', example: 'Bei der Indifferenzmenge sind Make- und Buy-Kosten identisch.' }
+];
+</script>
+</body>
+</html>

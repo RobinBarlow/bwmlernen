@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modul 5: Unternehmensf&uuml;hrung &mdash; BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#003E7E" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#003E7E" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#003E7E" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#003E7E"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+      <a href="../index.html" style="color:#C8D8E8;font-size:0.75rem;display:block;margin-top:4px;">&larr; Dashboard</a>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 1: Externe UR</span></button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 2: Interne UR</span></button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 3: Betriebl. Funktionen</span></button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distribution</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikation</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffung</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 4: Organisation</span></button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 5: Management</span></button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="index.html">&Uuml;bersicht</a></li>
+          <li><a href="managementprozess.html">Managementprozess</a></li>
+          <li><a href="planung.html">Planung</a></li>
+          <li><a href="bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="finanzierung.html">Finanzierung</a></li>
+          <li><a href="investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="unternehmenszusammen-schluesse.html">Zusammenschl&uuml;sse</a></li>
+          <li><a href="businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 6: Recht</span></button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" onclick="toggleDarkMode()">&#9790; Dark Mode</button>
+    </div>
+  </aside>
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <!-- Overlay for mobile sidebar -->
+  
+
+  <!-- Main Content -->
+  <main class="main-content" data-page-id="modul5">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">›</span>
+      <span class="current">Modul 5: Unternehmensf&uuml;hrung</span>
+    </div>
+
+    <!-- Module Hero -->
+    <section class="module-hero">
+      <h1>Modul 5: Unternehmensf&uuml;hrung</h1>
+      <p class="mod-desc">
+        Grundlagen des Managements, strategische Planung, F&uuml;hrungsstile, Risiko- und Krisenmanagement,
+        Finanzierung, Investitionsrechnung sowie Unternehmenszusammenschl&uuml;sse und Businessplan.
+      </p>
+      <span class="mod-pool">Themenpool 5 &mdash; Management</span>
+    </section>
+
+    <!-- Meta Bar -->
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Managementprozess und seine Phasen verstehen</li>
+          <li>Strategische Planungsinstrumente anwenden (BCG-Matrix)</li>
+          <li>F&uuml;hrungsstile unterscheiden und bewerten</li>
+          <li>Risiko- und Krisenmanagement-Konzepte kennen</li>
+          <li>Finanzierungs- und Investitionsrechnungsverfahren beherrschen</li>
+          <li>Unternehmenszusammenschl&uuml;sse und Businessplan-Strukturen erkl&auml;ren</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128218;</span>
+          11 Themen
+        </span>
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#9200;</span>
+          ca. 490 Min.
+        </span>
+      </div>
+    </div>
+
+    <!-- Empfohlene Lernreihenfolge -->
+    <section class="content-section">
+      <h2>Empfohlene Lernreihenfolge</h2>
+      <p>
+        Die Themen bauen logisch aufeinander auf. Beginne mit dem Managementprozess als fundamentale Grundlage,
+        arbeite dich &uuml;ber Planung und Ziele zu den strategischen Instrumenten vor und vertiefe dann
+        Risikomanagement, Finanzierung und die weiteren Spezialthemen.
+      </p>
+      <ol style="margin-top:0.8rem;">
+        <li><strong>Managementprozess</strong> &mdash; Grundlage f&uuml;r alle weiteren Themen</li>
+        <li><strong>Planung</strong> &mdash; strategische, taktische und operative Planung</li>
+        <li><strong>Unternehmensziele</strong> &mdash; Zielsysteme und Zielbeziehungen</li>
+        <li><strong>BCG-Matrix</strong> &mdash; strategisches Portfolio-Instrument</li>
+        <li><strong>F&uuml;hrungsstile</strong> &mdash; Personalf&uuml;hrung und Motivation</li>
+        <li><strong>Risikomanagement</strong> &mdash; Risikoidentifikation und -bewertung</li>
+        <li><strong>Krisenmanagement</strong> &mdash; Krisenphasen und Sanierung</li>
+        <li><strong>Finanzierung</strong> &mdash; Innen- und Au&szlig;enfinanzierung</li>
+        <li><strong>Investitionsrechnung</strong> &mdash; statische und dynamische Verfahren</li>
+        <li><strong>Unternehmenszusammenschl&uuml;sse</strong> &mdash; Fusion, &Uuml;bernahme, Kooperation</li>
+        <li><strong>Businessplan</strong> &mdash; Aufbau und Bestandteile</li>
+      </ol>
+    </section>
+
+    <!-- Themen &Uuml;bersicht -->
+    <section class="content-section">
+      <h2>Alle Themen im &Uuml;berblick</h2>
+
+      <!-- Managementprozess -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128202;</div>
+        <div class="tc-info">
+          <div class="tc-title">Managementprozess</div>
+          <div class="tc-desc">F&uuml;hrungsprozess mit Planung, Organisation, Personaleinsatz, F&uuml;hrung und Kontrolle. Managementebenen und F&uuml;hrungsrollen nach Mintzberg.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 45 Min.</span>
+            <span class="tc-status">Grundlage</span>
+          </div>
+        </div>
+        <a href="managementprozess.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- Planung -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128203;</div>
+        <div class="tc-info">
+          <div class="tc-title">Planung</div>
+          <div class="tc-desc">Strategische, taktische und operative Planung. Planungsprozess, Prognosemethoden und Szenariotechnik.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 35 Min.</span>
+            <span class="tc-status">Grundlage</span>
+          </div>
+        </div>
+        <a href="planung.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- BCG-Matrix -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128200;</div>
+        <div class="tc-info">
+          <div class="tc-title">BCG-Matrix</div>
+          <div class="tc-desc">Portfolio-Analyse nach Marktwachstum und relativem Marktanteil. Question Marks, Stars, Cash Cows, Poor Dogs &mdash; Strategieempfehlungen.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 40 Min.</span>
+            <span class="tc-status">Strategie</span>
+          </div>
+        </div>
+        <a href="bcg-matrix.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- Unternehmensziele -->
+      <div class="topic-card">
+        <div class="tc-icon">&#127919;</div>
+        <div class="tc-info">
+          <div class="tc-title">Unternehmensziele</div>
+          <div class="tc-desc">Zielhierarchie, Zielbeziehungen (komplement&auml;r, konkurrierend, indifferent), SMART-Formel, &ouml;konomische und soziale Ziele.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 35 Min.</span>
+            <span class="tc-status">Grundlage</span>
+          </div>
+        </div>
+        <a href="unternehmensziele.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- F&uuml;hrungsstile -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128101;</div>
+        <div class="tc-info">
+          <div class="tc-title">F&uuml;hrungsstile</div>
+          <div class="tc-desc">Autorit&auml;rer, kooperativer und Laissez-faire-F&uuml;hrungsstil. F&uuml;hrungsmodelle (Eigenschaftstheorie, situative F&uuml;hrung, Managerial Grid).</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 55 Min.</span>
+            <span class="tc-status">Vertiefung</span>
+          </div>
+        </div>
+        <a href="fuehrungsstile.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- Risikomanagement -->
+      <div class="topic-card">
+        <div class="tc-icon">&#9888;&#65039;</div>
+        <div class="tc-info">
+          <div class="tc-title">Risikomanagement</div>
+          <div class="tc-desc">Risikoidentifikation, -analyse, -bewertung und -steuerung. Risikoarten, Risikomatrix, Risk-Map und Ma&szlig;nahmenkatalog.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 50 Min.</span>
+            <span class="tc-status">Vertiefung</span>
+          </div>
+        </div>
+        <a href="risikomanagement.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- Krisenmanagement -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128664;</div>
+        <div class="tc-info">
+          <div class="tc-title">Krisenmanagement</div>
+          <div class="tc-desc">Krisenphasen (potentielle, latente, akute Krise), Krisenfr&uuml;herkennung, Sanierungskonzepte und Turnaround-Management.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 40 Min.</span>
+            <span class="tc-status">Vertiefung</span>
+          </div>
+        </div>
+        <a href="krisenmanagement.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- Finanzierung -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128176;</div>
+        <div class="tc-info">
+          <div class="tc-title">Finanzierung</div>
+          <div class="tc-desc">Innen- und Au&szlig;enfinanzierung, Eigen- und Fremdfinanzierung, Kreditarten, Leasing, Factoring und Kapitalerh&ouml;hung.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 60 Min.</span>
+            <span class="tc-status">Schwerpunkt</span>
+          </div>
+        </div>
+        <a href="finanzierung.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- Investitionsrechnung -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128202;</div>
+        <div class="tc-info">
+          <div class="tc-title">Investitionsrechnung</div>
+          <div class="tc-desc">Statische Verfahren (Kostenvergleich, Gewinnvergleich, Rentabilit&auml;t, Amortisation) und dynamische Verfahren (Kapitalwert, Interner Zinsfu&szlig;).</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 55 Min.</span>
+            <span class="tc-status">Schwerpunkt</span>
+          </div>
+        </div>
+        <a href="investitionsrechnung.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- Unternehmenszusammenschl&uuml;sse -->
+      <div class="topic-card">
+        <div class="tc-icon">&#129309;</div>
+        <div class="tc-info">
+          <div class="tc-title">Unternehmenszusammenschl&uuml;sse</div>
+          <div class="tc-desc">Fusion, &Uuml;bernahme, Kooperation, Joint Venture, strategische Allianz. Horizontale, vertikale und diagonale Zusammenschl&uuml;sse.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 40 Min.</span>
+            <span class="tc-status">&Uuml;berblick</span>
+          </div>
+        </div>
+        <a href="unternehmenszusammen-schluesse.html" class="tc-btn">Lernen</a>
+      </div>
+
+      <!-- Businessplan -->
+      <div class="topic-card">
+        <div class="tc-icon">&#128221;</div>
+        <div class="tc-info">
+          <div class="tc-title">Businessplan</div>
+          <div class="tc-desc">Aufbau und Bestandteile eines Businessplans: Zusammenfassung, Unternehmensbeschreibung, Marktanalyse, Finanzplanung, Chancen und Risiken.</div>
+          <div class="tc-meta">
+            <span>&#9200; ca. 35 Min.</span>
+            <span class="tc-status">&Uuml;berblick</span>
+          </div>
+        </div>
+        <a href="businessplan.html" class="tc-btn">Lernen</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="../main.js"></script>
+</body>
+</html>

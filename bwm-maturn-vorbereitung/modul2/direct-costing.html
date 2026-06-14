@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direct Costing - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+        <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+        <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+        <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+      </svg>
+    </div>
+    <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+  </div>
+  <div class="sidebar-progress">
+    <div class="sidebar-progress-label">
+      <span>Gesamtfortschritt</span>
+      <span class="global-progress-text">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill global-progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="module-group" data-module="m1">
+      <button class="module-toggle"><span>Modul 1: Externe Unternehmensrechnung</span></button>
+      <div class="module-topics">
+        <a href="../modul1/index.html">Ubersicht</a>
+        <a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a>
+        <a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a>
+        <a href="../modul1/buchungen.html">Buchungen</a>
+        <a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a>
+        <a href="../modul1/abschreibungen.html">Abschreibungen</a>
+        <a href="../modul1/rueckstellungen.html">Ruckstellungen</a>
+        <a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a>
+        <a href="../modul1/kennzahlen.html">Kennzahlen</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m2">
+      <button class="module-toggle"><span>Modul 2: Kostenrechnung</span></button>
+      <div class="module-topics">
+        <a href="../modul2/index.html">Ubersicht</a>
+        <a href="../modul2/kostenrechnung.html">Kostenrechnung</a>
+        <a href="../modul2/break-even.html">Break-Even-Analyse</a>
+        <a href="../modul2/make-or-buy.html">Make or Buy</a>
+        <a href="../modul2/direct-costing.html">Direct Costing</a>
+        <a href="../modul2/engpaesse.html">Engpasse</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m3">
+      <button class="module-toggle"><span>Modul 3: Marketing &amp; Beschaffung</span></button>
+      <div class="module-topics">
+        <a href="../modul3/index.html">Ubersicht</a>
+        <a href="../modul3/marketing-mix.html">Marketing-Mix</a>
+        <a href="../modul3/marktforschung.html">Marktforschung</a>
+        <a href="../modul3/produktpolitik.html">Produktpolitik</a>
+        <a href="../modul3/preispolitik.html">Preispolitik</a>
+        <a href="../modul3/distributionspolitik.html">Distributionspolitik</a>
+        <a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a>
+        <a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a>
+        <a href="../modul3/lagerhaltung.html">Lagerhaltung</a>
+        <a href="../modul3/abc-analyse.html">ABC-Analyse</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m4">
+      <button class="module-toggle"><span>Modul 4: Organisation &amp; Rechtsformen</span></button>
+      <div class="module-topics">
+        <a href="../modul4/index.html">Ubersicht</a>
+        <a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a>
+        <a href="../modul4/ablauforganisation.html">Ablauforganisation</a>
+        <a href="../modul4/projektorganisation.html">Projektorganisation</a>
+        <a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a>
+        <a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m5">
+      <button class="module-toggle"><span>Modul 5: Unternehmensfuhrung</span></button>
+      <div class="module-topics">
+        <a href="../modul5/index.html">Ubersicht</a>
+        <a href="../modul5/managementprozess.html">Managementprozess</a>
+        <a href="../modul5/planung.html">Planung</a>
+        <a href="../modul5/bcg-matrix.html">BCG-Matrix</a>
+        <a href="../modul5/unternehmensziele.html">Unternehmensziele</a>
+        <a href="../modul5/fuehrungsstile.html">Fuhrungsstile</a>
+        <a href="../modul5/risikomanagement.html">Risikomanagement</a>
+        <a href="../modul5/krisenmanagement.html">Krisenmanagement</a>
+        <a href="../modul5/finanzierung.html">Finanzierung</a>
+        <a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a>
+        <a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlusse</a>
+        <a href="../modul5/businessplan.html">Businessplan</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m6">
+      <button class="module-toggle"><span>Modul 6: Recht</span></button>
+      <div class="module-topics">
+        <a href="../modul6/index.html">Ubersicht</a>
+        <a href="../modul6/recht-staat.html">Recht &amp; Staat</a>
+        <a href="../modul6/sachenrecht.html">Sachenrecht</a>
+        <a href="../modul6/schadenersatz.html">Schadenersatz</a>
+        <a href="../modul6/kaufvertrag.html">Kaufvertrag</a>
+        <a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a>
+        <a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a>
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="dark-toggle" onclick="toggleDarkMode()"><span>Dark Mode</span></button>
+  </div>
+</aside>
+<header class="mobile-header">
+  <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+  <span class="mh-title">BWM Maturavorbereitung</span>
+</header>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="main-content" data-page-id="m2_direct_costing">
+
+  <div class="breadcrumb">
+    <a href="../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    <a href="../modul2/index.html">Modul 2</a>
+    <span class="sep">/</span>
+    <span class="current">Direct Costing</span>
+  </div>
+
+  <div class="page-header">
+    <h1>Direct Costing (Teilkostenrechnung)</h1>
+    <p>Deckungsbeitragsrechnung, Fixkostendeckung, ein- und mehrstufiges Direct Costing sowie Bestimmung von Preisuntergrenzen.</p>
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Das Prinzip der Teilkostenrechnung verstehen und von der Vollkostenrechnung abgrenzen</li>
+          <li>Einstufiges und mehrstufiges Direct Costing anwenden</li>
+          <li>Deckungsbeitrage berechnen und interpretieren</li>
+          <li>Preisuntergrenzen (kurzfristig und langfristig) bestimmen</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 50 Min</span>
+        <span class="meta-stat"><span class="meta-stat-icon">📊</span> Mit DB-Rechnung</span>
+        <span class="meta-stat"><span class="meta-stat-icon">🎯</span> Vertiefung</span>
+      </div>
+    </div>
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span>Seitenfortschritt</span>
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="theorie">Theorie</button>
+    <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+    <button class="tab-btn" data-tab="uebungen">Ubungen</button>
+    <button class="tab-btn" data-tab="quiz">Quiz</button>
+    <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+  </nav>
+
+  <!-- TAB: Theorie -->
+  <section id="theorie" class="tab-content active">
+
+    <div class="content-section">
+      <h2>Was ist Direct Costing?</h2>
+      <p>Direct Costing (auch Teilkostenrechnung oder Deckungsbeitragsrechnung) ist ein Verfahren der Kostenrechnung, bei dem nur die <strong>variablen Kosten</strong> den Kostentragern zugerechnet werden. Die Fixkosten werden nicht auf die Produkte verteilt, sondern als Periodenkosten behandelt und vom gesamten Deckungsbeitrag abgezogen.</p>
+
+      <p>Im Gegensatz zur Vollkostenrechnung vermeidet das Direct Costing die Probleme der Gemeinkostenschlusselung. Es liefert bessere Entscheidungsgrundlagen fur:</p>
+      <ul>
+        <li>Preisuntergrenzenbestimmung</li>
+        <li>Produktionsprogrammplanung</li>
+        <li>Make-or-Buy-Entscheidungen</li>
+        <li>Eigenfertigung vs. Fremdbezug</li>
+      </ul>
+
+      <div class="merksatz-box">
+        <p><strong>Grundprinzip des Direct Costing:</strong><br>
+        Nur die variablen Kosten werden den Produkten zugerechnet.<br>
+        Die Fixkosten werden als Block vom Gesamtdeckungsbeitrag abgezogen.</p>
+      </div>
+
+      <h2>Deckungsbeitrag pro Einheit</h2>
+      <p>Der Deckungsbeitrag pro Einheit (Stuckdeckungsbeitrag, db) ist der Betrag, den jedes verkaufte Produkt zur Deckung der Fixkosten und zur Erzielung von Gewinn beitragt.</p>
+
+      <div class="formel-box">
+        <strong>Deckungsbeitrag pro Stuck:</strong> db = p - k<sub>v</sub><br>
+        <strong>Gesamtdeckungsbeitrag:</strong> DB = db x x = (p - k<sub>v</sub>) x x<br>
+        <strong>Betriebsergebnis (Gewinn):</strong> G = DB - K<sub>fix</sub>
+      </div>
+
+      <h2>Einstufiges Direct Costing</h2>
+      <p>Beim einstufigen Direct Costing (auch einfache Deckungsbeitragsrechnung) werden alle Fixkosten zusammengefasst und in einem Schritt vom Gesamtdeckungsbeitrag abgezogen. Diese Methode eignet sich fur Unternehmen mit einer einheitlichen Kostenstruktur und geringen fixen Kosten.</p>
+
+      <div class="formel-box">
+        <strong>Aufbau der einstufigen DB-Rechnung:</strong><br><br>
+        Umsatzerlose (p x x)<br>
+        - variable Kosten (k<sub>v</sub> x x)<br>
+        = <strong>Deckungsbeitrag I</strong><br>
+        - Fixkosten (gesamt)<br>
+        = <strong>Betriebsergebnis (Gewinn/Verlust)</strong>
+      </div>
+
+      <h2>Mehrstufiges Direct Costing</h2>
+      <p>Beim mehrstufigen Direct Costing (Fixkostendeckungsrechnung oder stufenweise Fixkostendeckung) werden die Fixkosten nach ihrer Zurechenbarkeit auf verschiedene Stufen aufgeteilt. Dies ermoglicht eine differenziertere Analyse der Rentabilitat von Produkten, Produktgruppen oder Bereichen.</p>
+
+      <p>Typische Stufen der Fixkostendeckung:</p>
+      <ul>
+        <li><strong>Stufe 1 - Produkt-Fixkosten:</strong> Fixkosten, die direkt einem bestimmten Produkt zugerechnet werden konnen (z.B. Produktentwicklung, spezielle Maschine)</li>
+        <li><strong>Stufe 2 - Produktgruppen-Fixkosten:</strong> Fixkosten, die einer Produktgruppe zugeordnet werden konnen (z.B. Abteilungsleitung)</li>
+        <li><strong>Stufe 3 - Bereichs-Fixkosten:</strong> Fixkosten, die einem Geschaftsbereich zugeordnet werden konnen (z.B. Bereichsleitung, Markenaufbau)</li>
+        <li><strong>Stufe 4 - Unternehmens-Fixkosten:</strong> Fixkosten, die dem Gesamtunternehmen zuzurechnen sind (z.B. Geschaftsfuhrung, Verwaltung)</li>
+      </ul>
+
+      <h3>Aufbau der mehrstufigen DB-Rechnung</h3>
+      <div class="formel-box">
+        Umsatzerlose<br>
+        - variable Kosten<br>
+        = <strong>Deckungsbeitrag I (DB I)</strong><br>
+        - produktfixe Kosten<br>
+        = <strong>Deckungsbeitrag II (DB II)</strong><br>
+        - produktgruppenfixe Kosten<br>
+        = <strong>Deckungsbeitrag III (DB III)</strong><br>
+        - bereichsfixe Kosten<br>
+        = <strong>Deckungsbeitrag IV (DB IV)</strong><br>
+        - unternehmensfixe Kosten<br>
+        = <strong>Betriebsergebnis</strong>
+      </div>
+
+      <h2>Preisuntergrenzen</h2>
+      <p>Die Preisuntergrenze ist der niedrigste Preis, zu dem ein Produkt noch angeboten werden kann, ohne dass bestimmte Nachteile entstehen. Man unterscheidet:</p>
+
+      <h3>Kurzfristige Preisuntergrenze</h3>
+      <p>Die kurzfristige Preisuntergrenze (auch absolute Preisuntergrenze) entspricht den <strong>variablen Kosten</strong> pro Stuck. Solange der Preis uber den variablen Kosten liegt, wird ein positiver Deckungsbeitrag erwirtschaftet, der zumindest einen Teil der Fixkosten deckt. Kurzfristig kann ein Produkt also unter den Selbstkosten, aber nicht unter den variablen Kosten verkauft werden.</p>
+
+      <div class="formel-box">
+        <strong>Kurzfristige Preisuntergrenze:</strong> p<sub>min, kurz</sub> = k<sub>v</sub>
+      </div>
+
+      <h3>Langfristige Preisuntergrenze</h3>
+      <p>Die langfristige Preisuntergrenze (auch relative Preisuntergrenze) entspricht den <strong>Selbstkosten</strong> (= variable Kosten + anteilige Fixkosten). Langfristig muss ein Produkt alle Kosten (variable + fixe) decken, sonst ist es nicht uberlebensfahig.</p>
+
+      <div class="formel-box">
+        <strong>Langfristige Preisuntergrenze:</strong> p<sub>min, lang</sub> = k<sub>v</sub> + K<sub>fix</sub>/x = Selbstkosten pro Stuck
+      </div>
+
+      <div class="warning-box">
+        <p><strong>Achtung:</strong> Die kurzfristige Preisuntergrenze darf nur temporar und aus spezifischen Grunden (z.B. Kapazitatsauslastung, Markteintritt, Abverkauf) genutzt werden. Auf Dauer muss der Preis uber der langfristigen Preisuntergrenze liegen.</p>
+      </div>
+
+      <h2>Grafische Darstellung: Deckungsbeitragsrechnung-Tabelle</h2>
+      <div class="svg-diagram">
+        <svg viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:Arial,sans-serif;">
+          <rect x="10" y="10" width="680" height="400" fill="none" stroke="#003E7E" stroke-width="2" rx="4"/>
+          <text x="350" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="#003E7E">Mehrstufige Deckungsbeitragsrechnung</text>
+
+          <!-- Tabellenkopf -->
+          <rect x="12" y="42" width="120" height="26" fill="#003E7E" rx="2"/>
+          <text x="72" y="59" text-anchor="middle" font-size="9" fill="white" font-weight="bold">Position</text>
+          <rect x="134" y="42" width="100" height="26" fill="#003E7E" rx="2"/>
+          <text x="184" y="59" text-anchor="middle" font-size="9" fill="white" font-weight="bold">Produkt A</text>
+          <rect x="236" y="42" width="100" height="26" fill="#003E7E" rx="2"/>
+          <text x="286" y="59" text-anchor="middle" font-size="9" fill="white" font-weight="bold">Produkt B</text>
+          <rect x="338" y="42" width="100" height="26" fill="#003E7E" rx="2"/>
+          <text x="388" y="59" text-anchor="middle" font-size="9" fill="white" font-weight="bold">Produkt C</text>
+          <rect x="440" y="42" width="90" height="26" fill="#003E7E" rx="2"/>
+          <text x="485" y="59" text-anchor="middle" font-size="9" fill="white" font-weight="bold">Gesamt</text>
+          <rect x="532" y="42" width="156" height="26" fill="#003E7E" rx="2"/>
+          <text x="610" y="59" text-anchor="middle" font-size="9" fill="white" font-weight="bold">Erlauterung</text>
+
+          <!-- Zeile 1: Umsatz -->
+          <rect x="12" y="70" width="120" height="24" fill="#E8F0FE"/>
+          <text x="16" y="86" font-size="9" fill="#1A1A2E">Umsatzerlose</text>
+          <rect x="134" y="70" width="100" height="24" fill="#E8F0FE"/><text x="184" y="86" text-anchor="middle" font-size="9">120.000</text>
+          <rect x="236" y="70" width="100" height="24" fill="#E8F0FE"/><text x="286" y="86" text-anchor="middle" font-size="9">180.000</text>
+          <rect x="338" y="70" width="100" height="24" fill="#E8F0FE"/><text x="388" y="86" text-anchor="middle" font-size="9">90.000</text>
+          <rect x="440" y="70" width="90" height="24" fill="#E8F0FE"/><text x="485" y="86" text-anchor="middle" font-size="9" font-weight="bold">390.000</text>
+          <rect x="532" y="70" width="156" height="24" fill="#E8F0FE"/><text x="610" y="86" text-anchor="middle" font-size="8" fill="#666">Menge x Preis</text>
+
+          <!-- Zeile 2: variable Kosten -->
+          <rect x="12" y="96" width="120" height="24" fill="white"/>
+          <text x="16" y="112" font-size="9" fill="#1A1A2E">- variable Kosten</text>
+          <rect x="134" y="96" width="100" height="24" fill="white"/><text x="184" y="112" text-anchor="middle" font-size="9">70.000</text>
+          <rect x="236" y="96" width="100" height="24" fill="white"/><text x="286" y="112" text-anchor="middle" font-size="9">100.000</text>
+          <rect x="338" y="96" width="100" height="24" fill="white"/><text x="388" y="112" text-anchor="middle" font-size="9">55.000</text>
+          <rect x="440" y="96" width="90" height="24" fill="white"/><text x="485" y="112" text-anchor="middle" font-size="9" font-weight="bold">225.000</text>
+          <rect x="532" y="96" width="156" height="24" fill="white"/><text x="610" y="112" text-anchor="middle" font-size="8" fill="#666">kv x Menge</text>
+
+          <!-- Zeile 3: DB I -->
+          <rect x="12" y="122" width="120" height="24" fill="#D4A017"/>
+          <text x="16" y="138" font-size="9" font-weight="bold" fill="white">= DB I</text>
+          <rect x="134" y="122" width="100" height="24" fill="#D4A017"/><text x="184" y="138" text-anchor="middle" font-size="9" font-weight="bold" fill="white">50.000</text>
+          <rect x="236" y="122" width="100" height="24" fill="#D4A017"/><text x="286" y="138" text-anchor="middle" font-size="9" font-weight="bold" fill="white">80.000</text>
+          <rect x="338" y="122" width="100" height="24" fill="#D4A017"/><text x="388" y="138" text-anchor="middle" font-size="9" font-weight="bold" fill="white">35.000</text>
+          <rect x="440" y="122" width="90" height="24" fill="#D4A017"/><text x="485" y="138" text-anchor="middle" font-size="9" font-weight="bold" fill="white">165.000</text>
+          <rect x="532" y="122" width="156" height="24" fill="#D4A017"/><text x="610" y="138" text-anchor="middle" font-size="8" fill="white">Deckungsbeitrag I</text>
+
+          <!-- Zeile 4: Produktfixkosten -->
+          <rect x="12" y="150" width="120" height="24" fill="#E8F0FE"/>
+          <text x="16" y="166" font-size="9" fill="#1A1A2E">- Produktfixkosten</text>
+          <rect x="134" y="150" width="100" height="24" fill="#E8F0FE"/><text x="184" y="166" text-anchor="middle" font-size="9">12.000</text>
+          <rect x="236" y="150" width="100" height="24" fill="#E8F0FE"/><text x="286" y="166" text-anchor="middle" font-size="9">15.000</text>
+          <rect x="338" y="150" width="100" height="24" fill="#E8F0FE"/><text x="388" y="166" text-anchor="middle" font-size="9">14.000</text>
+          <rect x="440" y="150" width="90" height="24" fill="#E8F0FE"/><text x="485" y="166" text-anchor="middle" font-size="9" font-weight="bold">41.000</text>
+          <rect x="532" y="150" width="156" height="24" fill="#E8F0FE"/><text x="610" y="166" text-anchor="middle" font-size="8" fill="#666">Produktspezifisch</text>
+
+          <!-- Zeile 5: DB II -->
+          <rect x="12" y="177" width="120" height="24" fill="#1A5BA8"/>
+          <text x="16" y="193" font-size="9" font-weight="bold" fill="white">= DB II</text>
+          <rect x="134" y="177" width="100" height="24" fill="#1A5BA8"/><text x="184" y="193" text-anchor="middle" font-size="9" font-weight="bold" fill="white">38.000</text>
+          <rect x="236" y="177" width="100" height="24" fill="#1A5BA8"/><text x="286" y="193" text-anchor="middle" font-size="9" font-weight="bold" fill="white">65.000</text>
+          <rect x="338" y="177" width="100" height="24" fill="#1A5BA8"/><text x="388" y="193" text-anchor="middle" font-size="9" font-weight="bold" fill="white">21.000</text>
+          <rect x="440" y="177" width="90" height="24" fill="#1A5BA8"/><text x="485" y="193" text-anchor="middle" font-size="9" font-weight="bold" fill="white">124.000</text>
+          <rect x="532" y="177" width="156" height="24" fill="#1A5BA8"/><text x="610" y="193" text-anchor="middle" font-size="8" fill="white">Deckungsbeitrag II</text>
+
+          <!-- Zeile 6: Unternehmensfixkosten -->
+          <rect x="12" y="205" width="120" height="24" fill="white"/>
+          <text x="16" y="221" font-size="9" fill="#1A1A2E">- Unternehmensfixk.</text>
+          <rect x="134" y="205" width="326" height="24" fill="white"/>
+          <rect x="440" y="205" width="90" height="24" fill="white"/><text x="485" y="221" text-anchor="middle" font-size="9" font-weight="bold">82.000</text>
+          <rect x="532" y="205" width="156" height="24" fill="white"/><text x="610" y="221" text-anchor="middle" font-size="8" fill="#666">GF, Verwaltung, Miete</text>
+
+          <!-- Zeile 7: BE -->
+          <rect x="12" y="233" width="120" height="26" fill="#D85A30"/>
+          <text x="16" y="251" font-size="9" font-weight="bold" fill="white">= Betriebsergebnis</text>
+          <rect x="134" y="233" width="326" height="26" fill="#D85A30"/>
+          <rect x="440" y="233" width="90" height="26" fill="#D85A30"/><text x="485" y="251" text-anchor="middle" font-size="10" font-weight="bold" fill="white">42.000</text>
+          <rect x="532" y="233" width="156" height="26" fill="#D85A30"/><text x="610" y="251" text-anchor="middle" font-size="8" fill="white">Gewinn</text>
+
+          <!-- Legende -->
+          <text x="20" y="280" font-size="10" fill="#003E7E" font-weight="bold">Interpretation:</text>
+          <text x="20" y="298" font-size="9" fill="#666">Alle drei Produkte tragen positiv zum Gesamtergebnis bei.</text>
+          <text x="20" y="314" font-size="9" fill="#666">Produkt B hat den hochsten DB II (65.000 Euro) und ist der wichtigste Gewinnbringer.</text>
+
+          <!-- Preisuntergrenzen Box -->
+          <rect x="20" y="332" width="320" height="70" fill="#E8F0FE" rx="4" stroke="#003E7E" stroke-width="1"/>
+          <text x="30" y="350" font-size="10" font-weight="bold" fill="#003E7E">Preisuntergrenzen</text>
+          <text x="30" y="366" font-size="9" fill="#1A1A2E">Kurzfristig (absolut): db = 0  →  p = kv</text>
+          <text x="30" y="382" font-size="9" fill="#1A1A2E">Langfristig (relativ): db deckt Fixkosten → p = kv + Kfix/x</text>
+
+          <rect x="360" y="332" width="310" height="70" fill="#E8F8F3" rx="4" stroke="#1D9E75" stroke-width="1"/>
+          <text x="370" y="350" font-size="10" font-weight="bold" fill="#1D9E75">Kurzfristige Entscheidung</text>
+          <text x="370" y="366" font-size="9" fill="#1A1A2E">Solange p > kv: Produktion lohnt sich kurzfristig</text>
+          <text x="370" y="382" font-size="9" fill="#1A1A2E">(Deckungsbeitrag hilft Fixkosten zu decken)</text>
+        </svg>
+        <div class="svg-caption">Abbildung: Mehrstufige Deckungsbeitragsrechnung mit Preisuntergrenzen</div>
+      </div>
+
+      <h2>Anwendungsbereiche des Direct Costing</h2>
+      <p>Das Direct Costing wird in vielen betrieblichen Entscheidungssituationen eingesetzt:</p>
+      <ul>
+        <li><strong>Sortimentsoptimierung:</strong> Produkte mit negativem Deckungsbeitrag sollten kurzfristig aus dem Sortiment genommen werden</li>
+        <li><strong>Preisentscheidungen:</strong> Bestimmung von Preisuntergrenzen bei Sonderangeboten oder Auftragen in Schwachlastzeiten</li>
+        <li><strong>Produktionsprogramm:</strong> Bei Engpassen werden Produkte mit dem hochsten Deckungsbeitrag pro Engpasseinheit bevorzugt</li>
+        <li><strong>Make-or-Buy:</strong> Vergleich der variablen Kosten der Eigenfertigung mit dem Bezugspreis</li>
+        <li><strong>Erfolgsanalyse:</strong> Aufdeckung von Problembereichen durch stufenweise Fixkostendeckung</li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- TAB: Beispiele -->
+  <section id="beispiele" class="tab-content">
+
+    <div class="content-section">
+      <h2>Beispiel 1: Einstufiges Direct Costing</h2>
+      <p>Ein Unternehmen produziert und verkauft 5.000 Stuck eines Produkts zu 85 Euro/Stuck. Die variablen Kosten betragen 52 Euro/Stuck, die Fixkosten belaufen sich auf 120.000 Euro. Erstelle eine einstufige DB-Rechnung und berechne das Betriebsergebnis.</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Position</th><th>Berechnung</th><th>Betrag</th></tr></thead>
+              <tbody>
+                <tr><td>Umsatzerlose</td><td>5.000 x 85</td><td>425.000,00</td></tr>
+                <tr><td>- Variable Kosten</td><td>5.000 x 52</td><td>260.000,00</td></tr>
+                <tr><td><strong>= Deckungsbeitrag</strong></td><td></td><td><strong>165.000,00</strong></td></tr>
+                <tr><td>- Fixkosten</td><td></td><td>120.000,00</td></tr>
+                <tr><td><strong>= Betriebsergebnis</strong></td><td></td><td><strong>45.000,00</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Das Unternehmen erwirtschaftet einen Gewinn von 45.000 Euro. Der Deckungsbeitrag pro Stuck betragt 85 - 52 = 33 Euro.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="content-section">
+      <h2>Beispiel 2: Mehrstufiges Direct Costing</h2>
+      <p>Ein Unternehmen hat drei Produkte mit folgenden Daten (Mengen: A=2.000, B=3.000, C=1.500):</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Produkt A</th><th>Produkt B</th><th>Produkt C</th></tr></thead>
+          <tbody>
+            <tr><td>Preis/Stuck</td><td>50,00</td><td>42,00</td><td>38,00</td></tr>
+            <tr><td>kv/Stuck</td><td>28,00</td><td>25,00</td><td>22,00</td></tr>
+            <tr><td>Produktfixkosten</td><td>18.000</td><td>22.000</td><td>12.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Die Unternehmensfixkosten betragen 48.000 Euro. Fuhre eine mehrstufige DB-Rechnung durch.</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Position</th><th>Produkt A</th><th>Produkt B</th><th>Produkt C</th><th>Gesamt</th></tr></thead>
+              <tbody>
+                <tr><td>Umsatz</td><td>100.000</td><td>126.000</td><td>57.000</td><td>283.000</td></tr>
+                <tr><td>- var. Kosten</td><td>56.000</td><td>75.000</td><td>33.000</td><td>164.000</td></tr>
+                <tr><td><strong>= DB I</strong></td><td><strong>44.000</strong></td><td><strong>51.000</strong></td><td><strong>24.000</strong></td><td><strong>119.000</strong></td></tr>
+                <tr><td>- Produktfixk.</td><td>18.000</td><td>22.000</td><td>12.000</td><td>52.000</td></tr>
+                <tr><td><strong>= DB II</strong></td><td><strong>26.000</strong></td><td><strong>29.000</strong></td><td><strong>12.000</strong></td><td><strong>67.000</strong></td></tr>
+                <tr><td>- Unternehmensfixk.</td><td></td><td></td><td></td><td>48.000</td></tr>
+                <tr><td><strong>= Betriebsergebnis</strong></td><td></td><td></td><td></td><td><strong>19.000</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Alle drei Produkte haben einen positiven DB II. Produkt B tragt am meisten zur Fixkostendeckung bei.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="content-section">
+      <h2>Beispiel 3: Preisuntergrenzen</h2>
+      <p>Ein Produkt hat variable Kosten von 36 Euro/Stuck. Die Fixkosten betragen 80.000 Euro pro Jahr. Die geplante Jahresproduktion liegt bei 4.000 Stuck. Berechne die kurzfristige und die langfristige Preisuntergrenze. Welcher Preis ist bei einem Sonderauftrag von 500 Stuck in einem schwachen Monat moglich?</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Kurzfristige Preisuntergrenze:</strong> p<sub>min,kurz</sub> = kv = <strong>36,00 Euro</strong></p>
+          <p><strong>Langfristige Preisuntergrenze:</strong></p>
+          <p>Selbstkosten pro Stuck = kv + Kfix/x = 36 + 80.000/4.000 = 36 + 20 = <strong>56,00 Euro</strong></p>
+
+          <p><strong>Sonderauftrag:</strong> In einem schwachen Monat sind Kapazitaten frei. Da die Fixkosten bereits durch die regulare Produktion gedeckt sind, muss der Sonderauftrag nur die variablen Kosten decken. Ein Preis von beispielsweise <strong>40 Euro/Stuck</strong> (uber kv, aber unter Selbstkosten) ware kurzfristig akzeptabel, da er einen DB von 4 Euro/Stuck (= 2.000 Euro insgesamt) bringt.</p>
+
+          <p><strong>Achtung:</strong> Solche Sonderangebote durfen nicht zur Regel werden, da sie langfristig nicht alle Kosten decken.</p>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- TAB: Ubungen -->
+  <section id="uebungen" class="tab-content">
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 1</span>
+        <span class="badge-easy">Leicht</span>
+      </div>
+      <p class="ex-text">Ein Produkt wird zu 65 Euro verkauft, kv = 38 Euro. Die Fixkosten betragen 45.000 Euro. Die Absatzmenge ist 2.000 Stuck. Berechne den DB, das Betriebsergebnis und den db pro Stuck.</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content"><strong>db = 27 Euro.</strong> DB = 2.000 x 27 = 54.000 Euro. Betriebsergebnis = 54.000 - 45.000 = <strong>9.000 Euro</strong>.</div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 2</span>
+        <span class="badge-medium">Mittel</span>
+      </div>
+      <p class="ex-text">Ein Unternehmen hat drei Produkte: A (Preis 90 Euro, kv 55 Euro, Menge 1.200), B (Preis 70 Euro, kv 42 Euro, Menge 2.500), C (Preis 45 Euro, kv 28 Euro, Menge 3.000). Produktfixkosten: A=15.000, B=20.000, C=25.000. Unternehmensfixkosten: 50.000. Erstelle eine mehrstufige DB-Rechnung.</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p>DB I: A = 1.200 x 35 = 42.000, B = 2.500 x 28 = 70.000, C = 3.000 x 17 = 51.000, Gesamt = 163.000</p>
+          <p>DB II: A = 42.000-15.000 = 27.000, B = 70.000-20.000 = 50.000, C = 51.000-25.000 = 26.000, Gesamt = 103.000</p>
+          <p><strong>BE = 103.000 - 50.000 = 53.000 Euro Gewinn</strong></p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 3</span>
+        <span class="badge-medium">Mittel</span>
+      </div>
+      <p class="ex-text">Ein Produkt hat kv = 24 Euro/Jahr. Fixkosten: 36.000 Euro. Produktion: 3.000 Stuck. Ein Kaufer bietet 20.000 Euro fur einen einmaligen Zusatzauftrag von 600 Stuck. Soll der Auftrag angenommen werden?</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <strong>Angebotener Preis:</strong> 20.000/600 = 33,33 Euro. <strong>kv = 24 Euro.</strong> DB = 600 x (33,33-24) = 600 x 9,33 = 5.600 Euro. Der DB ist positiv, also kurzfristig annehmen. Aber: Der Preis liegt unter den langfristigen Selbstkosten (24 + 36.000/3.000 = 36 Euro). Nur als einmaliger Zusatzauftrag sinnvoll.</div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 4</span>
+        <span class="badge-hard">Schwer</span>
+      </div>
+      <p class="ex-text">Ein Unternehmen hat folgende mehrstufige DB-Rechnung (in Euro):</p>
+      <p>Produkt 1: DB II = 45.000, Produkt 2: DB II = -8.000, Produkt 3: DB II = 32.000.<br>
+      Unternehmensfixkosten: 55.000 Euro. Produktfixkosten Produkt 2: 12.000 Euro (davon 4.000 Euro kurzfristig abbaubar).</p>
+      <p>Sollte Produkt 2 langfristig aus dem Sortiment genommen werden? Wie andert sich das Ergebnis?</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Aktuelles Ergebnis:</strong> DB II gesamt = 45.000 - 8.000 + 32.000 = 69.000. BE = 69.000 - 55.000 = 14.000 Euro.</p>
+          <p>Bei Streichung von Produkt 2: entfallt DB I (Produkt 2), aber auch die abbaubaren Produktfixkosten (4.000 Euro).</p>
+          <p>DB I von Produkt 2: Wir wissen DB II = DB I - Produktfixkosten, also DB I = -8.000 + 12.000 = 4.000 Euro.</p>
+          <p>Bei Streichung: entfallt DB I von 4.000, aber 4.000 Fixkosten werden eingespart → neutrale Auswirkung auf BE.</p>
+          <p>Die restlichen 8.000 Euro Produktfixkosten bleiben erhalten (nicht abbaubar).</p>
+          <p><strong>Fazit:</strong> Die Streichung andert das BE nicht. Andere Faktoren (Kapazitatsfreisetzung, Marktwirkung) sollten berucksichtigt werden.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 5</span>
+        <span class="badge-hard">Schwer</span>
+      </div>
+      <p class="ex-text">Ein Unternehmen hat Kapazitat fur 8.000 Stunden. Es werden zwei Produkte gefertigt:</p>
+      <p>A: db = 40 Euro, Zeitbedarf = 2 h/Stuck, max. Absatz = 2.500 Stuck<br>
+      B: db = 55 Euro, Zeitbedarf = 4 h/Stuck, max. Absatz = 1.800 Stuck</p>
+      <p>Fixkosten: 95.000 Euro. Bestimme das optimale Produktionsprogramm und das Betriebsergebnis.</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Relativer DB pro Engpasseinheit:</strong><br>
+          A: 40 / 2 = <strong>20 Euro/h</strong><br>
+          B: 55 / 4 = <strong>13,75 Euro/h</strong></p>
+          <p>A hat den hoheren relativen DB, also zuerst A produzieren:</p>
+          <p>A: 2.500 x 2 = 5.000 h → DB = 2.500 x 40 = 100.000 Euro<br>
+          Restkapazitat: 8.000 - 5.000 = 3.000 h → B: 3.000 / 4 = 750 Stuck<br>
+          DB B = 750 x 55 = 41.250 Euro</p>
+          <p>Gesamt DB = 141.250 Euro. <strong>BE = 141.250 - 95.000 = 46.250 Euro</strong></p>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- TAB: Quiz -->
+  <section id="quiz" class="tab-content">
+    <div class="quiz-section">
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB: Flashcards -->
+  <section id="flashcards" class="tab-content">
+    <div class="flashcards-section">
+      <div class="flashcard-controls">
+        <button onclick="prevCard()">Zuruck</button>
+        <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+        <button onclick="nextCard()">Weiter</button>
+        <button onclick="shuffleCards()">Mischen</button>
+      </div>
+      <div class="flashcard-container" id="flashcard-container"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="../main.js"></script>
+<script>
+const quizData = [
+  {
+    question: 'Was ist das Grundprinzip des Direct Costing?',
+    options: ['Alle Kosten werden auf die Produkte verteilt', 'Nur die variablen Kosten werden den Produkten zugerechnet', 'Nur die Fixkosten werden den Produkten zugerechnet', 'Es werden gar keine Kosten zugerechnet'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Beim Direct Costing werden nur die variablen Kosten den Kostentragern zugerechnet. Fixkosten werden als Periodenkosten behandelt.'
+  },
+  {
+    question: 'Die kurzfristige Preisuntergrenze entspricht...',
+    options: ['...den Selbstkosten', '...den Fixkosten pro Stuck', '...den variablen Kosten pro Stuck', '...dem Marktpreis'],
+    answer: 2,
+    type: 'single',
+    explanation: 'Die kurzfristige (absolute) Preisuntergrenze sind die variablen Kosten. Jeder Preis daruber bringt einen positiven Deckungsbeitrag.'
+  },
+  {
+    question: 'Die langfristige Preisuntergrenze entspricht den Selbstkosten (variable + fixe Kosten pro Stuck).',
+    options: ['Richtig', 'Falsch'],
+    answer: 0,
+    type: 'truefalse',
+    explanation: 'Langfristig muss ein Produkt alle Kosten decken, also kv + Kfix/x = Selbstkosten pro Stuck.'
+  },
+  {
+    question: 'Beim mehrstufigen Direct Costing werden die Fixkosten...',
+    options: ['...auf alle Produkte gleich verteilt', '...nach ihrer Zurechenbarkeit auf verschiedene Stufen aufgeteilt', '...nicht berucksichtigt', '...den variablen Kosten zugeschlagen'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Im mehrstufigen DC werden Fixkosten nach ihrer Zurechenbarkeit gestaffelt (Produkt-, Produktgruppen-, Bereichs-, Unternehmensfixkosten).'
+  },
+  {
+    question: 'Welche Aussage zum Deckungsbeitrag ist richtig?',
+    options: ['Der DB ist der Gewinn des Unternehmens', 'Der DB ist der Betrag, der zur Deckung der Fixkosten und zur Gewinnerzielung beitragt', 'Der DB entspricht den variablen Kosten', 'Der DB ist immer positiv'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Der Deckungsbeitrag (Umsatz - variable Kosten) tragt zuerst zur Deckung der Fixkosten bei, daruber hinaus erzielt er Gewinn.'
+  },
+  {
+    question: 'Ein Produkt hat db = 15 Euro und die Fixkosten betragen 60.000 Euro. Welche Menge ist fur den Break-Even notig?',
+    options: ['2.000 Stuck', '4.000 Stuck', '6.000 Stuck', '8.000 Stuck'],
+    answer: 1,
+    type: 'single',
+    explanation: 'xBEP = Kfix / db = 60.000 / 15 = 4.000 Stuck.'
+  },
+  {
+    question: 'Wann sollte ein Produkt kurzfristig aus dem Sortiment genommen werden?',
+    options: ['Wenn der DB II negativ ist', 'Wenn der DB I negativ ist', 'Wenn die Selbstkosten uber dem Marktpreis liegen', 'Wenn die Fixkosten zu hoch sind'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Ein negativer DB I (Umsatz < variable Kosten) bedeutet, dass das Produkt nicht einmal seine variablen Kosten deckt. Es sollte sofort aus dem Sortiment genommen werden.'
+  },
+  {
+    question: 'Was versteht man unter produktfixen Kosten?',
+    options: ['Kosten, die proportional zur Produktionsmenge sind', 'Fixkosten, die direkt einem bestimmten Produkt zugerechnet werden konnen', 'Fixkosten der Produktion insgesamt', 'Variable Kosten, die fix geworden sind'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Produktfixe Kosten sind Fixkosten, die einem bestimmten Produkt direkt zuordenbar sind, z.B. eine produktspezifische Maschine.'
+  },
+  {
+    question: 'Die Formel fur den Deckungsbeitrag pro Stuck lautet:',
+    options: ['p x kv', 'p - kv', 'p + kv', 'p / kv'],
+    answer: 1,
+    type: 'single',
+    explanation: 'db = p - kv (Verkaufspreis minus variable Kosten pro Stuck).'
+  },
+  {
+    question: 'Ein Sonderauftrag zu einem Preis unter den Selbstkosten, aber uber den variablen Kosten...',
+    options: ['...sollte immer abgelehnt werden', '...kann kurzfristig angenommen werden, wenn Kapazitaten frei sind', '...ist ein Verlustgeschaft', '...widerspricht dem Direct-Costing-Prinzip'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Solange der Preis uber den variablen Kosten liegt, wird ein positiver DB erwirtschaftet. Bei freien Kapazitaten kann ein solcher Auftrag kurzfristig angenommen werden.'
+  }
+];
+
+const flashcards = [
+  { term: 'Direct Costing (Teilkostenrechnung)', definition: 'Kostenrechnungsverfahren, bei dem nur variable Kosten den Kostentragern zugerechnet werden', example: 'Fixkosten werden als Periodenkosten vom Gesamt-DB abgezogen' },
+  { term: 'Deckungsbeitrag (DB)', definition: 'Differenz zwischen Umsatz und variablen Kosten. Dient zur Deckung der Fixkosten und Gewinnerzielung', example: 'DB = (p - kv) x x' },
+  { term: 'Deckungsbeitrag pro Stuck (db)', definition: 'Betrag, den jedes verkaufte Stuck zur Deckung der Fixkosten beitragt', example: 'db = p - kv = 80 - 50 = 30 Euro' },
+  { term: 'Einstufiges Direct Costing', definition: 'Alle Fixkosten werden in einem Schritt vom Gesamtdeckungsbeitrag abgezogen', example: 'Umsatz - var. Kosten = DB I - Fixkosten = Betriebsergebnis' },
+  { term: 'Mehrstufiges Direct Costing', definition: 'Fixkosten werden nach Zurechenbarkeit auf Produkt-/Bereichs-/Unternehmensebene gestaffelt abgezogen', example: 'DB I - Produktfixk. = DB II - Bereichsfixk. = DB III - Unternehmensfixk. = BE' },
+  { term: 'Kurzfristige Preisuntergrenze', definition: 'Niedrigster Preis, der kurzfristig akzeptiert werden kann = variable Kosten pro Stuck', example: 'p_min_kurz = kv. Preis darunter = negativer DB' },
+  { term: 'Langfristige Preisuntergrenze', definition: 'Preis, bei dem langfristig alle Kosten gedeckt sind = Selbstkosten pro Stuck', example: 'p_min_lang = kv + Kfix/x. Preis darunter = Verlust auf Dauer' },
+  { term: 'Produktfixkosten', definition: 'Fixkosten, die direkt einem bestimmten Produkt zugerechnet werden konnen', example: 'Spezielle Maschine, Produktentwicklung, Produktmanager' }
+];
+</script>
+</body>
+</html>

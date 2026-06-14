@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilanzanalyse - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group" data-module="m1">
+        <button class="module-toggle" data-target="m1-topics"><span>Modul 1: Rechnungswesen</span></button>
+        <ul class="module-topics" id="m1-topics">
+          <li><a href="index.html">Modul 1 Übersicht</a></li>
+          <li><a href="bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="buchungen.html">Buchungen</a></li>
+          <li><a href="forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="rueckstellungen.html">Rückstellungen</a></li>
+          <li><a href="bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m2">
+        <button class="module-toggle" data-target="m2-topics"><span>Modul 2: Kostenrechnung</span></button>
+        <ul class="module-topics" id="m2-topics">
+          <li><a href="../modul2/index.html">Modul 2 Übersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engpässe</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m3">
+        <button class="module-toggle" data-target="m3-topics"><span>Modul 3: Marketing &amp; Beschaffung</span></button>
+        <ul class="module-topics" id="m3-topics">
+          <li><a href="../modul3/index.html">Modul 3 Übersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m4">
+        <button class="module-toggle" data-target="m4-topics"><span>Modul 4: Organisation &amp; Rechtsformen</span></button>
+        <ul class="module-topics" id="m4-topics">
+          <li><a href="../modul4/index.html">Modul 4 Übersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m5">
+        <button class="module-toggle" data-target="m5-topics"><span>Modul 5: Unternehmensführung</span></button>
+        <ul class="module-topics" id="m5-topics">
+          <li><a href="../modul5/index.html">Modul 5 Übersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">Führungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m6">
+        <button class="module-toggle" data-target="m6-topics"><span>Modul 6: Recht</span></button>
+        <ul class="module-topics" id="m6-topics">
+          <li><a href="../modul6/index.html">Modul 6 Übersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Menü öffnen">
+      <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m1_bilanzanalyse">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">/</span>
+      <a href="index.html">Modul 1</a>
+      <span class="sep">/</span>
+      <span class="current">Bilanzanalyse</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Bilanzanalyse</h1>
+
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Die <strong>horizontale und vertikale Bilanzanalyse</strong> durchführen und interpretieren können</li>
+            <li>Eine <strong>Strukturbilanz</strong> erstellen und die Vermögens- und Kapitalstruktur analysieren</li>
+            <li><strong>Benchmarking</strong> und Zeitvergleiche zur Beurteilung der Unternehmensentwicklung anwenden</li>
+            <li><strong>Warnsignale</strong> in Bilanzen erkennen (Überschuldung, Fristeninkongruenz)</li>
+            <li>Die Aussagekraft und <strong>Grenzen der Bilanzanalyse</strong> kritisch beurteilen</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱️</span> ca. 50 Minuten</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 10 Quiz-Fragen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Lernkarten</span>
+        </div>
+      </div>
+
+      <div class="page-progress">
+        <div class="page-progress-label">
+          <span>Seitenfortschritt</span>
+          <span id="pageProgressText">Noch nicht bearbeitet</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="theorie">Theorie</button>
+        <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+        <button class="tab-btn" data-tab="formeln">Formeln &amp; Methoden</button>
+        <button class="tab-btn" data-tab="uebungen">Übungen</button>
+        <button class="tab-btn" data-tab="quiz">Quiz</button>
+        <button class="tab-btn" data-tab="lernkarten">Lernkarten</button>
+        <button class="tab-btn" data-tab="zusammenfassung">Zusammenfassung</button>
+      </div>
+    </div>
+
+    <!-- THEORIE -->
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Grundlagen der Bilanzanalyse</h2>
+
+        <p>Die <strong>Bilanzanalyse</strong> (auch Jahresabschlussanalyse) ist die systematische Untersuchung des Jahresabschlusses eines Unternehmens, um dessen <strong>wirtschaftliche Lage</strong> zu beurteilen. Sie umfasst die Analyse der <strong>Vermögenslage</strong> (Aktiva), der <strong>Kapitalstruktur</strong> (Passiva), der <strong>Ertragslage</strong> (GuV) und der <strong>finanziellen Stabilität</strong>. Sie dient sowohl der internen Steuerung als auch externen Stakeholdern wie Banken, Investoren und Lieferanten.</p>
+
+        <h3>Horizontale Bilanzanalyse</h3>
+        <p>Die <strong>horizontale Bilanzanalyse</strong> (auch <strong>Zeitvergleich</strong>) untersucht die <strong>Entwicklung der Bilanzpositionen über mehrere Perioden</strong>. Sie zeigt Trends und Veränderungen auf und ermöglicht Rückschlüsse auf die Dynamik des Unternehmens. Typische Fragen sind:</p>
+        <ul>
+          <li>Wie hat sich die Bilanzsumme entwickelt (Wachstum oder Schrumpfung)?</li>
+          <li>Steigt das Anlagevermögen starker als das Umlaufvermögen?</li>
+          <li>Wie entwickelt sich der Jahresüberschuss im Zeitverlauf?</li>
+          <li>Verandert sich die Kapitalstruktur?</li>
+        </ul>
+
+        <div class="formel-box">
+          <p><strong>Veränderung in %:</strong></p>
+          <p>Veränderung = (Wert<sub>t</sub> - Wert<sub>t-1</sub>) / Wert<sub>t-1</sub> × 100</p>
+        </div>
+
+        <h3>Vertikale Bilanzanalyse</h3>
+        <p>Die <strong>vertikale Bilanzanalyse</strong> (auch <strong>Strukturanalyse</strong>) setzt jede Bilanzposition in <strong>Relation zur Bilanzsumme</strong> oder zu einer anderen Bezugsgroße. Sie zeigt die <strong>Zusammensetzung</strong> von Vermögen und Kapital.</p>
+
+        <p><strong>Vermögensstruktur (Aktivseite):</strong></p>
+        <ul>
+          <li><strong>Anlagenintensität:</strong> Anteil des Anlagevermögens an der Bilanzsumme. Hohe Werte (>60%) deuten auf eine kapitalintensive Produktion hin (z. B. Industrie).</li>
+          <li><strong>Umlaufintensität:</strong> Anteil des Umlaufvermögens. Hohe Werte (>50%) sind typisch für Handelsbetriebe.</li>
+        </ul>
+
+        <p><strong>Kapitalstruktur (Passivseite):</strong></p>
+        <ul>
+          <li><strong>Eigenkapitalquote:</strong> Anteil des Eigenkapitals an der Bilanzsumme (Soll: mindestens 30%).</li>
+          <li><strong>Fremdkapitalquote:</strong> Anteil des Fremdkapitals (Rückstellungen + Verbindlichkeiten).</li>
+          <li><strong>Verschuldungsgrad:</strong> Verhältnis von Fremdkapital zu Eigenkapital (Soll: maximal 200%).</li>
+        </ul>
+
+        <h3>SVG: Bilanzstruktur-Diagramm</h3>
+        <div class="svg-diagram">
+          <svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:Arial,sans-serif;">
+            <!-- Title -->
+            <text x="340" y="25" text-anchor="middle" font-weight="bold" font-size="14" fill="#003E7E">Bilanzstruktur — TechAustria GmbH 2024</text>
+
+            <!-- Aktivseite -->
+            <text x="170" y="55" text-anchor="middle" font-weight="bold" font-size="13" fill="#003E7E">AKTIVA (Vermogen)</text>
+            <rect x="30" y="65" width="280" height="250" rx="6" fill="none" stroke="#003E7E" stroke-width="2"/>
+
+            <!-- AV stacked bar -->
+            <rect x="30" y="65" width="280" height="40" fill="#1A5BA8" rx="4"/>
+            <text x="170" y="75" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Immaterielles AV</text>
+            <text x="170" y="90" text-anchor="middle" fill="#fff" font-size="9">Patente, Lizenzen — 80.000 € (2,9%)</text>
+
+            <rect x="30" y="105" width="280" height="70" fill="#003E7E"/>
+            <text x="170" y="125" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Materielles Anlagevermogen</text>
+            <text x="170" y="142" text-anchor="middle" fill="#fff" font-size="9">Grundstucke, Gebaude, Maschinen, BGA</text>
+            <text x="170" y="158" text-anchor="middle" fill="#fff" font-size="9">1.370.000 € (48,9%)</text>
+
+            <rect x="30" y="175" width="280" height="30" fill="#6AACF0"/>
+            <text x="170" y="190" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Finanzanlagen — 150.000 € (5,4%)</text>
+
+            <!-- UV stacked bar -->
+            <rect x="30" y="212" width="280" height="25" fill="#D4A017"/>
+            <text x="170" y="228" text-anchor="middle" fill="#fff" font-size="9">Vorrate — 400.000 € (14,3%)</text>
+
+            <rect x="30" y="237" width="280" height="22" fill="#EF9F27"/>
+            <text x="170" y="252" text-anchor="middle" fill="#fff" font-size="9">Forderungen — 520.000 € (18,6%)</text>
+
+            <rect x="30" y="259" width="280" height="20" fill="#F0C040" rx="4"/>
+            <text x="170" y="273" text-anchor="middle" fill="#333" font-size="9">Kasse &amp; Bank — 280.000 € (10,0%)</text>
+
+            <!-- ARAP -->
+            <rect x="30" y="286" width="280" height="15" fill="#E8EDF4" rx="4"/>
+            <text x="170" y="297" text-anchor="middle" fill="#333" font-size="8">ARAP — 0 € (0%)</text>
+
+            <!-- Summe Aktiva label -->
+            <rect x="140" y="308" width="160" height="22" rx="11" fill="#003E7E"/>
+            <text x="220" y="323" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Summe: 2.800.000 €</text>
+
+            <!-- Passivseite -->
+            <text x="510" y="55" text-anchor="middle" font-weight="bold" font-size="13" fill="#1D9E75">PASSIVA (Kapital)</text>
+            <rect x="370" y="65" width="280" height="250" rx="6" fill="none" stroke="#1D9E75" stroke-width="2"/>
+
+            <!-- EK stacked bar -->
+            <rect x="370" y="65" width="280" height="45" fill="#1D9E75"/>
+            <text x="510" y="80" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Eigenkapital</text>
+            <text x="510" y="97" text-anchor="middle" fill="#fff" font-size="9">Gezeichnetes Kapital 500.000 + Rucklagen 300.000</text>
+
+            <!-- RS -->
+            <rect x="370" y="110" width="280" height="35" fill="#2ECC71" rx="4"/>
+            <text x="510" y="125" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Ruckstellungen — 250.000 € (8,9%)</text>
+
+            <!-- VB -->
+            <rect x="370" y="152" width="280" height="50" fill="#D85A30"/>
+            <text x="510" y="170" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Verbindlichkeiten</text>
+            <text x="510" y="188" text-anchor="middle" fill="#fff" font-size="9">Bank: 900.000 + LuL: 480.000 + Sonst: 120.000</text>
+
+            <!-- PRAP -->
+            <rect x="370" y="209" width="280" height="15" fill="#E8EDF4" rx="4"/>
+            <text x="510" y="220" text-anchor="middle" fill="#333" font-size="8">PRAP — 0 € (0%)</text>
+
+            <!-- Summary labels -->
+            <text x="510" y="250" text-anchor="middle" font-size="10" fill="#1D9E75" font-weight="bold">EK-Quote: 28,6% | FK-Quote: 71,4%</text>
+            <text x="510" y="270" text-anchor="middle" font-size="10" fill="#D85A30" font-weight="bold">Verschuldungsgrad: 250%</text>
+
+            <!-- Summe Passiva label -->
+            <rect x="480" y="308" width="160" height="22" rx="11" fill="#1D9E75"/>
+            <text x="560" y="323" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Summe: 2.800.000 €</text>
+          </svg>
+          <div class="svg-caption">Abbildung: Vertikale Bilanzstruktur der TechAustria GmbH — Vermögens- und Kapitalzusammensetzung im Uberblick.</div>
+        </div>
+
+        <h3>Kennzahlensysteme</h3>
+        <p>Die Bilanzanalyse verwendet typischerweise ein <strong>Kennzahlensystem</strong>, das die Ergebnisse strukturiert darstellt (siehe auch Kapitel "Kennzahlen"):</p>
+        <ul>
+          <li><strong>Kapitalstruktur-Kennzahlen:</strong> EK-Quote, FK-Quote, Verschuldungsgrad</li>
+          <li><strong>Vermögensstruktur-Kennzahlen:</strong> Anlagenintensität, Umlaufintensität</li>
+          <li><strong>Liquiditatskennzahlen:</strong> Liquidität 1., 2. und 3. Grades</li>
+          <li><strong>Rentabilitätskennzahlen:</strong> EK-Rentabilität, GK-Rentabilität, Umsatzrentabilität</li>
+          <li><strong>Deckungskennzahlen:</strong> Anlagendeckung 1 und 2</li>
+        </ul>
+
+        <h3>Benchmarking</h3>
+        <p><strong>Benchmarking</strong> in der Bilanzanalyse bedeutet den Vergleich der eigenen Kennzahlen mit:</p>
+        <ul>
+          <li><strong>Branchendurchschnitten:</strong> Wie schneidet das Unternehmen im Vergleich zur Branche ab?</li>
+          <li><strong>Wettbewerbern:</strong> Direkter Vergleich mit Konkurrenzunternehmen.</li>
+          <li><strong>Vorjahreswerten:</strong> Zeitvergleich (horizontal).</li>
+          <li><strong>Planwerten:</strong> Abweichungsanalyse zwischen Ist und Budget/Plan.</li>
+        </ul>
+
+        <h3>Warnsignale in der Bilanzanalyse</h3>
+        <p>Folgende <strong>Warnsignale</strong> deuten auf eine kritische wirtschaftliche Lage hin:</p>
+        <ul>
+          <li><strong>EK-Quote unter 20%:</strong> Hohe Verschuldung, geringe Haftungsbasis.</li>
+          <li><strong>Verschuldungsgrad über 200%:</strong> Ubermaßige Fremdfinanzierung.</li>
+          <li><strong>Anlagendeckung 1 unter 100%:</strong> Goldenes Bilanzregel verletzt: Langfristiges Vermögen ist nicht durch langfristiges Kapital gedeckt.</li>
+          <li><strong>Liquidität 2 unter 100%:</strong> Kurzfristige Verbindlichkeiten können nicht aus kurzfristigen Forderungen und liquiden Mitteln bedient werden.</li>
+          <li><strong>Sinkende Umsatzrentabilität:</strong> Hinweis auf Ertragsprobleme.</li>
+        </ul>
+
+        <div class="warning-box">
+          <p><strong>Grenzen der Bilanzanalyse:</strong> Bilanzen basieren auf Stichtagswerten, sind vergangenheitsorientiert und durch Bilanzpolitik beeinflusst (Bewertungsspielraume). Die Analyse allein reicht nicht fur eine vollständige Unternehmensbeurteilung — sie muss durch weitere Informationen (Marktlage, Managementqualität) ergänzt werden.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- BEISPIELE -->
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Beispiele</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 1: Vertikale Bilanzanalyse</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die Bilanz der TechAustria GmbH zeigt: AV 1.600.000 €, UV 1.200.000 €, Bilanzsumme 2.800.000 €.</p>
+            <p><strong>Aufgabe:</strong> Berechne die Anlagenintensität und die Umlaufintensität.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Anlagenintensität:</strong> 1.600.000 / 2.800.000 × 100 = <strong>57,1%</strong></p>
+              <p><strong>Umlaufintensität:</strong> 1.200.000 / 2.800.000 × 100 = <strong>42,9%</strong></p>
+              <p><em>Interpretation: Die TechAustria ist ein Industrieunternehmen mit einem hohen Anteil an Anlagevermögen (57%). Das ist typisch für produzierende Unternehmen.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 2: Horizontale Bilanzanalyse</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH hatte 2023 eine Bilanzsumme von 2.500.000 €, 2024 von 2.800.000 €. Das Eigenkapital stieg von 700.000 € auf 800.000 €, die Verbindlichkeiten von 1.550.000 € auf 1.750.000 €.</p>
+            <p><strong>Aufgabe:</strong> Fuhre eine horizontale Analyse durch (Veränderung in %). Welche Trends sind erkennbar?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Veränderungen 2023 → 2024:</strong></p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Position</th><th>2023</th><th>2024</th><th>Veränderung</th></tr></thead>
+                  <tbody>
+                    <tr><td>Bilanzsumme</td><td>2.500.000 €</td><td>2.800.000 €</td><td>+12,0%</td></tr>
+                    <tr><td>Eigenkapital</td><td>700.000 €</td><td>800.000 €</td><td>+14,3%</td></tr>
+                    <tr><td>Verbindlichkeiten</td><td>1.550.000 €</td><td>1.750.000 €</td><td>+12,9%</td></tr>
+                    <tr><td>Rückstellungen</td><td>250.000 €</td><td>250.000 €</td><td>0%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Trends:</strong> Das Unternehmen wächst (Bilanzsumme +12%). Das Eigenkapital wächst überproportional (+14,3%), was auf eine Verbesserung der Kapitalstruktur hindeutet. Die Verbindlichkeiten steigen etwa im gleichen Maße wie die Bilanzsumme.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 3: Warnsignale identifizieren</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen hat folgende Bilanzkennzahlen für 2024:</p>
+            <ul>
+              <li>EK-Quote: 12%</li>
+              <li>Verschuldungsgrad: 733%</li>
+              <li>Anlagendeckung 1: 35%</li>
+              <li>Liquidität 2: 60%</li>
+              <li>Umsatzrentabilität: 1,2% (Vorjahr: 3,5%)</li>
+            </ul>
+            <p><strong>Aufgabe:</strong> Beurteile die wirtschaftliche Lage des Unternehmens. Welche Warnsignale erkennst du?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Kritische Warnsignale:</strong></p>
+              <ol>
+                <li><strong>EK-Quote 12%</strong> (deutlich unter 30%): Das Unternehmen ist extrem dünn kapitalisiert. Schon geringe Verluste können zur Überschuldung führen.</li>
+                <li><strong>Verschuldungsgrad 733%</strong> (weit über 200%): Die Verschuldung ist extrem hoch. Das Unternehmen ist stark von Fremdkapitalgebern abhängig.</li>
+                <li><strong>Anlagendeckung 1 mit 35%</strong> (unter 100%): Das langfristige Vermögen ist nicht durch Eigenkapital gedeckt. Die goldene Bilanzregel wird massiv verletzt.</li>
+                <li><strong>Liquidität 2 mit 60%</strong> (unter 100%): Kurzfristige Zahlungsverpflichtungen können nicht gedeckt werden. Es droht Zahlungsunfähigkeit.</li>
+                <li><strong>Umsatzrentabilität rückläufig</strong> (von 3,5% auf 1,2%): Die Ertragskraft sinkt dramatisch.</li>
+              </ol>
+              <p><strong>Gesamturteil:</strong> Das Unternehmen befindet sich in einer <strong>ernsten wirtschaftlichen Krise</strong> und benötigt dringend Kapitalmaßnahmen (Eigenkapitalzufuhr, Restrukturierung).</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- FORMELN -->
+    <div class="tab-content" id="formeln">
+      <section class="content-section">
+        <h2>Formeln und Methoden</h2>
+
+        <div class="formel-box">
+          <p><strong>Anlagenintensität:</strong></p>
+          <p>AV / Bilanzsumme × 100</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Umlaufintensität:</strong></p>
+          <p>UV / Bilanzsumme × 100</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Horizontale Veränderung:</strong></p>
+          <p>((Wert<sub>t</sub> - Wert<sub>t-1</sub>) / Wert<sub>t-1</sub>) × 100</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Eigenkapitalquote:</strong></p>
+          <p>EK / Gesamtkapital × 100 (Norm: ≥ 30%)</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Fremdkapitalquote:</strong></p>
+          <p>FK / Gesamtkapital × 100 (Norm: ≤ 70%)</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Verschuldungsgrad:</strong></p>
+          <p>FK / EK × 100 (Norm: ≤ 200%)</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Goldene Bilanzregel:</strong></p>
+          <p>Anlagendeckung 1 = EK / AV × 100 ≥ 100%</p>
+          <p>Anlagendeckung 2 = (EK + langfr. FK) / AV × 100 > 100%</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Liquiditatskennzahlen (Überblick):</strong></p>
+          <p>Liquidität 1 = Flüssige Mittel / kfr. Verbindlichkeiten (10-30%)</p>
+          <p>Liquidität 2 = (Fl. Mittel + Forderungen) / kfr. VB (~100%)</p>
+          <p>Liquidität 3 = UV / kfr. Verbindlichkeiten (150-200%)</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ÜBUNGEN -->
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Was ist der Unterschied zwischen horizontaler und vertikaler Bilanzanalyse?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Horizontale Bilanzanalyse:</strong> Vergleicht Positionen über mehrere Jahre (Zeitvergleich). Zeigt Veränderungen und Trends.</p>
+              <p><strong>Vertikale Bilanzanalyse:</strong> Setzt Positionen in Relation zur Bilanzsumme (Strukturanalyse). Zeigt die Zusammensetzung von Vermögen und Kapital zu einem Zeitpunkt.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen hat eine Bilanzsumme von 5.000.000 €, das Eigenkapital beträgt 1.200.000 €. Berechne die EK-Quote und die FK-Quote.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>EK-Quote:</strong> 1.200.000 / 5.000.000 × 100 = <strong>24%</strong></p>
+              <p><strong>FK-Quote:</strong> (5.000.000 - 1.200.000) / 5.000.000 × 100 = <strong>76%</strong></p>
+              <p><em>Die EK-Quote liegt unter dem Richtwert von 30% — die Kapitalstruktur ist verbesserungswürdig.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Unternehmen hat folgende Werte: AV 3.000.000 €, UV 2.000.000 €, EK 1.500.000 €, langfr. FK 1.800.000 €.</p>
+            <p>Berechne die Anlagendeckung 1 und 2. Ist die goldene Bilanzregel eingehalten?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Anlagendeckung 1:</strong> 1.500.000 / 3.000.000 × 100 = <strong>50%</strong> → Regel verletzt (soll ≥ 100%)</p>
+              <p><strong>Anlagendeckung 2:</strong> (1.500.000 + 1.800.000) / 3.000.000 × 100 = <strong>110%</strong> → Regel eingehalten (soll > 100%)</p>
+              <p><em>Die goldene Bilanzregel (1) ist verletzt, aber die erweiterte Regel (2) ist erfüllt. Das Anlagevermögen ist insgesamt langfristig finanziert.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die Bilanzsumme eines Unternehmens ist von 8.000.000 € (2023) auf 9.200.000 € (2024) gestiegen. Das Fremdkapital stieg von 5.200.000 € auf 5.800.000 €.</p>
+            <p><strong>Aufgabe:</strong> Führe eine horizontale Analyse durch und beurteile die Entwicklung der Kapitalstruktur.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Horizontale Analyse:</strong></p>
+              <p>Bilanzsumme: +15% (von 8 auf 9,2 Mio. €)</p>
+              <p>Fremdkapital: +11,5% (von 5,2 auf 5,8 Mio. €)</p>
+              <p>Eigenkapital (errechnet): 2,8 Mio → 3,4 Mio. € = +21,4%</p>
+              <p><strong>Beurteilung:</strong> Das Eigenkapital wächst überproportional zum Fremdkapital. Die EK-Quote verbessert sich von 35% auf 37%. Die Kapitalstruktur wird stabiler.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die Bilanz der TechAustria GmbH zeigt folgende Entwicklung:</p>
+            <p>2023: AV 1.400.000 €, UV 1.100.000 €, EK 700.000 €, Bilanzsumme 2.500.000 €</p>
+            <p>2024: AV 1.600.000 €, UV 1.200.000 €, EK 800.000 €, Bilanzsumme 2.800.000 €</p>
+            <p><strong>Aufgabe:</strong> Führe eine vollständige vertikale Analyse für beide Jahre durch und beurteile die Entwicklung der Vermögens- und Kapitalstruktur.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Vertikale Analyse:</strong></p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Kennzahl</th><th>2023</th><th>2024</th><th>Trend</th></tr></thead>
+                  <tbody>
+                    <tr><td>Anlagenintensität</td><td>56,0%</td><td>57,1%</td><td>↗ (leicht gestiegen)</td></tr>
+                    <tr><td>Umlaufintensität</td><td>44,0%</td><td>42,9%</td><td>↘ (leicht gesunken)</td></tr>
+                    <tr><td>EK-Quote</td><td>28,0%</td><td>28,6%</td><td>↗ (geringfügig verbessert)</td></tr>
+                    <tr><td>FK-Quote</td><td>72,0%</td><td>71,4%</td><td>↘ (geringfügig gesunken)</td></tr>
+                    <tr><td>Anlagendeckung 1</td><td>50,0%</td><td>50,0%</td><td>→ (unverändert)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Beurteilung:</strong> Die Vermögensstruktur bleibt relativ stabil mit einem leichten Trend zu mehr Anlagevermögen (Investitionen). Die Kapitalstruktur verbessert sich minimal (EK-Quote von 28% auf 28,6%). Die Anlagendeckung 1 bleibt konstant bei 50% — die goldene Bilanzregel ist nicht erfüllt. Das Unternehmen sollte weiter an der Stärkung des Eigenkapitals arbeiten.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="tab-content" id="quiz">
+      <section class="content-section quiz-section">
+        <h2>Quiz: Bilanzanalyse</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <!-- LERNKARTEN -->
+    <div class="tab-content" id="lernkarten">
+      <section class="content-section flashcards-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zurück</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+        </div>
+        <div class="flashcard-counter" id="flashcard-counter">1 / 8</div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+    <!-- ZUSAMMENFASSUNG -->
+    <div class="tab-content" id="zusammenfassung">
+      <section class="content-section summary-section">
+        <h2>Zusammenfassung</h2>
+        <button class="print-btn" onclick="printSummary()">🖨️ Zusammenfassung drucken</button>
+        <ul>
+          <li>Die <strong>Bilanzanalyse</strong> untersucht die Vermögens-, Kapital- und Ertragslage eines Unternehmens.</li>
+          <li><strong>Horizontale Analyse</strong> = Zeitvergleich (Entwicklung über mehrere Jahre).</li>
+          <li><strong>Vertikale Analyse</strong> = Strukturanalyse (Verhältnis zur Bilanzsumme).</li>
+          <li>Die <strong>goldene Bilanzregel</strong> besagt: Langfristiges Vermögen sollte langfristig finanziert sein.</li>
+          <li><strong>Benchmarking</strong> vergleicht Kennzahlen mit Branche, Wettbewerbern und Vorjahr.</li>
+          <li><strong>Warnsignale:</strong> EK-Quote < 20%, Verschuldungsgrad > 200%, Anlagendeckung 1 < 100%.</li>
+          <li>Die Bilanzanalyse hat <strong>Grenzen</strong>: Stichtagsbezug, Vergangenheitsorientierung, Bilanzpolitik.</li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: 'Bilanzanalyse', definition: 'Systematische Untersuchung des Jahresabschlusses zur Beurteilung der wirtschaftlichen Lage eines Unternehmens.', example: 'Analyse der EK-Quote, Liquidität und Rentabilität der TechAustria GmbH.' },
+      { term: 'Horizontale Bilanzanalyse', definition: 'Vergleich von Bilanzpositionen über mehrere Perioden (Zeitvergleich). Zeigt Veränderungen und Trends.', example: 'Bilanzsumme stieg von 2,5 Mio. auf 2,8 Mio. € = +12%.' },
+      { term: 'Vertikale Bilanzanalyse', definition: 'Analyse der Zusammensetzung von Vermögen und Kapital durch Relation zur Bilanzsumme.', example: 'Anlagenintensität = AV / Bilanzsumme = 57%.' },
+      { term: 'Goldene Bilanzregel', definition: 'Grundsatz, dass langfristiges Vermögen langfristig finanziert sein sollte (Anlagendeckung 1 ≥ 100%, Anlagendeckung 2 > 100%).', example: 'Anlagendeckung 1 = EK/AV = 50% → Regel verletzt.' },
+      { term: 'Anlagenintensität', definition: 'Anteil des Anlagevermögens an der Bilanzsumme. Maß für die Kapitalintensität.', example: 'AV 1,6 Mio. / Bilanzsumme 2,8 Mio. = 57,1%.' },
+      { term: 'Verschuldungsgrad', definition: 'Verhältnis von Fremdkapital zu Eigenkapital. Soll maximal 200% betragen.', example: 'FK 2,0 Mio. / EK 0,8 Mio. = 250% → zu hoch.' },
+      { term: 'Benchmarking', definition: 'Vergleich der eigenen Kennzahlen mit Branchendurchschnitten, Wettbewerbern oder Vorjahreswerten.', example: 'Die EK-Quote von 28% liegt unter dem Branchenschnitt von 35%.' },
+      { term: 'Warnsignale', definition: 'Kritische Kennzahlen, die auf eine wirtschaftliche Schieflage hindeuten: niedrige EK-Quote, hoher Verschuldungsgrad, Liquiditätsprobleme.', example: 'EK-Quote 12%, Verschuldungsgrad 733% → akute Krise.' },
+    ];
+
+    const quizData = [
+      {
+        question: 'Was untersucht die horizontale Bilanzanalyse?',
+        options: ['Die Zusammensetzung der Bilanz', 'Die Entwicklung über mehrere Jahre', 'Die Liquidität', 'Die Rentabilität'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Die horizontale Analyse untersucht die Entwicklung von Bilanzpositionen über mehrere Perioden (Zeitvergleich).'
+      },
+      {
+        question: 'Die Anlagenintensität berechnet sich als AV / Bilanzsumme × 100.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Anlagenintensität = Anlagevermögen / Bilanzsumme × 100. Sie zeigt den Anteil des AV am Gesamtvermögen.'
+      },
+      {
+        question: 'Welche EK-Quote gilt als Mindestrichtwert?',
+        options: ['10%', '20%', '30%', '50%'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Eine EK-Quote von mindestens 30% gilt als erstrebenswert für eine stabile Kapitalstruktur.'
+      },
+      {
+        question: 'Der maximale Richtwert für den Verschuldungsgrad liegt bei 200%.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Der Verschuldungsgrad (FK/EK) sollte maximal 200% betragen. Höhere Werte deuten auf eine zu hohe Verschuldung hin.'
+      },
+      {
+        question: 'Was bedeutet eine Anlagendeckung 1 von unter 100%?',
+        options: ['Das Anlagevermögen ist überfinanziert', 'Das EK reicht nicht zur Deckung des AV', 'Das Unternehmen ist überschuldet', 'Die Liquidität ist gefährdet'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Anlagendeckung 1 < 100% bedeutet, dass das Eigenkapital nicht ausreicht, um das gesamte Anlagevermögen zu decken.'
+      },
+      {
+        question: 'Welche Analyseform vergleicht Kennzahlen mit Branchendurchschnitten?',
+        options: ['Horizontale Analyse', 'Vertikale Analyse', 'Benchmarking', 'Bonitätsanalyse'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Benchmarking ist der Vergleich der eigenen Werte mit Branchendurchschnitten, Wettbewerbern oder Best-in-Class-Unternehmen.'
+      },
+      {
+        question: 'Eine Bilanzanalyse sollte nur auf Basis einer einzigen Kennzahl erfolgen.',
+        options: ['Wahr', 'Falsch'],
+        answer: 1,
+        type: 'truefalse',
+        explanation: 'Eine aussagekräftige Bilanzanalyse verwendet mehrere Kennzahlen aus verschiedenen Bereichen (Struktur, Deckung, Liquidität, Rentabilität).'
+      },
+      {
+        question: 'Welche Positionen werden bei der vertikalen Bilanzanalyse in Bezug gesetzt?',
+        options: ['Positionen zum Vorjahr', 'Positionen zur Bilanzsumme', 'Positionen zum Gewinn', 'Positionen zu Branchenwerten'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Bei der vertikalen Analyse werden die Bilanzpositionen zur Bilanzsumme (oder einer anderen Bezugsgröße) in Relation gesetzt.'
+      },
+      {
+        question: 'Ein Unternehmen hat EK von 1 Mio. € und FK von 3 Mio. €. Wie hoch ist der Verschuldungsgrad?',
+        options: ['33%', '200%', '300%', '400%'],
+        answer: 2,
+        type: 'single',
+        explanation: 'Verschuldungsgrad = 3.000.000 / 1.000.000 × 100 = 300%. Der Richtwert von 200% wird überschritten.'
+      },
+      {
+        question: 'Was ist eine typische Grenze der Bilanzanalyse?',
+        options: ['Sie ist zu teuer', 'Sie basiert auf Stichtagswerten und ist vergangenheitsorientiert', 'Sie benötigt zu viele Daten', 'Sie ist gesetzlich verboten'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Bilanzen sind Stichtagsrechnungen (nur ein Zeitpunkt), vergangenheitsorientiert und durch Bilanzpolitik beeinflussbar.'
+      }
+    ];
+  </script>
+</body>
+</html>

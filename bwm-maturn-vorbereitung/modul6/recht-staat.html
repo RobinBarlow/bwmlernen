@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recht und Staat – BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+
+      <!-- Modul 1 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 2 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 3 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 4 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 5 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+
+      <!-- Modul 6 -->
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content" data-page-id="m6_recht_staat">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">&#8250;</span>
+      <a href="../modul6/index.html">Modul 6: Recht</a>
+      <span class="sep">&#8250;</span>
+      <span class="current">Recht &amp; Staat</span>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1>Recht und Staat</h1>
+    </div>
+
+    <!-- Meta Bar: Lernziele + Statistiken -->
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Den Stufenbau der Rechtsordnung erkl&auml;ren</li>
+          <li>Die drei Staatsgewalten und ihre Aufgaben unterscheiden</li>
+          <li>Das Schema der Rechtsanwendung anwenden</li>
+          <li>Rechtssubjekte und Rechtsquellen definieren</li>
+          <li>Die Gliederung des ABGB beschreiben</li>
+          <li>&Ouml;ffentliches Recht und Privatrecht abgrenzen</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128218;</span>
+          Theorie
+        </span>
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128337;</span>
+          ca. 50 Min
+        </span>
+      </div>
+    </div>
+
+    <!-- Page Progress -->
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span>Lernfortschritt</span>
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">&Uuml;bungen</button>
+      <button class="tab-btn" data-tab="quiz">Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">Lernkarten</button>
+    </div>
+
+    <!-- ==================== THEORIE ==================== -->
+    <div class="tab-content active" id="theorie">
+
+      <section class="content-section">
+        <h2>Die Rechtsordnung im &Uuml;berblick</h2>
+        <p>Die Rechtsordnung ist die Gesamtheit aller geltenden Rechtsnormen eines Staates. Sie regelt das Zusammenleben der Menschen, indem sie Rechte und Pflichten festlegt. In &Ouml;sterreich ist die Rechtsordnung hierarchisch aufgebaut. Diesen Aufbau bezeichnet man als <strong>Stufenbau der Rechtsordnung</strong> (nach Hans Kelsen). Jede niederrangige Rechtsnorm muss sich auf eine h&ouml;herrangige st&uuml;tzen.</p>
+
+        <h3>Stufenbau der Rechtsordnung</h3>
+        <p>An der Spitze steht die <strong>Bundesverfassung</strong> (B-VG). Darunter folgen einfache Bundesgesetze und Verordnungen. Der Stufenbau stellt sicher, dass keine Rechtsnorm einer h&ouml;herrangigen widerspricht.</p>
+
+        <div class="svg-diagram">
+          <svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:Arial,sans-serif;">
+            <!-- Pyramide Stufenbau -->
+            <polygon points="300,20 500,420 100,420" fill="#E8F0FE" stroke="#003E7E" stroke-width="2"/>
+            <line x1="300" y1="20" x2="300" y2="420" stroke="#003E7E" stroke-width="1" stroke-dasharray="4,3"/>
+
+            <!-- Stufe 1: Bundesverfassung -->
+            <polygon points="300,30 420,140 180,140" fill="#003E7E" opacity="0.85"/>
+            <text x="300" y="95" text-anchor="middle" font-weight="bold" font-size="14" fill="#fff">Bundesverfassung (B-VG)</text>
+
+            <!-- Stufe 2: Verfassungsgesetze -->
+            <rect x="200" y="150" width="200" height="45" rx="5" fill="#1A5BA8" opacity="0.85"/>
+            <text x="300" y="178" text-anchor="middle" font-weight="bold" font-size="12" fill="#fff">Verfassungsgesetze</text>
+
+            <!-- Stufe 3: Bundesgesetze -->
+            <rect x="175" y="205" width="250" height="45" rx="5" fill="#2E6CB8" opacity="0.85"/>
+            <text x="300" y="233" text-anchor="middle" font-weight="bold" font-size="12" fill="#fff">Einfache Bundesgesetze</text>
+
+            <!-- Stufe 4: Verordnungen -->
+            <rect x="150" y="260" width="300" height="45" rx="5" fill="#4880C4" opacity="0.85"/>
+            <text x="300" y="288" text-anchor="middle" font-weight="bold" font-size="12" fill="#fff">Verordnungen (der Verwaltung)</text>
+
+            <!-- Stufe 5: Bescheide / Einzelfall -->
+            <rect x="125" y="315" width="350" height="45" rx="5" fill="#6296D0" opacity="0.85"/>
+            <text x="300" y="343" text-anchor="middle" font-weight="bold" font-size="12" fill="#fff">Bescheide, Urteile, Einzelfallakte</text>
+
+            <!-- Stufe 6: Privatautonome Akte -->
+            <rect x="100" y="370" width="400" height="40" rx="5" fill="#8AB0DC" opacity="0.85"/>
+            <text x="300" y="395" text-anchor="middle" font-weight="bold" font-size="12" fill="#fff">Privatrechtliche Akte (Vertr&auml;ge, Testamente)</text>
+
+            <!-- Pfeile -->
+            <line x1="260" y1="150" x2="260" y2="195" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+            <line x1="340" y1="195" x2="340" y2="250" stroke="#666" stroke-width="1.5"/>
+            <line x1="260" y1="250" x2="260" y2="305" stroke="#666" stroke-width="1.5"/>
+            <line x1="340" y1="305" x2="340" y2="360" stroke="#666" stroke-width="1.5"/>
+
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#666"/>
+              </marker>
+            </defs>
+          </svg>
+          <div class="svg-caption">Abbildung: Stufenbau der Rechtsordnung nach Hans Kelsen</div>
+        </div>
+
+        <div class="merksatz-box">
+          <p>Jede niederrangige Norm muss im Einklang mit der h&ouml;herrangigen Norm stehen (Legalit&auml;tsprinzip, Art. 18 B-VG). Die Verfassung ist das h&ouml;chste Gesetz des Staates.</p>
+        </div>
+
+        <h3>Drei Staatsgewalten</h3>
+        <p>In einem Rechtsstaat ist die Staatsgewalt auf drei unabh&auml;ngige S&auml;ulen verteilt. Dieses Prinzip hei&szlig;t <strong>Gewaltenteilung</strong> und soll Machtkonzentration verhindern.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Gewalt</th><th>Aufgabe</th><th>Organe</th><th>Besonderheit</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gesetzgebung</strong><br>(Legislative)</td>
+                <td>Erl&auml;sst Gesetze, kontrolliert die Vollziehung</td>
+                <td>Nationalrat, Bundesrat, Landtage</td>
+                <td>Nationalrat und Bundesrat bilden gemeinsam die Bundesgesetzgebung; Gesetze k&ouml;nnen per Volksabstimmung gepr&uuml;ft werden</td>
+              </tr>
+              <tr>
+                <td><strong>Verwaltung</strong><br>(Exekutive)</td>
+                <td>Vollzieht Gesetze, F&uuml;hrung der Staatsgesch&auml;fte</td>
+                <td>Bundesregierung, Landesregierungen, Bezirkshauptmannschaften, Magistrate</td>
+                <td>Weisungsgebunden; hoheitliche Verwaltung (Bescheide) vs. privatrechtliche Verwaltung</td>
+              </tr>
+              <tr>
+                <td><strong>Gerichtsbarkeit</strong><br>(Judikative)</td>
+                <td>Spricht Recht, entscheidet Rechtsstreitigkeiten</td>
+                <td>HG, LG, OLG, OGH, VwGH, VfGH</td>
+                <td>Unabh&auml;ngig und weisungsfrei; Besetzung durch Richterernennung auf Lebenszeit</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Schema der Rechtsanwendung</h3>
+        <p>Die Rechtsanwendung folgt einem logischen Schema, dem so genannten <strong>Rechtssyllogismus</strong>. Er besteht aus drei Schritten:</p>
+
+        <div class="svg-diagram">
+          <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:Arial,sans-serif;">
+            <!-- Kasten 1: Obersatz -->
+            <rect x="100" y="10" width="400" height="70" rx="10" fill="#1A5BA8" opacity="0.9"/>
+            <text x="300" y="40" text-anchor="middle" font-weight="bold" font-size="14" fill="#fff">1. Obersatz (Rechtsnorm)</text>
+            <text x="300" y="62" text-anchor="middle" font-size="12" fill="#E8F0FE">"Wenn Tatbestand T, dann Rechtsfolge R"</text>
+
+            <!-- Pfeil -->
+            <line x1="300" y1="80" x2="300" y2="115" stroke="#003E7E" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+            <!-- Kasten 2: Untersatz -->
+            <rect x="100" y="115" width="400" height="70" rx="10" fill="#D4A017" opacity="0.85"/>
+            <text x="300" y="145" text-anchor="middle" font-weight="bold" font-size="14" fill="#fff">2. Untersatz (Sachverhalt)</text>
+            <text x="300" y="167" text-anchor="middle" font-size="12" fill="#333">"Der konkrete Fall erf&uuml;llt den Tatbestand T"</text>
+
+            <!-- Pfeil -->
+            <line x1="300" y1="185" x2="300" y2="220" stroke="#003E7E" stroke-width="2.5" marker-end="url(#arrow2)"/>
+
+            <!-- Kasten 3: Schluss -->
+            <rect x="100" y="220" width="400" height="70" rx="10" fill="#1D9E75" opacity="0.85"/>
+            <text x="300" y="250" text-anchor="middle" font-weight="bold" font-size="14" fill="#fff">3. Schluss (Entscheidung)</text>
+            <text x="300" y="272" text-anchor="middle" font-size="12" fill="#E8F8F3">"Daher tritt Rechtsfolge R ein"</text>
+
+            <defs>
+              <marker id="arrow2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#003E7E"/>
+              </marker>
+            </defs>
+          </svg>
+          <div class="svg-caption">Abbildung: Schema der Rechtsanwendung (Rechtssyllogismus)</div>
+        </div>
+
+        <div class="merksatz-box">
+          <p>Der Rechtssyllogismus ist die Grundlage jeder gerichtlichen Entscheidung: Rechtsnorm anwenden, Sachverhalt subsumieren, Urteil f&auml;llen.</p>
+        </div>
+
+        <h3>Rechtssubjekte und Rechtsquellen</h3>
+        <p><strong>Rechtssubjekte</strong> sind Tr&auml;ger von Rechten und Pflichten. Man unterscheidet:</p>
+        <ul>
+          <li><strong>Nat&uuml;rliche Personen</strong> &ndash; jeder Mensch ab Geburt (mit Vollendung der Geburt rechtsf&auml;hig)</li>
+          <li><strong>Juristische Personen</strong> &ndash; k&uuml;nstlich geschaffene Gebilde mit Rechtsf&auml;higkeit (z. B. GmbH, AG, Verein, Stiftung)</li>
+        </ul>
+
+        <p><strong>Rechtsquellen</strong> sind die Erkenntnisquellen des Rechts:</p>
+        <ul>
+          <li><strong>Gesetze</strong> (formelle Gesetze, Verordnungen)</li>
+          <li><strong>Gewohnheitsrecht</strong> (langj&auml;hrige &Uuml;bung mit Rechts&uuml;berzeugung)</li>
+          <li><strong>Richterrecht</strong> (h&ouml;chstgerichtliche Judikatur)</li>
+          <li><strong>Lehre</strong> (wissenschaftliche Meinungen als Auslegungshilfe)</li>
+        </ul>
+
+        <h3>Die Gliederung des ABGB</h3>
+        <p>Das <strong>Allgemeine B&uuml;rgerliche Gesetzbuch (ABGB)</strong> ist das zentrale Gesetzbuch des Privatrechts in &Ouml;sterreich. Es gliedert sich in drei Teile:</p>
+        <ul>
+          <li><strong>Teil 1: Personenrecht</strong> (&sect;&sect; 1&ndash;284) &ndash; Rechtssubjekte, Sachbegriff, Verj&auml;hrung</li>
+          <li><strong>Teil 2: Sachenrecht</strong> (&sect;&sect; 285&ndash;1341) &ndash; Dingliche Rechte, Eigentum, Besitz, Pfandrecht, Dienstbarkeiten, Erbrecht</li>
+          <li><strong>Teil 3: Gemeinsame Bestimmungen</strong> (&sect;&sect; 1342&ndash;1502) &ndash; Vertr&auml;ge, Schadenersatz, Bereicherung</li>
+        </ul>
+
+        <h3>&Ouml;ffentliches Recht vs. Privatrecht</h3>
+        <p>Die gesamte Rechtsordnung wird grob in zwei gro&szlig;e Bereiche geteilt:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Kriterium</th><th>&Ouml;ffentliches Recht</th><th>Privatrecht</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Beteiligte</td><td>Staat &lt;&gt; B&uuml;rger (oder Staat &lt;&gt; Staat)</td><td>B&uuml;rger &lt;&gt; B&uuml;rger</td></tr>
+              <tr><td>&Uuml;ber-/Unterordnung</td><td>Hoheitlich (&Uuml;berordnung)</td><td>Gleichordnung (Gleichrang)</td></tr>
+              <tr><td>Typische Rechtsfolge</td><td>Bescheid, Urteil, Verordnung</td><td>Vertrag, Schadenersatz</td></tr>
+              <tr><td>Beispiele</td><td>Verfassungsrecht, Strafrecht, Verwaltungsrecht, Steuerrecht</td><td>ABGB (B&uuml;rgerliches Recht), UGB, KSchG</td></tr>
+              <tr><td>Rechtsschutz</td><td>VwGH, VfGH, LVwG</td><td>Ordentliche Gerichte (OGH, OLG, LG, BG)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="praxis-box">
+          <p>W&auml;hrend im Privatrecht Vertragsfreiheit herrscht ("Was nicht verboten ist, ist erlaubt"), gilt im &ouml;ffentlichen Recht das Prinzip der Gesetzesbindung ("Nur was das Gesetz erlaubt, darf die Beh&ouml;rde tun").</p>
+        </div>
+
+      </section>
+
+      <!-- Zusammenfassung -->
+      <section class="summary-section">
+        <h2>Zusammenfassung</h2>
+        <ul>
+          <li>Die Rechtsordnung ist hierarchisch aufgebaut: Verfassung &gt; Gesetze &gt; Verordnungen &gt; Bescheide</li>
+          <li>Drei Staatsgewalten: Gesetzgebung (Legislative), Verwaltung (Exekutive), Gerichtsbarkeit (Judikative)</li>
+          <li>Der Rechtssyllogismus (Obersatz &ndash; Untersatz &ndash; Schluss) ist die Grundlage der Rechtsanwendung</li>
+          <li>Rechtssubjekte sind nat&uuml;rliche und juristische Personen</li>
+          <li>Das ABGB gliedert sich in Personenrecht, Sachenrecht und gemeinsame Bestimmungen</li>
+          <li>&Ouml;ffentliches Recht = &Uuml;ber-/Unterordnungsverh&auml;ltnis, Privatrecht = Gleichordnung</li>
+        </ul>
+        <button class="print-btn" onclick="printSummary()">&#128424; Zusammenfassung drucken</button>
+      </section>
+
+    </div>
+
+    <!-- ==================== BEISPIELE ==================== -->
+    <div class="tab-content" id="beispiele">
+
+      <section class="content-section">
+        <h2>Praxisbeispiele</h2>
+
+        <div class="praxis-box">
+          <h4>Beispiel 1: Stufenbau &ndash; Verordnung vs. Gesetz</h4>
+          <p>Eine Gemeindeverordnung schreibt vor, dass Gewerbebetriebe ab 22:00 Uhr schlie&szlig;en m&uuml;ssen. Ein &Uuml;bergeordnetes Bundesgesetz erlaubt jedoch die &Ouml;ffnung bis 24:00 Uhr. <strong>L&ouml;sung:</strong> Die Gemeindeverordnung ist rechtswidrig, da sie gegen ein h&ouml;herrangiges Gesetz versto&szlig;t. Nach dem Stufenbau der Rechtsordnung geht das Bundesgesetz der Verordnung vor.</p>
+        </div>
+
+        <div class="praxis-box">
+          <h4>Beispiel 2: Gewaltenteilung in der Praxis</h4>
+          <p>Der Nationalrat beschlie&szlig;t ein neues Umweltschutzgesetz (Legislative). Das Umweltministerium erl&auml;sst eine Durchf&uuml;hrungsverordnung und vollzieht das Gesetz (Exekutive). Ein B&uuml;rger legt gegen einen Bescheid Beschwerde beim Verwaltungsgerichtshof ein (Judikative). <strong>Erkenntnis:</strong> Dieselbe Materie durchl&auml;uft alle drei Gewalten, wobei jede ihre spezifische Rolle hat.</p>
+        </div>
+
+        <div class="praxis-box">
+          <h4>Beispiel 3: Rechtssyllogismus &ndash; Schadenersatz</h4>
+          <p>Ein Autofahrer f&auml;hrt betrunken und verursacht einen Unfall (&sect; 1295 ABGB). <strong>Obersatz:</strong> Wer rechtswidrig und schuldhaft einen Schaden zuf&uuml;gt, muss Ersatz leisten. <strong>Untersatz:</strong> Der Autofahrer hat durch Trunkenheit rechtswidrig und schuldhaft gehandelt. <strong>Schluss:</strong> Der Autofahrer muss dem Gesch&auml;digten den Schaden ersetzen. Dies zeigt die logische Struktur der Rechtsanwendung.</p>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- ==================== ÜBUNGEN ==================== -->
+    <div class="tab-content" id="uebungen">
+
+      <section class="content-section">
+        <h2>&Uuml;bungen</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <p class="ex-text">Ordnen Sie die folgenden Rechtsquellen in die richtige Rangordnung (Stufenbau): B-VG, Bescheid, einfaches Bundesgesetz, Verordnung.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>1. B-VG (Bundesverfassung) &ndash; h&ouml;chste Stufe<br>2. Einfaches Bundesgesetz<br>3. Verordnung<br>4. Bescheid (unterste Stufe)</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <p class="ex-text">Welcher Staatsgewalt sind die folgenden Organe zuzuordnen?<br>a) Nationalrat &nbsp; b) Bezirkshauptmannschaft &nbsp; c) Oberster Gerichtshof &nbsp; d) Bundesrat &nbsp; e) Landesregierung</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>a) Nationalrat &ndash; Legislative &nbsp; b) Bezirkshauptmannschaft &ndash; Exekutive &nbsp; c) OGH &ndash; Judikative &nbsp; d) Bundesrat &ndash; Legislative &nbsp; e) Landesregierung &ndash; Exekutive</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <p class="ex-text">Wenden Sie den Rechtssyllogismus auf folgenden Fall an: Ein Mieter zahlt seit drei Monaten keine Miete. Der Vermieter verlangt die Zahlung (&sect; 1096 ABGB).</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Obersatz:</strong> Gem&auml;&szlig; &sect; 1096 ABGB ist der Mieter verpflichtet, den vereinbarten Mietzins zu zahlen.<br><strong>Untersatz:</strong> Der Mieter hat seit drei Monaten trotz F&auml;lligkeit keine Miete gezahlt.<br><strong>Schluss:</strong> Der Mieter ist zur Zahlung des ausstehenden Mietzinses verpflichtet. Der Vermieter kann die Zahlung einklagen.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <p class="ex-text">Handelt es sich um &ouml;ffentliches Recht oder Privatrecht?<br>a) Ein B&uuml;rger beantragt einen Reisepass bei der Gemeinde<br>b) Zwei Unternehmen schlie&szlig;en einen Kaufvertrag &uuml;ber Waren<br>c) Ein Autofahrer bekommt eine Strafverf&uuml;gung wegen zu schnellen Fahrens<br>d) Eine GmbH kauft ein Grundst&uuml;ck von einer Privatperson</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>a) &Ouml;ffentliches Recht (Verwaltungsrecht, hoheitlicher Akt)<br>b) Privatrecht (Vertrag, Gleichordnung)<br>c) &Ouml;ffentliches Recht (Strafrecht, hoheitliche Verf&uuml;gung)<br>d) Privatrecht (Kaufvertrag zwischen Gleichgeordneten)</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <p class="ex-text">Eine Gemeinde erl&auml;sst eine Verordnung, die den Bau von Windkraftanlagen auf ihrem Gebiet verbietet. Ein &Uuml;bergeordnetes Bundesgesetz fordert jedoch den Ausbau erneuerbarer Energien und sieht vor, dass Windkraftanlagen unter bestimmten Auflagen genehmigt werden m&uuml;ssen, aber nicht generell verboten werden d&uuml;rfen. Pr&uuml;fen Sie die Rechtslage anhand des Stufenbaus.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Pr&uuml;fung:</strong> Die Gemeindeverordnung ist eine unterrangige Rechtsnorm. Das Bundesgesetz ist h&ouml;herrangig. Laut Stufenbau der Rechtsordnung (Lex-superior-Prinzip) darf eine niederrangige Norm nicht gegen eine h&ouml;herrangige versto&szlig;en. Da das Bundesgesetz ein generelles Verbot nicht vorsieht, ist die Gemeindeverordnung rechtswidrig. Der Verfassungsgerichtshof (VfGH) k&ouml;nnte die Verordnung aufheben. Die Gemeinde m&uuml;sste die Verordnung anpassen oder aufheben.</p>
+            </div>
+          </details>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- ==================== QUIZ ==================== -->
+    <div class="tab-content" id="quiz">
+
+      <section class="content-section">
+        <h2>Quiz: Recht und Staat</h2>
+        <div id="quiz-container"></div>
+      </section>
+
+    </div>
+
+    <!-- ==================== FLASHCARDS ==================== -->
+    <div class="tab-content" id="flashcards">
+
+      <section class="content-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcards-section">
+          <div class="flashcard-controls">
+            <button onclick="prevCard()">&#9664; Zur&uuml;ck</button>
+            <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+            <button onclick="nextCard()">Weiter &#9654;</button>
+            <button onclick="shuffleCards()">&#128256; Mischen</button>
+          </div>
+          <div class="flashcard-container" id="flashcard-container"></div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+    // ========================================
+    // QUIZ DATA
+    // ========================================
+    const quizData = [
+      {
+        question: 'Was steht an oberster Stelle im Stufenbau der Rechtsordnung &Ouml;sterreichs?',
+        options: ['Einfaches Bundesgesetz', 'Bundesverfassung (B-VG)', 'Verordnung', 'Bescheid'],
+        answer: 1,
+        explanation: 'Die Bundesverfassung (B-VG) ist das h&ouml;chste Gesetz &Ouml;sterreichs.'
+      },
+      {
+        question: 'Welche drei Staatsgewalten gibt es in &Ouml;sterreich?',
+        options: ['Legislative, Exekutive, Judikative', 'Parlament, Regierung, Polizei', 'Bund, L&auml;nder, Gemeinden', 'Gesetzgebung, Rechtsprechung, Polizei'],
+        answer: 0,
+        explanation: 'Die drei Staatsgewalten sind Gesetzgebung (Legislative), Verwaltung (Exekutive) und Gerichtsbarkeit (Judikative).'
+      },
+      {
+        question: 'Der Rechtssyllogismus besteht aus drei Schritten. Welcher ist der richtige?',
+        options: ['Sachverhalt &ndash; Beweis &ndash; Urteil', 'Obersatz &ndash; Untersatz &ndash; Schluss', 'Klage &ndash; Verhandlung &ndash; Entscheidung', 'Gesetz &ndash; Auslegung &ndash; Anwendung'],
+        answer: 1,
+        explanation: 'Der Rechtssyllogismus lautet: Obersatz (Rechtsnorm) &ndash; Untersatz (Sachverhalt) &ndash; Schluss (Entscheidung).'
+      },
+      {
+        question: 'Juristische Personen sind ...',
+        options: ['alle Menschen ab der Geburt', 'nur Beh&ouml;rden des Staates', 'k&uuml;nstlich geschaffene Gebilde mit Rechtsf&auml;higkeit', 'ausschlie&szlig;lich Unternehmen'],
+        answer: 2,
+        explanation: 'Juristische Personen sind k&uuml;nstliche Gebilde (z. B. GmbH, AG, Verein), denen die Rechtsordnung Rechtsf&auml;higkeit verleiht.'
+      },
+      {
+        question: 'Das ABGB gliedert sich in ...',
+        options: ['zwei Teile', 'drei Teile', 'vier Teile', 'f&uuml;nf B&uuml;cher'],
+        answer: 1,
+        explanation: 'Das ABGB gliedert sich in Personenrecht (&sect;&sect; 1&ndash;284), Sachenrecht (&sect;&sect; 285&ndash;1341) und gemeinsame Bestimmungen (&sect;&sect; 1342&ndash;1502).'
+      },
+      {
+        question: 'Im &ouml;ffentlichen Recht gilt das Prinzip ...',
+        options: ['der Vertragsfreiheit', 'der Gesetzesbindung (Legalit&auml;tsprinzip)', 'der Gleichordnung', 'der Privatautonomie'],
+        answer: 1,
+        explanation: 'Im &ouml;ffentlichen Recht gilt: Nur was das Gesetz erlaubt, darf die Beh&ouml;rde tun (Legalit&auml;tsprinzip, Art. 18 B-VG).'
+      },
+      {
+        question: 'Welches Organ geh&ouml;rt zur Judikative?',
+        options: ['Nationalrat', 'Bundesregierung', 'Oberster Gerichtshof (OGH)', 'Bezirkshauptmannschaft'],
+        answer: 2,
+        explanation: 'Der OGH ist das h&ouml;chste Gericht in Zivil- und Strafsachen und geh&ouml;rt zur Judikative.'
+      },
+      {
+        question: 'Eine Verordnung ist ...',
+        options: ['ein Gesetz im formellen Sinn', 'ein genereller Verwaltungsakt, der von einem Verwaltungsorgan erlassen wird', 'eine private Vereinbarung', 'ein Urteil eines Gerichts'],
+        answer: 1,
+        explanation: 'Eine Verordnung ist ein genereller (abstrakter) Verwaltungsakt, erlassen von einem Verwaltungsorgan (z. B. Minister, Gemeinde).'
+      },
+      {
+        question: 'Das Privatrecht regelt ...',
+        options: ['das Verh&auml;ltnis zwischen Staat und B&uuml;rger', 'Rechtsbeziehungen zwischen gleichgeordneten Rechtssubjekten', 'ausschlie&szlig;lich Straftaten', 'nur das Steuerrecht'],
+        answer: 1,
+        explanation: 'Das Privatrecht regelt Beziehungen zwischen gleichgeordneten Rechtssubjekten (z. B. Vertr&auml;ge, Schadenersatz).'
+      },
+      {
+        question: 'Welcher Teil des ABGB behandelt das Sachenrecht?',
+        options: ['Teil 1 (&sect;&sect; 1&ndash;284)', 'Teil 2 (&sect;&sect; 285&ndash;1341)', 'Teil 3 (&sect;&sect; 1342&ndash;1502)', 'Das ABGB enth&auml;lt kein Sachenrecht'],
+        answer: 1,
+        explanation: 'Der zweite Teil des ABGB (&sect;&sect; 285&ndash;1341) behandelt das Sachenrecht, inklusive Eigentum, Besitz, Pfandrecht und Dienstbarkeiten.'
+      }
+    ];
+
+    // ========================================
+    // FLASHCARD DATA
+    // ========================================
+    const flashcards = [
+      { term: 'Stufenbau der Rechtsordnung', definition: 'Hierarchischer Aufbau des Rechts: Verfassung &gt; Gesetze &gt; Verordnungen &gt; Bescheide &gt; Privatrechtliche Akte', example: 'Ein Gemeindebescheid darf nicht gegen ein Bundesgesetz versto&szlig;en.' },
+      { term: 'Gewaltenteilung', definition: 'Aufteilung der Staatsgewalt auf drei unabh&auml;ngige S&auml;ulen: Legislative, Exekutive und Judikative', example: 'Der Nationalrat macht Gesetze, die Regierung vollzieht sie, Gerichte kontrollieren.' },
+      { term: 'Rechtssyllogismus', definition: 'Logisches Schema der Rechtsanwendung: Obersatz &ndash; Untersatz &ndash; Schluss', example: 'Wer schuldhaft sch&auml;digt, muss zahlen (OS) &rarr; A hat schuldhaft gesch&auml;digt (US) &rarr; A muss zahlen (S).' },
+      { term: 'Rechtssubjekt', definition: 'Tr&auml;ger von Rechten und Pflichten; nat&uuml;rliche Personen (Menschen) und juristische Personen (GmbH, Verein, etc.)', example: 'Eine GmbH kann Eigentum erwerben &ndash; sie ist eine juristische Person.' },
+      { term: 'Rechtsquelle', definition: 'Erkenntnisquellen des Rechts: Gesetze, Gewohnheitsrecht, Richterrecht, Lehre', example: 'Das ABGB ist eine prim&auml;re Rechtsquelle des Privatrechts.' },
+      { term: 'ABGB-Gliederung', definition: 'Drei Teile: Personenrecht (&sect;&sect; 1&ndash;284), Sachenrecht (&sect;&sect; 285&ndash;1341), gemeinsame Bestimmungen (&sect;&sect; 1342&ndash;1502)', example: 'Der Kaufvertrag findet sich im 3. Teil des ABGB.' },
+      { term: '&Ouml;ffentliches Recht', definition: 'Rechtsgebiet mit &Uuml;ber-/Unterordnung: Staat &lt;&gt; B&uuml;rger (Verfassungsrecht, Strafrecht, Verwaltungsrecht)', example: 'Eine Baubewilligung ist ein Akt des &ouml;ffentlichen Rechts.' },
+      { term: 'Privatrecht', definition: 'Rechtsgebiet mit Gleichordnung: B&uuml;rger &lt;&gt; B&uuml;rger (ABGB, UGB, KSchG)', example: 'Ein Kaufvertrag zwischen zwei Unternehmen ist Privatrecht.' }
+    ];
+  </script>
+  <script src="../main.js"></script>
+</body>
+</html>

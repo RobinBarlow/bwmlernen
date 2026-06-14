@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gesellschaftsformen (Recht) – BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 1: Rechnungswesen</span>
+        </button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">Modul 1 &Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 2: Kostenrechnung</span>
+        </button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">Modul 2 &Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 3: Marketing &amp; Beschaffung</span>
+        </button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">Modul 3 &Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 4: Organisation &amp; Rechtsformen</span>
+        </button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">Modul 4 &Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 5: Unternehmensf&uuml;hrung</span>
+        </button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="../modul5/index.html">Modul 5 &Uuml;bersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschl&uuml;sse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links">
+          <span class="module-toggle-icon">&#9654;</span>
+          <span>Modul 6: Recht</span>
+        </button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">Modul 6 &Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Men&uuml; &ouml;ffnen">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m6_gesellschaftsformen_recht">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">&#8250;</span>
+      <a href="../modul6/index.html">Modul 6: Recht</a>
+      <span class="sep">&#8250;</span>
+      <span class="current">Gesellschaftsformen (Recht)</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Gesellschaftsformen (Recht)</h1>
+    </div>
+
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Personenrecht und Handlungsf&auml;higkeit erkl&auml;ren</li>
+          <li>Altersstufen der Gesch&auml;ftsf&auml;higkeit zuordnen</li>
+          <li>Juristische Personen und ihre Vertretung unterscheiden</li>
+          <li>Alle Rechtsformen (EU, OG, KG, GmbH, AG, Genossenschaft, stille Gesellschaft) charakterisieren</li>
+          <li>Die Organe von AG und GmbH kennen</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128218;</span>
+          Theorie
+        </span>
+        <span class="meta-stat">
+          <span class="meta-stat-icon">&#128337;</span>
+          ca. 55 Min
+        </span>
+      </div>
+    </div>
+
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span>Lernfortschritt</span>
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="theorie">Theorie</button>
+      <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+      <button class="tab-btn" data-tab="uebungen">&Uuml;bungen</button>
+      <button class="tab-btn" data-tab="quiz">Quiz</button>
+      <button class="tab-btn" data-tab="flashcards">Lernkarten</button>
+    </div>
+
+    <!-- ==================== THEORIE ==================== -->
+    <div class="tab-content active" id="theorie">
+
+      <section class="content-section">
+        <h2>Personenrecht &amp; Handlungsf&auml;higkeit</h2>
+        <p>Das Personenrecht (1. Teil des ABGB, &sect;&sect; 1&ndash;284) regelt die Rechtsstellung der Personen. Die <strong>Rechtsf&auml;higkeit</strong> (&sect; 16 ABGB) beginnt mit der Vollendung der Geburt und endet mit dem Tod. Sie bef&auml;higt, Tr&auml;ger von Rechten und Pflichten zu sein. Die <strong>Handlungsf&auml;higkeit</strong> (Gesch&auml;ftsf&auml;higkeit) ist die F&auml;higkeit, selbstst&auml;ndig rechtsgesch&auml;ftliche Willenserkl&auml;rungen abzugeben.</p>
+
+        <h3>Altersstufen der Gesch&auml;ftsf&auml;higkeit</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Alter</th><th>Bezeichnung</th><th>Gesch&auml;ftsf&auml;higkeit</th><th>Vertretung</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>0&ndash;7 Jahre</td><td>Unm&uuml;ndige Minderj&auml;hrige</td><td>Gesch&auml;ftsunf&auml;hig (&sect; 865 ABGB)</td><td>Gesetzliche Vertreter (Eltern)</td></tr>
+              <tr><td>7&ndash;14 Jahre</td><td>Minderj&auml;hrige</td><td>Beschr&auml;nkt gesch&auml;ftsf&auml;hig: Gesch&auml;fte des t&auml;glichen Lebens mit eigenem Taschengeld</td><td>Eltern/Erziehungsberechtigte</td></tr>
+              <tr><td>14&ndash;18 Jahre</td><td>Minderj&auml;hrige</td><td>Beschr&auml;nkt gesch&auml;ftsf&auml;hig: Verf&uuml;gung &uuml;ber eigenes Einkommen (mit Zustimmung)</td><td>Eltern, bei wichtigen Gesch&auml;ften + Gericht (Pfa.-G.)</td></tr>
+              <tr><td>ab 18 Jahren</td><td>Vollj&auml;hrige</td><td>Voll gesch&auml;ftsf&auml;hig</td><td>Keine gesetzliche Vertretung (ausgenommen Sachwalterschaft)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="merksatz-box">
+          <p><strong>Merksatz:</strong> Gesch&auml;fte von beschr&auml;nkt Gesch&auml;ftsf&auml;higen sind ohne Zustimmung des gesetzlichen Vertreters schwebend unwirksam. Eine Ausnahme gilt f&uuml;r Gesch&auml;fte des t&auml;glichen Lebens mit eigenen Mitteln (&sect; 140 ABGB).</p>
+        </div>
+
+        <h3>Gesetzliche Vertreter juristischer Personen</h3>
+        <p>Juristische Personen handeln durch ihre Organe. Die wichtigsten Organe sind:</p>
+        <ul>
+          <li><strong>GmbH:</strong> Gesch&auml;ftsf&uuml;hrer (Vertretungsorgan), Gesellschafterversammlung (Willensbildung), Aufsichtsrat (Kontrolle, ab 300 Mitarbeitern)</li>
+          <li><strong>AG:</strong> Vorstand (Gesch&auml;ftsf&uuml;hrung), Aufsichtsrat (&Uuml;berwachung), Hauptversammlung (Willensbildung der Aktion&auml;re)</li>
+          <li><strong>Genossenschaft:</strong> Vorstand, Aufsichtsrat, Generalversammlung</li>
+          <li><strong>OG/KG:</strong> Gesellschafter (bzw. Komplement&auml;re bei KG)</li>
+        </ul>
+
+        <h3>&Uuml;berblick &uuml;ber die Rechtsformen</h3>
+        <p>&Ouml;sterreich bietet eine Vielzahl an Rechtsformen f&uuml;r Unternehmen. Die wichtigsten sind:</p>
+
+        <div class="svg-diagram">
+          <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:Arial,sans-serif;">
+            <text x="350" y="25" text-anchor="middle" font-weight="bold" font-size="16" fill="#003E7E">Organe der Aktiengesellschaft (AG)</text>
+
+            <!-- Hauptversammlung -->
+            <rect x="200" y="45" width="300" height="50" rx="8" fill="#003E7E"/>
+            <text x="350" y="68" text-anchor="middle" font-weight="bold" font-size="13" fill="#fff">Hauptversammlung</text>
+            <text x="350" y="84" text-anchor="middle" font-size="10" fill="#E8F0FE">Willensbildung der Aktion&auml;re</text>
+
+            <!-- Pfeile nach unten -->
+            <line x1="245" y1="95" x2="245" y2="130" stroke="#003E7E" stroke-width="2" marker-end="url(#arrowG)"/>
+            <line x1="350" y1="95" x2="350" y2="130" stroke="#003E7E" stroke-width="2" marker-end="url(#arrowG)"/>
+            <line x1="455" y1="95" x2="455" y2="130" stroke="#003E7E" stroke-width="2" marker-end="url(#arrowG)"/>
+
+            <text x="245" y="125" text-anchor="middle" font-size="10" fill="#003E7E">Wahl</text>
+            <text x="455" y="125" text-anchor="middle" font-size="10" fill="#003E7E">Bestellung</text>
+
+            <!-- Aufsichtsrat -->
+            <rect x="100" y="130" width="240" height="50" rx="8" fill="#D4A017"/>
+            <text x="220" y="153" text-anchor="middle" font-weight="bold" font-size="13" fill="#333">Aufsichtsrat (AR)</text>
+            <text x="220" y="169" text-anchor="middle" font-size="10" fill="#333">&Uuml;berwachung des Vorstands</text>
+
+            <!-- Vorstand -->
+            <rect x="370" y="130" width="240" height="50" rx="8" fill="#1D9E75"/>
+            <text x="490" y="153" text-anchor="middle" font-weight="bold" font-size="13" fill="#fff">Vorstand</text>
+            <text x="490" y="169" text-anchor="middle" font-size="10" fill="#E8F8F3">Gesch&auml;ftsf&uuml;hrung &amp; Vertretung</text>
+
+            <!-- Pfeil: AR kontrolliert Vorstand -->
+            <path d="M340,155 L370,155" stroke="#003E7E" stroke-width="2" marker-end="url(#arrowG)"/>
+            <text x="355" y="148" text-anchor="middle" font-size="9" fill="#003E7E">Kontrolle</text>
+
+            <!-- Verbindung AR zur HV -->
+            <path d="M220,130 L220,110 L350,110 L350,95" stroke="#D4A017" stroke-width="1.5" fill="none" marker-end="url(#arrowG)"/>
+            <text x="280" y="107" text-anchor="middle" font-size="9" fill="#D4A017">Wahl/Abwahl</text>
+
+            <!-- Pfeil unten: Vorstand berichtet -->
+            <line x1="490" y1="180" x2="490" y2="210" stroke="#1D9E75" stroke-width="2" marker-end="url(#arrowG)"/>
+            <rect x="400" y="210" width="180" height="40" rx="8" fill="#E8F0FE" stroke="#1D9E75" stroke-width="1.5"/>
+            <text x="490" y="235" text-anchor="middle" font-size="11" fill="#003E7E">Jahresabschluss / Bericht</text>
+
+            <defs>
+              <marker id="arrowG" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#003E7E"/>
+              </marker>
+            </defs>
+          </svg>
+          <div class="svg-caption">Abbildung: Organisation der Aktiengesellschaft (AG) &ndash; drei Organe mit klarer Aufgabenteilung</div>
+        </div>
+
+        <div class="svg-diagram">
+          <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:Arial,sans-serif;">
+            <text x="350" y="25" text-anchor="middle" font-weight="bold" font-size="16" fill="#003E7E">Organe der Gesellschaft mit beschr&auml;nkter Haftung (GmbH)</text>
+
+            <!-- Gesellschafterversammlung -->
+            <rect x="200" y="45" width="300" height="50" rx="8" fill="#003E7E"/>
+            <text x="350" y="68" text-anchor="middle" font-weight="bold" font-size="13" fill="#fff">Gesellschafterversammlung</text>
+            <text x="350" y="84" text-anchor="middle" font-size="10" fill="#E8F0FE">Willensbildung der Gesellschafter</text>
+
+            <!-- Pfeile -->
+            <line x1="245" y1="95" x2="245" y2="130" stroke="#003E7E" stroke-width="2" marker-end="url(#arrowG2)"/>
+            <line x1="350" y1="95" x2="350" y2="130" stroke="#003E7E" stroke-width="2" marker-end="url(#arrowG2)"/>
+            <line x1="455" y1="95" x2="455" y2="130" stroke="#003E7E" stroke-width="2" marker-end="url(#arrowG2)"/>
+
+            <text x="245" y="125" text-anchor="middle" font-size="10" fill="#003E7E">Bestellung</text>
+            <text x="455" y="125" text-anchor="middle" font-size="10" fill="#003E7E">Weisung</text>
+
+            <!-- Aufsichtsrat (fakultativ) -->
+            <rect x="100" y="130" width="240" height="50" rx="8" fill="#D4A017"/>
+            <text x="220" y="148" text-anchor="middle" font-weight="bold" font-size="12" fill="#333">Aufsichtsrat (fakultativ)</text>
+            <text x="220" y="166" text-anchor="middle" font-size="10" fill="#333">Nur wenn &gt; 300 MA oder Satzung</text>
+
+            <!-- Gesch&auml;ftsf&uuml;hrer -->
+            <rect x="370" y="130" width="240" height="50" rx="8" fill="#1D9E75"/>
+            <text x="490" y="153" text-anchor="middle" font-weight="bold" font-size="13" fill="#fff">Gesch&auml;ftsf&uuml;hrer</text>
+            <text x="490" y="169" text-anchor="middle" font-size="10" fill="#E8F8F3">Gesch&auml;ftsf&uuml;hrung &amp; Vertretung</text>
+
+            <!-- Kontrolle -->
+            <path d="M340,155 L370,155" stroke="#003E7E" stroke-width="2" marker-end="url(#arrowG2)"/>
+            <text x="355" y="148" text-anchor="middle" font-size="9" fill="#003E7E">Kontrolle</text>
+
+            <path d="M220,130 L220,110 L350,110 L350,95" stroke="#D4A017" stroke-width="1.5" fill="none" marker-end="url(#arrowG2)"/>
+            <text x="280" y="107" text-anchor="middle" font-size="9" fill="#D4A017">Wahl/Abwahl</text>
+
+            <!-- Weisung -->
+            <path d="M490,95 L490,130" stroke="#1D9E75" stroke-width="2" marker-end="url(#arrowG2)"/>
+            <text x="500" y="118" text-anchor="start" font-size="9" fill="#1D9E75">Weisungsgebunden</text>
+
+            <defs>
+              <marker id="arrowG2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,0 L10,5 L0,10 z" fill="#003E7E"/>
+              </marker>
+            </defs>
+          </svg>
+          <div class="svg-caption">Abbildung: Organisation der GmbH &ndash; Gesellschafterversammlung, fakultativer Aufsichtsrat und weisungsgebundener Gesch&auml;ftsf&uuml;hrer</div>
+        </div>
+
+        <h3>Vergleichstabelle aller Rechtsformen</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Merkmal</th><th>Einzelunternehmen (EU)</th><th>OG (Offene Ges.)</th><th>KG (Kommanditges.)</th><th>GmbH</th><th>AG</th><th>Genossenschaft</th><th>Stille Ges.</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Rechtsgrundlage</strong></td><td>UGB (&sect;&sect; 1&ndash;3)</td><td>UGB (&sect;&sect; 105&ndash;160)</td><td>UGB (&sect;&sect; 161&ndash;178)</td><td>GmbHG</td><td>AktG</td><td>GenG</td><td>UGB (&sect;&sect; 179&ndash;187)</td></tr>
+              <tr><td><strong>Mindestkapital</strong></td><td>Keines</td><td>Keines</td><td>Keines (KP: mind. 1 EUR, unbeschr.)</td><td>10.000 EUR (Stammkapital)</td><td>70.000 EUR (Grundkapital)</td><td>Keines (Gesch&auml;ftsanteile)</td><td>Keines</td></tr>
+              <tr><td><strong>Haftung</strong></td><td>Pers&ouml;nlich, unbeschr&auml;nkt</td><td>Pers&ouml;nlich, unbeschr&auml;nkt, solidarisch</td><td>KP: unbeschr. &middot; KOM: nur Einlage</td><td>Mit Gesellschaftsverm&ouml;gen</td><td>Mit Gesellschaftsverm&ouml;gen</td><td>Mit Gen.-Verm&ouml;gen</td><td>Stiller: Einlage, Inhaber: unbeschr.</td></tr>
+              <tr><td><strong>Firmenbuch</strong></td><td>Nur bei Gewerbe &uuml;ber 700.000 EUR U</td><td>Ja, Eintragung erforderlich</td><td>Ja, Eintragung erforderlich</td><td>Ja, Eintragung erforderlich</td><td>Ja, Eintragung erforderlich</td><td>Ja, Eintragung erforderlich</td><td>Nein (ausser KG)</td></tr>
+              <tr><td><strong>Gesch&auml;ftsf&uuml;hrung</strong></td><td>Der Inhaber selbst</td><td>Alle Gesellschafter (Selbstorganschaft)</td><td>Komplement&auml;r(e)</td><td>Gesch&auml;ftsf&uuml;hrer (Fremdorganschaft)</td><td>Vorstand (Fremdorganschaft)</td><td>Vorstand</td><td>Inhaber des Handelsgewerbes</td></tr>
+              <tr><td><strong>Kontrolle/Aufsicht</strong></td><td>Keine</td><td>Gesellschafter untereinander</td><td>Kommanditisten (Kontrollrecht)</td><td>Gesellschafterversammlung; AR ab 300 MA</td><td>Aufsichtsrat (zwingend)</td><td>Aufsichtsrat (zwingend)</td><td>Stiller: Kontrollrecht (&sect; 186 UGB)</td></tr>
+              <tr><td><strong>Kapitalaufbringung</strong></td><td>Eigenkapital des Inhabers</td><td>Einlagen der Gesellschafter</td><td>Einlagen der Gesellschafter</td><td>Stammeinlagen der Gesellschafter</td><td>Aktienausgabe</td><td>Gesch&auml;ftsanteile</td><td>Einlage des stillen Gesellschafters</td></tr>
+              <tr><td><strong>Gewinnverteilung</strong></td><td>Gesamter Gewinn</td><td>Nach Kp.-Anteil/Verh&auml;ltnis (&sect; 121 UGB)</td><td>Angemessene Verzinsung, dann nach Quoten</td><td>Nach Beschluss der Gesellschafterversammlung</td><td>Dividende pro Aktie (HV-Beschluss)</td><td>Nach Satzung/Beschluss</td><td>Angemessener Anteil (&sect; 186 UGB)</td></tr>
+              <tr><td><strong>Steuer</strong></td><td>Einkommensteuer (pers&ouml;nlich)</td><td>Einkommensteuer (pers&ouml;nlich)</td><td>Einkommensteuer (pers&ouml;nlich)</td><td>K&ouml;rperschaftsteuer (25 %)</td><td>K&ouml;rperschaftsteuer (25 %)</td><td>K&ouml;rperschaftsteuer</td><td>Einkommensteuer (stiller)</td></tr>
+              <tr><td><strong>Gr&uuml;ndungskosten</strong></td><td>Niedrig</td><td>Niedrig bis mittel</td><td>Niedrig bis mittel</td><td>Mittel (Notariatsakt, FB)</td><td>Hoch (Pr&uuml;fung, Notar, HV, FB)</td><td>Mittel (Satzung, FB)</td><td>Niedrig</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>Kurzbeschreibungen der Rechtsformen</h4>
+        <ul>
+          <li><strong>Einzelunternehmen (EU)</strong> &ndash; Ein Inhaber f&uuml;hrt das Unternehmen allein, haftet unbeschr&auml;nkt. Einfachste Gr&uuml;ndung, kein Mindestkapital.</li>
+          <li><strong>Offene Gesellschaft (OG)</strong> &ndash; Zwei oder mehr Gesellschafter betreiben ein Unternehmen, alle haften unbeschr&auml;nkt und solidarisch. Kein Mindestkapital.</li>
+          <li><strong>Kommanditgesellschaft (KG)</strong> &ndash; Mindestens ein unbeschr&auml;nkt haftender Komplement&auml;r (KP) und ein oder mehrere beschr&auml;nkt haftende Kommanditisten (KOM). Kapital der KOM im Firmenbuch eingetragen.</li>
+          <li><strong>GmbH (Gesellschaft mit beschr&auml;nkter Haftung)</strong> &ndash; Kapitalgesellschaft mit Stammkapital ab 10.000 EUR. Haftung beschr&auml;nkt auf Gesellschaftsverm&ouml;gen. Gr&uuml;ndung durch Notariatsakt.</li>
+          <li><strong>AG (Aktiengesellschaft)</strong> &ndash; Kapitalgesellschaft mit Grundkapital ab 70.000 EUR, zerlegt in Aktien. Organe: Vorstand, Aufsichtsrat, Hauptversammlung.</li>
+          <li><strong>Genossenschaft</strong> &ndash; F&ouml;rdert die Wirtschaft ihrer Mitglieder. Mindestens 2 Mitglieder. Organe: Vorstand, Aufsichtsrat, Generalversammlung.</li>
+          <li><strong>Stille Gesellschaft</strong> &ndash; Eine Person beteiligt sich mit einer Einlage am Handelsgewerbe eines anderen, ohne nach aussen aufzutreten. Keine Eintragung im Firmenbuch.</li>
+        </ul>
+
+      </section>
+
+      <section class="summary-section">
+        <h2>Zusammenfassung</h2>
+        <ul>
+          <li>Gesch&auml;ftsf&auml;higkeit: 0&ndash;7 = gesch&auml;ftsunf&auml;hig, 7&ndash;18 = beschr&auml;nkt, ab 18 = voll</li>
+          <li>Juristische Personen handeln durch Organe (GF, Vorstand, Aufsichtsrat)</li>
+          <li>EU, OG, KG = Personengesellschaften (pers&ouml;nliche Haftung)</li>
+          <li>GmbH, AG = Kapitalgesellschaften (Haftung beschr&auml;nkt auf Gesellschaftsverm&ouml;gen)</li>
+          <li>GmbH: Stammkapital 10.000 EUR; AG: Grundkapital 70.000 EUR</li>
+          <li>Genossenschaft: F&ouml;rderung der Mitglieder; stille Gesellschaft: stille Beteiligung</li>
+        </ul>
+        <button class="print-btn" onclick="printSummary()">&#128424; Zusammenfassung drucken</button>
+      </section>
+
+    </div>
+
+    <!-- ==================== BEISPIELE ==================== -->
+    <div class="tab-content" id="beispiele">
+
+      <section class="content-section">
+        <h2>Praxisbeispiele</h2>
+
+        <div class="praxis-box">
+          <h4>Beispiel 1: Haftung in der OG</h4>
+          <p>Anna und Bernd gr&uuml;nden eine OG f&uuml;r ein Catering-Unternehmen. Anna schliesst einen Kaufvertrag &uuml;ber neue K&uuml;chenger&auml;te im Wert von 25.000 EUR. Das Gesch&auml;ft l&auml;uft schlecht, und die OG kann nicht zahlen. <strong>L&ouml;sung:</strong> In der OG haften alle Gesellschafter pers&ouml;nlich, unbeschr&auml;nkt und solidarisch (&sect; 128 UGB). Der Lieferant kann sich an Anna oder Bernd wenden &ndash; auch wenn Bernd den Vertrag nicht unterschrieben hat. Beide m&uuml;ssen aus ihrem Privatverm&ouml;gen zahlen. Bernd kann von Anna intern Regress verlangen, aber das n&uuml;tzt ihm nichts gegen&uuml;ber dem Lieferanten.</p>
+        </div>
+
+        <div class="praxis-box">
+          <h4>Beispiel 2: GmbH-Gr&uuml;ndung</h4>
+          <p>Drei Freunde wollen gemeinsam ein IT-Startup gr&uuml;nden. Sie wollen ihre private Haftung begrenzen. <strong>L&ouml;sung:</strong> Die GmbH ist die ideale Rechtsform. Sie ben&ouml;tigen ein Stammkapital von mindestens 10.000 EUR (5.000 EUR bar, 5.000 EUR Sacheinlagen). Die Gr&uuml;ndung erfordert einen Notariatsakt (Gesellschaftsvertrag) und die Eintragung ins Firmenbuch. Als Gesch&auml;ftsf&uuml;hrer k&ouml;nnen einer oder mehrere der Gesellschafter bestellt werden. Bei Insolvenz haftet nur das Gesellschaftsverm&ouml;gen, nicht das Privatverm&ouml;gen der Gesellschafter. Eine Haftung der Gesellschafter besteht nur bei grob fahrl&auml;ssiger oder vors&auml;tzlicher Sch&auml;digung oder bei Kapitalerh&ouml;hungs-/-erhaltungsverst&ouml;ssen.</p>
+        </div>
+
+        <div class="praxis-box">
+          <h4>Beispiel 3: Stille Gesellschaft als Finanzierungsinstrument</h4>
+          <p>Ein etabliertes Einzelunternehmen ben&ouml;tigt 100.000 EUR f&uuml;r eine Expansion. Ein Investor m&ouml;chte sich beteiligen, aber nicht nach aussen in Erscheinung treten. <strong>L&ouml;sung:</strong> Eine stille Gesellschaft (&sect;&sect; 179&ndash;187 UGB) ist ideal. Der Investor bringt 100.000 EUR ein und wird stiller Gesellschafter. Er ist nicht im Firmenbuch eingetragen, tritt nicht nach aussen auf und hat keine unbeschr&auml;nkte Haftung. Er hat ein Kontrollrecht (&sect; 186 UGB) und Anspruch auf einen angemessenen Gewinnanteil. Der Inhaber des Unternehmens bleibt alleiniger Entscheidungstr&auml;ger.</p>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- ==================== ÜBUNGEN ==================== -->
+    <div class="tab-content" id="uebungen">
+
+      <section class="content-section">
+        <h2>&Uuml;bungen</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <p class="ex-text">Ein 13-j&auml;hriger Sch&uuml;ler kauft mit seinem Taschengeld ein Handy um 200 EUR. Ist der Kauf g&uuml;ltig?</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>Ja, der Kauf ist g&uuml;ltig. Gem&auml;&szlig; &sect; 140 ABGB sind Gesch&auml;fte des t&auml;glichen Lebens, die mit eigenen Mitteln (Taschengeld) bezahlt werden, auch f&uuml;r beschr&auml;nkt Gesch&auml;ftsf&auml;hige g&uuml;ltig. Ein Handy um 200 EUR kann jedoch als Gesch&auml;ft des t&auml;glichen Lebens angesehen werden, wenn es im Rahmen der Taschengeldverwendung liegt.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <p class="ex-text">Welchen Unterschied gibt es zwischen der Haftung in einer OG und einer GmbH?</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>OG:</strong> Die Gesellschafter haften pers&ouml;nlich, unbeschr&auml;nkt und solidarisch mit ihrem gesamten Privatverm&ouml;gen (&sect; 128 UGB).<br><strong>GmbH:</strong> Es haftet nur das Gesellschaftsverm&ouml;gen. Die pers&ouml;nliche Haftung der Gesellschafter ist ausgeschlossen (ausgenommen bei Kapitalerh&ouml;hungs-/erhaltungsverst&ouml;ssen oder Durchgriffshaftung).</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <p class="ex-text">Welches Mindestkapital ist f&uuml;r eine GmbH und eine AG erforderlich? Nennen Sie die Zahlen.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>GmbH:</strong> Stammkapital mindestens 10.000 EUR (&sect; 6 GmbHG). Die H&auml;lfte (5.000 EUR) muss bei Gr&uuml;ndung bar eingezahlt werden.<br><strong>AG:</strong> Grundkapital mindestens 70.000 EUR (&sect; 7 AktG). Bei Gr&uuml;ndung muss mindestens 1/4 des Grundkapitals eingezahlt werden.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <p class="ex-text">Ordnen Sie die Rechtsformen den richtigen Merkmalen zu: a) OG, b) KG, c) GmbH, d) AG<br>1) Vorstand/Gesch&auml;ftsf&uuml;hrer &nbsp; 2) Komplement&auml;r/Kommanditist &nbsp; 3) Aktion&auml;re &nbsp; 4) Alle Gesellschafter haften unbeschr&auml;nkt</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p>a) OG = 4) Alle Gesellschafter haften unbeschr&auml;nkt<br>b) KG = 2) Komplement&auml;r/Kommanditist<br>c) GmbH = 1) Gesch&auml;ftsf&uuml;hrer<br>d) AG = 3) Aktion&auml;re</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">&Uuml;bung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <p class="ex-text">Ein 16-j&auml;hriger Sch&uuml;ler erbt einen gr&ouml;sseren Geldbetrag und m&ouml;chte ein kleines Unternehmen (EU) gr&uuml;nden. Ist das m&ouml;glich? Pr&uuml;fen Sie die rechtlichen Voraussetzungen.</p>
+          <details class="solution">
+            <summary>L&ouml;sung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Pr&uuml;fung:</strong><br><strong>1. Gesch&auml;ftsf&auml;higkeit:</strong> Mit 16 Jahren ist er beschr&auml;nkt gesch&auml;ftsf&auml;hig. F&uuml;r die Gewerbeanmeldung und die damit verbundenen Rechtsgesch&auml;fte ben&ouml;tigt er die Zustimmung seiner gesetzlichen Vertreter (Eltern).<br><strong>2. Gewerbeanmeldung:</strong> &sect; 9 Abs. 2 GewO &ndash; Minderj&auml;hrige k&ouml;nnen ein Gewerbe anmelden, wenn die gesetzlichen Vertreter zustimmen und das Pflegschaftsgericht genehmigt.<br><strong>3. Haftung:</strong> Als Einzelunternehmer haftet er unbeschr&auml;nkt. Die Eltern m&uuml;ssten dies bedenken.<br><strong>4. Alternativ:</strong> Die Eltern k&ouml;nnten f&uuml;r ihn handeln, bis er vollj&auml;hrig ist, oder eine GmbH gr&uuml;nden (was auch die Zustimmung der Vertreter und des Gerichts braucht).<br><strong>Ergebnis:</strong> Grunds&auml;tzlich m&ouml;glich, aber mit Zustimmung der Eltern und Gericht. Einfacher: die Vollj&auml;hrigkeit abwarten oder eine Gesellschaft mit einem Elternteil gr&uuml;nden.</p>
+            </div>
+          </details>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- ==================== QUIZ ==================== -->
+    <div class="tab-content" id="quiz">
+
+      <section class="content-section">
+        <h2>Quiz: Gesellschaftsformen (Recht)</h2>
+        <div id="quiz-container"></div>
+      </section>
+
+    </div>
+
+    <!-- ==================== FLASHCARDS ==================== -->
+    <div class="tab-content" id="flashcards">
+
+      <section class="content-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcards-section">
+          <div class="flashcard-controls">
+            <button onclick="prevCard()">&#9664; Zur&uuml;ck</button>
+            <span class="flashcard-counter" id="flashcard-counter">1 / 10</span>
+            <button onclick="nextCard()">Weiter &#9654;</button>
+            <button onclick="shuffleCards()">&#128256; Mischen</button>
+          </div>
+          <div class="flashcard-container" id="flashcard-container"></div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script>
+    const quizData = [
+      {
+        question: 'Ab welchem Alter ist man in &Ouml;sterreich voll gesch&auml;ftsf&auml;hig?',
+        options: ['16 Jahre', '18 Jahre', '21 Jahre', '14 Jahre'],
+        answer: 1,
+        explanation: 'Mit 18 Jahren wird man vollj&auml;hrig und damit voll gesch&auml;ftsf&auml;hig.'
+      },
+      {
+        question: 'Welche Rechtsform hat eine unbeschr&auml;nkte Haftung aller Gesellschafter?',
+        options: ['GmbH', 'OG (Offene Gesellschaft)', 'AG', 'Stille Gesellschaft'],
+        answer: 1,
+        explanation: 'In der OG (Offene Gesellschaft) haften alle Gesellschafter pers&ouml;nlich, unbeschr&auml;nkt und solidarisch.'
+      },
+      {
+        question: 'Wie hoch ist das Mindeststammkapital einer GmbH?',
+        options: ['5.000 EUR', '10.000 EUR', '35.000 EUR', '70.000 EUR'],
+        answer: 1,
+        explanation: 'Das Mindeststammkapital einer GmbH betr&auml;gt 10.000 EUR (&sect; 6 GmbHG).'
+      },
+      {
+        question: 'Wie heissen die drei Organe einer Aktiengesellschaft (AG)?',
+        options: ['Gesch&auml;ftsf&uuml;hrer, Gesellschafterversammlung, Beirat', 'Vorstand, Aufsichtsrat, Hauptversammlung', 'Vorstand, Betriebsrat, Aktion&auml;re', 'GF, AR, Gesellschafterversammlung'],
+        answer: 1,
+        explanation: 'Die drei Organe der AG sind: Vorstand, Aufsichtsrat und Hauptversammlung.'
+      },
+      {
+        question: 'Welches Organ ist bei einer GmbH f&uuml;r die Gesch&auml;ftsf&uuml;hrung zust&auml;ndig?',
+        options: ['Die Gesellschafterversammlung', 'Der Aufsichtsrat', 'Der Gesch&auml;ftsf&uuml;hrer', 'Der Betriebsrat'],
+        answer: 2,
+        explanation: 'Der Gesch&auml;ftsf&uuml;hrer ist das Vertretungs- und Gesch&auml;ftsf&uuml;hrungsorgan der GmbH.'
+      },
+      {
+        question: 'In welcher Rechtsform haften die Kapitalgeber nur bis zur H&ouml;he ihrer Einlage?',
+        options: ['OG', 'KG (Kommanditisten)', 'Einzelunternehmen', 'OG und EU'],
+        answer: 1,
+        explanation: 'In der KG haften die Kommanditisten (KOM) nur bis zur H&ouml;he ihrer im Firmenbuch eingetragenen Einlage.'
+      },
+      {
+        question: 'Wie hoch ist das Mindestgrundkapital einer AG?',
+        options: ['10.000 EUR', '35.000 EUR', '70.000 EUR', '100.000 EUR'],
+        answer: 2,
+        explanation: 'Das Grundkapital einer AG muss mindestens 70.000 EUR betragen (&sect; 7 AktG).'
+      },
+      {
+        question: 'Welches Gesetz regelt die GmbH?',
+        options: ['UGB', 'GmbHG', 'AktG', 'ABGB'],
+        answer: 1,
+        explanation: 'Die GmbH ist im GmbHG (Gesetz &uuml;ber Gesellschaften mit beschr&auml;nkter Haftung) geregelt.'
+      },
+      {
+        question: 'Was ist die Besonderheit einer "stillen Gesellschaft"?',
+        options: ['Sie muss ins Firmenbuch eingetragen werden', 'Der stille Gesellschafter tritt nicht nach aussen auf', 'Alle Gesellschafter haften unbeschr&auml;nkt', 'Sie ist identisch mit der KG'],
+        answer: 1,
+        explanation: 'Der stille Gesellschafter beteiligt sich nur mit einer Einlage und tritt nicht im Aussenverh&auml;ltnis auf.'
+      },
+      {
+        question: 'Kinder von 7&ndash;14 Jahren sind ...',
+        options: ['voll gesch&auml;ftsf&auml;hig', 'gesch&auml;ftsunf&auml;hig', 'beschr&auml;nkt gesch&auml;ftsf&auml;hig', 'unbeschr&auml;nkt gesch&auml;ftsf&auml;hig mit Einwilligung'],
+        answer: 2,
+        explanation: 'Kinder von 7&ndash;14 Jahren sind beschr&auml;nkt gesch&auml;ftsf&auml;hig. Sie k&ouml;nnen Gesch&auml;fte des t&auml;glichen Lebens mit eigenen Mitteln abschliessen.'
+      }
+    ];
+
+    const flashcards = [
+      { term: 'Gesch&auml;ftsf&auml;higkeit (Altersstufen)', definition: '0-7: gesch&auml;ftsunf&auml;hig &middot; 7-18: beschr&auml;nkt &middot; ab 18: voll gesch&auml;ftsf&auml;hig', example: 'Ein 12-J&auml;hriger darf S&uuml;&szlig;igkeiten kaufen, aber kein Auto.' },
+      { term: 'Offene Gesellschaft (OG)', definition: 'Personengesellschaft: Alle Gesellschafter haften unbeschr&auml;nkt, kein Mindestkapital', example: 'Zwei Freunde er&ouml;ffnen gemeinsam ein Restaurant als OG.' },
+      { term: 'Kommanditgesellschaft (KG)', definition: 'KP = unbeschr&auml;nkte Haftung; KOM = beschr&auml;nkt auf Einlage', example: 'Ein Unternehmer (KP) nimmt einen Investor (KOM) auf.' },
+      { term: 'GmbH', definition: 'Kapitalgesellschaft, Stammkapital ab 10.000 EUR, Haftung auf Gesellschaftsverm&ouml;gen beschr&auml;nkt', example: 'IT-Startup wird als GmbH gegr&uuml;ndet, um private Haftung zu vermeiden.' },
+      { term: 'AG (Aktiengesellschaft)', definition: 'Kapitalgesellschaft, Grundkapital ab 70.000 EUR, Organe: Vorstand, AR, HV', example: 'Gro&szlig;e Unternehmen wie die Erste Group sind AGs.' },
+      { term: 'Genossenschaft', definition: 'F&ouml;rdert die Wirtschaft der Mitglieder; Vorstand, AR, Generalversammlung; Mindestens 2 Mitglieder', example: 'Raiffeisenbanken sind Genossenschaften.' },
+      { term: 'Stille Gesellschaft', definition: 'Stille Beteiligung ohne Aussenauftritt; kein Firmenbucheintrag', example: 'Ein Investor bringt Kapital ein, bleibt anonym.' },
+      { term: 'Juristische Person', definition: 'K&uuml;nstliches Rechtsgebilde mit eigener Rechtspers&ouml;nlichkeit, handelt durch Organe', example: 'Die GmbH ist eine juristische Person, die klagen und verklagt werden kann.' },
+      { term: 'Solidarische Haftung (OG)', definition: 'Jeder Gesellschafter haftet f&uuml;r die gesamten Schulden, nicht nur anteilig (&sect; 128 UGB)', example: 'Gl&auml;ubiger kann sich den zahlungskr&auml;ftigsten Gesellschafter aussuchen.' },
+      { term: 'Fremdorganschaft', definition: 'Gesch&auml;ftsf&uuml;hrung durch Personen, die nicht Gesellschafter sein m&uuml;ssen (GmbH, AG)', example: 'Ein angestellter Manager wird Gesch&auml;ftsf&uuml;hrer einer GmbH.' }
+    ];
+  </script>
+  <script src="../main.js"></script>
+</body>
+</html>

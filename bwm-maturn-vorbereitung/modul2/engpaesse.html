@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engpasse - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+        <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+        <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+        <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+      </svg>
+    </div>
+    <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+  </div>
+  <div class="sidebar-progress">
+    <div class="sidebar-progress-label">
+      <span>Gesamtfortschritt</span>
+      <span class="global-progress-text">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill global-progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="module-group" data-module="m1">
+      <button class="module-toggle"><span>Modul 1: Externe Unternehmensrechnung</span></button>
+      <div class="module-topics">
+        <a href="../modul1/index.html">Ubersicht</a>
+        <a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a>
+        <a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a>
+        <a href="../modul1/buchungen.html">Buchungen</a>
+        <a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a>
+        <a href="../modul1/abschreibungen.html">Abschreibungen</a>
+        <a href="../modul1/rueckstellungen.html">Ruckstellungen</a>
+        <a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a>
+        <a href="../modul1/kennzahlen.html">Kennzahlen</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m2">
+      <button class="module-toggle"><span>Modul 2: Kostenrechnung</span></button>
+      <div class="module-topics">
+        <a href="../modul2/index.html">Ubersicht</a>
+        <a href="../modul2/kostenrechnung.html">Kostenrechnung</a>
+        <a href="../modul2/break-even.html">Break-Even-Analyse</a>
+        <a href="../modul2/make-or-buy.html">Make or Buy</a>
+        <a href="../modul2/direct-costing.html">Direct Costing</a>
+        <a href="../modul2/engpaesse.html">Engpasse</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m3">
+      <button class="module-toggle"><span>Modul 3: Marketing &amp; Beschaffung</span></button>
+      <div class="module-topics">
+        <a href="../modul3/index.html">Ubersicht</a>
+        <a href="../modul3/marketing-mix.html">Marketing-Mix</a>
+        <a href="../modul3/marktforschung.html">Marktforschung</a>
+        <a href="../modul3/produktpolitik.html">Produktpolitik</a>
+        <a href="../modul3/preispolitik.html">Preispolitik</a>
+        <a href="../modul3/distributionspolitik.html">Distributionspolitik</a>
+        <a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a>
+        <a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a>
+        <a href="../modul3/lagerhaltung.html">Lagerhaltung</a>
+        <a href="../modul3/abc-analyse.html">ABC-Analyse</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m4">
+      <button class="module-toggle"><span>Modul 4: Organisation &amp; Rechtsformen</span></button>
+      <div class="module-topics">
+        <a href="../modul4/index.html">Ubersicht</a>
+        <a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a>
+        <a href="../modul4/ablauforganisation.html">Ablauforganisation</a>
+        <a href="../modul4/projektorganisation.html">Projektorganisation</a>
+        <a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a>
+        <a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m5">
+      <button class="module-toggle"><span>Modul 5: Unternehmensfuhrung</span></button>
+      <div class="module-topics">
+        <a href="../modul5/index.html">Ubersicht</a>
+        <a href="../modul5/managementprozess.html">Managementprozess</a>
+        <a href="../modul5/planung.html">Planung</a>
+        <a href="../modul5/bcg-matrix.html">BCG-Matrix</a>
+        <a href="../modul5/unternehmensziele.html">Unternehmensziele</a>
+        <a href="../modul5/fuehrungsstile.html">Fuhrungsstile</a>
+        <a href="../modul5/risikomanagement.html">Risikomanagement</a>
+        <a href="../modul5/krisenmanagement.html">Krisenmanagement</a>
+        <a href="../modul5/finanzierung.html">Finanzierung</a>
+        <a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a>
+        <a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlusse</a>
+        <a href="../modul5/businessplan.html">Businessplan</a>
+      </div>
+    </div>
+    <div class="module-group" data-module="m6">
+      <button class="module-toggle"><span>Modul 6: Recht</span></button>
+      <div class="module-topics">
+        <a href="../modul6/index.html">Ubersicht</a>
+        <a href="../modul6/recht-staat.html">Recht &amp; Staat</a>
+        <a href="../modul6/sachenrecht.html">Sachenrecht</a>
+        <a href="../modul6/schadenersatz.html">Schadenersatz</a>
+        <a href="../modul6/kaufvertrag.html">Kaufvertrag</a>
+        <a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a>
+        <a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a>
+      </div>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="dark-toggle" onclick="toggleDarkMode()"><span>Dark Mode</span></button>
+  </div>
+</aside>
+<header class="mobile-header">
+  <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+  <span class="mh-title">BWM Maturavorbereitung</span>
+</header>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<main class="main-content" data-page-id="m2_engpaesse">
+
+  <div class="breadcrumb">
+    <a href="../index.html">Dashboard</a>
+    <span class="sep">/</span>
+    <a href="../modul2/index.html">Modul 2</a>
+    <span class="sep">/</span>
+    <span class="current">Engpasse</span>
+  </div>
+
+  <div class="page-header">
+    <h1>Engpasse und optimales Produktionsprogramm</h1>
+    <p>Produktionsprogrammplanung bei Engpassen, relativer Deckungsbeitrag pro Engpasseinheit und Optimierung des Produktionsprogramms.</p>
+    <div class="meta-bar">
+      <div class="learning-goals">
+        <h3>Lernziele</h3>
+        <ul>
+          <li>Engpasse in der Produktion identifizieren und analysieren</li>
+          <li>Den relativen Deckungsbeitrag pro Engpasseinheit berechnen</li>
+          <li>Das optimale Produktionsprogramm bei einem Engpass bestimmen</li>
+          <li>Produktionsprogrammoptimierung bei mehreren Engpassen verstehen</li>
+        </ul>
+      </div>
+      <div class="meta-stats">
+        <span class="meta-stat"><span class="meta-stat-icon">⏱</span> ca. 45 Min</span>
+        <span class="meta-stat"><span class="meta-stat-icon">⚙️</span> Optimierungsrechnung</span>
+        <span class="meta-stat"><span class="meta-stat-icon">🎯</span> Vertiefung</span>
+      </div>
+    </div>
+    <div class="page-progress">
+      <div class="page-progress-label">
+        <span>Seitenfortschritt</span>
+        <span id="pageProgressText">Noch nicht bearbeitet</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="theorie">Theorie</button>
+    <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+    <button class="tab-btn" data-tab="uebungen">Ubungen</button>
+    <button class="tab-btn" data-tab="quiz">Quiz</button>
+    <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+  </nav>
+
+  <!-- TAB: Theorie -->
+  <section id="theorie" class="tab-content active">
+
+    <div class="content-section">
+      <h2>Was sind Engpasse?</h2>
+      <p>Ein Engpass (auch Flaschenhals oder bottleneck) liegt vor, wenn ein Produktionsfaktor nicht in ausreichender Menge zur Verfugung steht, um alle potentiell nachgefragten Produkte herzustellen. Typische Engpasse sind:</p>
+      <ul>
+        <li><strong>Maschinenkapazitat:</strong> Eine Maschine kann nicht alle benotigten Produkte in der geforderten Zeit bearbeiten</li>
+        <li><strong>Arbeitszeit:</strong> Nicht genugend qualifizierte Mitarbeiter verfugbar</li>
+        <li><strong>Material:</strong> Ein Rohstoff ist knapp oder limitiert</li>
+        <li><strong>Lagerflache:</strong> Nicht ausreichend Platz fur Zwischen- oder Endprodukte</li>
+        <li><strong>Finanzmittel:</strong> Begrenztes Budget fur Produktionsfaktoren</li>
+      </ul>
+
+      <div class="merksatz-box">
+        <p><strong>Kernerkenntnis:</strong> Bei einem Engpass kann nicht einfach nach dem hochsten Deckungsbeitrag pro Stuck produziert werden. Entscheidend ist der <strong>Deckungsbeitrag pro Engpasseinheit</strong> (relativer Deckungsbeitrag).</p>
+      </div>
+
+      <h2>Das Engpasskonzept</h2>
+      <p>Das Engpasskonzept (auch Produktionsprogrammoptimierung bei Engpassen) besagt: Wenn ein Engpass vorliegt, muss das Produktionsprogramm so optimiert werden, dass der <strong>relative Deckungsbeitrag pro Engpasseinheit</strong> maximiert wird. Dabei wird zunachst das Produkt mit dem hochsten relativen DB produziert, dann das nachstbeste usw.</p>
+
+      <h3>Relativer Deckungsbeitrag pro Engpasseinheit</h3>
+      <div class="formel-box">
+        <strong>Relativer DB pro Engpasseinheit:</strong><br>
+        db<sub>rel</sub> = db / t<sub>Engpass</sub><br><br>
+        wobei:<br>
+        db = Deckungsbeitrag pro Stuck (p - k<sub>v</sub>)<br>
+        t<sub>Engpass</sub> = Zeitbedarf pro Stuck am Engpass
+      </div>
+
+      <p>Die Entscheidungsregel lautet:</p>
+      <ol>
+        <li><strong>Rangordnung</strong> der Produkte nach dem relativen DB pro Engpasseinheit (hochster zuerst)</li>
+        <li><strong>Kapazitatsverteilung:</strong> Das Produkt mit dem hochsten relativen DB erhalt zunachst die volle Kapazitat bis zur maximalen Absatzmenge</li>
+        <li><strong>Restkapazitat:</strong> Die verbleibende Kapazitat wird dem nachstbesten Produkt zugeteilt</li>
+        <li>Fortsetzung, bis die Kapazitat erschopft ist</li>
+      </ol>
+
+      <div class="warning-box">
+        <p><strong>Wichtig:</strong> Der relative DB pro Engpasseinheit ist NICHT dasselbe wie der DB pro Stuck. Ein Produkt mit hohem DB pro Stuck kann einen niedrigen relativen DB haben, wenn es viel Engpasskapazitat verbraucht.</p>
+      </div>
+
+      <h2>Mehrere Engpasse</h2>
+      <p>Bei mehreren Engpassen (z.B. zwei Maschinen, die beide limitiert sind) wird die Optimierung komplexer. Hier wird in der Regel die <strong>lineare Optimierung</strong> (Simplex-Verfahren) eingesetzt. Fur die BWM-Matura reicht es jedoch, das Grundprinzip mit einem Engpass zu verstehen.</p>
+
+      <h2>Rechenweg im Detail</h2>
+      <p>Das Vorgehen bei der Produktionsprogrammplanung mit einem Engpass:</p>
+
+      <div class="formel-box">
+        <strong>Schritt 1:</strong> Deckungsbeitrag pro Stuck berechnen: db = p - k<sub>v</sub><br>
+        <strong>Schritt 2:</strong> Relativen DB berechnen: db<sub>rel</sub> = db / t<sub>Engpass</sub><br>
+        <strong>Schritt 3:</strong> Rangordnung nach db<sub>rel</sub> erstellen<br>
+        <strong>Schritt 4:</strong> Produktionsprogramm bestimmen (Kapazitat < max. Absatz)<br>
+        <strong>Schritt 5:</strong> Gesamtdeckungsbeitrag berechnen<br>
+        <strong>Schritt 6:</strong> Betriebsergebnis = DB - Fixkosten
+      </div>
+
+      <h2>Zusammenfassung des Entscheidungsprozesses</h2>
+      <p>Die Optimierung des Produktionsprogramms bei Engpassen folgt einem klaren Schema:</p>
+
+      <ol>
+        <li><strong>Engpass identifizieren:</strong> Welcher Faktor begrenzt die Produktion? (Maschinenstunden, Material, Personal, etc.)</li>
+        <li><strong>Daten sammeln:</strong> Preise, variable Kosten, Zeitbedarf am Engpass, maximale Absatzmengen, Fixkosten</li>
+        <li><strong>Relativen DB berechnen:</strong> Fur jedes Produkt: db<sub>rel</sub> = (p - k<sub>v</sub>) / t<sub>Engpass</sub></li>
+        <li><strong>Rangfolge bilden:</strong> Produkte mit hochstem db<sub>rel</sub> zuerst (Rang 1, 2, 3, ...)</li>
+        <li><strong>Kapazitat zuweisen:</strong> Produkt mit Rang 1 erhalt volle Kapazitat bis zur Absatzhochstgrenze. Verbleibende Kapazitat geht an Rang 2 usw.</li>
+        <li><strong>Ergebnis berechnen:</strong> Gesamt-DB = Summe (db x Menge). Betriebsergebnis = DB - Fixkosten</li>
+      </ol>
+
+      <div class="praxis-box">
+        <p><strong>Praxisbeispiel:</strong> Ein Metallverarbeitungsbetrieb hat drei Produkte (A, B, C), die alle auf derselben CNC-Frase bearbeitet werden. Die Frase hat eine maximale Kapazitat von 400 Stunden pro Monat. Produkt A hat db=120 Euro bei 0,5h/Stuck (240 Euro/h), Produkt B hat db=150 Euro bei 1,0h/Stuck (150 Euro/h), Produkt C hat db=180 Euro bei 1,5h/Stuck (120 Euro/h). Obwohl C den hochsten DB pro Stuck hat, ist A am profitabelsten, weil es die Engpasskapazitat am effizientesten nutzt.</p>
+      </div>
+
+      <h2>Erweiterte Uberlegungen</h2>
+      <p>Neben der reinen DB-Optimierung sollten bei Engpassentscheidungen auch folgende Aspekte berucksichtigt werden:</p>
+      <ul>
+        <li><strong>Strategische Bedeutung:</strong> Ein Produkt mit geringerem DB konnte strategisch wichtig sein (Kundenzufriedenheit, Marktposition)</li>
+        <li><strong>Kapazitatserweiterung:</strong> Lohnt sich eine Investition zur Engpassbeseitigung?</li>
+        <li><strong>Make-or-Buy:</strong> Konnen Engpassprodukte ausgelagert werden?</li>
+        <li><strong>Preiserhohung:</strong> Konnen die Preise bei Engpassprodukten erhoht werden?</li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- TAB: Beispiele -->
+  <section id="beispiele" class="tab-content">
+
+    <div class="content-section">
+      <h2>Beispiel 1: Drei Produkte A, B, C (einfach)</h2>
+      <p>Ein Unternehmen produziert drei Produkte auf einer Maschine mit 500 Stunden Kapazitat pro Monat.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Produkt A</th><th>Produkt B</th><th>Produkt C</th></tr></thead>
+          <tbody>
+            <tr><td>Preis (Euro)</td><td>80</td><td>95</td><td>110</td></tr>
+            <tr><td>kv (Euro)</td><td>45</td><td>50</td><td>65</td></tr>
+            <tr><td>Zeitbedarf (h/Stuck)</td><td>0,5</td><td>0,8</td><td>1,2</td></tr>
+            <tr><td>Max. Absatz (Stuck)</td><td>600</td><td>400</td><td>250</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Bestimme das optimale Produktionsprogramm und den Gesamtdeckungsbeitrag.</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Schritt 1: DB pro Stuck</strong><br>
+          A: 80 - 45 = 35 Euro | B: 95 - 50 = 45 Euro | C: 110 - 65 = 45 Euro</p>
+
+          <p><strong>Schritt 2: Relativer DB pro Engpasseinheit</strong><br>
+          A: 35 / 0,5 = <strong>70 Euro/h</strong> (Rang 1)<br>
+          B: 45 / 0,8 = <strong>56,25 Euro/h</strong> (Rang 2)<br>
+          C: 45 / 1,2 = <strong>37,50 Euro/h</strong> (Rang 3)</p>
+
+          <p><strong>Schritt 3: Kapazitatsverteilung</strong><br>
+          A: max. 600 Stuck x 0,5h = 300h → volle Produktion von A (600 Stuck)<br>
+          Restkapazitat: 500 - 300 = 200h<br>
+          B: 200h / 0,8h = 250 Stuck (max. 400 Stuck, aber nur 250 moglich wegen Kapazitat)<br>
+          C: 0h (keine Restkapazitat)</p>
+
+          <p><strong>Schritt 4: Gesamt-DB</strong><br>
+          A: 600 x 35 = 21.000 Euro<br>
+          B: 250 x 45 = 11.250 Euro<br>
+          <strong>Gesamt-DB = 32.250 Euro</strong></p>
+
+          <p>Obwohl B und C den gleichen DB pro Stuck haben (45 Euro), wird B bevorzugt, da es weniger Engpasszeit pro Stuck benotigt.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="content-section">
+      <h2>Beispiel 2: Mit Fullkosten (Betriebsergebnis)</h2>
+      <p>Gleiche Daten wie Beispiel 1, aber zusatzlich Fixkosten von 18.500 Euro pro Monat. Berechne das Betriebsergebnis. Was andert sich, wenn der maximale Absatz von A nur 400 Stuck betragt?</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Betriebsergebnis (bei max. Absatz A = 600):</strong> 32.250 - 18.500 = <strong>13.750 Euro</strong></p>
+
+          <p><strong>Variante: max. Absatz A = 400 Stuck</strong></p>
+          <p>A: 400 x 0,5 = 200h → DB = 400 x 35 = 14.000 Euro<br>
+          Rest: 500 - 200 = 300h<br>
+          B: moglich: 300 h / 0,8 = 375 Stuck (max 400) → 375 Stuck → DB = 375 x 45 = 16.875 Euro<br>
+          Rest: 300 - 375x0,8 = 300 - 300 = 0h<br>
+          C: 0 Stuck</p>
+
+          <p>Gesamt-DB = 14.000 + 16.875 = 30.875 Euro<br>
+          <strong>Betriebsergebnis:</strong> 30.875 - 18.500 = <strong>12.375 Euro</strong></p>
+
+          <p>Durch die niedrigere Absatzgrenze bei A bleibt mehr Kapazitat fur B, allerdings sinkt der Gesamt-DB.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="content-section">
+      <h2>Beispiel 3: Engpassbeseitigung durch Investition</h2>
+      <p>Das Unternehmen aus Beispiel 1 uberlegt, eine zusatzliche Maschine zu mieten (2.500 Euro/Monat), die die Kapazitat auf 700 Stunden erhoht. Lohnt sich diese Investition?</p>
+
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p><strong>Neue Kapazitat: 700h</strong></p>
+          <p>A: 600 x 0,5 = 300h → DB = 21.000 Euro<br>
+          Rest: 700 - 300 = 400h<br>
+          B: 400 Stuck x 0,8 = 320h → DB = 400 x 45 = 18.000 Euro (maximale Absatzmenge erreicht)<br>
+          Rest: 400 - 320 = 80h<br>
+          C: 80h / 1,2 = 66,67 ≈ 66 Stuck → DB = 66 x 45 = 2.970 Euro</p>
+
+          <p><strong>Gesamt-DB neu:</strong> 21.000 + 18.000 + 2.970 = 41.970 Euro<br>
+          <strong>Gesamt-DB alt:</strong> 32.250 Euro</p>
+
+          <p><strong>Mehr-DB durch Kapazitatserweiterung:</strong> 41.970 - 32.250 = 9.720 Euro<br>
+          <strong>Kosten der Zusatzmaschine:</strong> 2.500 Euro/Monat</p>
+
+          <p><strong>Entscheidung:</strong> Die Investition lohnt sich, da der zusatzliche DB (9.720 Euro) die Kosten der Maschine (2.500 Euro) ubersteigt. Der Netto-Vorteil betragt 7.220 Euro pro Monat.</p>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- TAB: Ubungen -->
+  <section id="uebungen" class="tab-content">
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 1</span>
+        <span class="badge-easy">Leicht</span>
+      </div>
+      <p class="ex-text">Zwei Produkte auf einer Maschine (Kapazitat 300h/Monat):<br>
+      Produkt X: p=50 Euro, kv=30 Euro, t=0,4h/Stuck, max. Absatz=500 Stuck<br>
+      Produkt Y: p=75 Euro, kv=45 Euro, t=0,6h/Stuck, max. Absatz=300 Stuck<br>
+      Berechne den relativen DB und bestimme das optimale Programm.</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <strong>db:</strong> X=20 Euro, Y=30 Euro.<br>
+          <strong>db_rel:</strong> X=20/0,4=50 Euro/h, Y=30/0,6=50 Euro/h. Gleicher Wert!<br>
+          Beide Produkte haben die gleiche Prioritatsstufe. Kapazitat wird nach Verhaltnis verteilt.<br>
+          <strong>Maximal moglich:</strong> X: 500x0,4=200h, Y: 300x0,6=180h, gesamt 380h > 300h.<br>
+          Verhaltnis: X=200h, Y=180h → 20:18 = 10:9.<br>
+          X erhalt 300x(10/19)=157,9h → 157,9/0,4=395 Stuck. Y erhalt 300x(9/19)=142,1h → 142,1/0,6=237 Stuck.<br>
+          <strong>DB:</strong> 395x20 + 237x30 = 7.900 + 7.110 = 15.010 Euro.
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 2</span>
+        <span class="badge-medium">Mittel</span>
+      </div>
+      <p class="ex-text">Drei Produkte auf 600h Engpasskapazitat:</p>
+      <p class="ex-text">A: p=120 Euro, kv=70 Euro, t=1,0h, max. 350 Stuck<br>
+      B: p=95 Euro, kv=55 Euro, t=0,6h, max. 500 Stuck<br>
+      C: p=150 Euro, kv=90 Euro, t=1,5h, max. 200 Stuck</p>
+      <p class="ex-text">Ermittle das optimale Produktionsprogramm.</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <strong>db:</strong> A=50, B=40, C=60. <strong>db_rel:</strong> A=50/1,0=50, B=40/0,6=66,67, C=60/1,5=40.<br>
+          <strong>Rang: B (66,67) > A (50) > C (40)</strong><br>
+          B: 500x0,6=300h → DB=500x40=20.000. Rest: 300h.<br>
+          A: 300/1,0=300 Stuck (max 350) → DB=300x50=15.000. Rest: 0h.<br>
+          C: 0 Stuck.<br>
+          <strong>Gesamt-DB = 35.000 Euro.</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 3</span>
+        <span class="badge-medium">Mittel</span>
+      </div>
+      <p class="ex-text">Ein Unternehmen hat Fixkosten von 22.000 Euro. Daten wie Ubung 2. Berechne das Betriebsergebnis. Andert sich die Rangordnung, wenn C einen Preis von 180 Euro erzielt?</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <strong>BE = 35.000 - 22.000 = 13.000 Euro.</strong><br><br>
+          <strong>Anderung bei C: p=180, kv=90, neuer db=90.</strong><br>
+          db_rel C neu = 90/1,5 = 60 Euro/h.<br>
+          Neue Rangordnung: B (66,67) > C (60) > A (50).<br>
+          B: 500x0,6=300h, DB=20.000. Rest: 300h.<br>
+          C: 200x1,5=300h, DB=200x90=18.000. Rest: 0h.<br>
+          A: 0 Stuck.<br>
+          Gesamt-DB = 38.000 Euro. <strong>BE = 38.000 - 22.000 = 16.000 Euro.</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 4</span>
+        <span class="badge-hard">Schwer</span>
+      </div>
+      <p class="ex-text">Vier Produkte auf 900h Kapazitat:</p>
+      <p class="ex-text">P1: db=28, t=0,4h, max. 1.000 St.<br>
+      P2: db=45, t=0,8h, max. 600 St.<br>
+      P3: db=36, t=0,5h, max. 800 St.<br>
+      P4: db=55, t=1,2h, max. 400 St.</p>
+      <p class="ex-text">Bestimme das optimale Programm und den Gesamt-DB.</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <strong>db_rel:</strong> P1=28/0,4=70, P2=45/0,8=56,25, P3=36/0,5=72, P4=55/1,2=45,83.<br>
+          <strong>Rang: P3 (72) > P1 (70) > P2 (56,25) > P4 (45,83)</strong><br><br>
+          P3: 800x0,5=400h → DB=800x36=28.800. Rest: 500h.<br>
+          P1: 1.000x0,4=400h → DB=1.000x28=28.000. Rest: 100h.<br>
+          P2: 100/0,8=125 Stuck → DB=125x45=5.625. Rest: 0h.<br>
+          P4: 0 Stuck.<br>
+          <strong>Gesamt-DB = 28.800+28.000+5.625 = 62.425 Euro.</strong>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <div class="ex-header">
+        <span class="ex-number">Ubung 5</span>
+        <span class="badge-hard">Schwer</span>
+      </div>
+      <p class="ex-text">Ein Betrieb hat 2 Engpasse (Maschine M1: 400h, Maschine M2: 350h). Zwei Produkte:</p>
+      <p class="ex-text">Produkt X: db=40, Zeit M1=0,3h, Zeit M2=0,5h, max. 600 St.<br>
+      Produkt Y: db=75, Zeit M1=0,8h, Zeit M2=0,4h, max. 300 St.</p>
+      <p class="ex-text">Zeige, dass hier der relative-Ansatz nicht eindeutig funktioniert, und uberprufe zwei Produktionsvarianten. Welche ist besser?</p>
+      <details class="solution">
+        <summary>Losung anzeigen</summary>
+        <div class="solution-content">
+          <p>Bei zwei Engpassen ist der eindimensionale relative DB nicht mehr eindeutig. Wir testen zwei Programme:</p>
+
+          <p><strong>Variante 1: Prioritaten nach db_rel an M1 (Engpass 1)</strong><br>
+          db_rel M1: X=40/0,3=133, Y=75/0,8=93,75. Rang: X zuerst.<br>
+          X: 600x0,3=180h (M1), 600x0,5=300h (M2) → DB=600x40=24.000.<br>
+          Rest: M1=220h, M2=50h.<br>
+          Y: M2 limitiert: 50/0,4=125 Stuck → M1: 125x0,8=100h (ok, nur 220 verfugbar) → DB=125x75=9.375.<br>
+          Gesamt-DB = 24.000+9.375 = <strong>33.375 Euro</strong>.</p>
+
+          <p><strong>Variante 2: Y zuerst (hoherer DB/Stuck)</strong><br>
+          Y: 300x0,8=240h (M1), 300x0,4=120h (M2) → DB=300x75=22.500.<br>
+          Rest: M1=160h, M2=230h.<br>
+          X: M1 limitiert: 160/0,3=533 Stuck → M2: 533x0,5=266,5h (ok, 230 nicht ausreichend).<br>
+          Tatsachlich: M1=160h → 160/0,3=533. M2=230h → 230/0,5=460. M1 ist der Engpass.<br>
+          X: 533 Stuck → DB=533x40=21.320.<br>
+          Gesamt-DB = 22.500+21.320 = <strong>43.820 Euro</strong>.</p>
+
+          <p><strong>Variante 2 ist deutlich besser.</strong> Bei mehreren Engpassen ist eine lineare Optimierung (Simplex) erforderlich. In diesem Fall ist die Prio nach hoherem DB/Stuck besser, weil Y M2 wenig belastet.</p>
+        </div>
+      </details>
+    </div>
+
+  </section>
+
+  <!-- TAB: Quiz -->
+  <section id="quiz" class="tab-content">
+    <div class="quiz-section">
+      <div id="quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB: Flashcards -->
+  <section id="flashcards" class="tab-content">
+    <div class="flashcards-section">
+      <div class="flashcard-controls">
+        <button onclick="prevCard()">Zuruck</button>
+        <span class="flashcard-counter" id="flashcard-counter">1 / 8</span>
+        <button onclick="nextCard()">Weiter</button>
+        <button onclick="shuffleCards()">Mischen</button>
+      </div>
+      <div class="flashcard-container" id="flashcard-container"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="../main.js"></script>
+<script>
+const quizData = [
+  {
+    question: 'Was versteht man in der Kostenrechnung unter einem Engpass?',
+    options: ['Eine Kostensteigerung', 'Einen Produktionsfaktor, der nicht in ausreichender Menge zur Verfugung steht', 'Einen besonders profitablen Kunden', 'Eine Preissenkung im Markt'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Ein Engpass liegt vor, wenn ein Produktionsfaktor (Maschine, Personal, Material) nicht ausreicht, um die nachgefragte Menge zu produzieren.'
+  },
+  {
+    question: 'Wie berechnet man den relativen Deckungsbeitrag pro Engpasseinheit?',
+    options: ['db x tEngpass', 'db / tEngpass', '(p - kv) x tEngpass', 'Kfix / tEngpass'],
+    answer: 1,
+    type: 'single',
+    explanation: 'db_rel = db / tEngpass = (p - kv) / Zeitbedarf pro Stuck am Engpass.'
+  },
+  {
+    question: 'Bei einem Engpass sollte das Produkt mit dem hochsten DB pro Stuck zuerst produziert werden.',
+    options: ['Richtig', 'Falsch'],
+    answer: 1,
+    type: 'truefalse',
+    explanation: 'Falsch! Entscheidend ist der DB pro Engpasseinheit (relativer DB), nicht der absolute DB pro Stuck.'
+  },
+  {
+    question: 'Produkt A hat db=60 Euro und t=2h. Produkt B hat db=45 Euro und t=1h. Welches Produkt hat die hohere Priorit?t bei einem Engpass?',
+    options: ['Produkt A (db=60)', 'Produkt B (db_rel=45)', 'Beide gleich', 'Keines von beiden'],
+    answer: 1,
+    type: 'single',
+    explanation: 'A: 60/2=30 Euro/h, B: 45/1=45 Euro/h. B hat den hoheren relativen DB und damit eine hohere Prioritat.'
+  },
+  {
+    question: 'Welcher Engpass ist in der Praxis am haufigsten?',
+    options: ['Finanzmittel', 'Maschinenkapazitat', 'Lagerkapazitat', 'Marktnachfrage'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Maschinenkapazitat ist der klassischste Engpass in der Produktion, wenn eine Maschine nicht schnell genug produzieren kann.'
+  },
+  {
+    question: 'Die Formel fur den relativen DB pro Engpasseinheit lautet db_rel = (p - kv) / t.',
+    options: ['Richtig', 'Falsch'],
+    answer: 0,
+    type: 'truefalse',
+    explanation: 'Ja, der Deckungsbeitrag pro Stuck wird durch die Engpasszeit pro Stuck dividiert.'
+  },
+  {
+    question: 'Ein Produkt hat db=100 Euro und benotigt 2h am Engpass. Wie hoch ist der relative DB?',
+    options: ['20 Euro/h', '50 Euro/h', '100 Euro/h', '200 Euro/h'],
+    answer: 1,
+    type: 'single',
+    explanation: 'db_rel = 100 / 2 = 50 Euro/h.'
+  },
+  {
+    question: 'Was passiert, wenn bei einem Engpass die Fixkosten steigen?',
+    options: ['Die Rangordnung andert sich', 'Die Rangordnung bleibt gleich', 'Der relative DB andert sich', 'Der Engpass wird grosser'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Fixkosten andern weder den DB pro Stuck noch den Zeitbedarf, daher bleibt die Rangordnung gleich. Nur das Betriebsergebnis andert sich.'
+  },
+  {
+    question: 'Welches Verfahren eignet sich fur die Optimierung bei mehreren Engpassen?',
+    options: ['Durchschnittskostenrechnung', 'Lineare Optimierung (Simplex-Verfahren)', 'Break-Even-Analyse', 'Deckungsbeitragsrechnung nach Rang'],
+    answer: 1,
+    type: 'single',
+    explanation: 'Bei mehreren Engpassen ist die lineare Optimierung (Simplex) das geeignete Verfahren. Der eindimensionale relative DB reicht dann nicht mehr aus.'
+  },
+  {
+    question: 'Ein Unternehmen kann bei einem Engpass die Kapazitat um 100h erhohen (Kosten 1.200 Euro). Der zusatzlich erwirtschaftete DB betragt 1.800 Euro. Sollte investiert werden?',
+    options: ['Ja, weil der zusatzliche DB die Kosten ubersteigt', 'Nein, weil die Kosten zu hoch sind', 'Nur wenn der Engpass danach beseitigt ist', 'Es ist egal'],
+    answer: 0,
+    type: 'single',
+    explanation: 'Die Investition lohnt sich, da der zusatzliche DB (1.800 Euro) hoher ist als die Kosten (1.200 Euro). Nettovorteil: 600 Euro.'
+  }
+];
+
+const flashcards = [
+  { term: 'Engpass (Bottleneck)', definition: 'Ein Produktionsfaktor, der nicht in ausreichender Menge zur Verfugung steht und die Produktion begrenzt', example: 'Eine Maschine mit begrenzter Kapazitat, die fur mehrere Produkte benotigt wird' },
+  { term: 'Relativer DB pro Engpasseinheit', definition: 'Deckungsbeitrag pro Stuck dividiert durch den Zeitbedarf am Engpass', example: 'db_rel = db / tEngpass = 60 / 1,5 = 40 Euro/h' },
+  { term: 'Produktionsprogrammoptimierung', definition: 'Bestimmung der gewinnmaximalen Produktionsmenge bei begrenzten Kapazitaten', example: 'Produkte mit hochstem db_rel zuerst produzieren' },
+  { term: 'Rangordnung (Priorisierung)', definition: 'Reihenfolge der Produkte nach ihrem relativen DB pro Engpasseinheit', example: 'Rang 1: Produkt mit hochstem db_rel bekommt zuerst Kapazitat' },
+  { term: 'Kapazitatsverteilung', definition: 'Aufteilung der begrenzten Engpasskapazitat auf die Produkte nach Rangordnung', example: 'Produkt A bekommt 300h, dann B 200h, dann C 0h' },
+  { term: 'Lineare Optimierung (Simplex)', definition: 'Mathematisches Verfahren zur Optimierung bei mehreren Engpassen', example: 'Optimierung von Produktionsprogrammen mit 2+ begrenzenden Faktoren' },
+  { term: 'Engpassbeseitigung', definition: 'Investition zur Erhohung der Engpasskapazitat', example: 'Kauf einer zusatzlichen Maschine, Einstellung von Personal' },
+  { term: 'Absatzhochstgrenze', definition: 'Maximal am Markt absetzbare Menge eines Produkts (absatzseitige Begrenzung)', example: 'Produkt A kann max. 500 Stuck pro Monat verkaufen, auch wenn Kapazitat da ware' }
+];
+</script>
+</body>
+</html>

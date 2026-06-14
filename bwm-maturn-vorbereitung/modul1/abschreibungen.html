@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abschreibungen - BWM Maturavorbereitung</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#6C63FF" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#6C63FF" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#6C63FF" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#6C63FF"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+    </div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group" data-module="m1">
+        <button class="module-toggle" data-target="m1-topics"><span>Modul 1: Rechnungswesen</span></button>
+        <ul class="module-topics" id="m1-topics">
+          <li><a href="index.html">Modul 1 Übersicht</a></li>
+          <li><a href="bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="buchungen.html">Buchungen</a></li>
+          <li><a href="forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="rueckstellungen.html">Rückstellungen</a></li>
+          <li><a href="bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m2">
+        <button class="module-toggle" data-target="m2-topics"><span>Modul 2: Kostenrechnung</span></button>
+        <ul class="module-topics" id="m2-topics">
+          <li><a href="../modul2/index.html">Modul 2 Übersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even-Analyse</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engpässe</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m3">
+        <button class="module-toggle" data-target="m3-topics"><span>Modul 3: Marketing &amp; Beschaffung</span></button>
+        <ul class="module-topics" id="m3-topics">
+          <li><a href="../modul3/index.html">Modul 3 Übersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distributionspolitik</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikationspolitik</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffungspolitik</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m4">
+        <button class="module-toggle" data-target="m4-topics"><span>Modul 4: Organisation &amp; Rechtsformen</span></button>
+        <ul class="module-topics" id="m4-topics">
+          <li><a href="../modul4/index.html">Modul 4 Übersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m5">
+        <button class="module-toggle" data-target="m5-topics"><span>Modul 5: Unternehmensführung</span></button>
+        <ul class="module-topics" id="m5-topics">
+          <li><a href="../modul5/index.html">Modul 5 Übersicht</a></li>
+          <li><a href="../modul5/managementprozess.html">Managementprozess</a></li>
+          <li><a href="../modul5/planung.html">Planung</a></li>
+          <li><a href="../modul5/bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="../modul5/unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="../modul5/fuehrungsstile.html">Führungsstile</a></li>
+          <li><a href="../modul5/risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="../modul5/krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="../modul5/finanzierung.html">Finanzierung</a></li>
+          <li><a href="../modul5/investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="../modul5/unternehmenszusammen-schluesse.html">Unternehmenszusammenschlüsse</a></li>
+          <li><a href="../modul5/businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group" data-module="m6">
+        <button class="module-toggle" data-target="m6-topics"><span>Modul 6: Recht</span></button>
+        <ul class="module-topics" id="m6-topics">
+          <li><a href="../modul6/index.html">Modul 6 Übersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen (Recht)</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" aria-label="Dark Mode umschalten">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger" aria-label="Menü öffnen">
+      <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+    </button>
+    <span class="mobile-header-title">BWM Maturavorbereitung</span>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="main-content" data-page-id="m1_abschreibungen">
+
+    <div class="breadcrumb">
+      <a href="../index.html">Dashboard</a>
+      <span class="sep">/</span>
+      <a href="index.html">Modul 1</a>
+      <span class="sep">/</span>
+      <span class="current">Abschreibungen</span>
+    </div>
+
+    <div class="page-header">
+      <h1>Abschreibungen (AfA)</h1>
+
+      <div class="meta-bar">
+        <div class="learning-goals">
+          <h3>Lernziele</h3>
+          <ul>
+            <li>Die <strong>lineare Abschreibung</strong> berechnen und buchen können</li>
+            <li>Die <strong>degressive Abschreibung</strong> verstehen und anwenden</li>
+            <li>Die <strong>leistungsbezogene Abschreibung</strong> für Produktionsanlagen anwenden</li>
+            <li>Die <strong>Teilwertabschreibung</strong> als außerplanmäßige Abschreibung erklären</li>
+            <li>Die steuerlichen Vorschriften nach <strong>§ 8 EStG</strong> kennen</li>
+          </ul>
+        </div>
+        <div class="meta-stats">
+          <span class="meta-stat"><span class="meta-stat-icon">⏱️</span> ca. 45 Minuten</span>
+          <span class="meta-stat"><span class="meta-stat-icon">📝</span> 10 Quiz-Fragen</span>
+          <span class="meta-stat"><span class="meta-stat-icon">🃏</span> 8 Lernkarten</span>
+        </div>
+      </div>
+
+      <div class="page-progress">
+        <div class="page-progress-label">
+          <span>Seitenfortschritt</span>
+          <span id="pageProgressText">Noch nicht bearbeitet</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="pageProgressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="theorie">Theorie</button>
+        <button class="tab-btn" data-tab="beispiele">Beispiele</button>
+        <button class="tab-btn" data-tab="formeln">Formeln &amp; Methoden</button>
+        <button class="tab-btn" data-tab="rechner">AfA-Rechner</button>
+        <button class="tab-btn" data-tab="uebungen">Übungen</button>
+        <button class="tab-btn" data-tab="quiz">Quiz</button>
+        <button class="tab-btn" data-tab="lernkarten">Lernkarten</button>
+        <button class="tab-btn" data-tab="zusammenfassung">Zusammenfassung</button>
+      </div>
+    </div>
+
+    <!-- THEORIE -->
+    <div class="tab-content active" id="theorie">
+      <section class="content-section">
+        <h2>Grundlagen der Abschreibung</h2>
+
+        <p>Die <strong>Abschreibung</strong> (auch <strong>AfA</strong> = Absetzung für Abnutzung) ist die planmäßige oder außerplanmäßige Wertminderung von <strong>abnutzbarem Anlagevermögen</strong>. Sie verteilt die Anschaffungskosten eines Wirtschaftsguts auf dessen <strong>Nutzungsdauer</strong>. Die Abschreibung ist ein Aufwand in der GuV und mindert den <strong>Jahresüberschuss</strong>. Außerdem reduziert sie den <strong>Buchwert</strong> des Anlageguts in der Bilanz.</p>
+
+        <div class="merksatz-box">
+          <p><strong>Wichtig:</strong> Nur <strong>abnutzbares Anlagevermögen</strong> wird abgeschrieben. Grundstücke, Finanzanlagen und Kunstgegenstände unterliegen keiner planmäßigen Abschreibung (keine Abnutzung).</p>
+        </div>
+
+        <h3>Lineare Abschreibung</h3>
+        <p>Die <strong>lineare Abschreibung</strong> verteilt die Anschaffungskosten gleichmäßig über die Nutzungsdauer. Der jährliche Abschreibungsbetrag ist immer gleich.</p>
+
+        <div class="formel-box">
+          <p><strong>Lineare AfA:</strong></p>
+          <p>Jährliche AfA = Anschaffungskosten / Nutzungsdauer in Jahren</p>
+          <p>AfA-Satz = 100% / Nutzungsdauer</p>
+          <p>Beispiel: 45.000 € / 5 Jahre = 9.000 € pro Jahr = 20% AfA-Satz</p>
+        </div>
+
+        <p>Die lineare Abschreibung ist in Österreich <strong>steuerrechtlich die Regelmethode</strong> gemäß § 8 EStG und wird von der Finanzverwaltung für die steuerliche Gewinnermittlung akzeptiert.</p>
+
+        <h3>Degressive Abschreibung</h3>
+        <p>Bei der <strong>degressiven Abschreibung</strong> werden in den ersten Jahren höhere Beträge abgeschrieben als in den späteren. Sie folgt dem Gedanken, dass der <strong>Wertverlust</strong> in den ersten Jahren nach der Anschaffung am größten ist. Der Prozentsatz wird vom <strong>jeweiligen Buchwert</strong> (Restwert) berechnet.</p>
+
+        <div class="formel-box">
+          <p><strong>Degressive AfA:</strong></p>
+          <p>Jährliche AfA = Buchwert zu Jahresbeginn × AfA-Satz (%)</p>
+          <p>Beispiel: 120.000 € × 30% = 36.000 € (1. Jahr)</p>
+          <p>Buchwert nach Jahr 1: 120.000 - 36.000 = 84.000 €</p>
+          <p>AfA Jahr 2: 84.000 × 30% = 25.200 €</p>
+        </div>
+
+        <div class="warning-box">
+          <p><strong>Achtung:</strong> In Österreich ist die degressive Abschreibung <strong>steuerrechtlich nicht zulässig</strong>. Unternehmensrechtlich (UGB) ist sie unter bestimmten Voraussetzungen erlaubt. Für die Steuerbilanz muss zwingend die lineare Methode verwendet werden.</p>
+        </div>
+
+        <h3>Leistungsbezogene Abschreibung</h3>
+        <p>Die <strong>leistungsbezogene Abschreibung</strong> orientiert sich an der tatsächlichen Nutzung (Leistung) des Wirtschaftsguts. Sie eignet sich besonders für <strong>Produktionsmaschinen, Fahrzeuge und Anlagen</strong>, deren Verschleiß direkt von der Nutzungsintensität abhängt.</p>
+
+        <div class="formel-box">
+          <p><strong>Leistungsbezogene AfA:</strong></p>
+          <p>AfA pro Leistungseinheit = Anschaffungskosten / Gesamtleistung</p>
+          <p>Jährliche AfA = AfA pro Einheit × tatsächliche Leistung im Jahr</p>
+        </div>
+
+        <h3>Teilwertabschreibung</h3>
+        <p>Die <strong>Teilwertabschreibung</strong> ist eine <strong>außerplanmäßige Abschreibung</strong>, die vorgenommen wird, wenn der Wert eines Wirtschaftsguts dauerhaft unter den Buchwert gesunken ist (z. B. durch technischen Fortschritt oder Beschädigung). Sie ist im UGB und EStG geregelt.</p>
+
+        <div class="merksatz-box">
+          <p><strong>Merke:</strong> Die Teilwertabschreibung ist eine <strong>außerplanmäßige</strong> Abschreibung (nicht im Abschreibungsplan vorgesehen). Sie wird zusätzlich zur planmäßigen AfA gebucht. Eine Wertaufholung (Zuschreibung) ist bei Wegfall der Gründe zwingend erforderlich.</p>
+        </div>
+
+        <h3>Steuerliche Vorschriften (§ 8 EStG)</h3>
+        <p>§ 8 EStG regelt die steuerliche Behandlung von Abschreibungen. Die wichtigsten Grundsätze:</p>
+        <ul>
+          <li><strong>Nutzungsdauer:</strong> Die AfA-Sätze richten sich nach der betriebsgewöhnlichen Nutzungsdauer. Die Finanzverwaltung veröffentlicht AfA-Tabellen (z. B. 3 Jahre für Computer, 5 Jahre für KFZ, 10-20 Jahre für Maschinen).</li>
+          <li><strong>Degressive AfA:</strong> Nur unternehmensrechtlich, nicht steuerrechtlich zulässig.</li>
+          <li><strong>Geringwertige Wirtschaftsgüter (GWG):</strong> Wirtschaftsgüter mit Anschaffungskosten bis 1.000 € netto können sofort voll abgeschrieben werden.</li>
+          <li><strong>Teilwertabschreibung:</strong> Nur bei <strong>dauerhafter</strong> Wertminderung steuerlich anerkannt.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- BEISPIELE -->
+    <div class="tab-content" id="beispiele">
+      <section class="content-section">
+        <h2>Beispiele mit der TechAustria GmbH</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 1: Linearer Lieferwagen</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH kauft einen Lieferwagen um 45.000 € netto. Die betriebsgewöhnliche Nutzungsdauer beträgt 5 Jahre.</p>
+            <p><strong>Aufgabe:</strong> Berechne die jährliche lineare Abschreibung, den AfA-Satz und den Buchwert nach 3 Jahren.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Jährliche AfA:</strong> 45.000 € / 5 Jahre = <strong>9.000 €/Jahr</strong></p>
+              <p><strong>AfA-Satz:</strong> 100% / 5 = <strong>20% pro Jahr</strong></p>
+              <p><strong>Buchwertentwicklung:</strong></p>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Jahr</th><th>AfA</th><th>Kumuliert</th><th>Buchwert</th></tr></thead>
+                  <tbody>
+                    <tr><td>Anschaffung</td><td>-</td><td>-</td><td>45.000 €</td></tr>
+                    <tr><td>Ende Jahr 1</td><td>9.000 €</td><td>9.000 €</td><td>36.000 €</td></tr>
+                    <tr><td>Ende Jahr 2</td><td>9.000 €</td><td>18.000 €</td><td>27.000 €</td></tr>
+                    <tr><td>Ende Jahr 3</td><td>9.000 €</td><td>27.000 €</td><td><strong>18.000 €</strong></td></tr>
+                    <tr><td>Ende Jahr 5</td><td>9.000 €</td><td>45.000 €</td><td>0 €</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Der Buchwert nach 3 Jahren beträgt <strong>18.000 €</strong>.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 2: Degressive Maschine</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH kauft eine Produktionsmaschine um 120.000 € netto. Die Nutzungsdauer beträgt 10 Jahre. Unternehmensrechtlich wird ein degressiver AfA-Satz von 30% angewendet. <strong>Hinweis:</strong> Wenn der lineare Satz (10%) höher ist als der degressive, wird auf linear gewechselt.</p>
+            <p><strong>Aufgabe:</strong> Berechne die AfA-Beträge für die ersten 3 Jahre.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Jahr 1:</strong> 120.000 × 30% = <strong>36.000 €</strong>, Buchwert: 84.000 €</p>
+              <p><strong>Jahr 2:</strong> 84.000 × 30% = <strong>25.200 €</strong>, Buchwert: 58.800 €</p>
+              <p><strong>Jahr 3:</strong> 58.800 × 30% = <strong>17.640 €</strong>, Buchwert: 41.160 €</p>
+              <p><strong>Wechsel auf linear:</strong> In Jahr 4 beträge die lineare AfA (ab jetzt): 41.160 / 7 = 5.880 €. Die degressive AfA wäre 41.160 × 30% = 12.348 €. Da die degressive AfA höher ist, wird sie weiter angewendet.</p>
+              <p>Der Wechsel auf linear erfolgt, wenn die lineare AfA höher ist als die degressive (was gegen Ende der Nutzungsdauer der Fall ist).</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Beispiel 3: Leistungsbezogener LKW</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH kauft einen LKW für 250.000 € netto. Die Gesamtfahrleistung wird auf 500.000 km geschätzt.</p>
+            <p>Im 1. Jahr werden 85.000 km gefahren, im 2. Jahr 120.000 km, im 3. Jahr 95.000 km.</p>
+            <p><strong>Aufgabe:</strong> Berechne die leistungsbezogene AfA für die ersten 3 Jahre.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>AfA pro km:</strong> 250.000 € / 500.000 km = <strong>0,50 €/km</strong></p>
+              <p><strong>Jahr 1:</strong> 85.000 km × 0,50 € = <strong>42.500 €</strong>, Buchwert: 207.500 €</p>
+              <p><strong>Jahr 2:</strong> 120.000 km × 0,50 € = <strong>60.000 €</strong>, Buchwert: 147.500 €</p>
+              <p><strong>Jahr 3:</strong> 95.000 km × 0,50 € = <strong>47.500 €</strong>, Buchwert: 100.000 €</p>
+              <p><em>Die leistungsbezogene AfA ist besonders gerecht, da sie den tatsächlichen Verschleiß abbildet. Nachteil: Die AfA-Beträge schwanken je nach Auslastung.</em></p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- FORMELN -->
+    <div class="tab-content" id="formeln">
+      <section class="content-section">
+        <h2>Formeln und Methoden</h2>
+
+        <div class="formel-box">
+          <p><strong>Lineare Abschreibung:</strong></p>
+          <p>AfA<sub>jahrlich</sub> = Anschaffungskosten / Nutzungsdauer</p>
+          <p>AfA-Satz (%) = 100% / Nutzungsdauer</p>
+          <p>Buchwert<sub>t</sub> = AK - (t × AfA<sub>jahrlich</sub>)</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Degressive Abschreibung:</strong></p>
+          <p>AfA<sub>t</sub> = Buchwert<sub>t-1</sub> × p%</p>
+          <p>Buchwert<sub>t</sub> = Buchwert<sub>t-1</sub> - AfA<sub>t</sub></p>
+          <p>p = degressiver AfA-Satz</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Leistungsbezogene Abschreibung:</strong></p>
+          <p>AfA pro Einheit = AK / Gesamtleistung</p>
+          <p>AfA<sub>t</sub> = AfA pro Einheit × Ist-Leistung<sub>t</sub></p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>Teilwertabschreibung:</strong></p>
+          <p>Teilwertabschreibung = Buchwert - niedrigerer Teilwert</p>
+          <p>Buchung: Abschreibung (außerplanmäßig) an Anlagekonto</p>
+        </div>
+
+        <div class="formel-box">
+          <p><strong>GWG (Geringwertiges Wirtschaftsgut):</strong></p>
+          <p>AK ≤ 1.000 € netto → Sofortabschreibung im Jahr der Anschaffung</p>
+          <p>Buchung: Aufwand an Kasse/Bank/Verbindlichkeiten</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- INTERACTIVE CALCULATOR -->
+    <div class="tab-content" id="rechner">
+      <section class="content-section">
+        <h2>Interaktiver AfA-Rechner</h2>
+        <p>Berechne den Abschreibungsverlauf für ein Anlagegut nach verschiedenen Methoden.</p>
+        <div id="afa-rechner"></div>
+      </section>
+    </div>
+
+    <!-- ÜBUNGEN -->
+    <div class="tab-content" id="uebungen">
+      <section class="content-section">
+        <h2>Übungen</h2>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 1</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Eine Maschine kostet 60.000 € netto, Nutzungsdauer 6 Jahre. Berechne die lineare Jahres-AfA und den AfA-Satz.</p>
+          </div>
+          <details class="summary">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Jährliche AfA:</strong> 60.000 / 6 = <strong>10.000 €</strong></p>
+              <p><strong>AfA-Satz:</strong> 100% / 6 = <strong>16,67%</strong></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 2</span>
+            <span class="ex-difficulty"><span class="badge-easy">Leicht</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein Computer wird um 2.400 € netto angeschafft (Nutzungsdauer 3 Jahre). Wie hoch ist die jährliche lineare AfA?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Jährliche AfA:</strong> 2.400 / 3 = <strong>800 €</strong></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 3</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Eine Bohrstation im Wert von 200.000 € netto hat eine geschätzte Gesamtleistung von 80.000 Stunden. Im Jahr 2024 wurden 12.000 Stunden genutzt.</p>
+            <p>Berechne die leistungsbezogene AfA für 2024.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>AfA pro Stunde:</strong> 200.000 / 80.000 = <strong>2,50 €/h</strong></p>
+              <p><strong>AfA 2024:</strong> 12.000 × 2,50 = <strong>30.000 €</strong></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 4</span>
+            <span class="ex-difficulty"><span class="badge-medium">Mittel</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Ein LKW (AK 150.000 €, ND 5 Jahre) wird degressiv mit 30% abgeschrieben.</p>
+            <p>Berechne die AfA für die ersten 3 Jahre und den Buchwert nach 3 Jahren.</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>Jahr 1:</strong> 150.000 × 30% = <strong>45.000 €</strong>, Buchwert: 105.000 €</p>
+              <p><strong>Jahr 2:</strong> 105.000 × 30% = <strong>31.500 €</strong>, Buchwert: 73.500 €</p>
+              <p><strong>Jahr 3:</strong> 73.500 × 30% = <strong>22.050 €</strong>, Buchwert: 51.450 €</p>
+              <p><strong>Buchwert nach 3 Jahren: 51.450 €</strong></p>
+              <p><em>Vergleich linear: 150.000/5 = 30.000 € pro Jahr, nach 3 Jahren Buchwert 60.000 €.</em></p>
+            </div>
+          </details>
+        </div>
+
+        <div class="exercise">
+          <div class="ex-header">
+            <span class="ex-number">Übung 5</span>
+            <span class="ex-difficulty"><span class="badge-hard">Schwer</span></span>
+          </div>
+          <div class="ex-text">
+            <p>Die TechAustria GmbH besitzt eine Spezialmaschine (AK 500.000 €, ND 8 Jahre), die linear abgeschrieben wird. Nach 3 Jahren sinkt der Teilwert der Maschine aufgrund eines technischen Fortschritts dauerhaft auf 250.000 €.</p>
+            <p><strong>Aufgaben:</strong> a) Berechne den Buchwert vor Teilwertabschreibung. b) Führe die Teilwertabschreibung durch. c) Wie hoch ist die AfA in den Folgejahren?</p>
+          </div>
+          <details class="solution">
+            <summary>Losung anzeigen</summary>
+            <div class="solution-content">
+              <p><strong>a) Buchwert vor Teilwertabschreibung:</strong></p>
+              <p>Jährliche AfA: 500.000 / 8 = 62.500 €</p>
+              <p>Buchwert nach 3 Jahren: 500.000 - 3 × 62.500 = <strong>312.500 €</strong></p>
+              <p><strong>b) Teilwertabschreibung:</strong></p>
+              <p>Neuer Buchwert: 250.000 € (Teilwert)</p>
+              <p>Außerplanmäßige Abschreibung: 312.500 - 250.000 = <strong>62.500 €</strong></p>
+              <p><strong>c) AfA Folgejahre:</strong></p>
+              <p>Verbleibende ND: 8 - 3 = 5 Jahre</p>
+              <p>Neue jährliche AfA: 250.000 / 5 = <strong>50.000 €</strong></p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="tab-content" id="quiz">
+      <section class="content-section quiz-section">
+        <h2>Quiz: Abschreibungen</h2>
+        <p>Teste dein Wissen mit 10 Fragen.</p>
+        <div id="quiz-container"></div>
+      </section>
+    </div>
+
+    <!-- LERNKARTEN -->
+    <div class="tab-content" id="lernkarten">
+      <section class="content-section flashcards-section">
+        <h2>Lernkarten</h2>
+        <div class="flashcard-controls">
+          <button onclick="prevCard()">&#9664; Zurück</button>
+          <button onclick="shuffleCards()">&#128256; Mischen</button>
+          <button onclick="nextCard()">Weiter &#9654;</button>
+        </div>
+        <div class="flashcard-counter" id="flashcard-counter">1 / 8</div>
+        <div class="flashcard-container" id="flashcard-container"></div>
+      </section>
+    </div>
+
+    <!-- ZUSAMMENFASSUNG -->
+    <div class="tab-content" id="zusammenfassung">
+      <section class="content-section summary-section">
+        <h2>Zusammenfassung</h2>
+        <button class="print-btn" onclick="printSummary()">🖨️ Zusammenfassung drucken</button>
+        <ul>
+          <li>Die <strong>AfA</strong> verteilt die Anschaffungskosten eines Wirtschaftsguts auf die Nutzungsdauer.</li>
+          <li><strong>Lineare AfA:</strong> Gleichbleibende Beträge über die Nutzungsdauer. Steuerrechtliche Regelmethode.</li>
+          <li><strong>Degressive AfA:</strong> Fallende Beträge (höher am Anfang). Nur unternehmensrechtlich zulässig.</li>
+          <li><strong>Leistungsbezogene AfA:</strong> Orientierung an der tatsächlichen Nutzung (km, Stunden).</li>
+          <li><strong>Teilwertabschreibung:</strong> Außerplanmäßige AfA bei dauerhafter Wertminderung.</li>
+          <li>Nur <strong>abnutzbares Anlagevermögen</strong> wird planmäßig abgeschrieben (nicht: Grundstücke, Finanzanlagen).</li>
+          <li><strong>GWG:</strong> Bis 1.000 € netto sofort voll abschreibbar.</li>
+          <li>Der <strong>Buchwert</strong> sinkt jährlich um den AfA-Betrag (Aktivkonto: Zugänge im Soll, AfA im Haben).</li>
+        </ul>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="../main.js"></script>
+  <script>
+    const flashcards = [
+      { term: 'Abschreibung (AfA)', definition: 'Planmäßige oder außerplanmäßige Wertminderung von abnutzbarem Anlagevermögen, verteilt auf die Nutzungsdauer.', example: 'Maschine 120.000 €, ND 10 Jahre → lineare AfA 12.000 €/Jahr.' },
+      { term: 'Lineare Abschreibung', definition: 'Gleichmäßige Verteilung der Anschaffungskosten über die Nutzungsdauer. Steuerliche Regelmethode.', example: 'AK 100.000 €, ND 4 Jahre → 25.000 € pro Jahr.' },
+      { term: 'Degressive Abschreibung', definition: 'Abschreibung mit fallenden Beträgen. Der AfA-Satz wird auf den jeweiligen Buchwert angewendet.', example: 'AK 120.000 €, 30% → Jahr 1: 36.000 €, Jahr 2: 25.200 €, ...' },
+      { term: 'Leistungsbezogene Abschreibung', definition: 'Abschreibung basierend auf der tatsächlichen Nutzung (km, Betriebsstunden).', example: 'LKW 250.000 €, 500.000 km → 0,50 €/km, bei 85.000 km = 42.500 € AfA.' },
+      { term: 'Teilwertabschreibung', definition: 'Außerplanmäßige Abschreibung bei dauerhafter Wertminderung unter den Buchwert.', example: 'Buchwert 312.500 €, Teilwert 250.000 € → außerplanmäßige AfA 62.500 €.' },
+      { term: 'GWG (Geringwertiges Wirtschaftsgut)', definition: 'Wirtschaftsgut mit AK bis 1.000 € netto, das im Jahr der Anschaffung sofort voll abgeschrieben werden kann.', example: 'Drucker für 800 € netto → Sofortabschreibung im Anschaffungsjahr.' },
+      { term: 'Buchwert', definition: 'Wert eines Wirtschaftsguts in der Bilanz nach Abzug der kumulierten Abschreibungen.', example: 'AK 45.000 €, nach 3 Jahren lineare AfA (à 9.000 €) = Buchwert 18.000 €.' },
+      { term: 'Nutzungsdauer', definition: 'Der Zeitraum, in dem ein Wirtschaftsgart voraussichtlich betrieblich genutzt werden kann. Grundlage für die AfA-Berechnung.', example: 'Computer: 3 Jahre, KFZ: 5 Jahre, Maschinen: 10-20 Jahre (lt. AfA-Tabellen).' },
+    ];
+
+    const quizData = [
+      {
+        question: 'Welche Abschreibungsmethode ist in Österreich steuerrechtlich die Regel?',
+        options: ['Degressiv', 'Linear', 'Leistungsbezogen', 'Teilwertabschreibung'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Die lineare Abschreibung ist die steuerrechtliche Regelmethode nach § 8 EStG.'
+      },
+      {
+        question: 'Die degressive Abschreibung ist in der Steuerbilanz zulässig.',
+        options: ['Wahr', 'Falsch'],
+        answer: 1,
+        type: 'truefalse',
+        explanation: 'In Österreich ist die degressive Abschreibung steuerrechtlich NICHT zulässig, nur unternehmensrechtlich (UGB).'
+      },
+      {
+        question: 'Bis zu welchem Betrag spricht man von einem geringwertigen Wirtschaftsgut (GWG)?',
+        options: ['500 € netto', '800 € netto', '1.000 € netto', '1.500 € netto'],
+        answer: 2,
+        type: 'single',
+        explanation: 'GWG sind Wirtschaftsgüter mit AK bis 1.000 € netto und können sofort voll abgeschrieben werden.'
+      },
+      {
+        question: 'Nur abnutzbares Anlagevermögen wird planmäßig abgeschrieben.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Nicht abnutzbares AV wie Grundstücke, Finanzanlagen oder Kunst werden nicht planmäßig abgeschrieben.'
+      },
+      {
+        question: 'Ein LKW wird für 150.000 € gekauft, ND 5 Jahre. Wie hoch ist die lineare Jahres-AfA?',
+        options: ['15.000 €', '25.000 €', '30.000 €', '50.000 €'],
+        answer: 2,
+        type: 'single',
+        explanation: '150.000 € / 5 Jahre = 30.000 € pro Jahr.'
+      },
+      {
+        question: 'Die Teilwertabschreibung ist eine außerplanmäßige Abschreibung.',
+        options: ['Wahr', 'Falsch'],
+        answer: 0,
+        type: 'truefalse',
+        explanation: 'Die Teilwertabschreibung wird außerplanmäßig (zusätzlich zur planmäßigen AfA) bei dauerhafter Wertminderung vorgenommen.'
+      },
+      {
+        question: 'Welcher Unterschied besteht zwischen linearer und degressiver Abschreibung?',
+        options: ['Linear hat steigende, degressiv fallende Beträge', 'Linear hat gleiche, degressiv fallende Beträge', 'Linear hat fallende, degressiv gleiche Beträge', 'Linear wird auf Buchwert, degressiv auf AK berechnet'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Linear: gleichbleibende Beträge. Degressiv: fallende Beträge (höher am Anfang, niedriger am Ende).'
+      },
+      {
+        question: 'Eine Maschine (100.000 €) wird degressiv mit 25% abgeschrieben. Wie hoch ist die AfA im 2. Jahr?',
+        options: ['25.000 €', '18.750 €', '12.500 €', '20.000 €'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Jahr 1: 100.000 × 25% = 25.000 €, Buchwert 75.000 €. Jahr 2: 75.000 × 25% = 18.750 €.'
+      },
+      {
+        question: 'Wann muss eine Wertaufholung (Zuschreibung) bei einer Teilwertabschreibung erfolgen?',
+        options: ['Nie', 'Wenn die Gründe für die Abschreibung wegfallen', 'Nach 5 Jahren automatisch', 'Nur bei Verkauf des Wirtschaftsguts'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Bei Wegfall der Gründe für die Teilwertabschreibung ist eine Wertaufholung (Zuschreibung) zwingend vorzunehmen.'
+      },
+      {
+        question: 'Was ist die Grundlage für die leistungsbezogene Abschreibung?',
+        options: ['Anschaffungskosten / Nutzungsdauer', 'Anschaffungskosten / Gesamtleistung × Ist-Leistung', 'Buchwert × Prozentsatz', 'Wiederbeschaffungswert / 2'],
+        answer: 1,
+        type: 'single',
+        explanation: 'Bei der leistungsbezogenen AfA wird zuerst der Satz pro Einheit (AK / Gesamtleistung) ermittelt und dann mit der Ist-Leistung multipliziert.'
+      }
+    ];
+  </script>
+</body>
+</html>

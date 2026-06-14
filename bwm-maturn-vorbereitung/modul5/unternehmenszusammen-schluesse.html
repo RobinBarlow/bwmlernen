@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unternehmenszusammenschlüsse - BWM Modul 5</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .diagramm { display: flex; justify-content: center; margin: 2rem 0; }
+        .diagramm svg { max-width: 550px; height: auto; }
+        .form-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+        .form-table th, .form-table td { border: 1px solid #333; padding: 0.7rem; text-align: left; }
+        .form-table th { background: #16213e; color: #e94560; }
+        .form-table tr:nth-child(even) { background: #1a1a2e; }
+    </style>
+</head>
+<body>
+    
+    <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="28" rx="3" stroke="#003E7E" stroke-width="2.5" fill="none"/>
+          <path d="M8 16h32" stroke="#003E7E" stroke-width="2"/>
+          <rect x="18" y="24" width="12" height="10" rx="1.5" fill="#003E7E" opacity="0.3"/>
+          <path d="M24 8l-6 4h12l-6-4z" fill="#003E7E"/>
+        </svg>
+      </div>
+      <h2 class="sidebar-title">BWM Maturavorbereitung</h2>
+      <a href="../index.html" style="color:#C8D8E8;font-size:0.75rem;display:block;margin-top:4px;">&larr; Dashboard</a>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label">
+        <span>Gesamtfortschritt</span>
+        <span class="global-progress-text" id="global-progress-text">0%</span>
+      </div>
+      <div class="sidebar-progress-bar">
+        <div class="sidebar-progress-fill global-progress-fill" id="global-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul1-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 1: Externe UR</span></button>
+        <ul class="module-links" id="modul1-links">
+          <li><a href="../modul1/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul1/bilanz-guv.html">Bilanz &amp; GuV</a></li>
+          <li><a href="../modul1/rechnungen-belege.html">Rechnungen &amp; Belege</a></li>
+          <li><a href="../modul1/buchungen.html">Buchungen</a></li>
+          <li><a href="../modul1/forderungsbewertung.html">Forderungsbewertung</a></li>
+          <li><a href="../modul1/abschreibungen.html">Abschreibungen</a></li>
+          <li><a href="../modul1/rueckstellungen.html">R&uuml;ckstellungen</a></li>
+          <li><a href="../modul1/bilanzanalyse.html">Bilanzanalyse</a></li>
+          <li><a href="../modul1/kennzahlen.html">Kennzahlen</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul2-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 2: Interne UR</span></button>
+        <ul class="module-links" id="modul2-links">
+          <li><a href="../modul2/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul2/kostenrechnung.html">Kostenrechnung</a></li>
+          <li><a href="../modul2/break-even.html">Break-Even</a></li>
+          <li><a href="../modul2/make-or-buy.html">Make or Buy</a></li>
+          <li><a href="../modul2/direct-costing.html">Direct Costing</a></li>
+          <li><a href="../modul2/engpaesse.html">Engp&auml;sse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul3-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 3: Betriebl. Funktionen</span></button>
+        <ul class="module-links" id="modul3-links">
+          <li><a href="../modul3/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul3/marketing-mix.html">Marketing-Mix</a></li>
+          <li><a href="../modul3/marktforschung.html">Marktforschung</a></li>
+          <li><a href="../modul3/produktpolitik.html">Produktpolitik</a></li>
+          <li><a href="../modul3/preispolitik.html">Preispolitik</a></li>
+          <li><a href="../modul3/distributionspolitik.html">Distribution</a></li>
+          <li><a href="../modul3/kommunikationspolitik.html">Kommunikation</a></li>
+          <li><a href="../modul3/beschaffungspolitik.html">Beschaffung</a></li>
+          <li><a href="../modul3/lagerhaltung.html">Lagerhaltung</a></li>
+          <li><a href="../modul3/abc-analyse.html">ABC-Analyse</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul4-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 4: Organisation</span></button>
+        <ul class="module-links" id="modul4-links">
+          <li><a href="../modul4/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul4/aufbauorganisation.html">Aufbauorganisation</a></li>
+          <li><a href="../modul4/ablauforganisation.html">Ablauforganisation</a></li>
+          <li><a href="../modul4/projektorganisation.html">Projektorganisation</a></li>
+          <li><a href="../modul4/gesellschaftsformen.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul4/produktionsfaktoren.html">Produktionsfaktoren</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul5-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 5: Management</span></button>
+        <ul class="module-links" id="modul5-links">
+          <li><a href="index.html">&Uuml;bersicht</a></li>
+          <li><a href="managementprozess.html">Managementprozess</a></li>
+          <li><a href="planung.html">Planung</a></li>
+          <li><a href="bcg-matrix.html">BCG-Matrix</a></li>
+          <li><a href="unternehmensziele.html">Unternehmensziele</a></li>
+          <li><a href="fuehrungsstile.html">F&uuml;hrungsstile</a></li>
+          <li><a href="risikomanagement.html">Risikomanagement</a></li>
+          <li><a href="krisenmanagement.html">Krisenmanagement</a></li>
+          <li><a href="finanzierung.html">Finanzierung</a></li>
+          <li><a href="investitionsrechnung.html">Investitionsrechnung</a></li>
+          <li><a href="unternehmenszusammen-schluesse.html" class="active">Zusammenschl&uuml;sse</a></li>
+          <li><a href="businessplan.html">Businessplan</a></li>
+        </ul>
+      </div>
+      <div class="module-group">
+        <button class="module-group-toggle" data-target="modul6-links"><span class="module-toggle-icon">&#9654;</span><span>Modul 6: Recht</span></button>
+        <ul class="module-links" id="modul6-links">
+          <li><a href="../modul6/index.html">&Uuml;bersicht</a></li>
+          <li><a href="../modul6/recht-staat.html">Recht &amp; Staat</a></li>
+          <li><a href="../modul6/sachenrecht.html">Sachenrecht</a></li>
+          <li><a href="../modul6/schadenersatz.html">Schadenersatz</a></li>
+          <li><a href="../modul6/kaufvertrag.html">Kaufvertrag</a></li>
+          <li><a href="../modul6/gesellschaftsformen-recht.html">Gesellschaftsformen</a></li>
+          <li><a href="../modul6/wirtschaftsrecht.html">Wirtschaftsrecht</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="dark-toggle" id="darkModeToggle" onclick="toggleDarkMode()">&#9790; Dark Mode</button>
+    </div>
+  </aside>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="content" id="mainContent" data-page-id="m5_unternehmenszusammen_schluesse">
+        <button class="sidebar-toggle" id="mobileMenuBtn">&#9776;</button>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="theorie">Theorie</button>
+            <button class="tab-btn" data-tab="bsp">Beispiele</button>
+            <button class="tab-btn" data-tab="uebungen">Übungen</button>
+            <button class="tab-btn" data-tab="quiz">Quiz</button>
+            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+        </div>
+
+        <section class="tab-content active" id="theorie">
+            <h1>Unternehmenszusammenschlüsse</h1>
+            <p class="subtitle">Kooperationen, Konzentrationen, Fusionen und M&A</p>
+
+            <div class="card">
+                <h2>Was sind Unternehmenszusammenschlüsse?</h2>
+                <p>Unternehmenszusammenschlüsse sind Vereinbarungen oder Maßnahmen, bei denen Unternehmen ihre wirtschaftliche Tätigkeit ganz oder teilweise gemeinsam ausüben. Man unterscheidet grundlegend zwischen <strong>Kooperation</strong> (Zusammenarbeit bei rechtlicher Selbstständigkeit) und <strong>Konzentration</strong> (Zusammenführung unter einheitlicher Leitung).</p>
+                <p>Motive können sein: Wachstum, Marktmacht, Risikoteilung, Synergien, Zugang zu neuen Technologien oder Märkten, Kosteneinsparungen.</p>
+            </div>
+
+            <div class="card">
+                <h2>Richtungen von Zusammenschlüssen</h2>
+                <div class="diagramm">
+                    <svg viewBox="0 0 550 350" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="0" y="0" width="550" height="350" fill="#0f0f23" rx="10"/>
+                        <text x="275" y="30" text-anchor="middle" fill="white" font-weight="bold" font-size="15">Richtungen von Unternehmenszusammenschlüssen</text>
+
+                        <!-- Horizontal --->
+                        <rect x="50" y="60" width="210" height="70" fill="#e94560" opacity="0.8" rx="8"/>
+                        <text x="155" y="92" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Horizontal</text>
+                        <text x="155" y="112" text-anchor="middle" fill="white" font-size="10">Gleiche Stufe, gleiche Branche</text>
+
+                        <!-- Vertikal -->
+                        <rect x="290" y="60" width="210" height="70" fill="#0f3460" opacity="0.8" rx="8"/>
+                        <text x="395" y="92" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Vertikal</text>
+                        <text x="395" y="112" text-anchor="middle" fill="white" font-size="10">Vorwärts / Rückwärts</text>
+
+                        <!-- Lateral -->
+                        <rect x="170" y="160" width="210" height="70" fill="#533483" opacity="0.8" rx="8"/>
+                        <text x="275" y="192" text-anchor="middle" fill="white" font-weight="bold" font-size="13">Lateral / Konglomerat</text>
+                        <text x="275" y="212" text-anchor="middle" fill="white" font-size="10">Verschiedene Branchen</text>
+
+                        <!-- Pfeile -->
+                        <defs>
+                            <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#e94560"/>
+                            </marker>
+                        </defs>
+                        <!-- Horizontal -> Zeilen -->
+                        <text x="155" y="147" text-anchor="middle" fill="#aaa" font-size="9">Wettbewerber fusionieren</text>
+                        <text x="395" y="147" text-anchor="middle" fill="#aaa" font-size="9">Lieferant + Abnehmer</text>
+                        <text x="275" y="247" text-anchor="middle" fill="#aaa" font-size="9">Kein Branchenbezug</text>
+
+                        <!-- Beispiele unten -->
+                        <text x="80" y="290" fill="#e94560" font-size="10">Bsp: Daimler + Chrysler</text>
+                        <text x="300" y="290" fill="#e94560" font-size="10">Bsp: Autohersteller kauft Zulieferer</text>
+                        <text x="120" y="330" fill="#e94560" font-size="10">Bsp: Lebensmittelkonzern kauft Modekette</text>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Kooperation vs. Konzentration</h2>
+                <table class="form-table">
+                    <thead>
+                        <tr><th>Merkmal</th><th>Kooperation</th><th>Konzentration</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Rechtliche Selbstständigkeit</td><td>Bleibt erhalten</td><td>Geht ganz/teilweise verloren</td></tr>
+                        <tr><td>Wirtschaftliche Selbstständigkeit</td><td>Teilweise eingeschränkt</td><td>Geht verloren</td></tr>
+                        <tr><td>Entscheidungsfreiheit</td><td>Teilweise erhalten</td><td>Stark eingeschränkt</td></tr>
+                        <tr><td>Beispiele</td><td>Kartell, Joint Venture, Konsortium, Franchise</td><td>Fusion, Übernahme, Eingliederung</td></tr>
+                        <tr><td>Bindungsintensität</td><td>Niedrig bis mittel</td><td>Hoch</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Formen der Kooperation</h2>
+                <table class="form-table">
+                    <thead>
+                        <tr><th>Form</th><th>Beschreibung</th><th>Beispiel</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Kartell</td><td>Abstimmung von Preisen, Mengen oder Gebieten</td><td>OPEC (Ölförderländer)</td></tr>
+                        <tr><td>Joint Venture</td><td>Gründung eines gemeinsamen Unternehmens</td><td>Sony Ericsson (Handys)</td></tr>
+                        <tr><td>Konsortium</td><td>Zusammenschluss für ein konkretes Projekt</td><td>Bankenkonsortium für Großkredit</td></tr>
+                        <tr><td>Franchise</td><td>Nutzung eines erprobten Geschäftskonzepts</td><td>McDonald's, Starbucks</td></tr>
+                        <tr><td>Strategische Allianz</td><td>Kooperation ohne Kapitalbeteiligung</td><td>Code-Sharing bei Airlines</td></tr>
+                        <tr><td>Interessengemeinschaft (IG)</td><td>Gemeinsame Nutzung von Ressourcen</td><td>Gemeinsamer Einkauf</td></tr>
+                        <tr><td>Genossenschaft</td><td>Förderung der Mitglieder durch gemeinsamen Geschäftsbetrieb</td><td>Raiffeisen, REWE</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Formen der Konzentration</h2>
+                <table class="form-table">
+                    <thead>
+                        <tr><th>Form</th><th>Beschreibung</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Fusion (Verschmelzung)</td><td>Zwei oder mehr Unternehmen verschmelzen zu einer rechtlichen Einheit (A+B=C oder A+B=A)</td></tr>
+                        <tr><td>Übernahme (Akquisition)</td><td>Ein Unternehmen übernimmt die Kontrolle über ein anderes (Mehrheitsbeteiligung)</td></tr>
+                        <tr><td>Merger</td><td>Fusion unter Gleichberechtigten ("Merger of Equals")</td></tr>
+                        <tr><td>Eingliederung</td><td>Tochtergesellschaft wird in Muttergesellschaft integriert</td></tr>
+                        <tr><td>Holding</td><td>Dachgesellschaft hält Beteiligungen, operative Töchter bleiben selbstständig</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>M&A – Mergers & Acquisitions</h2>
+                <p>M&A bezeichnet den gesamten Prozess von Unternehmenskäufen, -verkäufen und Fusionen. Der typische M&A-Prozess umfasst:</p>
+                <ol>
+                    <li><strong>Strategie:</strong> Ziele definieren, Suchprofil erstellen</li>
+                    <li><strong>Identifikation:</strong> Potenzielle Zielunternehmen identifizieren und bewerten</li>
+                    <li><strong>Bewertung:</strong> Unternehmensbewertung (DCF-Methode, Multiples)</li>
+                    <li><strong>Verhandlung:</strong> Letter of Intent (LoI), Due Diligence, Kaufvertrag</li>
+                    <li><strong>Finanzierung:</strong> Kaufpreisfinanzierung (Cash, Aktien, Fremdkapital)</li>
+                    <li><strong>Integration (Post-Merger):</strong> Zusammenführung der Unternehmen</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h2>Motive für Zusammenschlüsse</h2>
+                <table class="form-table">
+                    <thead>
+                        <tr><th>Motiv</th><th>Erklärung</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Synergien</td><td>1+1=3 – Kostenvorteile durch gemeinsame Nutzung von Ressourcen</td></tr>
+                        <tr><td>Marktmacht</td><td>Größerer Marktanteil, weniger Wettbewerb, höhere Preise</td></tr>
+                        <tr><td>Wachstum</td><td>Schnelleres Wachstum als organisch möglich</td></tr>
+                        <tr><td>Risikostreuung</td><td>Diversifikation in verschiedene Märkte/Branchen</td></tr>
+                        <tr><td>Know-how</td><td>Zugang zu Technologien, Patenten, Fachwissen</td></tr>
+                        <tr><td>Steuervorteile</td><td>Nutzung von Verlustvorträgen, Steuerschirme</td></tr>
+                        <tr><td>Internationalisierung</td><td>Schneller Eintritt in ausländische Märkte</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>Erfolgsfaktoren und Risiken</h2>
+                <ul>
+                    <li><strong>Erfolgsfaktoren:</strong> Gute Due Diligence, realistische Bewertung, kulturelle Kompatibilität, klare Integrationsstrategie, schnelle Umsetzung</li>
+                    <li><strong>Risiken:</strong> Überbewertung des Zielunternehmens, kulturelle Konflikte, mangelnde Integration, Abwanderung von Kunden/Mitarbeitern</li>
+                </ul>
+                <p>Studien zeigen, dass 50-70% aller M&A-Transaktionen die erwarteten Ziele nicht erreichen.</p>
+            </div>
+        </section>
+
+        <section class="tab-content" id="bsp">
+            <h2>Beispiele</h2>
+
+            <div class="card">
+                <h3>Bsp. 1: TechAustria – Strategische Akquisition</h3>
+                <p><strong>Situation:</strong> TechAustria (ERP-Software) möchte sein KI-Know-how ausbauen und übernimmt ein KI-Start-up mit 20 Mitarbeitern.</p>
+                <ul>
+                    <li><strong>Richtung:</strong> Lateral (unterschiedliche Spezialisierung innerhalb der IT-Branche)</li>
+                    <li><strong>Form:</strong> Akquisition (100% Anteilskauf für 5 Mio. Euro)</li>
+                    <li><strong>Motiv:</strong> Know-how-Zugang (KI-Expertise), Synergien (Integration der KI in ERP), Personalkapazität (20 KI-Ingenieure)</li>
+                    <li><strong>Integration:</strong> Das Start-up bleibt als eigenständige Einheit ("TechAustria AI Labs") bestehen, um die Kultur zu erhalten</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 2: Horizontalfusion in der Brauindustrie</h3>
+                <p><strong>Situation:</strong> Zwei regionale Brauereien fusionieren, um im Wettbewerb mit großen Konzernen zu bestehen.</p>
+                <ul>
+                    <li><strong>Richtung:</strong> Horizontal (gleiche Branche, gleiche Wertschöpfungsstufe)</li>
+                    <li><strong>Form:</strong> Fusion (A+B = neue Brauerei AG)</li>
+                    <li><strong>Synergien:</strong> Gemeinsame Produktion (Kosteneinsparung 15%), gemeinsamer Vertrieb (flächendeckender), gemeinsamer Einkauf (Mengenvorteile)</li>
+                    <li><strong>Risiken:</strong> Markenidentität erhalten, kulturelle Unterschiede, Stellenabbau</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Bsp. 3: Vertikale Integration – Modehändler</h3>
+                <p><strong>Situation:</strong> Ein Modehändler mit 50 Filialen kauft seinen bisherigen Hauptlieferanten (Textilfabrik in Portugal).</p>
+                <ul>
+                    <li><strong>Richtung:</strong> Vertikal rückwärts (Integration des Lieferanten)</li>
+                    <li><strong>Motiv:</strong> Unabhängigkeit von Lieferanten, bessere Qualitätskontrolle, kürzere Lieferzeiten, Kostenvorteile durch Wegfall der Marge</li>
+                    <li><strong>Ergebnis:</strong> Die Fabrik produziert exklusiv für den Händler. Neue Kollektionen können in 2 statt 6 Wochen umgesetzt werden.</li>
+                    <li><strong>Alternative:</strong> Vertikal vorwärts wäre der Aufbau eigener Filialen oder ein eigener Online-Shop gewesen.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="tab-content" id="uebungen">
+            <h2>Übungen</h2>
+
+            <div class="card exercise" data-exercise="1">
+                <h3>Übung 1: Richtung bestimmen</h3>
+                <p>Bestimme die Richtung dieser Zusammenschlüsse:</p>
+                <ol>
+                    <li>Autohersteller kauft Autovermietung</li>
+                    <li>Zwei Handelsketten fusionieren</li>
+                    <li>Getränkehersteller kauft Versicherung</li>
+                    <li>Bäcker kauft Getreidefarm</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol10_1')">Lösung anzeigen</button>
+                <div id="sol10_1" class="solution" style="display:none;">
+                    <p>1. Vertikal vorwärts (Hersteller→Händler) | 2. Horizontal | 3. Lateral/Konglomerat | 4. Vertikal rückwärts (Verarbeiter→Rohstoff)</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="2">
+                <h3>Übung 2: Kooperation oder Konzentration?</h3>
+                <p>Ordne zu:</p>
+                <ol>
+                    <li>Zwei Banken gründen ein gemeinsames Tochterunternehmen</li>
+                    <li>Unternehmen A kauft 100% der Anteile an Unternehmen B</li>
+                    <li>Franchise-System</li>
+                    <li>Kartellabsprache über Preise</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol10_2')">Lösung anzeigen</button>
+                <div id="sol10_2" class="solution" style="display:none;">
+                    <p>1. Kooperation (Joint Venture) | 2. Konzentration (Übernahme) | 3. Kooperation | 4. Kooperation (illegale Form)</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="3">
+                <h3>Übung 3: Motive identifizieren</h3>
+                <p>Welches Motiv steht hinter diesen Zusammenschlüssen?</p>
+                <ol>
+                    <li>Ein Autobauer kauft einen Roboterhersteller</li>
+                    <li>Ein deutscher Mittelständler kauft einen chinesischen Konkurrenten</li>
+                    <li>Ein Tabakkonzern kauft ein Lebensmittelunternehmen</li>
+                </ol>
+                <button class="solution-btn" onclick="toggleSolution('sol10_3')">Lösung anzeigen</button>
+                <div id="sol10_3" class="solution" style="display:none;">
+                    <p>1. Know-how / Technologie (Roboter für Produktion) | 2. Internationalisierung / Marktzugang | 3. Risikostreuung (Rückgang Tabak wird ausgeglichen)</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="4">
+                <h3>Übung 4: M&A-Prozess</h3>
+                <p>Bringe die Schritte des M&A-Prozesses in die richtige Reihenfolge: Due Diligence, Integration, Strategie, Bewertung, Verhandlung, Identifikation</p>
+                <button class="solution-btn" onclick="toggleSolution('sol10_4')">Lösung anzeigen</button>
+                <div id="sol10_4" class="solution" style="display:none;">
+                    <p>1. Strategie | 2. Identifikation | 3. Bewertung | 4. Verhandlung (inkl. Due Diligence) | 5. Finanzierung | 6. Integration</p>
+                </div>
+            </div>
+
+            <div class="card exercise" data-exercise="5">
+                <h3>Übung 5: Erfolgsfaktoren</h3>
+                <p>Nenne vier Erfolgsfaktoren und vier Risiken von M&A-Transaktionen. Warum scheitern laut Studien 50-70% aller M&A-Deals?</p>
+                <button class="solution-btn" onclick="toggleSolution('sol10_5')">Lösung anzeigen</button>
+                <div id="sol10_5" class="solution" style="display:none;">
+                    <p>Erfolgsfaktoren: gute Due Diligence, realistische Bewertung, kulturelle Kompatibilität, Integrationsstrategie. Risiken: Überbewertung, Kulturkonflikte, Kundenabwanderung, mangelnde Integration. Hauptscheiterungsgrund: kulturelle Unterschiede und mangelnde Integration nach dem Deal.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-content" id="quiz">
+            <h2>Quiz</h2>
+            <div id="quiz-container">
+                <div class="card quiz-card" data-question="0">
+                    <p class="quiz-question">1. Welche Richtung hat ein Zusammenschluss von Unternehmen derselben Branche und Wertschöpfungsstufe?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Horizontal</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Vertikal</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Lateral</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Diagonal</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="1">
+                    <p class="quiz-question">2. Was ist ein Joint Venture?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Ein Kartell</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Eine Fusion zweier Unternehmen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Gründung eines gemeinsamen Unternehmens durch zwei Partner</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Eine Übernahme</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="2">
+                    <p class="quiz-question">3. Was unterscheidet Kooperation von Konzentration?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Die Branchenzugehörigkeit</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Bei Kooperation bleibt rechtliche Selbstständigkeit erhalten</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Kooperation ist immer illegal</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Konzentration ist immer horizontal</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="3">
+                    <p class="quiz-question">4. Welches Motiv steckt hinter einem Konglomerat (lateralem Zusammenschluss)?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Marktmacht</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Risikostreuung/Diversifikation</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Synergien in der Produktion</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Lieferkette kontrollieren</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="4">
+                    <p class="quiz-question">5. Was bedeutet M&A?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Management & Administration</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Mergers & Acquisitions</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Mergers & Acquisitions (Fusionen und Übernahmen)</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Marketing & Advertising</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="5">
+                    <p class="quiz-question">6. Welcher Schritt folgt im M&A-Prozess nach der Bewertung?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Strategie</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Identifikation</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Verhandlung & Due Diligence</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Integration</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="6">
+                    <p class="quiz-question">7. Was ist ein Kartell?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Eine Fusion von Wettbewerbern</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Abstimmung von Preisen/Mengen zwischen Wettbewerbern</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Eine Übernahme</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Ein Franchise-System</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="7">
+                    <p class="quiz-question">8. Welcher Zusammenschluss liegt vor, wenn ein Autohersteller einen Reifenhersteller kauft?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Horizontal</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Vertikal rückwärts</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Vertikal vorwärts</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Lateral</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="8">
+                    <p class="quiz-question">9. Wie hoch ist die Misserfolgsrate bei M&A-Transaktionen?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">10-20%</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">30-40%</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">50-70%</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">80-90%</button>
+                    </div>
+                </div>
+                <div class="card quiz-card" data-question="9">
+                    <p class="quiz-question">10. Was versteht man unter einer Holding?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Eine Fusion von zwei gleich großen Unternehmen</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, true)">Eine Dachgesellschaft, die Beteiligungen hält, während Töchter operativ selbstständig bleiben</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Ein Kartell</button>
+                        <button class="quiz-option" onclick="checkQuiz(this, false)">Ein Joint Venture</button>
+                    </div>
+                </div>
+            </div>
+            <div class="quiz-result" id="quizResult"></div>
+        </section>
+
+        <section class="tab-content" id="flashcards">
+            <h2>Flashcards</h2>
+            <div class="flashcard-container" id="flashcardContainer">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche drei Richtungen von Zusammenschlüssen gibt es?</p></div>
+                        <div class="flashcard-back"><p>Horizontal (gleiche Stufe), Vertikal (vor-/rückwärts), Lateral/Konglomerat (verschiedene Branchen)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was ist der Unterschied zwischen Kooperation und Konzentration?</p></div>
+                        <div class="flashcard-back"><p>Kooperation: rechtliche Selbstständigkeit bleibt. Konzentration: wirtschaftliche/rechtliche Zusammenführung.</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Nenne drei Formen der Kooperation.</p></div>
+                        <div class="flashcard-back"><p>Kartell, Joint Venture, Konsortium, Franchise, Strategische Allianz, Genossenschaft</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Nenne drei Formen der Konzentration.</p></div>
+                        <div class="flashcard-back"><p>Fusion, Übernahme/Akquisition, Eingliederung, Holding</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Welche Schritte umfasst der M&A-Prozess?</p></div>
+                        <div class="flashcard-back"><p>Strategie → Identifikation → Bewertung → Verhandlung (Due Diligence) → Finanzierung → Integration</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Nenne vier Motive für Unternehmenszusammenschlüsse.</p></div>
+                        <div class="flashcard-back"><p>Synergien, Marktmacht, Wachstum, Risikostreuung, Know-how, Steuervorteile, Internationalisierung</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Was bedeutet "vertikal rückwärts"?</p></div>
+                        <div class="flashcard-back"><p>Ein Unternehmen integriert einen Lieferanten (eine Stufe zurück in der Wertschöpfungskette)</p></div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front"><p>Wie hoch ist die Misserfolgsrate bei M&A und warum?</p></div>
+                        <div class="flashcard-back"><p>50-70% erreichen Ziele nicht. Hauptgründe: kulturelle Konflikte, Überbewertung, mangelnde Integration.</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flashcard-nav">
+                <button onclick="prevFlashcard()">Zurück</button>
+                <span id="flashcardCounter">1 / 8</span>
+                <button onclick="nextFlashcard()">Weiter</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../main.js"></script>
+    <script>
+        const quizData = [
+            {
+                question: "Welche Richtung hat ein Zusammenschluss von Unternehmen derselben Branche und Wertschöpfungsstufe?",
+                options: ["Horizontal", "Vertikal", "Lateral", "Konglomerat"],
+                answer: 0
+            },
+            {
+                question: "Was versteht man unter einem Kartell?",
+                options: ["Eine Fusion zweier Wettbewerber", "Abstimmung von Preisen, Mengen oder Gebieten zwischen Wettbewerbern", "Eine Übernahme eines Zulieferers", "Eine Dachgesellschaft mit Beteiligungen"],
+                answer: 1
+            },
+            {
+                question: "Welche Form der Kooperation beschreibt die Gründung eines gemeinsamen Unternehmens durch zwei oder mehr Partner?",
+                options: ["Kartell", "Konsortium", "Joint Venture", "Franchise"],
+                answer: 2
+            },
+            {
+                question: "Was unterscheidet Kooperation von Konzentration?",
+                options: ["Die Branchenzugehörigkeit der Partner", "Bei Kooperation bleibt die rechtliche Selbstständigkeit erhalten", "Kooperation ist per Definition illegal", "Konzentration erfolgt nur horizontal"],
+                answer: 1
+            },
+            {
+                question: "Welches Motiv steht typischerweise hinter einem lateralen Zusammenschluss (Konglomerat)?",
+                options: ["Kostensenkung durch Skaleneffekte", "Risikostreuung / Diversifikation", "Kontrolle der Lieferkette", "Steigerung des Marktanteils"],
+                answer: 1
+            },
+            {
+                question: "Wofür steht die Abkürzung M&A?",
+                options: ["Marketing & Advertising", "Management & Administration", "Mergers & Acquisitions", "Manufacturing & Assembly"],
+                answer: 2
+            },
+            {
+                question: "Welcher Schritt folgt im M&A-Prozess unmittelbar nach der Bewertung (Valuation)?",
+                options: ["Strategieentwicklung", "Identifikation von Zielunternehmen", "Verhandlung und Due Diligence", "Integration (Post-Merger)"],
+                answer: 2
+            },
+            {
+                question: "Ein Autohersteller kauft einen Reifenhersteller. Um welche Richtung handelt es sich?",
+                options: ["Horizontal", "Vertikal rückwärts", "Vertikal vorwärts", "Lateral"],
+                answer: 1
+            },
+            {
+                question: "Wie hoch ist die Misserfolgsrate bei M&A-Transaktionen laut Studien?",
+                options: ["10-20%", "30-40%", "50-70%", "80-90%"],
+                answer: 2
+            },
+            {
+                question: "Was versteht man unter einer Holding?",
+                options: ["Eine Fusion zweier gleich grosser Unternehmen", "Eine Dachgesellschaft, die Beteiligungen hält, während operative Töchter selbstständig bleiben", "Ein Konsortium für ein gemeinsames Projekt", "Ein Franchise-System"],
+                answer: 1
+            }
+        ];
+
+        const flashcards = [
+            {
+                front: "Welche drei Richtungen von Unternehmenszusammenschlüssen gibt es?",
+                back: "Horizontal (gleiche Stufe, gleiche Branche), Vertikal (vorwärts oder rückwärts in der Wertschöpfungskette), Lateral/Konglomerat (verschiedene Branchen)"
+            },
+            {
+                front: "Was ist der Unterschied zwischen Kooperation und Konzentration?",
+                back: "Kooperation: rechtliche Selbstständigkeit bleibt erhalten, nur teilweise wirtschaftliche Einschränkung. Konzentration: rechtliche und wirtschaftliche Zusammenführung unter einheitlicher Leitung, Selbstständigkeit geht verloren."
+            },
+            {
+                front: "Nenne mindestens vier Formen der Kooperation.",
+                back: "Kartell, Joint Venture, Konsortium, Franchise, Strategische Allianz, Interessengemeinschaft (IG), Genossenschaft"
+            },
+            {
+                front: "Welche Formen der Konzentration gibt es?",
+                back: "Fusion (Verschmelzung), Übernahme (Akquisition), Merger (Fusion unter Gleichberechtigten), Eingliederung, Holding"
+            },
+            {
+                front: "Welche Schritte umfasst der M&A-Prozess in der richtigen Reihenfolge?",
+                back: "1. Strategie 2. Identifikation 3. Bewertung 4. Verhandlung (Due Diligence) 5. Finanzierung 6. Integration (Post-Merger)"
+            },
+            {
+                front: "Nenne vier Motive für Unternehmenszusammenschlüsse.",
+                back: "Synergien, Marktmacht, Wachstum, Risikostreuung, Know-how-Zugang, Steuervorteile, Internationalisierung"
+            },
+            {
+                front: "Was bedeutet 'vertikal rückwärts' bei einem Unternehmenszusammenschluss?",
+                back: "Ein Unternehmen integriert einen Lieferanten, also eine Stufe zurück in der Wertschöpfungskette. Beispiel: Autohersteller kauft Reifenhersteller."
+            },
+            {
+                front: "Warum scheitern laut Studien 50-70 % aller M&A-Transaktionen?",
+                back: "Hauptgründe: Überbewertung des Zielunternehmens, kulturelle Konflikte zwischen den Unternehmen, mangelnde Integration nach dem Deal, Abwanderung von Kunden und Mitarbeitern."
+            }
+        ];
+    </script>
+</body>
+</html>
